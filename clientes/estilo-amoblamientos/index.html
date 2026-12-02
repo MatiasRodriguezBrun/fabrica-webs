@@ -16,8 +16,8 @@
 :root{
   color-scheme: light;
   --bg:#FFFFFF;
-  --gray:#F2F3F5;
-  --card:#E6E8EC;
+  --gray:#FAFAFA;
+  --card:#E9ECF2;
   --dark:#121214;
   --dark-2:#1E1E21;
   --ink:#141416;
@@ -114,11 +114,11 @@ h1,h2,h3{font-weight:500;letter-spacing:-0.035em;line-height:1.06;margin:0}
 /* ---------- SECCIONES ---------- */
 section{padding:clamp(88px,11vw,150px) 0}
 .head{text-align:center;max-width:720px;margin:0 auto clamp(48px,6vw,72px)}
-.head h2{font-size:clamp(38px,5vw,64px);margin:18px 0 16px}
-.head p{color:var(--ink-2);margin:0;font-size:18px}
+.head h2{font-size:clamp(30px,3.4vw,46px);margin:16px 0 14px}
+.head p{color:var(--ink-2);margin:0;font-size:17px}
 
 /* About */
-.about .lead{font-size:clamp(22px,2.4vw,32px);line-height:1.4;letter-spacing:-0.02em;color:var(--ink);max-width:1000px;margin:0 auto;text-align:center}
+.about .lead{font-size:clamp(20px,2vw,27px);line-height:1.4;letter-spacing:-0.02em;color:var(--ink);max-width:1000px;margin:0 auto;text-align:center}
 .about .lead em{font-style:normal;color:var(--ink-2)}
 .ticker{overflow:hidden;margin:clamp(56px,7vw,88px) 0}
 .ticker-track{display:flex;gap:18px;width:max-content;animation:tick 70s linear infinite}
@@ -161,7 +161,7 @@ section{padding:clamp(88px,11vw,150px) 0}
 .card .pic{border-radius:12px;overflow:hidden}
 .card .pic img{width:100%;height:100%;object-fit:cover}
 .card .txt{padding:28px 20px 12px 0;display:flex;flex-direction:column}
-.card h3{font-size:clamp(30px,3.2vw,44px);margin-bottom:18px}
+.card h3{font-size:clamp(26px,2.4vw,34px);margin-bottom:16px}
 .card .txt>p{margin:0 0 22px;color:var(--ink-2);font-size:17px;max-width:600px}
 .card.dark .txt>p{color:rgba(255,255,255,.72)}
 .tags{display:flex;gap:8px;margin-bottom:32px;flex-wrap:wrap}
@@ -177,26 +177,32 @@ blockquote::before{content:"\201C";position:absolute;left:0;top:-6px;font-size:4
 
 /* Opiniones */
 .reviews{background:var(--gray)}
-.g-head{display:flex;align-items:center;justify-content:center;gap:16px;margin:-20px auto 56px;padding:14px 22px;border-radius:16px;background:#fff;width:max-content;max-width:100%;box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.04);transition:transform .3s var(--out)}
-.g-head:hover{transform:translateY(-2px)}
-.g-head svg{width:30px;height:30px}
-.g-head b{font-size:30px;font-weight:600;letter-spacing:-0.03em}
-.g-head small{display:block;color:var(--ink-2);font-size:13px}
-.carousel{max-width:760px;margin:0 auto}
-.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:20px;outline:none;cursor:grab}
+.g-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 10px;text-align:center;margin:-28px auto 40px;width:max-content;max-width:100%;font-size:14px;color:var(--ink-2)}
+.g-head svg{width:22px;height:22px}
+.g-head b{font-size:22px;font-weight:600;letter-spacing:-0.02em;color:var(--ink)}
+.g-head .stars{font-size:14px}
+.g-head a{color:var(--ink);font-weight:500;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;transition:background-size .4s var(--out)}
+.g-head a:hover{background-size:0 1px;background-position:100% 100%}
+.carousel{max-width:var(--wrap);margin:0 auto}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:16px;outline:none;padding:4px 2px 8px}
 .track::-webkit-scrollbar{display:none}
 .track.drag{cursor:grabbing;scroll-snap-type:none}
-.slide{flex:0 0 100%;scroll-snap-align:center;margin:0;background:#fff;border:1px solid var(--line);border-radius:18px;padding:clamp(28px,4vw,48px);display:flex;flex-direction:column;gap:20px;min-height:340px;user-select:none}
-.slide .stars{color:var(--ink);font-size:20px;letter-spacing:4px}
-.slide blockquote{margin:0;padding:0;font-size:clamp(18px,1.8vw,23px);line-height:1.5}
+.slide{flex:0 0 calc((100% - 48px)/4);scroll-snap-align:start;margin:0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:14px;min-height:240px;user-select:none;transition:transform .4s var(--out),box-shadow .4s var(--out)}
+.slide:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(0,0,0,.05)}
+.slide .stars{font-size:13px;letter-spacing:2px}
+.slide blockquote{margin:0;padding:0;font-size:15px;line-height:1.55;color:var(--ink)}
 .slide blockquote::before{content:none}
-.slide figcaption{margin-top:auto;display:flex;align-items:center;gap:12px;font-size:16px;font-weight:500}
-.slide .av{background:var(--gray)}
-.slide small{display:block;font-weight:400;color:var(--ink-2);font-size:13px}
-.dots{display:flex;justify-content:center;gap:10px;margin-top:26px}
-.dots button{all:unset;cursor:pointer;width:9px;height:9px;border-radius:99px;background:#C4C7CD;transition:width .5s var(--out),background .4s var(--out)}
-.dots button[aria-selected="true"]{width:28px;background:var(--ink)}
+.slide figcaption{margin-top:auto;display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600}
+.slide .av{width:36px;height:36px;font-size:13px;background:var(--gray);border:1px solid var(--line)}
+.slide small{display:flex;align-items:center;gap:5px;font-weight:400;color:var(--ink-2);font-size:12.5px}
+.slide small svg{width:12px;height:12px}
+.dots{display:flex;justify-content:center;gap:10px;margin-top:22px}
+.dots:empty{display:none}
+.dots button{all:unset;cursor:pointer;width:8px;height:8px;border-radius:99px;background:#C9CBD0;transition:width .5s var(--out),background .4s var(--out)}
+.dots button[aria-selected="true"]{width:26px;background:var(--ink)}
 .dots button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+@media (max-width:1100px){.slide{flex-basis:calc((100% - 16px)/2)}}
+@media (max-width:640px){.slide{flex-basis:88%;scroll-snap-align:center}}
 
 /* FAQ */
 .faq-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:clamp(40px,7vw,110px);align-items:start}
@@ -210,7 +216,7 @@ blockquote::before{content:"\201C";position:absolute;left:0;top:-6px;font-size:4
 /* Cierre WhatsApp */
 .cta{background:var(--dark);color:#fff;border-radius:24px;margin:0 20px 20px;padding:clamp(72px,9vw,120px) 0 40px;overflow:hidden}
 .cta-top{display:grid;grid-template-columns:1.3fr 1fr;gap:48px;align-items:end;padding-bottom:clamp(56px,7vw,96px);border-bottom:1px solid rgba(255,255,255,.12)}
-.cta h2{font-size:clamp(44px,6.4vw,96px);letter-spacing:-0.045em}
+.cta h2{font-size:clamp(38px,4.6vw,68px);letter-spacing:-0.04em}
 .cta-top p{color:rgba(255,255,255,.7);font-size:18px;margin:0 0 30px}
 .wa{display:inline-flex;align-items:center;gap:14px}
 .wa svg{width:22px;height:22px}
@@ -451,16 +457,13 @@ blockquote::before{content:"\201C";position:absolute;left:0;top:-6px;font-size:4
       <span class="pill on-light rv">Testimonios</span>
       <h2 class="split" data-split>Lo que dicen nuestros clientes</h2>
     </div>
-    <a class="g-head rv" href="https://www.google.com/maps/search/?api=1&query=Estilo+Amoblamientos+Av.+44+1838+La+Plata" target="_blank" rel="noopener">
-      <svg><use href="#google"/></svg>
-      <span><b>4,9</b> <span class="stars" style="font-size:17px">★★★★★</span><small>Calificación de clientes en Google · Ver todas las reseñas</small></span>
-    </a>
+    <div class="g-head rv"><svg><use href="#google"/></svg><b>4,9</b><span class="stars">★★★★★</span><span>Calificación en Google</span><a href="https://www.google.com/maps/search/?api=1&query=Estilo+Amoblamientos+Av.+44+1838+La+Plata" target="_blank" rel="noopener">Ver todas las reseñas</a></div>
     <div class="carousel rv">
       <div class="track" tabindex="0" aria-label="Testimonios">
-        <figure class="slide"><span class="stars">★★★★★</span><blockquote>Los chicos son muy prolijos, detallistas y nos acompañaron en todo momento desde que los contactamos hasta que finalizaron con la obra. Los tiempos fueron menores a lo acordado. Muy pero muy recomendables. Buen equilibrio entre costo, calidad y diseño. Un 10.</blockquote><figcaption><span class="av">DV</span><span>Damián Vilches<small>Hace 4 meses</small></span></figcaption></figure>
-        <figure class="slide"><span class="stars">★★★★★</span><blockquote>Excelente trabajo, muy profesionales y siempre dispuestos a recibir los comentarios del diseño. Hicimos unos muebles a medida, quedamos muy conformes. Muy recomendables.</blockquote><figcaption><span class="av">FM</span><span>Fernando Meroni<small>Hace 11 meses</small></span></figcaption></figure>
-        <figure class="slide"><span class="stars">★★★★★</span><blockquote>Muy buena experiencia con los chicos. Cumplieron en los plazos de entrega de los muebles, algo muy importante. El trabajo terminado quedó muy bien. Recomendable.</blockquote><figcaption><span class="av">LB</span><span>Lautaro Buchicardi Paz<small>Hace un año</small></span></figcaption></figure>
-        <figure class="slide"><span class="stars">★★★★★</span><blockquote>Excelente asesoramiento y diseño, muy buen trabajo. El resultado final precioso. El personal muy cuidadoso y amable. ¡Lo recomiendo!</blockquote><figcaption><span class="av">AB</span><span>Ana Elena Bidegorry<small>Hace un año</small></span></figcaption></figure>
+        <figure class="slide"><span class="stars">★★★★★</span><blockquote>Los chicos son muy prolijos, detallistas y nos acompañaron en todo momento desde que los contactamos hasta que finalizaron con la obra. Los tiempos fueron menores a lo acordado. Muy pero muy recomendables. Buen equilibrio entre costo, calidad y diseño. Un 10.</blockquote><figcaption><span class="av">DV</span><span>Damián Vilches<small><svg><use href="#google"/></svg>Hace 4 meses</small></span></figcaption></figure>
+        <figure class="slide"><span class="stars">★★★★★</span><blockquote>Excelente trabajo, muy profesionales y siempre dispuestos a recibir los comentarios del diseño. Hicimos unos muebles a medida, quedamos muy conformes. Muy recomendables.</blockquote><figcaption><span class="av">FM</span><span>Fernando Meroni<small><svg><use href="#google"/></svg>Hace 11 meses</small></span></figcaption></figure>
+        <figure class="slide"><span class="stars">★★★★★</span><blockquote>Muy buena experiencia con los chicos. Cumplieron en los plazos de entrega de los muebles, algo muy importante. El trabajo terminado quedó muy bien. Recomendable.</blockquote><figcaption><span class="av">LB</span><span>Lautaro Buchicardi Paz<small><svg><use href="#google"/></svg>Hace un año</small></span></figcaption></figure>
+        <figure class="slide"><span class="stars">★★★★★</span><blockquote>Excelente asesoramiento y diseño, muy buen trabajo. El resultado final precioso. El personal muy cuidadoso y amable. ¡Lo recomiendo!</blockquote><figcaption><span class="av">AB</span><span>Ana Elena Bidegorry<small><svg><use href="#google"/></svg>Hace un año</small></span></figcaption></figure>
       </div>
       <div class="dots" role="tablist" aria-label="Elegir testimonio"></div>
     </div>
@@ -558,19 +561,18 @@ blockquote::before{content:"\201C";position:absolute;left:0;top:-6px;font-size:4
   const setMenu=o=>{document.body.classList.toggle('menu-open',o);burger.setAttribute('aria-expanded',o);document.querySelector('.menu').setAttribute('aria-hidden',!o)};
   burger.addEventListener('click',()=>setMenu(!document.body.classList.contains('menu-open')));
   document.querySelectorAll('.menu a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
-  // Carrusel de testimonios con dots
+  // Carrusel de testimonios: dots solo si no entran todos
   const track=document.querySelector('.track'),slides=[...track.children],dotsEl=document.querySelector('.dots');
-  const dots=slides.map((_,i)=>{const b=document.createElement('button');b.setAttribute('role','tab');b.setAttribute('aria-label','Testimonio '+(i+1));b.addEventListener('click',()=>{goTo(i);restart()});dotsEl.appendChild(b);return b});
-  let cur=0;
-  const goTo=i=>{cur=(i+slides.length)%slides.length;track.scrollTo({left:slides[cur].offsetLeft-track.offsetLeft,behavior:reduce?'auto':'smooth'})};
-  const mark=()=>{const i=Math.round(track.scrollLeft/(slides[0].offsetWidth+20));cur=i;dots.forEach((d,j)=>d.setAttribute('aria-selected',j===i))};
-  track.addEventListener('scroll',()=>requestAnimationFrame(mark),{passive:true});mark();
-  let timer;const restart=()=>{clearInterval(timer);if(!reduce)timer=setInterval(()=>goTo(cur+1),6000)};restart();
+  let dots=[],pages=1,cur=0,timer;
+  const step=()=>slides[1]?slides[1].offsetLeft-slides[0].offsetLeft:slides[0].offsetWidth;
+  const build=()=>{const per=Math.max(1,Math.round(track.clientWidth/step()));pages=Math.max(1,slides.length-per+1);dotsEl.innerHTML='';
+    dots=pages>1?Array.from({length:pages},(_,i)=>{const b=document.createElement('button');b.setAttribute('role','tab');b.setAttribute('aria-label','Testimonio '+(i+1));b.addEventListener('click',()=>{goTo(i);restart()});dotsEl.appendChild(b);return b}):[];mark();restart()};
+  const goTo=i=>{cur=(i+pages)%pages;track.scrollTo({left:cur*step(),behavior:reduce?'auto':'smooth'})};
+  const mark=()=>{cur=Math.min(pages-1,Math.round(track.scrollLeft/step()));dots.forEach((d,j)=>d.setAttribute('aria-selected',j===cur))};
+  const restart=()=>{clearInterval(timer);if(!reduce&&pages>1)timer=setInterval(()=>goTo(cur+1),6000)};
+  track.addEventListener('scroll',()=>requestAnimationFrame(mark),{passive:true});
   track.addEventListener('pointerenter',()=>clearInterval(timer));track.addEventListener('pointerleave',restart);
-  let sx=0,sl=0,si=0,down=false;
-  track.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;down=true;sx=e.clientX;sl=track.scrollLeft;si=cur;track.classList.add('drag')});
-  addEventListener('pointermove',e=>{if(down)track.scrollLeft=sl-(e.clientX-sx)});
-  addEventListener('pointerup',e=>{if(!down)return;down=false;track.classList.remove('drag');const d=e.clientX-sx;goTo(si+(d<-60?1:d>60?-1:0))});
+  let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(build,200)});build();
   // Cards apiladas: la de atrás se achica un poco
   const cards=[...document.querySelectorAll('.card')];
   const fab=document.querySelector('.fab');

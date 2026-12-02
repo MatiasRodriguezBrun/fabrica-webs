@@ -5,426 +5,525 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Estilo Amoblamientos · Muebles a medida en La Plata</title>
-<meta name="description" content="Cocinas, placares y vestidores a medida en La Plata. Diseño, fabricación e instalación para particulares y arquitectos.">
+<meta name="description" content="Cocinas, placares y vestidores a medida en La Plata. Diseño, fabricación e instalación para particulares y arquitectos. 4,9 en Google.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600&family=Manrope:wght@400;500;600&display=swap">
-<link rel="preload" as="image" href="img/cocina-isla-hero.webp" imagesrcset="img/cocina-isla-hero-m.webp 480w, img/cocina-isla-hero.webp 800w" imagesizes="100vw">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap">
+<link rel="preload" as="image" href="img/hero-cocina.webp" imagesrcset="img/hero-cocina-m.webp 700w, img/hero-cocina.webp 1200w" imagesizes="(max-width:900px) 100vw, 50vw">
 <style>
-/* Estructura copiada del template Refit (Framer). Look de la marca: gris grafito + madera + luz cálida.
-   Fondo claro, foto real, un solo acento (madera), solo en detalles y botones. */
+/* v2. Estructura y ritmo del template Refit: hero partido oscuro, about + tira + métricas, servicios con imagen que cambia,
+   proyectos en cards apiladas, opiniones de Google, FAQ y cierre a WhatsApp. Grises fríos para cortar secciones, madera solo como detalle. */
 :root{
   color-scheme: light;
   --bg:#FFFFFF;
-  --bg-soft:#F4F2EE;
-  --ink:#1D1E20;
-  --ink-2:#5A5B5E;
-  --line:#E3E0DA;
-  --wood:#A9825A;
-  --wood-dark:#8C6A46;
-  --graphite:#2A2C2F;
-  --display:"Host Grotesk","Helvetica Neue",Arial,sans-serif;
-  --text:"Manrope","Helvetica Neue",Arial,sans-serif;
+  --gray:#F2F3F5;
+  --card:#E6E8EC;
+  --dark:#121214;
+  --dark-2:#1E1E21;
+  --ink:#141416;
+  --ink-2:#5C5E63;
+  --line:#E2E4E8;
+  --wood:#B08A5E;
+  --font:"Manrope","Helvetica Neue",Arial,sans-serif;
   --out:cubic-bezier(0.22,1,0.36,1);
+  --out-long:cubic-bezier(0.16,1,0.3,1);
   --panel:cubic-bezier(0.32,0.72,0,1);
-  --wrap:1200px;
-  --gut:20px;
+  --wrap:1240px;
+  --gut:24px;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--text);-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--font);-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%}
-a{color:inherit}
+a{color:inherit;text-decoration:none}
 .wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gut)}
-h1,h2,h3{font-family:var(--display);font-weight:500;letter-spacing:-0.02em;line-height:1.08;margin:0}
-.tag{display:inline-block;font:500 13px/1 var(--text);padding:7px 12px;border-radius:99px;background:var(--graphite);color:#fff}
-.tag.light{background:rgba(255,255,255,.14);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-.pend{display:inline-block;font:500 12px/1.3 var(--text);color:var(--wood-dark);border:1px dashed var(--wood);border-radius:6px;padding:3px 8px;background:#fff}
-.btn{display:inline-flex;align-items:center;gap:12px;font:500 15px/1 var(--text);text-decoration:none;padding:8px 8px 8px 22px;border-radius:99px;background:var(--ink);color:#fff;transition:background .2s var(--out)}
-.btn i{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--wood);color:#fff;font-style:normal;transition:transform .25s var(--out)}
-.btn:hover{background:#000}
-.btn:hover i{transform:rotate(-45deg)}
-.btn.glass{background:rgba(255,255,255,.14);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-.btn.glass:hover{background:rgba(255,255,255,.24)}
+h1,h2,h3{font-weight:500;letter-spacing:-0.035em;line-height:1.06;margin:0}
+.pill{display:inline-flex;align-items:center;gap:8px;font:500 13px/1 var(--font);padding:8px 13px;border-radius:99px;background:var(--dark-2);color:#fff}
+.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.9}
+.pill.on-light{background:var(--ink)}
 
-/* Nav */
-header{position:absolute;inset:0 0 auto;z-index:10;padding:28px 0}
-header .wrap{display:flex;align-items:center;justify-content:space-between;padding:0 calc(var(--gut) + 24px)}
-.logo{font:600 22px/1 var(--display);color:#fff;text-decoration:none;letter-spacing:-0.03em;display:flex;align-items:baseline;gap:6px}
-.logo small{font:500 10px/1 var(--text);letter-spacing:.22em;text-transform:uppercase;opacity:.75}
-nav a{color:#fff;text-decoration:none;font-size:14px;margin-left:26px;opacity:.85;transition:opacity .2s}
-nav a:hover{opacity:1}
+/* Botón con flecha que rota y se reemplaza */
+.btn{position:relative;display:inline-flex;align-items:center;gap:16px;font:500 16px/1 var(--font);padding:8px 8px 8px 26px;border-radius:99px;background:#2A2A2E;color:#fff;overflow:hidden;isolation:isolate;transition:color .45s var(--out)}
+.btn::before{content:"";position:absolute;z-index:-1;right:8px;top:50%;width:44px;height:44px;border-radius:50%;background:#fff;transform:translateY(-50%) scale(1);transition:transform .6s var(--out)}
+.btn .lbl{position:relative;z-index:1}
+.btn .arw{position:relative;z-index:1;width:44px;height:44px;border-radius:50%;overflow:hidden;color:var(--ink)}
+.btn .arw svg{position:absolute;inset:0;margin:auto;width:16px;height:16px;transition:transform .5s var(--out)}
+.btn .arw svg+svg{transform:translate(-150%,150%)}
+.btn:hover{color:var(--ink)}
+.btn:hover::before{transform:translateY(-50%) scale(9)}
+.btn:hover .arw svg:first-child{transform:translate(150%,-150%)}
+.btn:hover .arw svg+svg{transform:translate(0,0)}
+.btn.light{background:#fff;color:var(--ink)}
+.btn.light::before{background:var(--ink)}
+.btn.light .arw{color:#fff}
+.btn.light:hover{color:#fff}
 
-/* Hero */
-.hero{padding:12px}
-.hero-in{position:relative;min-height:min(92vh,820px);border-radius:22px;overflow:hidden;display:flex;align-items:flex-end;color:#fff}
-.hero-in img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%;transform:scale(1.04);animation:settle 1.6s var(--out) forwards}
-.hero-in::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,16,18,.55) 0%,rgba(16,16,18,.05) 35%,rgba(16,16,18,.15) 55%,rgba(16,16,18,.82) 100%)}
-.hero-copy{position:relative;z-index:2;padding:0 36px 44px;max-width:760px}
-.hero h1{font-size:clamp(38px,6vw,76px);margin:18px 0 18px}
-.hero p{font-size:clamp(16px,1.5vw,19px);max-width:560px;opacity:.9;margin:0 0 30px}
-@keyframes settle{to{transform:scale(1)}}
+/* ---------- HERO ---------- */
+.hero{background:var(--dark);color:#fff;padding:20px}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;min-height:min(100svh - 40px,940px)}
+.hero-left{display:flex;flex-direction:column;padding:28px 40px 40px 56px}
+.logo{display:flex;flex-direction:column;align-items:flex-start;gap:7px;width:max-content}
+.logo img{height:38px;width:auto}
+.logo span{font:600 8.5px/1 var(--font);letter-spacing:.42em;color:var(--wood);padding-left:2px}
+.hero-copy{margin-top:auto;margin-bottom:auto;padding-top:48px}
+.hero h1{font-size:clamp(42px,4.6vw,72px);margin:22px 0 24px}
+.hero p.sub{font-size:clamp(17px,1.35vw,20px);color:rgba(255,255,255,.72);max-width:520px;margin:0 0 26px}
+.bio{list-style:none;padding:0;margin:0 0 34px;display:flex;flex-wrap:wrap;gap:8px}
+.bio li{font-size:14px;color:rgba(255,255,255,.8);border:1px solid rgba(255,255,255,.14);border-radius:99px;padding:7px 14px}
+.hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:22px}
+.g-badge{display:inline-flex;align-items:center;gap:12px;padding:8px 16px 8px 8px;border-radius:14px;transition:background .25s var(--out)}
+.g-badge:hover{background:rgba(255,255,255,.06)}
+.g-badge .g{width:36px;height:36px;border-radius:10px;background:#fff;display:grid;place-items:center}
+.g-badge .g svg{width:20px;height:20px}
+.g-badge b{font-size:17px;font-weight:600;margin-right:6px}
+.g-badge small{display:block;font-size:12.5px;color:rgba(255,255,255,.6);margin-top:2px}
+.stars{color:#FBBC04;letter-spacing:1.5px;font-size:14px}
 
-/* Sections */
-section{padding:clamp(80px,10vw,130px) 0}
-.head{text-align:center;max-width:640px;margin:0 auto 56px}
-.head h2{font-size:clamp(34px,4.4vw,56px);margin:16px 0 14px}
-.head p{color:var(--ink-2);margin:0;font-size:17px}
+.hero-media{position:relative;border-radius:18px;overflow:hidden;min-height:560px}
+.hero-media>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),transparent 22%,transparent 62%,rgba(0,0,0,.55));pointer-events:none}
+.nav{position:absolute;z-index:3;top:26px;left:30px;right:30px;display:flex;gap:6px;flex-wrap:wrap}
+.nav a{position:relative;display:block;overflow:hidden;font:500 16px/1.2 var(--font);color:#fff;padding:6px 12px;border-radius:99px;transition:background .3s var(--out)}
+.nav a span{display:block;transition:transform .45s var(--out)}
+.nav a span+span{position:absolute;left:12px;top:6px;transform:translateY(130%)}
+.nav a:hover{background:rgba(255,255,255,.12)}
+.nav a:hover span:first-child{transform:translateY(-130%)}
+.nav a:hover span+span{transform:translateY(0)}
+.hero-review{position:absolute;z-index:3;right:24px;bottom:24px;width:min(360px,calc(100% - 48px));padding:22px 24px;border-radius:14px;background:rgba(20,20,22,.42);backdrop-filter:blur(16px) saturate(1.2);-webkit-backdrop-filter:blur(16px) saturate(1.2);border:1px solid rgba(255,255,255,.12)}
+.hero-review p{margin:10px 0 12px;font-size:15.5px;line-height:1.5}
+.hero-review small{color:rgba(255,255,255,.7);font-size:13px}
+
+/* Entrada al cargar */
+.ld{opacity:0;transform:translateY(18px);filter:blur(6px);transition:opacity .9s var(--out),transform .9s var(--out),filter .9s var(--out);transition-delay:calc(var(--d,0) * 1ms)}
+.loaded .ld{opacity:1;transform:none;filter:none}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.w>i{display:inline-block;font-style:normal;transform:translateY(105%);transition:transform 1s var(--out-long);transition-delay:calc(var(--d,0) * 1ms)}
+.loaded .hero h1 .w>i,.split.in .w>i{transform:none}
+.hero-media{clip-path:inset(0 0 100% 0 round 18px);transition:clip-path 1.4s var(--panel) .15s}
+.hero-media>img{transform:scale(1.15);transition:transform 2s var(--out-long) .15s}
+.loaded .hero-media{clip-path:inset(0 0 0 0 round 18px)}
+.loaded .hero-media>img{transform:scale(1)}
+
+/* Aparición al bajar */
+.rv{opacity:0;transform:translateY(32px);filter:blur(4px);transition:opacity 1s var(--out),transform 1s var(--out),filter 1s var(--out);transition-delay:calc(var(--d,0) * 1ms)}
+.rv.in{opacity:1;transform:none;filter:none}
+
+/* ---------- SECCIONES ---------- */
+section{padding:clamp(88px,11vw,150px) 0}
+.head{text-align:center;max-width:720px;margin:0 auto clamp(48px,6vw,72px)}
+.head h2{font-size:clamp(38px,5vw,64px);margin:18px 0 16px}
+.head p{color:var(--ink-2);margin:0;font-size:18px}
 
 /* About */
-.about .lead{font:400 clamp(22px,2.6vw,34px)/1.35 var(--display);letter-spacing:-0.015em;text-align:center;max-width:980px;margin:18px auto 0}
-.about .lead span{color:var(--ink-2)}
-.ticker{overflow:hidden;margin:64px 0 72px;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
-.ticker-track{display:flex;gap:16px;width:max-content;animation:tick 60s linear infinite}
+.about .lead{font-size:clamp(22px,2.4vw,32px);line-height:1.4;letter-spacing:-0.02em;color:var(--ink);max-width:1000px;margin:0 auto;text-align:center}
+.about .lead em{font-style:normal;color:var(--ink-2)}
+.ticker{overflow:hidden;margin:clamp(56px,7vw,88px) 0}
+.ticker-track{display:flex;gap:18px;width:max-content;animation:tick 70s linear infinite}
 .ticker:hover .ticker-track{animation-play-state:paused}
-.ticker img{height:clamp(300px,36vw,480px);width:auto;aspect-ratio:3/4;object-fit:cover;border-radius:14px}
-@keyframes tick{to{transform:translateX(-50%)}}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line)}
-.stat{padding:28px 24px 0;border-left:1px solid var(--line)}
-.stat:first-child{border-left:0;padding-left:0}
-.stat b{display:block;font:500 clamp(40px,4.6vw,60px)/1 var(--display);letter-spacing:-0.03em;margin-bottom:10px}
-.stat b sup{font-size:.45em;color:var(--wood);vertical-align:top;margin-left:2px}
-.stat h3{font:600 15px/1.3 var(--text);margin-bottom:6px}
-.stat p{margin:0;color:var(--ink-2);font-size:14px}
+.ticker img{height:clamp(320px,34vw,500px);width:auto;aspect-ratio:3/4;object-fit:cover;border-radius:16px}
+@keyframes tick{to{transform:translateX(calc(-50% - 9px))}}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(24px,3vw,48px)}
+.stat b{display:block;font-size:clamp(48px,5vw,72px);font-weight:500;letter-spacing:-0.04em;line-height:1;margin-bottom:16px}
+.stat h3{font-size:18px;font-weight:600;letter-spacing:-0.01em;margin-bottom:8px}
+.stat p{margin:0;color:var(--ink-2);font-size:15px}
 
-/* Services accordion */
-.services{background:var(--bg-soft)}
-.acc{max-width:980px;margin:0 auto;border-top:1px solid var(--line)}
-.acc details{border-bottom:1px solid var(--line)}
-.acc summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:20px;padding:24px 0;font:500 clamp(20px,2vw,26px)/1.2 var(--display);letter-spacing:-0.015em}
-.acc summary::-webkit-details-marker{display:none}
-.acc summary .n{font:500 13px/1 var(--text);color:var(--wood-dark);width:28px}
-.acc summary .x{margin-left:auto;width:28px;height:28px;position:relative;flex:none}
-.acc summary .x::before,.acc summary .x::after{content:"";position:absolute;left:6px;right:6px;top:13px;height:1.5px;background:var(--ink);transition:transform .3s var(--panel)}
-.acc summary .x::after{transform:rotate(90deg)}
-.acc details[open] .x::after{transform:rotate(0)}
-.acc .body{display:grid;grid-template-columns:1fr 240px;gap:32px;padding:0 0 28px 48px;color:var(--ink-2)}
-.acc .body p{margin:0;font-size:16px}
-.acc .body img{width:240px;height:170px;object-fit:cover;border-radius:10px}
+/* Servicios */
+.services{background:var(--gray)}
+.svc{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,80px);align-items:start}
+.svc-media{position:sticky;top:40px;aspect-ratio:4/5;border-radius:18px;overflow:hidden;background:var(--card)}
+.svc-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity 1s var(--out-long),transform 1.4s var(--out-long)}
+.svc-media img.on{opacity:1;transform:scale(1)}
+.acc-item{border-bottom:1px solid #D9DCE1}
+.acc-item:first-child{border-top:1px solid #D9DCE1}
+.acc-btn{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:flex;align-items:center;gap:18px;padding:26px 4px;font-size:clamp(20px,1.8vw,24px);font-weight:500;letter-spacing:-0.02em;color:var(--ink-2);transition:color .3s var(--out)}
+.acc-btn:hover,.acc-item.open .acc-btn{color:var(--ink)}
+.acc-btn .ic{width:42px;height:42px;border-radius:12px;background:#fff;display:grid;place-items:center;flex:none;transition:background .4s var(--out),color .4s var(--out)}
+.acc-item.open .acc-btn .ic{background:var(--ink);color:#fff}
+.acc-btn .ic svg{width:20px;height:20px}
+.acc-btn .pm{margin-left:auto;width:20px;height:20px;position:relative;flex:none}
+.acc-btn .pm::before,.acc-btn .pm::after{content:"";position:absolute;left:3px;right:3px;top:9.5px;height:1.5px;background:currentColor;transition:transform .5s var(--panel)}
+.acc-btn .pm::after{transform:rotate(90deg)}
+.acc-item.open .pm::after{transform:rotate(0)}
+.acc-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s var(--panel)}
+.acc-item.open .acc-body{grid-template-rows:1fr}
+.acc-body>div{overflow:hidden}
+.acc-body p{margin:0;padding:0 4px 28px 64px;color:var(--ink-2);opacity:0;transform:translateY(-8px);transition:opacity .5s var(--out),transform .5s var(--out)}
+.acc-item.open .acc-body p{opacity:1;transform:none;transition-delay:.12s}
+.acc-body img{display:none}
 
-/* Work */
-.case{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(28px,5vw,72px);align-items:center;padding:48px 0;border-top:1px solid var(--line)}
-.case:first-of-type{border-top:0}
-.case:nth-of-type(even) .pics{order:2}
-.pics{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.pics img{width:100%;height:100%;aspect-ratio:3/4;object-fit:cover;border-radius:14px}
-.pics.one{grid-template-columns:1fr}
-.pics.one img{aspect-ratio:4/3}
-.case h3{font-size:clamp(28px,3vw,40px);margin:14px 0 16px}
-.case p{color:var(--ink-2);margin:0 0 22px}
-.meta{display:flex;gap:28px;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:14px;margin-bottom:22px}
-.meta span{color:var(--ink-2);display:block;font-size:12px;text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px}
-.src{font-size:13px;color:var(--ink-2)}
-.src a{color:var(--wood-dark)}
+/* Proyectos: cards apiladas */
+.stack{display:grid;gap:32px}
+.card{position:sticky;top:calc(56px + var(--i) * 22px);display:grid;grid-template-columns:400px 1fr;gap:clamp(28px,4vw,64px);padding:28px;border-radius:18px;background:var(--card);color:var(--ink);min-height:540px;transform-origin:50% 0}
+.card.dark{background:var(--dark);color:#fff}
+.card .pic{border-radius:12px;overflow:hidden}
+.card .pic img{width:100%;height:100%;object-fit:cover}
+.card .txt{padding:28px 20px 12px 0;display:flex;flex-direction:column}
+.card h3{font-size:clamp(30px,3.2vw,44px);margin-bottom:18px}
+.card .txt>p{margin:0 0 22px;color:var(--ink-2);font-size:17px;max-width:600px}
+.card.dark .txt>p{color:rgba(255,255,255,.72)}
+.tags{display:flex;gap:8px;margin-bottom:32px;flex-wrap:wrap}
+.tags span{font-size:13px;padding:6px 12px;border-radius:99px;background:var(--ink);color:#fff}
+.card.dark .tags span{background:#2A2A2E}
+blockquote{margin:auto 0 0;position:relative;padding-left:30px;font-size:clamp(17px,1.5vw,21px);line-height:1.45;letter-spacing:-0.01em}
+blockquote::before{content:"\201C";position:absolute;left:0;top:-6px;font-size:42px;line-height:1;font-weight:700}
+.who{display:flex;align-items:center;gap:12px;margin-top:22px;font-size:15px}
+.av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:600;font-size:15px;background:#fff;color:var(--ink);flex:none}
+.card.dark .av{background:#2A2A2E;color:#fff}
+.who small{display:block;color:var(--ink-2);font-size:12.5px}
+.card.dark .who small{color:rgba(255,255,255,.55)}
 
-/* Process */
-.process{background:var(--graphite);color:#fff}
-.process .head p{color:rgba(255,255,255,.7)}
-.process .tag{background:rgba(255,255,255,.12)}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.step{border-radius:16px;overflow:hidden;background:#34373B}
-.step img{width:100%;aspect-ratio:4/3;object-fit:cover}
-.step div{padding:24px 24px 28px}
-.step b{font:500 13px/1 var(--text);color:var(--wood)}
-.step h3{font-size:28px;margin:10px 0 10px}
-.step p{margin:0;color:rgba(255,255,255,.72);font-size:15px}
-
-/* Testimonials */
-.reviews-top{display:flex;justify-content:center;align-items:center;gap:14px;margin:-24px 0 40px;font-size:15px}
-.reviews-top b{font:500 28px/1 var(--display)}
-.stars{color:var(--wood);letter-spacing:2px}
-.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.quote{border:1px solid var(--line);border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:18px;min-height:220px}
-.quote p{margin:0;color:var(--ink-2)}
-.quote .who{margin-top:auto;font-weight:600;font-size:14px}
+/* Opiniones */
+.reviews{background:var(--gray)}
+.g-head{display:flex;align-items:center;justify-content:center;gap:16px;margin:-20px auto 56px;padding:14px 22px;border-radius:16px;background:#fff;width:max-content;max-width:100%;box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.04);transition:transform .3s var(--out)}
+.g-head:hover{transform:translateY(-2px)}
+.g-head svg{width:30px;height:30px}
+.g-head b{font-size:30px;font-weight:600;letter-spacing:-0.03em}
+.g-head small{display:block;color:var(--ink-2);font-size:13px}
+.quotes{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.quote{background:#fff;border-radius:18px;padding:30px;display:flex;flex-direction:column;gap:16px;transition:transform .4s var(--out),box-shadow .4s var(--out)}
+.quote:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(0,0,0,.06)}
+.quote .top{display:flex;align-items:center;gap:12px}
+.quote .top .g-mini{margin-left:auto;width:20px;height:20px}
+.quote p{margin:0;font-size:17px;line-height:1.55}
+.quote .meta{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--ink-2)}
 
 /* FAQ */
-.faq-grid{display:grid;grid-template-columns:1fr 1.5fr;gap:clamp(32px,6vw,96px);align-items:start}
-.faq-grid .head{text-align:left;margin:0}
-.faq-grid .head .btn{margin-top:28px}
-.faq details{border-bottom:1px solid var(--line)}
-.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding:22px 0;font:500 19px/1.3 var(--display)}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";font:400 24px/1 var(--text);color:var(--wood-dark);transition:transform .3s var(--panel)}
-.faq details[open] summary::after{transform:rotate(45deg)}
-.faq details p{margin:0 0 22px;color:var(--ink-2)}
+.faq-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:clamp(40px,7vw,110px);align-items:start}
+.faq-grid .head{text-align:left;margin:0;position:sticky;top:60px}
+.faq-grid .head .btn{margin-top:32px}
+.faq .acc-btn{font-size:19px;color:var(--ink);padding:24px 4px}
+.faq .acc-body p{padding:0 40px 26px 4px}
+.faq .acc-item:first-child{border-top:1px solid var(--line)}
+.faq .acc-item{border-color:var(--line)}
 
-/* Contact */
-.contact{padding-top:0}
-.contact-card{background:var(--bg-soft);border-radius:22px;display:grid;grid-template-columns:1fr 1fr;overflow:hidden}
-.contact-card .info{padding:clamp(32px,5vw,64px)}
-.contact-card h2{font-size:clamp(34px,4.4vw,56px);margin:16px 0 16px}
-.contact-card .info>p{color:var(--ink-2);margin:0 0 32px}
-.rows{display:grid;gap:18px;margin-bottom:36px}
-.rows div{display:grid;grid-template-columns:110px 1fr;gap:12px;font-size:15px;padding-bottom:18px;border-bottom:1px solid var(--line)}
-.rows span{color:var(--ink-2)}
-.rows .pend{justify-self:start}
-.rows a{text-decoration:none;border-bottom:1px solid var(--wood)}
-.contact-card .photo{position:relative;min-height:420px}
-.contact-card .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* Cierre WhatsApp */
+.cta{background:var(--dark);color:#fff;border-radius:24px;margin:0 20px 20px;padding:clamp(72px,9vw,120px) 0 40px;overflow:hidden}
+.cta-top{display:grid;grid-template-columns:1.3fr 1fr;gap:48px;align-items:end;padding-bottom:clamp(56px,7vw,96px);border-bottom:1px solid rgba(255,255,255,.12)}
+.cta h2{font-size:clamp(44px,6.4vw,96px);letter-spacing:-0.045em}
+.cta-top p{color:rgba(255,255,255,.7);font-size:18px;margin:0 0 30px}
+.wa{display:inline-flex;align-items:center;gap:14px}
+.wa svg{width:22px;height:22px}
+.cta-info{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;padding:44px 0}
+.cta-info span{display:block;font-size:13px;color:rgba(255,255,255,.5);margin-bottom:8px}
+.cta-info a,.cta-info div div{font-size:16px;line-height:1.5}
+.cta-info a{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .4s var(--out)}
+.cta-info a:hover{background-size:100% 1px}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding-top:32px;border-top:1px solid rgba(255,255,255,.12);font-size:14px;color:rgba(255,255,255,.5)}
+.foot .logo img{height:28px}
 
-footer{padding:40px 0 48px;font-size:14px;color:var(--ink-2)}
-footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+/* WhatsApp flotante */
+.fab{position:fixed;right:20px;bottom:20px;z-index:50;width:58px;height:58px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.18);transform:translateY(120px) scale(.8);opacity:0;transition:transform .6s cubic-bezier(0.3,1.45,0.55,1),opacity .4s var(--out)}
+.fab.show{transform:none;opacity:1}
+.fab:hover{transform:scale(1.06)}
+.fab svg{width:28px;height:28px}
 
-/* Reveal */
-.rv{opacity:0;transform:translateY(24px);transition:opacity .8s var(--out),transform .8s var(--out)}
-.rv.in{opacity:1;transform:none}
-
-@media (max-width:900px){
-  nav{display:none}
-  header .wrap{padding:0 calc(var(--gut) + 12px)}
-  .hero{padding:8px}
-  .hero-in{min-height:86vh;border-radius:16px}
-  .hero-copy{padding:0 22px 30px}
-  .stats{grid-template-columns:1fr 1fr;row-gap:28px}
-  .stat{padding:24px 16px 0}
-  .stat:nth-child(odd){border-left:0;padding-left:0}
-  .acc .body{grid-template-columns:1fr;padding-left:0}
-  .acc .body img{width:100%;height:200px}
-  .case{grid-template-columns:1fr}
-  .case:nth-of-type(even) .pics{order:0}
-  .steps,.quotes{grid-template-columns:1fr}
+@media (max-width:1000px){
+  .hero{padding:10px}
+  .hero-grid{grid-template-columns:1fr;min-height:0}
+  .hero-left{padding:18px 14px 36px}
+  .hero-copy{padding-top:56px}
+  .hero-media{min-height:0;aspect-ratio:4/5}
+  .nav{display:none}
+  .stats{grid-template-columns:1fr 1fr;row-gap:40px}
+  .svc{grid-template-columns:1fr}
+  .svc-media{display:none}
+  .acc-body img{display:block;width:calc(100% - 8px);aspect-ratio:4/3;object-fit:cover;border-radius:12px;margin:0 4px 26px}
+  .acc-body p{padding-left:4px}
+  .card{grid-template-columns:1fr;padding:16px;min-height:0;top:calc(20px + var(--i) * 14px)}
+  .card .pic{aspect-ratio:4/3}
+  .card .txt{padding:8px 6px 12px}
+  .quotes{grid-template-columns:1fr}
   .faq-grid{grid-template-columns:1fr}
-  .contact-card{grid-template-columns:1fr}
-  .contact-card .photo{min-height:300px}
+  .faq-grid .head{position:static}
+  .cta{margin:0 10px 10px;border-radius:18px}
+  .cta-top{grid-template-columns:1fr}
+  .cta-info{grid-template-columns:1fr 1fr}
 }
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
-  .rv{opacity:1;transform:none}
+  .ld,.rv{opacity:1;transform:none;filter:none}
+  .w>i{transform:none}
+  .hero-media{clip-path:none}
+  .hero-media>img{transform:none}
   html{scroll-behavior:auto}
 }
 </style>
 </head>
 <body>
 
-<header>
-  <div class="wrap">
-    <a class="logo" href="#">Estilo <small>Amoblamientos</small></a>
-    <nav>
-      <a href="#nosotros">Nosotros</a>
-      <a href="#servicios">Servicios</a>
-      <a href="#proyectos">Proyectos</a>
-      <a href="#proceso">Proceso</a>
-      <a href="#contacto">Contacto</a>
-    </nav>
-  </div>
-</header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="arrow" viewBox="0 0 16 16"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="google" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></symbol>
+  <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3Z"/></symbol>
+</svg>
 
 <main>
-<div class="hero">
-  <div class="hero-in">
-    <img src="img/cocina-isla-hero.webp" srcset="img/cocina-isla-hero-m.webp 480w, img/cocina-isla-hero.webp 800w" sizes="100vw" alt="Cocina gris grafito con isla revestida en listones de madera y luz cálida, proyecto de Estilo Amoblamientos" fetchpriority="high">
-    <div class="hero-copy">
-      <span class="tag light">Cocinas · Placares · Vestidores</span>
-      <h1>Muebles a medida en La Plata</h1>
-      <p>Diseñamos, fabricamos e instalamos cocinas, placares y vestidores pensados para tu espacio. Para particulares y arquitectos.</p>
-      <a class="btn glass" href="https://wa.link/twok6r" target="_blank" rel="noopener">Hablemos de tu proyecto <i>→</i></a>
+<!-- HERO -->
+<section class="hero" style="padding-top:20px;padding-bottom:20px">
+  <div class="hero-grid">
+    <div class="hero-left">
+      <a class="logo ld" href="#" style="--d:100" aria-label="Estilo Amoblamientos"><img src="img/logo.webp" alt="Estilo" width="379" height="143"><span>AMOBLAMIENTOS</span></a>
+      <div class="hero-copy">
+        <span class="pill ld" style="--d:250">Tomando proyectos para 2027</span>
+        <h1 data-split>Muebles a medida que transforman tu casa</h1>
+        <p class="sub ld" style="--d:900">Cocinas, placares y vestidores diseñados para tu espacio. Nos encargamos de todo: diseño, fabricación e instalación.</p>
+        <ul class="bio ld" style="--d:1020">
+          <li>Proyectos residenciales y comerciales</li>
+          <li>Particulares y arquitectos</li>
+          <li>La Plata</li>
+        </ul>
+        <div class="hero-actions ld" style="--d:1150">
+          <a class="btn" href="https://wa.link/twok6r" target="_blank" rel="noopener"><span class="lbl">Hablemos de tu proyecto</span><span class="arw"><svg><use href="#arrow"/></svg><svg><use href="#arrow"/></svg></span></a>
+          <a class="g-badge" href="https://www.google.com/maps/search/?api=1&query=Estilo+Amoblamientos+Av.+44+1838+La+Plata" target="_blank" rel="noopener">
+            <span class="g"><svg><use href="#google"/></svg></span>
+            <span><b>4,9</b><span class="stars">★★★★★</span><small>Reseñas en Google</small></span>
+          </a>
+        </div>
+      </div>
     </div>
-  </div>
-</div>
-
-<section class="about" id="nosotros">
-  <div class="wrap" style="text-align:center">
-    <span class="tag">Nosotros</span>
-    <p class="lead rv">No hacemos muebles estándar. <span>Diseñamos cada proyecto a medida, teniendo en cuenta el espacio, las necesidades y el estilo de quienes lo van a disfrutar. Del primer boceto a la instalación, todo pasa por nuestro equipo.</span></p>
-  </div>
-  <div class="ticker" aria-hidden="true">
-    <div class="ticker-track">
-      <img src="img/vestidor-pasillo-m.webp" alt="" loading="lazy">
-      <img src="img/cocina-lineal-m.webp" alt="" loading="lazy">
-      <img src="img/living-tv-m.webp" alt="" loading="lazy">
-      <img src="img/bano-lateral-m.webp" alt="" loading="lazy">
-      <img src="img/vestidor-vitrinas-m.webp" alt="" loading="lazy">
-      <img src="img/bar-vitrina-m.webp" alt="" loading="lazy">
-      <img src="img/cocina-isla-m.webp" alt="" loading="lazy">
-      <img src="img/vestidor-ventana-m.webp" alt="" loading="lazy">
-      <img src="img/vestidor-pasillo-m.webp" alt="" loading="lazy">
-      <img src="img/cocina-lineal-m.webp" alt="" loading="lazy">
-      <img src="img/living-tv-m.webp" alt="" loading="lazy">
-      <img src="img/bano-lateral-m.webp" alt="" loading="lazy">
-      <img src="img/vestidor-vitrinas-m.webp" alt="" loading="lazy">
-      <img src="img/bar-vitrina-m.webp" alt="" loading="lazy">
-      <img src="img/cocina-isla-m.webp" alt="" loading="lazy">
-      <img src="img/vestidor-ventana-m.webp" alt="" loading="lazy">
-    </div>
-  </div>
-  <div class="wrap">
-    <div class="stats rv">
-      <div class="stat"><b>4,9<sup>★</sup></b><h3>Calificación en Google</h3><p>Lo que dicen los clientes después de cada obra.</p></div>
-      <div class="stat"><b>100<sup>%</sup></b><h3>A medida</h3><p>Cada mueble se diseña para su espacio. Nada de catálogo.</p></div>
-      <div class="stat"><b>3<sup>en 1</sup></b><h3>Diseño, fábrica e instalación</h3><p>Un solo equipo de punta a punta, con fábrica propia.</p></div>
-      <div class="stat"><b>+00</b><h3>Años de experiencia</h3><p><span class="pend">Dato pendiente del cliente</span></p></div>
+    <div class="hero-media">
+      <img src="img/hero-cocina.webp" srcset="img/hero-cocina-m.webp 700w, img/hero-cocina.webp 1200w" sizes="(max-width:1000px) 100vw, 50vw" alt="Cocina con isla negra, mesada de mármol y muebles de madera" fetchpriority="high">
+      <nav class="nav ld" style="--d:600" aria-label="Secciones">
+        <a href="#nosotros"><span>Nosotros</span><span aria-hidden="true">Nosotros</span></a>
+        <a href="#servicios"><span>Servicios</span><span aria-hidden="true">Servicios</span></a>
+        <a href="#proyectos"><span>Proyectos</span><span aria-hidden="true">Proyectos</span></a>
+        <a href="#opiniones"><span>Opiniones</span><span aria-hidden="true">Opiniones</span></a>
+        <a href="#preguntas"><span>Preguntas</span><span aria-hidden="true">Preguntas</span></a>
+        <a href="#contacto"><span>Contacto</span><span aria-hidden="true">Contacto</span></a>
+      </nav>
+      <div class="hero-review ld" style="--d:1400">
+        <span class="stars">★★★★★</span>
+        <p>“Muy prolijos, detallistas y nos acompañaron en todo momento hasta que finalizaron la obra. Un 10.”</p>
+        <small>Damián V. · Reseña en Google</small>
+      </div>
     </div>
   </div>
 </section>
 
+<!-- NOSOTROS -->
+<section class="about" id="nosotros">
+  <div class="wrap">
+    <div class="head" style="margin-bottom:36px">
+      <span class="pill on-light rv">Nosotros</span>
+      <h2 class="split" data-split>Especialistas en muebles a medida</h2>
+    </div>
+    <p class="lead rv">No hacemos muebles estándar. <em>Diseñamos cada proyecto teniendo en cuenta el espacio, las necesidades y el estilo de quienes lo van a disfrutar. Del primer boceto a la instalación, todo lo hace el mismo equipo, en nuestra propia fábrica.</em></p>
+  </div>
+  <div class="ticker rv" aria-hidden="true">
+    <div class="ticker-track">
+      <img src="img/vestidor-pasillo-m.webp" alt="" loading="lazy"><img src="img/cocina-lineal-m.webp" alt="" loading="lazy"><img src="img/living-tv-m.webp" alt="" loading="lazy"><img src="img/bano-lateral-m.webp" alt="" loading="lazy"><img src="img/vestidor-vitrinas-m.webp" alt="" loading="lazy"><img src="img/bar-vitrina-m.webp" alt="" loading="lazy"><img src="img/cocina-isla-m.webp" alt="" loading="lazy"><img src="img/vestidor-ventana-m.webp" alt="" loading="lazy">
+      <img src="img/vestidor-pasillo-m.webp" alt="" loading="lazy"><img src="img/cocina-lineal-m.webp" alt="" loading="lazy"><img src="img/living-tv-m.webp" alt="" loading="lazy"><img src="img/bano-lateral-m.webp" alt="" loading="lazy"><img src="img/vestidor-vitrinas-m.webp" alt="" loading="lazy"><img src="img/bar-vitrina-m.webp" alt="" loading="lazy"><img src="img/cocina-isla-m.webp" alt="" loading="lazy"><img src="img/vestidor-ventana-m.webp" alt="" loading="lazy">
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat rv" style="--d:0"><b data-count="10" data-prefix="+">+10</b><h3>Años de experiencia</h3><p>Diseñando y fabricando muebles para casas, locales y estudios.</p></div>
+      <div class="stat rv" style="--d:100"><b data-count="4.9" data-dec="1">4,9</b><h3>Calificación en Google</h3><p>Lo que dicen los clientes después de cada proyecto.</p></div>
+      <div class="stat rv" style="--d:200"><b data-count="100" data-suffix="%">100%</b><h3>A medida</h3><p>Cada mueble se diseña para tu espacio.</p></div>
+      <div class="stat rv" style="--d:300"><b data-count="1">1</b><h3>Solo equipo</h3><p>Diseño, fabricación e instalación de punta a punta, con fábrica propia.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICIOS -->
 <section class="services" id="servicios">
   <div class="wrap">
     <div class="head">
-      <span class="tag">Servicios</span>
-      <h2>Qué hacemos</h2>
-      <p>Proyectos residenciales y comerciales, para particulares y estudios de arquitectura.</p>
+      <span class="pill on-light rv">Servicios</span>
+      <h2 class="split" data-split>Qué hacemos</h2>
+      <p class="rv">Elegí el espacio que querés resolver.</p>
     </div>
-    <div class="acc">
-      <details open>
-        <summary><span class="n">01</span>Cocinas<span class="x"></span></summary>
-        <div class="body"><p>Cocinas integradas, funcionales y con una estética atemporal. Combinamos tonos, materiales e iluminación para que cada módulo responda al espacio: aprovechamiento, orden y funcionalidad.</p><img src="img/cocina-detalle-m.webp" alt="Detalle de cocina con alacena de madera y luz LED bajo mueble" loading="lazy"></div>
-      </details>
-      <details>
-        <summary><span class="n">02</span>Placares<span class="x"></span></summary>
-        <div class="body"><p>Placares de piso a techo, con frentes lisos, tiradores integrados e interiores pensados para lo que vas a guardar. Puertas de vidrio y luz interior cuando querés que se luzcan.</p><img src="img/vestidor-ventana-m.webp" alt="Placar de piso a techo con frentes grises y módulos de vidrio iluminados" loading="lazy"></div>
-      </details>
-      <details>
-        <summary><span class="n">03</span>Vestidores<span class="x"></span></summary>
-        <div class="body"><p>Vestidores con vitrinas de vidrio, perfiles negros y luz cálida en cada estante. Cada zona se diseña según la ropa, el calzado y la rutina de quien lo usa.</p><img src="img/vestidor-vitrinas-m.webp" alt="Vestidor con vitrinas de vidrio y estantes iluminados" loading="lazy"></div>
-      </details>
-      <details>
-        <summary><span class="n">04</span>Living y muebles de TV<span class="x"></span></summary>
-        <div class="body"><p>Muebles de TV con paneles de listones, bibliotecas y barras con vitrina. Piezas que ordenan el living y lo integran con el resto de la casa.</p><img src="img/living-tv-m.webp" alt="Living con mueble de TV de listones grises y bar con vitrina iluminada" loading="lazy"></div>
-      </details>
-      <details>
-        <summary><span class="n">05</span>Baños y vanitorys<span class="x"></span></summary>
-        <div class="body"><p>Vanitorys a medida con frentes lisos y mesadas a elección, pensados para aprovechar cada centímetro del baño.</p><img src="img/bano-frente-m.webp" alt="Vanitory blanco con mesada negra y bacha de apoyo" loading="lazy"></div>
-      </details>
-      <details>
-        <summary><span class="n">06</span>Proyectos comerciales y para arquitectos<span class="x"></span></summary>
-        <div class="body"><p>Trabajamos con estudios de arquitectura y obras comerciales: interpretamos planos, proponemos soluciones de fabricación y cumplimos con los tiempos de obra.</p><img src="img/cocina-lineal-m.webp" alt="Cocina lineal con columna de hornos y frentes grises" loading="lazy"></div>
-      </details>
+    <div class="svc">
+      <div class="svc-media rv">
+        <img class="on" src="img/cocina-isla.webp" alt="Cocina con isla de listones de madera" loading="lazy">
+        <img src="img/vestidor-ventana.webp" alt="Placares de piso a techo" loading="lazy">
+        <img src="img/vestidor-vitrinas.webp" alt="Vestidor con vitrinas iluminadas" loading="lazy">
+        <img src="img/living-tv.webp" alt="Living con mueble de TV" loading="lazy">
+        <img src="img/bano-lateral.webp" alt="Vanitory a medida" loading="lazy">
+        <img src="img/cocina-lineal.webp" alt="Cocina de proyecto comercial" loading="lazy">
+      </div>
+      <div class="acc" data-acc="svc">
+        <div class="acc-item open rv"><button class="acc-btn" aria-expanded="true"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M3 10h18M8 14v2M16 14v2"/></svg></span>Cocinas<span class="pm"></span></button><div class="acc-body"><div><img src="img/cocina-isla-m.webp" alt="" loading="lazy"><p>Cocinas integradas, funcionales y con una estética atemporal. Combinamos tonos, materiales e iluminación para que cada módulo responda al espacio: aprovechamiento, orden y funcionalidad.</p></div></div></div>
+        <div class="acc-item rv"><button class="acc-btn" aria-expanded="false"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M12 3v18M10 11v2M14 11v2"/></svg></span>Placares<span class="pm"></span></button><div class="acc-body"><div><img src="img/vestidor-ventana-m.webp" alt="" loading="lazy"><p>Placares de piso a techo con frentes lisos, tiradores integrados e interiores pensados para lo que vas a guardar. Con puertas de vidrio y luz interior cuando querés que se luzcan.</p></div></div></div>
+        <div class="acc-item rv"><button class="acc-btn" aria-expanded="false"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 6a2 2 0 1 1 2 2c-1 0-2 .6-2 1.5L3 17h18l-9-7.5"/></svg></span>Vestidores<span class="pm"></span></button><div class="acc-body"><div><img src="img/vestidor-vitrinas-m.webp" alt="" loading="lazy"><p>Vitrinas de vidrio, perfiles negros y luz cálida en cada estante. Cada zona se diseña según la ropa, el calzado y la rutina de quien lo usa.</p></div></div></div>
+        <div class="acc-item rv"><button class="acc-btn" aria-expanded="false"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="11" rx="1.5"/><path d="M3 19h18M7 15v4M17 15v4"/></svg></span>Living y muebles de TV<span class="pm"></span></button><div class="acc-body"><div><img src="img/living-tv-m.webp" alt="" loading="lazy"><p>Muebles de TV con paneles de listones, bibliotecas y barras con vitrina. Piezas que ordenan el living y lo integran con el resto de la casa.</p></div></div></div>
+        <div class="acc-item rv"><button class="acc-btn" aria-expanded="false"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 12h18v3a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4v-3ZM6 12V6a2 2 0 0 1 4 0"/></svg></span>Baños y vanitorys<span class="pm"></span></button><div class="acc-body"><div><img src="img/bano-lateral-m.webp" alt="" loading="lazy"><p>Vanitorys a medida con frentes lisos y mesadas a elección, pensados para aprovechar cada centímetro del baño.</p></div></div></div>
+        <div class="acc-item rv"><button class="acc-btn" aria-expanded="false"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 21h18M5 21V8l7-4 7 4v13M9 21v-6h6v6"/></svg></span>Comercios y arquitectos<span class="pm"></span></button><div class="acc-body"><div><img src="img/cocina-lineal-m.webp" alt="" loading="lazy"><p>Trabajamos con estudios de arquitectura y obras comerciales: interpretamos planos, proponemos soluciones de fabricación y cumplimos con los tiempos de obra.</p></div></div></div>
+      </div>
     </div>
   </div>
 </section>
 
+<!-- PROYECTOS -->
 <section class="work" id="proyectos">
   <div class="wrap">
     <div class="head">
-      <span class="tag">Proyectos</span>
-      <h2>Cada proyecto tiene una historia</h2>
-      <p>Algunos de los espacios que diseñamos, fabricamos e instalamos.</p>
+      <span class="pill on-light rv">Proyectos</span>
+      <h2 class="split" data-split>Cada proyecto tiene una historia</h2>
+      <p class="rv">Algunos de los espacios que diseñamos, fabricamos e instalamos.</p>
     </div>
-
-    <article class="case rv">
-      <div class="pics">
-        <img src="img/cocina-isla.webp" srcset="img/cocina-isla-m.webp 480w, img/cocina-isla.webp 730w" sizes="(max-width:900px) 50vw, 330px" alt="Isla de cocina con listones verticales de madera y banquetas" loading="lazy">
-        <img src="img/cocina-lineal.webp" srcset="img/cocina-lineal-m.webp 480w, img/cocina-lineal.webp 730w" sizes="(max-width:900px) 50vw, 330px" alt="Cocina gris con columna de hornos y salida al jardín" loading="lazy">
-      </div>
-      <div>
-        <span class="tag">Cocina</span>
-        <h3>Una cocina pensada para vivirla</h3>
-        <p>Buscamos mucho más que resolver una cocina: diseñamos un espacio integrado, funcional y con una estética atemporal. La combinación de gris y madera, la isla con listones verticales y la iluminación cálida generan un ambiente donde cada detalle tiene un propósito.</p>
-        <div class="meta"><div><span>Tipo</span>Cocina con isla</div><div><span>Duración</span><span class="pend">Pendiente</span></div></div>
-        <p class="src">Texto del proyecto publicado por Estilo en <a href="https://www.instagram.com/estiloamoblamientos/p/DcwwWWpGQzv/" target="_blank" rel="noopener">Instagram</a>.</p>
-      </div>
-    </article>
-
-    <article class="case rv">
-      <div class="pics">
-        <img src="img/vestidor-pasillo.webp" srcset="img/vestidor-pasillo-m.webp 480w, img/vestidor-pasillo.webp 660w" sizes="(max-width:900px) 50vw, 330px" alt="Pasillo vestidor con vitrinas iluminadas a ambos lados" loading="lazy">
-        <img src="img/vestidor-vitrinas.webp" srcset="img/vestidor-vitrinas-m.webp 480w, img/vestidor-vitrinas.webp 632w" sizes="(max-width:900px) 50vw, 330px" alt="Vitrinas de vestidor con ropa y calzado ordenados" loading="lazy">
-      </div>
-      <div>
-        <span class="tag">Vestidor</span>
-        <h3>Vestidor con vitrinas iluminadas</h3>
-        <p>Un pasillo de vitrinas de vidrio con perfil negro y luz LED cálida en cada módulo, combinado con placares de frentes lisos hasta el techo. La ropa y el calzado quedan a la vista y en orden.</p>
-        <div class="meta"><div><span>Tipo</span>Vestidor y placares</div><div><span>Duración</span><span class="pend">Pendiente</span></div></div>
-      </div>
-    </article>
-
-    <article class="case rv">
-      <div class="pics">
-        <img src="img/living-tv.webp" srcset="img/living-tv-m.webp 480w, img/living-tv.webp 655w" sizes="(max-width:900px) 50vw, 330px" alt="Living con mueble de TV de listones y vitrina de bar" loading="lazy">
-        <img src="img/bar-vitrina.webp" srcset="img/bar-vitrina-m.webp 480w, img/bar-vitrina.webp 587w" sizes="(max-width:900px) 50vw, 330px" alt="Bar con puertas de vidrio, fondo de madera y luz interior" loading="lazy">
-      </div>
-      <div>
-        <span class="tag">Living</span>
-        <h3>Living con mueble de TV y bar</h3>
-        <p>Panel de listones grises para la TV, cajonera baja, biblioteca en madera y un bar con puertas de vidrio y luz interior. Todo resuelto en una misma línea de materiales.</p>
-        <div class="meta"><div><span>Tipo</span>Living y bar</div><div><span>Duración</span><span class="pend">Pendiente</span></div></div>
-      </div>
-    </article>
-  </div>
-</section>
-
-<section class="process" id="proceso">
-  <div class="wrap">
-    <div class="head">
-      <span class="tag">Proceso</span>
-      <h2>Diseño. Fabricación. Instalación.</h2>
-      <p>Un solo equipo se encarga de todo, así lo que se diseña es lo que se instala.</p>
-    </div>
-    <div class="steps">
-      <div class="step rv"><img src="img/cocina-detalle-m.webp" alt="" loading="lazy"><div><b>01</b><h3>Diseño</h3><p>Relevamos el espacio, escuchamos cómo lo vas a usar y te presentamos una propuesta a medida.</p></div></div>
-      <div class="step rv"><img src="img/bano-mesada-m.webp" alt="" loading="lazy"><div><b>02</b><h3>Fabricación</h3><p>Producimos cada pieza en nuestra fábrica, con los materiales y terminaciones que elegiste.</p></div></div>
-      <div class="step rv"><img src="img/vestidor-ventana-m.webp" alt="" loading="lazy"><div><b>03</b><h3>Instalación</h3><p>Nuestro equipo instala y ajusta cada detalle hasta que todo quede como lo imaginaste.</p></div></div>
+    <div class="stack">
+      <article class="card" style="--i:0">
+        <div class="pic"><img src="img/cocina-isla.webp" srcset="img/cocina-isla-m.webp 480w, img/cocina-isla.webp 730w" sizes="(max-width:1000px) 100vw, 400px" alt="Isla de cocina con listones verticales de madera" loading="lazy"></div>
+        <div class="txt">
+          <h3>Una cocina pensada para vivirla</h3>
+          <p>Un espacio integrado, funcional y atemporal. La combinación de gris y madera, la isla con listones verticales y la iluminación cálida generan un ambiente donde cada detalle tiene un propósito.</p>
+          <div class="tags"><span>Cocina</span><span>Isla a medida</span></div>
+          <blockquote>Cumplieron en los plazos de entrega de los muebles, algo muy importante. El trabajo terminado quedó muy bien. Recomendable.</blockquote>
+          <div class="who"><span class="av">LB</span><span>Lautaro Buchicardi Paz<small>Reseña en Google</small></span></div>
+        </div>
+      </article>
+      <article class="card dark" style="--i:1">
+        <div class="pic"><img src="img/vestidor-pasillo.webp" srcset="img/vestidor-pasillo-m.webp 480w, img/vestidor-pasillo.webp 660w" sizes="(max-width:1000px) 100vw, 400px" alt="Pasillo vestidor con vitrinas iluminadas" loading="lazy"></div>
+        <div class="txt">
+          <h3>Vestidor con vitrinas iluminadas</h3>
+          <p>Un pasillo de vitrinas de vidrio con perfil negro y luz LED cálida en cada módulo, junto a placares de frentes lisos hasta el techo. La ropa y el calzado quedan a la vista y en orden.</p>
+          <div class="tags"><span>Vestidor</span><span>Placares</span></div>
+          <blockquote>Excelente asesoramiento y diseño, muy buen trabajo. El resultado final precioso. El personal muy cuidadoso y amable. Lo recomiendo.</blockquote>
+          <div class="who"><span class="av">AB</span><span>Ana Elena Bidegorry<small>Reseña en Google</small></span></div>
+        </div>
+      </article>
+      <article class="card" style="--i:2">
+        <div class="pic"><img src="img/living-tv.webp" srcset="img/living-tv-m.webp 480w, img/living-tv.webp 655w" sizes="(max-width:1000px) 100vw, 400px" alt="Living con mueble de TV de listones y bar con vitrina" loading="lazy"></div>
+        <div class="txt">
+          <h3>Living con mueble de TV y bar</h3>
+          <p>Panel de listones para la TV, cajonera baja, biblioteca en madera y un bar con puertas de vidrio y luz interior. Todo resuelto en una misma línea de materiales.</p>
+          <div class="tags"><span>Living</span><span>Bar con vitrina</span></div>
+          <blockquote>Excelente trabajo, muy profesionales y siempre dispuestos a recibir los comentarios del diseño. Hicimos unos muebles a medida, quedamos muy conformes.</blockquote>
+          <div class="who"><span class="av">FM</span><span>Fernando Meroni<small>Reseña en Google</small></span></div>
+        </div>
+      </article>
+      <article class="card dark" style="--i:3">
+        <div class="pic"><img src="img/bano-frente.webp" srcset="img/bano-frente-m.webp 480w, img/bano-frente.webp 663w" sizes="(max-width:1000px) 100vw, 400px" alt="Vanitory blanco con mesada negra y bacha de apoyo" loading="lazy"></div>
+        <div class="txt">
+          <h3>Baño con vanitory a medida</h3>
+          <p>Vanitory de frentes blancos sin tiradores, mesada negra y bacha de apoyo, con luz indirecta sobre el porcelanato símil mármol. Simple, cálido y fácil de mantener.</p>
+          <div class="tags"><span>Baño</span><span>Vanitory</span></div>
+          <blockquote>Nos mandaron mil videos y audios con explicación de nuestras dudas, siempre con buena predisposición y compromiso. Los tiempos fueron menores a lo acordado.</blockquote>
+          <div class="who"><span class="av">DV</span><span>Damián Vilches<small>Reseña en Google</small></span></div>
+        </div>
+      </article>
     </div>
   </div>
 </section>
 
-<section class="reviews">
+<!-- OPINIONES -->
+<section class="reviews" id="opiniones">
   <div class="wrap">
     <div class="head">
-      <span class="tag">Opiniones</span>
-      <h2>Resultados reales. Opiniones reales.</h2>
+      <span class="pill on-light rv">Opiniones</span>
+      <h2 class="split" data-split>Resultados reales, opiniones reales</h2>
     </div>
-    <div class="reviews-top"><b>4,9</b><span class="stars">★★★★★</span><span>en Google</span></div>
+    <a class="g-head rv" href="https://www.google.com/maps/search/?api=1&query=Estilo+Amoblamientos+Av.+44+1838+La+Plata" target="_blank" rel="noopener">
+      <svg><use href="#google"/></svg>
+      <span><b>4,9</b> <span class="stars" style="font-size:17px">★★★★★</span><small>Calificación de clientes en Google · Ver todas las reseñas</small></span>
+    </a>
     <div class="quotes">
-      <div class="quote rv"><span class="pend">Reseña real de Google, pendiente</span><p>Acá va el texto de una reseña de Google del cliente, copiada tal cual.</p><div class="who">Nombre del cliente</div></div>
-      <div class="quote rv"><span class="pend">Reseña real de Google, pendiente</span><p>Acá va el texto de una reseña de Google del cliente, copiada tal cual.</p><div class="who">Nombre del cliente</div></div>
-      <div class="quote rv"><span class="pend">Reseña real de Google, pendiente</span><p>Acá va el texto de una reseña de Google del cliente, copiada tal cual.</p><div class="who">Nombre del cliente</div></div>
+      <div class="quote rv" style="--d:0"><div class="top"><span class="av" style="background:var(--gray)">DV</span><span><b style="font-weight:600">Damián Vilches</b><div class="meta"><span class="stars">★★★★★</span>Hace 4 meses</div></span><svg class="g-mini"><use href="#google"/></svg></div><p>Los chicos son muy prolijos, detallistas y nos acompañaron en todo momento desde que los contactamos hasta que finalizaron con la obra. Los tiempos fueron menores a lo acordado. Muy pero muy recomendables. Buen equilibrio entre costo, calidad y diseño. Un 10.</p></div>
+      <div class="quote rv" style="--d:100"><div class="top"><span class="av" style="background:var(--gray)">FM</span><span><b style="font-weight:600">Fernando Meroni</b><div class="meta"><span class="stars">★★★★★</span>Hace 11 meses</div></span><svg class="g-mini"><use href="#google"/></svg></div><p>Excelente trabajo, muy profesionales y siempre dispuestos a recibir los comentarios del diseño. Hicimos unos muebles a medida, quedamos muy conformes. Muy recomendables.</p></div>
+      <div class="quote rv" style="--d:0"><div class="top"><span class="av" style="background:var(--gray)">LB</span><span><b style="font-weight:600">Lautaro Buchicardi Paz</b><div class="meta"><span class="stars">★★★★★</span>Hace un año</div></span><svg class="g-mini"><use href="#google"/></svg></div><p>Muy buena experiencia con los chicos. Cumplieron en los plazos de entrega de los muebles, algo muy importante. El trabajo terminado quedó muy bien. Recomendable.</p></div>
+      <div class="quote rv" style="--d:100"><div class="top"><span class="av" style="background:var(--gray)">AB</span><span><b style="font-weight:600">Ana Elena Bidegorry</b><div class="meta"><span class="stars">★★★★★</span>Hace un año</div></span><svg class="g-mini"><use href="#google"/></svg></div><p>Excelente asesoramiento y diseño, muy buen trabajo. El resultado final precioso. El personal muy cuidadoso y amable. ¡Lo recomiendo!</p></div>
     </div>
   </div>
 </section>
 
-<section class="faq-sec" style="background:var(--bg-soft)">
+<!-- FAQ -->
+<section id="preguntas">
   <div class="wrap faq-grid">
     <div class="head">
-      <span class="tag">Preguntas frecuentes</span>
-      <h2>Lo que más nos preguntan</h2>
-      <p>¿Te queda alguna duda? Escribinos y la vemos juntos.</p>
-      <a class="btn" href="https://wa.link/twok6r" target="_blank" rel="noopener">Escribinos <i>→</i></a>
+      <span class="pill on-light rv">Preguntas frecuentes</span>
+      <h2 class="split" data-split>Lo que más nos preguntan</h2>
+      <p class="rv">¿Te queda otra duda? Escribinos por WhatsApp y te respondemos.</p>
+      <a class="btn rv" href="https://wa.link/twok6r" target="_blank" rel="noopener"><span class="lbl">Escribinos</span><span class="arw"><svg><use href="#arrow"/></svg><svg><use href="#arrow"/></svg></span></a>
     </div>
-    <div class="faq">
-      <details open><summary>¿Qué incluye el servicio?</summary><p>Todo el proceso: diseño, fabricación e instalación. No tenés que coordinar con nadie más.</p></details>
-      <details><summary>¿Trabajan con arquitectos?</summary><p>Sí. Hacemos proyectos para particulares y para estudios de arquitectura, tanto residenciales como comerciales.</p></details>
-      <details><summary>¿Dónde están y hasta dónde llegan?</summary><p>Estamos en La Plata. <span class="pend">Zona de cobertura pendiente</span></p></details>
-      <details><summary>¿Cuánto tarda un proyecto?</summary><p>Depende del tamaño y los materiales. <span class="pend">Plazos típicos pendientes</span></p></details>
-      <details><summary>¿El presupuesto tiene costo?</summary><p><span class="pend">Respuesta pendiente del cliente</span></p></details>
-      <details><summary>¿Cómo arrancamos?</summary><p>Escribinos por WhatsApp con fotos o medidas del espacio y lo que te imaginás. Desde ahí coordinamos el relevamiento y la propuesta.</p></details>
-    </div>
-  </div>
-</section>
-
-<section class="contact" id="contacto" style="padding-top:clamp(80px,10vw,130px)">
-  <div class="wrap">
-    <div class="contact-card">
-      <div class="info">
-        <span class="tag">Contacto</span>
-        <h2>¿Hablemos de tu proyecto?</h2>
-        <p>Contanos qué espacio querés resolver y te respondemos por WhatsApp.</p>
-        <div class="rows">
-          <div><span>WhatsApp</span><a href="https://wa.link/twok6r" target="_blank" rel="noopener">Escribinos</a></div>
-          <div><span>Instagram</span><a href="https://www.instagram.com/estiloamoblamientos/" target="_blank" rel="noopener">@estiloamoblamientos</a></div>
-          <div><span>Showroom</span><span>La Plata · <span class="pend">Dirección pendiente</span></span></div>
-          <div><span>Horarios</span><span class="pend">Pendiente</span></div>
-        </div>
-        <a class="btn" href="https://wa.link/twok6r" target="_blank" rel="noopener">Pedir presupuesto <i>→</i></a>
-      </div>
-      <div class="photo"><img src="img/vestidor-pasillo.webp" alt="Vestidor con vitrinas iluminadas" loading="lazy"></div>
+    <div class="acc faq" data-acc="faq">
+      <div class="acc-item open rv"><button class="acc-btn" aria-expanded="true">¿Qué incluye el servicio?<span class="pm"></span></button><div class="acc-body"><div><p>Todo el proceso: relevamos el espacio, diseñamos la propuesta, fabricamos en nuestro taller e instalamos. No tenés que coordinar con nadie más.</p></div></div></div>
+      <div class="acc-item rv"><button class="acc-btn" aria-expanded="false">¿Dónde están y hasta dónde llegan?<span class="pm"></span></button><div class="acc-body"><div><p>Estamos en Av. 44 1838, San Carlos, La Plata. Trabajamos en La Plata, Gran La Plata y alrededores; para obras más lejos, consultanos.</p></div></div></div>
+      <div class="acc-item rv"><button class="acc-btn" aria-expanded="false">¿Cuánto tarda un proyecto?<span class="pm"></span></button><div class="acc-body"><div><p>Depende del tamaño y los materiales. Una cocina o un vestidor suelen llevar entre 30 y 45 días desde que se aprueba el diseño. Te pasamos el plazo exacto antes de arrancar.</p></div></div></div>
+      <div class="acc-item rv"><button class="acc-btn" aria-expanded="false">¿El presupuesto tiene costo?<span class="pm"></span></button><div class="acc-body"><div><p>No. Mandanos fotos y medidas aproximadas por WhatsApp y te pasamos un presupuesto sin cargo. Si avanzamos, coordinamos la medición en obra.</p></div></div></div>
+      <div class="acc-item rv"><button class="acc-btn" aria-expanded="false">¿Trabajan con arquitectos?<span class="pm"></span></button><div class="acc-body"><div><p>Sí. Hacemos proyectos para particulares y para estudios de arquitectura, tanto residenciales como comerciales.</p></div></div></div>
+      <div class="acc-item rv"><button class="acc-btn" aria-expanded="false">¿Qué materiales usan?<span class="pm"></span></button><div class="acc-body"><div><p>Melaminas, laqueados, vidrio con perfil de aluminio, herrajes de cierre suave e iluminación LED. Te mostramos muestras para que elijas colores y terminaciones.</p></div></div></div>
     </div>
   </div>
 </section>
 </main>
 
-<footer>
+<!-- CIERRE -->
+<footer class="cta" id="contacto">
   <div class="wrap">
-    <span>© 2026 Estilo Amoblamientos · La Plata</span>
-    <span>Cocinas · Placares · Vestidores</span>
+    <div class="cta-top">
+      <h2 class="split" data-split>¿Hablemos de tu proyecto?</h2>
+      <div class="rv">
+        <p>Mandanos por WhatsApp fotos o medidas del espacio y contanos qué te imaginás. Te respondemos con una primera idea y presupuesto sin cargo.</p>
+        <a class="btn light wa-btn" href="https://wa.link/twok6r" target="_blank" rel="noopener"><span class="lbl wa"><svg><use href="#wa"/></svg>Escribinos por WhatsApp</span><span class="arw"><svg><use href="#arrow"/></svg><svg><use href="#arrow"/></svg></span></a>
+      </div>
+    </div>
+    <div class="cta-info">
+      <div class="rv" style="--d:0"><span>Fábrica y showroom</span><a href="https://www.google.com/maps/dir/?api=1&destination=Av.+44+1838,+B1900FMN+San+Carlos,+Provincia+de+Buenos+Aires" target="_blank" rel="noopener">Av. 44 1838, San Carlos, La Plata</a></div>
+      <div class="rv" style="--d:80"><span>Teléfono</span><a href="tel:+542215765169">0221 576-5169</a></div>
+      <div class="rv" style="--d:160"><span>Horario</span><div>Lunes a viernes, de 9 a 15 h</div></div>
+      <div class="rv" style="--d:240"><span>Instagram</span><a href="https://www.instagram.com/estiloamoblamientos/" target="_blank" rel="noopener">@estiloamoblamientos</a></div>
+    </div>
+    <div class="foot">
+      <a class="logo" href="#" aria-label="Estilo Amoblamientos"><img src="img/logo.webp" alt="Estilo" width="379" height="143"><span>AMOBLAMIENTOS</span></a>
+      <span>Cocinas · Placares · Vestidores · © 2026</span>
+    </div>
   </div>
 </footer>
 
+<a class="fab" href="https://wa.link/twok6r" target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp"><svg><use href="#wa"/></svg></a>
+
 <script>
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
-document.querySelectorAll('.rv').forEach(el=>io.observe(el));
-document.querySelectorAll('.acc details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)document.querySelectorAll('.acc details').forEach(o=>{if(o!==d)o.open=false})}));
+(()=>{
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Dividir títulos en palabras con máscara
+  document.querySelectorAll('[data-split]').forEach(el=>{
+    const base=el.closest('.hero')?300:0;
+    el.innerHTML=el.textContent.trim().split(/\s+/).map((w,i)=>`<span class="w"><i style="--d:${base+i*70}">${w}</i></span>`).join(' ');
+  });
+  // Entrada al cargar
+  const go=()=>requestAnimationFrame(()=>document.body.classList.add('loaded'));
+  const hero=document.querySelector('.hero-media img');
+  if(hero.complete) go(); else {hero.addEventListener('load',go); setTimeout(go,1200);}
+  // Aparición al bajar
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15,rootMargin:'0px 0px -6% 0px'});
+  document.querySelectorAll('.rv,.split').forEach(el=>io.observe(el));
+  // Contadores
+  const cio=new IntersectionObserver(es=>es.forEach(e=>{
+    if(!e.isIntersecting) return; cio.unobserve(e.target);
+    const el=e.target,to=parseFloat(el.dataset.count),dec=+el.dataset.dec||0,pre=el.dataset.prefix||'',suf=el.dataset.suffix||'';
+    if(reduce) return; const t0=performance.now(),dur=1600;
+    const f=t=>{const p=Math.min(1,(t-t0)/dur),v=to*(1-Math.pow(1-p,4));el.textContent=pre+v.toFixed(dec).replace('.',',')+suf;if(p<1)requestAnimationFrame(f)};
+    requestAnimationFrame(f);
+  }),{threshold:.6});
+  document.querySelectorAll('[data-count]').forEach(el=>cio.observe(el));
+  // Acordeones (uno abierto a la vez) + imagen de servicios
+  document.querySelectorAll('[data-acc]').forEach(acc=>{
+    const items=[...acc.querySelectorAll('.acc-item')];
+    const imgs=acc.dataset.acc==='svc'?[...document.querySelectorAll('.svc-media img')]:[];
+    items.forEach((it,i)=>it.querySelector('.acc-btn').addEventListener('click',()=>{
+      const open=it.classList.contains('open');
+      items.forEach(o=>{o.classList.remove('open');o.querySelector('.acc-btn').setAttribute('aria-expanded','false')});
+      if(!open||imgs.length){it.classList.add('open');it.querySelector('.acc-btn').setAttribute('aria-expanded','true')}
+      imgs.forEach((im,j)=>im.classList.toggle('on',j===i));
+    }));
+  });
+  // Cards apiladas: la de atrás se achica un poco
+  const cards=[...document.querySelectorAll('.card')];
+  const fab=document.querySelector('.fab');
+  let tick=false;
+  const onScroll=()=>{
+    tick=false;
+    fab.classList.toggle('show',scrollY>innerHeight*.8);
+    if(reduce) return;
+    cards.forEach((c,i)=>{const n=cards[i+1]; if(!n) return;
+      const r=n.getBoundingClientRect(),top=parseFloat(getComputedStyle(c).top);
+      const p=Math.min(1,Math.max(0,1-(r.top-top)/innerHeight));
+      c.style.transform=`scale(${1-p*0.05})`; c.style.filter=`brightness(${1-p*0.12})`;});
+  };
+  addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});
+  onScroll();
+})();
 </script>
 </body>
 </html>

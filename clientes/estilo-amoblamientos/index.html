@@ -45,20 +45,20 @@ h1,h2,h3{font-weight:500;letter-spacing:-0.035em;line-height:1.06;margin:0}
 @keyframes blink{0%{box-shadow:0 0 0 0 rgba(74,222,128,.55);opacity:1}50%{opacity:.35}70%{box-shadow:0 0 0 7px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0);opacity:1}}
 
 /* Botón con flecha que rota y se reemplaza */
-.btn{position:relative;display:inline-flex;align-items:center;gap:18px;font:500 16px/1 var(--font);padding:8px 8px 8px 26px;border-radius:99px;background:#2A2A2E;color:#fff;transition:background .4s var(--out),color .4s var(--out)}
-.btn .arw{position:relative;width:44px;height:44px;border-radius:50%;background:#fff;color:var(--ink);flex:none;display:grid;place-items:center;transition:background .4s var(--out),color .4s var(--out)}
-.btn .arw svg{width:17px;height:17px;transition:transform .5s var(--out)}
+.btn{--b-bg:#2A2A2E;--b-fg:#fff;--b-fill:#fff;--b-arrow:var(--ink);--b-fg-h:var(--ink);position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;gap:18px;font:500 16px/1 var(--font);padding:8px 8px 8px 26px;border-radius:99px;background:var(--b-bg);color:var(--b-fg);transition:color .35s var(--out) .05s}
+.btn::before{content:"";position:absolute;z-index:-1;top:8px;right:8px;width:44px;height:44px;border-radius:99px;background:var(--b-fill);transition:width .65s cubic-bezier(0.65,0,0.35,1),height .65s cubic-bezier(0.65,0,0.35,1),top .65s cubic-bezier(0.65,0,0.35,1),right .65s cubic-bezier(0.65,0,0.35,1)}
+.btn .lbl{position:relative}
+.btn .arw{position:relative;width:44px;height:44px;flex:none;display:grid;place-items:center;color:var(--b-arrow)}
+.btn .arw svg{width:17px;height:17px;transition:transform .6s var(--out)}
 .btn .arw svg+svg{display:none}
-.btn:hover{background:#fff;color:var(--ink)}
-.btn:hover .arw{background:transparent;color:var(--ink)}
+@media (hover:hover){
+.btn:hover{color:var(--b-fg-h);transition-delay:.28s}
+.btn:hover::before{top:0;right:0;width:100%;height:100%}
 .btn:hover .arw svg{transform:rotate(45deg)}
+}
 .btn:active{transform:scale(.98)}
-.btn.light{background:#fff;color:var(--ink)}
-.btn.light .arw{background:var(--ink);color:#fff}
-.btn.light:hover{background:#2A2A2E;color:#fff}
-.btn.light:hover .arw{background:transparent;color:#fff}
-.on-white .btn{background:var(--ink)}
-.on-white .btn:hover{background:var(--gray);color:var(--ink)}
+.btn.light{--b-bg:#fff;--b-fg:var(--ink);--b-fill:#34353A;--b-arrow:#fff;--b-fg-h:#fff}
+.on-white .btn{--b-bg:#ECEDEF;--b-fg:var(--ink);--b-fill:var(--ink);--b-arrow:#fff;--b-fg-h:#fff}
 
 /* ---------- HERO ---------- */
 .hero{background:var(--dark);color:#fff;padding:20px}
@@ -187,7 +187,7 @@ blockquote::before{content:"\201C";position:absolute;left:0;top:-6px;font-size:4
 .g-head a{color:var(--ink);font-weight:500;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;transition:background-size .4s var(--out)}
 .g-head a:hover{background-size:0 1px;background-position:100% 100%}
 .carousel{max-width:var(--wrap);margin:0 auto}
-.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:16px;outline:none;padding:4px 2px 8px}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:16px;outline:none;padding:8px 2px 36px;margin-bottom:-28px}
 .track::-webkit-scrollbar{display:none}
 .track.drag{cursor:grabbing;scroll-snap-type:none}
 .slide{flex:0 0 calc((100% - 32px)/3);height:268px;scroll-snap-align:start;margin:0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:14px;user-select:none;transition:transform .4s var(--out),box-shadow .4s var(--out)}
@@ -592,8 +592,7 @@ blockquote::before{content:"\201C";position:absolute;left:0;top:-6px;font-size:4
     items.forEach((it,i)=>it.querySelector('.acc-btn').addEventListener('click',()=>{
       const open=it.classList.contains('open');
       items.forEach(o=>{o.classList.remove('open');o.querySelector('.acc-btn').setAttribute('aria-expanded','false')});
-      if(!open||imgs.length){it.classList.add('open');it.querySelector('.acc-btn').setAttribute('aria-expanded','true')}
-      imgs.forEach((im,j)=>im.classList.toggle('on',j===i));
+      if(!open){it.classList.add('open');it.querySelector('.acc-btn').setAttribute('aria-expanded','true');imgs.forEach((im,j)=>im.classList.toggle('on',j===i))}
     }));
   });
   // Menú mobile

@@ -19,3 +19,4 @@ Una carpeta por cliente en `clientes/`. Cada carpeta es un proyecto de Vercel co
 | Carpeta | Cliente | Estado |
 | --- | --- | --- |
 | `dot-baires` | DOT Baires Shopping (vía FeedGuru) | Prototipo v2 de la home. La web final va en Framer. |
+| `estilo-amoblamientos` | Estilo Amoblamientos (La Plata, muebles a medida) | Muestra para cerrar la venta, estructura del template Refit de Framer. |

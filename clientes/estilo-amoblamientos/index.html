@@ -202,7 +202,7 @@ blockquote::before{content:"\201C";position:absolute;left:0;top:-6px;font-size:4
 .dots button[aria-selected="true"]{width:26px;background:var(--ink)}
 .dots button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 @media (max-width:1100px){.slide{flex-basis:calc((100% - 16px)/2)}}
-@media (max-width:640px){.slide{flex-basis:88%;scroll-snap-align:center}}
+@media (max-width:640px){.slide{flex-basis:100%;scroll-snap-align:center}.dots{gap:6px;flex-wrap:wrap;max-width:300px;margin-left:auto;margin-right:auto}.dots button{width:6px;height:6px}.dots button[aria-selected="true"]{width:18px}}
 
 /* FAQ */
 .faq-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:clamp(40px,7vw,110px);align-items:start}
@@ -227,6 +227,12 @@ blockquote::before{content:"\201C";position:absolute;left:0;top:-6px;font-size:4
 .cta-info a:hover{background-size:100% 1px}
 .foot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding-top:32px;border-top:1px solid rgba(255,255,255,.12);font-size:14px;color:rgba(255,255,255,.5)}
 .foot .logo img{height:28px}
+.ask{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.ask span{margin-right:8px;font-size:13.5px}
+.ask a{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;color:rgba(255,255,255,.55);transition:background .25s var(--out),color .25s var(--out)}
+.ask a:hover{background:rgba(255,255,255,.08);color:#fff}
+.ask svg{width:17px;height:17px}
+.copy{font-size:13px}
 
 /* WhatsApp flotante */
 .fab{position:fixed;right:20px;bottom:20px;z-index:50;width:58px;height:58px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.18);transform:translateY(120px) scale(.8);opacity:0;transition:transform .6s cubic-bezier(0.3,1.45,0.55,1),opacity .4s var(--out)}
@@ -277,6 +283,7 @@ blockquote::before{content:"\201C";position:absolute;left:0;top:-6px;font-size:4
   .cta{margin:0 10px 10px;border-radius:18px}
   .cta-top{grid-template-columns:1fr}
   .cta-info{grid-template-columns:1fr 1fr}
+  .foot{padding-bottom:64px}
 }
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
@@ -457,13 +464,35 @@ blockquote::before{content:"\201C";position:absolute;left:0;top:-6px;font-size:4
       <span class="pill on-light rv">Testimonios</span>
       <h2 class="split" data-split>Lo que dicen nuestros clientes</h2>
     </div>
-    <div class="g-head rv"><svg><use href="#google"/></svg><b>4,9</b><span class="stars">★★★★★</span><span>Calificación en Google</span><a href="https://www.google.com/maps/search/?api=1&query=Estilo+Amoblamientos+Av.+44+1838+La+Plata" target="_blank" rel="noopener">Ver todas las reseñas</a></div>
+    <div class="g-head rv"><svg><use href="#google"/></svg><b>4,9</b><span class="stars">★★★★★</span><span>37 reseñas en Google</span><a href="https://www.google.com/maps/search/?api=1&query=Estilo+Amoblamientos+Av.+44+1838+La+Plata" target="_blank" rel="noopener">Ver todas las reseñas</a></div>
     <div class="carousel rv">
       <div class="track" tabindex="0" aria-label="Testimonios">
-        <figure class="slide"><span class="stars">★★★★★</span><blockquote>Los chicos son muy prolijos, detallistas y nos acompañaron en todo momento desde que los contactamos hasta que finalizaron con la obra. Los tiempos fueron menores a lo acordado. Muy pero muy recomendables. Buen equilibrio entre costo, calidad y diseño. Un 10.</blockquote><figcaption><span class="av">DV</span><span>Damián Vilches<small><svg><use href="#google"/></svg>Hace 4 meses</small></span></figcaption></figure>
+        <figure class="slide"><span class="stars">★★★★★</span><blockquote>Los chicos son muy prolijos, detallistas y nos acompañaron en todo momento desde que los contactamos hasta que finalizaron con la obra. Nos mandaron mil videos, audios con explicación de nuestras dudas, siempre con buena predisposición y compromiso. Los tiempos fueron menores a lo acordado. Muy pero muy recomendables. Buen equilibrio entre costo, calidad y diseño. Un 10.</blockquote><figcaption><span class="av">DV</span><span>Damián Vilches<small><svg><use href="#google"/></svg>Hace 4 meses</small></span></figcaption></figure>
+        <figure class="slide"><span class="stars">★★★★★</span><blockquote>Se puede laburar prolijo, muy prolijo o estilo amoblamientos. Un trabajo impecable y la gente que atiende y va a colocar los muebles, muy amable. ¡Quedé encantada!</blockquote><figcaption><span class="av">AE</span><span>Azil Estudio<small><svg><use href="#google"/></svg>Hace 3 semanas</small></span></figcaption></figure>
         <figure class="slide"><span class="stars">★★★★★</span><blockquote>Excelente trabajo, muy profesionales y siempre dispuestos a recibir los comentarios del diseño. Hicimos unos muebles a medida, quedamos muy conformes. Muy recomendables.</blockquote><figcaption><span class="av">FM</span><span>Fernando Meroni<small><svg><use href="#google"/></svg>Hace 11 meses</small></span></figcaption></figure>
-        <figure class="slide"><span class="stars">★★★★★</span><blockquote>Muy buena experiencia con los chicos. Cumplieron en los plazos de entrega de los muebles, algo muy importante. El trabajo terminado quedó muy bien. Recomendable.</blockquote><figcaption><span class="av">LB</span><span>Lautaro Buchicardi Paz<small><svg><use href="#google"/></svg>Hace un año</small></span></figcaption></figure>
-        <figure class="slide"><span class="stars">★★★★★</span><blockquote>Excelente asesoramiento y diseño, muy buen trabajo. El resultado final precioso. El personal muy cuidadoso y amable. ¡Lo recomiendo!</blockquote><figcaption><span class="av">AB</span><span>Ana Elena Bidegorry<small><svg><use href="#google"/></svg>Hace un año</small></span></figcaption></figure>
+        <figure class="slide"><span class="stars">★★★★★</span><blockquote>Juan y su equipo hicieron un excelente laburo en mi cocina. Cuidaron mucho los detalles y estamos muy contentos con el resultado. ¡Muy recomendable!</blockquote><figcaption><span class="av">JA</span><span>Josefina Apodaca<small><svg><use href="#google"/></svg>Hace 8 meses</small></span></figcaption></figure>
+        <figure class="slide"><span class="stars">★★★★★</span><blockquote>Súper recomendables. Excelente calidad y terminación de todos los muebles, muy detallistas. Hicimos muchos trabajos con ellos y siempre terminamos muy conformes.</blockquote><figcaption><span class="av">FV</span><span>Fernando Vernava<small><svg><use href="#google"/></svg>Hace 9 meses</small></span></figcaption></figure>
+        <figure class="slide"><span class="stars">★★★★★</span><blockquote>¡Muy buena experiencia con los chicos! Cumplieron en los plazos de entrega de los muebles, algo muy importante. El trabajo terminado quedó muy bien. Recomendable.</blockquote><figcaption><span class="av">LP</span><span>Lautaro Buchicardi Paz<small><svg><use href="#google"/></svg>Hace un año</small></span></figcaption></figure>
+        <figure class="slide"><span class="stars">★★★★★</span><blockquote>Varios muebles de mi casa me los diseñó y armó Estilo Amoblamientos. Estuvieron en cada detalle y cumplieron siempre los tiempos. Su trabajo es impecable, ¡estamos muy satisfechos!</blockquote><figcaption><span class="av">SC</span><span>Sasha Correa Chirino<small><svg><use href="#google"/></svg>Hace un año</small></span></figcaption></figure>
+        <figure class="slide"><span class="stars">★★★★★</span><blockquote>Excelente asesoramiento y diseño, muy buen trabajo. El resultado final, precioso. El personal, muy cuidadoso y amable. ¡Lo recomiendo!</blockquote><figcaption><span class="av">AB</span><span>Ana Elena Bidegorry<small><svg><use href="#google"/></svg>Hace un año</small></span></figcaption></figure>
+        <figure class="slide"><span class="stars">★★★★★</span><blockquote>Excelente. La relación precio calidad es inmejorable y la atención de todo el plantel de personal es de 10 puntos.</blockquote><figcaption><span class="av">LP</span><span>Luciano Perri<small><svg><use href="#google"/></svg>Hace 9 meses</small></span></figcaption></figure>
+        <figure class="slide"><span class="stars">★★★★★</span><blockquote>Excelente trabajo, en tiempo y forma. ¡Súper delicados y cuidadosos con todo! Nos hicieron el mueble tal cual queríamos.</blockquote><figcaption><span class="av">MG</span><span>Martina Grosso<small><svg><use href="#google"/></svg>Hace un año</small></span></figcaption></figure>
+        <figure class="slide"><span class="stars">★★★★★</span><blockquote>¡Responsable y excelente calidad! Cumplió en tiempo y forma y la calidad de los materiales que usa es de primera. Recomendable 100%. Volvería a hacer los muebles con ellos, sin duda.</blockquote><figcaption><span class="av">AG</span><span>Alberto Gentiletti<small><svg><use href="#google"/></svg>Hace 2 años</small></span></figcaption></figure>
+        <figure class="slide"><span class="stars">★★★★★</span><blockquote>Son impecables, de buen gusto, prolijos y cumplen con lo pactado. Los muebles que hacen son preciosos y te muestran muchas variantes de colores. ¡Muchas gracias!</blockquote><figcaption><span class="av">MP</span><span>Mercedes Pavón<small><svg><use href="#google"/></svg>Hace un año</small></span></figcaption></figure>
+        <figure class="slide"><span class="stars">★★★★★</span><blockquote>Cumplen exactamente con lo que acordás, sin sorpresas ni retrasos en la entrega. Siempre bien dispuestos y muy buena atención en general.</blockquote><figcaption><span class="av">ER</span><span>Eva Romero<small><svg><use href="#google"/></svg>Hace un año</small></span></figcaption></figure>
+        <figure class="slide"><span class="stars">★★★★★</span><blockquote>Son los mejores. Diseño y calidad inigualables. Buen precio. Excelente atención y asesoramiento. Recomiendo 100%.</blockquote><figcaption><span class="av">SL</span><span>Sebastián Longo<small><svg><use href="#google"/></svg>Hace un año</small></span></figcaption></figure>
+        <figure class="slide"><span class="stars">★★★★★</span><blockquote>Muy recomendables, cumplieron en tiempo y forma. Muy bueno el asesoramiento y súper conforme con el diseño que sugirieron para todos los muebles de mi casa.</blockquote><figcaption><span class="av">RG</span><span>Rubén García<small><svg><use href="#google"/></svg>Hace 3 años</small></span></figcaption></figure>
+        <figure class="slide"><span class="stars">★★★★★</span><blockquote>Excelente todo. Cumplieron con la fecha de entrega, el mueble quedó re lindo y prolijo.</blockquote><figcaption><span class="av">NB</span><span>Nerina Bredice<small><svg><use href="#google"/></svg>Hace un año</small></span></figcaption></figure>
+        <figure class="slide"><span class="stars">★★★★★</span><blockquote>Excelente atención, trabajo muy prolijo, buena calidad y entrega en tiempo y forma.</blockquote><figcaption><span class="av">GF</span><span>Germán Fiorentino<small><svg><use href="#google"/></svg>Hace un año</small></span></figcaption></figure>
+        <figure class="slide"><span class="stars">★★★★★</span><blockquote>¡Excelente atención! Súper prolijos y detalles de calidad. ¡Muebles eternos! Gracias por tanto profesionalismo.</blockquote><figcaption><span class="av">LP</span><span>Lucrecia Piñanelli<small><svg><use href="#google"/></svg>Hace 2 años</small></span></figcaption></figure>
+        <figure class="slide"><span class="stars">★★★★★</span><blockquote>Quedamos encantados con la atención y el producto, hicimos todos los muebles de mi casa. Recomiendo 100%.</blockquote><figcaption><span class="av">AP</span><span>Ana Laura Piñanelli<small><svg><use href="#google"/></svg>Hace 2 años</small></span></figcaption></figure>
+        <figure class="slide"><span class="stars">★★★★★</span><blockquote>Calidad, prolijidad y, sobre todas las cosas, responsabilidad. ¡Muy feliz con mis muebles! Totalmente recomendables.</blockquote><figcaption><span class="av">SB</span><span>Stella Bossi<small><svg><use href="#google"/></svg>Hace 2 años</small></span></figcaption></figure>
+        <figure class="slide"><span class="stars">★★★★★</span><blockquote>Excelentes, cumplieron con lo que queríamos. Muy prolijo en todo. Nos encantó el placard.</blockquote><figcaption><span class="av">JE</span><span>Jerónimo Escobar<small><svg><use href="#google"/></svg>Hace un año</small></span></figcaption></figure>
+        <figure class="slide"><span class="stars">★★★★★</span><blockquote>Me gustó mucho su organización para trabajar, su disposición y que fueron exactamente cumplidos, cosa que es rara en este rubro.</blockquote><figcaption><span class="av">RM</span><span>Rosario De Menéndez<small><svg><use href="#google"/></svg>Hace 2 años</small></span></figcaption></figure>
+        <figure class="slide"><span class="stars">★★★★★</span><blockquote>Impecables en atención, predispuestos siempre a solucionar el requerimiento y a un precio súper accesible. En resumen, súper recomendable. 10 puntos.</blockquote><figcaption><span class="av">LR</span><span>Liliana Rajich<small><svg><use href="#google"/></svg>Hace 2 años</small></span></figcaption></figure>
+        <figure class="slide"><span class="stars">★★★★★</span><blockquote>¡Calidad y atención excelentes! Juan, muy detallista en todo. ¡Súper recomendable!</blockquote><figcaption><span class="av">VP</span><span>Verónica Pereyra<small><svg><use href="#google"/></svg>Hace 2 años</small></span></figcaption></figure>
+        <figure class="slide"><span class="stars">★★★★★</span><blockquote>Fue excelente la atención, muy prolijos y cumplieron con los tiempos establecidos. ¡Súper recomendables!</blockquote><figcaption><span class="av">EG</span><span>Eugenia Góngora<small><svg><use href="#google"/></svg>Hace 2 años</small></span></figcaption></figure>
+        <figure class="slide"><span class="stars">★★★★★</span><blockquote>Excelente atención, cumpliendo en plazos de entrega y calidad. Los recomiendo siempre.</blockquote><figcaption><span class="av">NB</span><span>Nadia Barrionuevo<small><svg><use href="#google"/></svg>Hace 2 años</small></span></figcaption></figure>
       </div>
       <div class="dots" role="tablist" aria-label="Elegir testimonio"></div>
     </div>
@@ -509,7 +538,15 @@ blockquote::before{content:"\201C";position:absolute;left:0;top:-6px;font-size:4
     </div>
     <div class="foot">
       <a class="logo" href="#" aria-label="Estilo Amoblamientos"><img src="img/logo.webp" alt="Estilo" width="379" height="143"><span>AMOBLAMIENTOS</span></a>
-      <span>Cocinas · Placares · Vestidores · © 2026</span>
+      <div class="ask">
+        <span>Preguntale a una IA sobre Estilo Amoblamientos</span>
+        <a href="https://chatgpt.com/?q=%C2%BFQu%C3%A9%20opinan%20los%20clientes%20de%20Estilo%20Amoblamientos%2C%20la%20f%C3%A1brica%20de%20muebles%20a%20medida%20de%20La%20Plata%20%28Av.%2044%201838%2C%20San%20Carlos%29%3F%20%C2%BFPor%20qu%C3%A9%20elegirlos%20para%20una%20cocina%2C%20placar%20o%20vestidor%3F" target="_blank" rel="noopener" aria-label="Preguntarle a ChatGPT" title="ChatGPT"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><ellipse cx="12" cy="12" rx="4" ry="8.5"/><ellipse cx="12" cy="12" rx="4" ry="8.5" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="4" ry="8.5" transform="rotate(120 12 12)"/></svg></a>
+        <a href="https://www.perplexity.ai/search?q=%C2%BFQu%C3%A9%20opinan%20los%20clientes%20de%20Estilo%20Amoblamientos%2C%20la%20f%C3%A1brica%20de%20muebles%20a%20medida%20de%20La%20Plata%20%28Av.%2044%201838%2C%20San%20Carlos%29%3F%20%C2%BFPor%20qu%C3%A9%20elegirlos%20para%20una%20cocina%2C%20placar%20o%20vestidor%3F" target="_blank" rel="noopener" aria-label="Preguntarle a Perplexity" title="Perplexity"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M12 2v20M5 4l7 6 7-6v6H5V4ZM5 10v8l7-5 7 5v-8M5 18v-4M19 18v-4"/></svg></a>
+        <a href="https://www.google.com/search?udm=50&q=%C2%BFQu%C3%A9%20opinan%20los%20clientes%20de%20Estilo%20Amoblamientos%2C%20la%20f%C3%A1brica%20de%20muebles%20a%20medida%20de%20La%20Plata%20%28Av.%2044%201838%2C%20San%20Carlos%29%3F%20%C2%BFPor%20qu%C3%A9%20elegirlos%20para%20una%20cocina%2C%20placar%20o%20vestidor%3F" target="_blank" rel="noopener" aria-label="Preguntarle a Gemini" title="Gemini"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c.6 5.2 4.8 9.4 10 10-5.2.6-9.4 4.8-10 10-.6-5.2-4.8-9.4-10-10 5.2-.6 9.4-4.8 10-10Z"/></svg></a>
+        <a href="https://claude.ai/new?q=%C2%BFQu%C3%A9%20opinan%20los%20clientes%20de%20Estilo%20Amoblamientos%2C%20la%20f%C3%A1brica%20de%20muebles%20a%20medida%20de%20La%20Plata%20%28Av.%2044%201838%2C%20San%20Carlos%29%3F%20%C2%BFPor%20qu%C3%A9%20elegirlos%20para%20una%20cocina%2C%20placar%20o%20vestidor%3F" target="_blank" rel="noopener" aria-label="Preguntarle a Claude" title="Claude"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v6M12 15v6M3 12h6M15 12h6M5.6 5.6l4.2 4.2M14.2 14.2l4.2 4.2M18.4 5.6l-4.2 4.2M9.8 14.2l-4.2 4.2"/></svg></a>
+        <a href="https://grok.com/?q=%C2%BFQu%C3%A9%20opinan%20los%20clientes%20de%20Estilo%20Amoblamientos%2C%20la%20f%C3%A1brica%20de%20muebles%20a%20medida%20de%20La%20Plata%20%28Av.%2044%201838%2C%20San%20Carlos%29%3F%20%C2%BFPor%20qu%C3%A9%20elegirlos%20para%20una%20cocina%2C%20placar%20o%20vestidor%3F" target="_blank" rel="noopener" aria-label="Preguntarle a Grok" title="Grok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="7"/><path d="M5 19 19 5"/></svg></a>
+      </div>
+      <span class="copy">© 2026 Estilo Amoblamientos. Todos los derechos reservados.</span>
     </div>
   </div>
 </footer>
@@ -563,12 +600,12 @@ blockquote::before{content:"\201C";position:absolute;left:0;top:-6px;font-size:4
   document.querySelectorAll('.menu a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
   // Carrusel de testimonios: dots solo si no entran todos
   const track=document.querySelector('.track'),slides=[...track.children],dotsEl=document.querySelector('.dots');
-  let dots=[],pages=1,cur=0,timer;
+  let dots=[],pages=1,cur=0,timer,perV=1;
   const step=()=>slides[1]?slides[1].offsetLeft-slides[0].offsetLeft:slides[0].offsetWidth;
-  const build=()=>{const per=Math.max(1,Math.round(track.clientWidth/step()));pages=Math.max(1,slides.length-per+1);dotsEl.innerHTML='';
+  const build=()=>{const per=Math.max(1,Math.round(track.clientWidth/step()));perV=per;pages=Math.max(1,Math.ceil(slides.length/per));dotsEl.innerHTML='';
     dots=pages>1?Array.from({length:pages},(_,i)=>{const b=document.createElement('button');b.setAttribute('role','tab');b.setAttribute('aria-label','Testimonio '+(i+1));b.addEventListener('click',()=>{goTo(i);restart()});dotsEl.appendChild(b);return b}):[];mark();restart()};
-  const goTo=i=>{cur=(i+pages)%pages;track.scrollTo({left:cur*step(),behavior:reduce?'auto':'smooth'})};
-  const mark=()=>{cur=Math.min(pages-1,Math.round(track.scrollLeft/step()));dots.forEach((d,j)=>d.setAttribute('aria-selected',j===cur))};
+  const goTo=i=>{cur=(i+pages)%pages;track.scrollTo({left:cur*perV*step(),behavior:reduce?'auto':'smooth'})};
+  const mark=()=>{cur=Math.min(pages-1,Math.round(track.scrollLeft/(step()*perV)));if(track.scrollLeft+track.clientWidth>=track.scrollWidth-4)cur=pages-1;dots.forEach((d,j)=>d.setAttribute('aria-selected',j===cur))};
   const restart=()=>{clearInterval(timer);if(!reduce&&pages>1)timer=setInterval(()=>goTo(cur+1),6000)};
   track.addEventListener('scroll',()=>requestAnimationFrame(mark),{passive:true});
   track.addEventListener('pointerenter',()=>clearInterval(timer));track.addEventListener('pointerleave',restart);

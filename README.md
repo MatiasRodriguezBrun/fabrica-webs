@@ -1,0 +1,21 @@
+# Fábrica de webs
+
+Una carpeta por cliente en `clientes/`. Cada carpeta es un proyecto de Vercel con el mismo nombre.
+
+## Proceso por web
+1. Brief corto: qué es el negocio, a quién le habla, qué tiene que hacer la gente en la web.
+2. Plan de la web (secciones, look, fotos) y OK de Mati antes de construir.
+3. Construcción siguiendo el Taste base: fondo claro, foto real, un solo acento, movimiento con trabajo.
+4. Preview en Vercel: `scripts/deploy.sh <cliente>` devuelve el link para mostrarle al cliente.
+5. Cambios y nueva preview hasta que el cliente apruebe.
+6. Producción: `scripts/deploy.sh <cliente> --prod`, conectar el dominio del cliente y pasarle los registros DNS.
+
+## Hosting
+- Previews y prototipos: Vercel, plan gratis.
+- Producción de clientes que pagan: Vercel Pro o Cloudflare Pages (el plan gratis de Vercel no permite uso comercial). Se decide al pasar cada web a producción.
+- Las previews llevan `noindex` para que Google no las indexe.
+
+## Clientes
+| Carpeta | Cliente | Estado |
+| --- | --- | --- |
+| `dot-baires` | DOT Baires Shopping (vía FeedGuru) | Prototipo v2 de la home. La web final va en Framer. |

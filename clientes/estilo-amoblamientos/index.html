@@ -43,20 +43,20 @@ h1,h2,h3{font-weight:500;letter-spacing:-0.035em;line-height:1.06;margin:0}
 .pill.on-light{background:var(--ink)}
 
 /* Botón con flecha que rota y se reemplaza */
-.btn{position:relative;display:inline-flex;align-items:center;gap:16px;font:500 16px/1 var(--font);padding:8px 8px 8px 26px;border-radius:99px;background:#2A2A2E;color:#fff;overflow:hidden;isolation:isolate;transition:color .45s var(--out)}
-.btn::before{content:"";position:absolute;z-index:-1;right:8px;top:50%;width:44px;height:44px;border-radius:50%;background:#fff;transform:translateY(-50%) scale(1);transition:transform .6s var(--out)}
-.btn .lbl{position:relative;z-index:1}
-.btn .arw{position:relative;z-index:1;width:44px;height:44px;border-radius:50%;overflow:hidden;color:var(--ink)}
-.btn .arw svg{position:absolute;inset:0;margin:auto;width:16px;height:16px;transition:transform .5s var(--out)}
-.btn .arw svg+svg{transform:translate(-150%,150%)}
-.btn:hover{color:var(--ink)}
-.btn:hover::before{transform:translateY(-50%) scale(9)}
-.btn:hover .arw svg:first-child{transform:translate(150%,-150%)}
-.btn:hover .arw svg+svg{transform:translate(0,0)}
+.btn{position:relative;display:inline-flex;align-items:center;gap:18px;font:500 16px/1 var(--font);padding:8px 8px 8px 26px;border-radius:99px;background:#2A2A2E;color:#fff;transition:background .4s var(--out),color .4s var(--out)}
+.btn .arw{position:relative;width:44px;height:44px;border-radius:50%;background:#fff;color:var(--ink);flex:none;display:grid;place-items:center;transition:background .4s var(--out),color .4s var(--out)}
+.btn .arw svg{width:17px;height:17px;transition:transform .5s var(--out)}
+.btn .arw svg+svg{display:none}
+.btn:hover{background:#fff;color:var(--ink)}
+.btn:hover .arw{background:transparent;color:var(--ink)}
+.btn:hover .arw svg{transform:rotate(45deg)}
+.btn:active{transform:scale(.98)}
 .btn.light{background:#fff;color:var(--ink)}
-.btn.light::before{background:var(--ink)}
-.btn.light .arw{color:#fff}
-.btn.light:hover{color:#fff}
+.btn.light .arw{background:var(--ink);color:#fff}
+.btn.light:hover{background:#2A2A2E;color:#fff}
+.btn.light:hover .arw{background:transparent;color:#fff}
+.on-white .btn{background:var(--ink)}
+.on-white .btn:hover{background:var(--gray);color:var(--ink)}
 
 /* ---------- HERO ---------- */
 .hero{background:var(--dark);color:#fff;padding:20px}
@@ -92,6 +92,9 @@ h1,h2,h3{font-weight:500;letter-spacing:-0.035em;line-height:1.06;margin:0}
 .hero-review{position:absolute;z-index:3;right:24px;bottom:24px;width:min(360px,calc(100% - 48px));padding:22px 24px;border-radius:14px;background:rgba(20,20,22,.42);backdrop-filter:blur(16px) saturate(1.2);-webkit-backdrop-filter:blur(16px) saturate(1.2);border:1px solid rgba(255,255,255,.12)}
 .hero-review p{margin:10px 0 12px;font-size:15.5px;line-height:1.5}
 .hero-review small{color:rgba(255,255,255,.7);font-size:13px}
+
+.mbar{display:none}
+.menu{display:none}
 
 /* Entrada al cargar */
 .ld{opacity:0;transform:translateY(18px);filter:blur(6px);transition:opacity .9s var(--out),transform .9s var(--out),filter .9s var(--out);transition-delay:calc(var(--d,0) * 1ms)}
@@ -179,13 +182,21 @@ blockquote::before{content:"\201C";position:absolute;left:0;top:-6px;font-size:4
 .g-head svg{width:30px;height:30px}
 .g-head b{font-size:30px;font-weight:600;letter-spacing:-0.03em}
 .g-head small{display:block;color:var(--ink-2);font-size:13px}
-.quotes{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
-.quote{background:#fff;border-radius:18px;padding:30px;display:flex;flex-direction:column;gap:16px;transition:transform .4s var(--out),box-shadow .4s var(--out)}
-.quote:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(0,0,0,.06)}
-.quote .top{display:flex;align-items:center;gap:12px}
-.quote .top .g-mini{margin-left:auto;width:20px;height:20px}
-.quote p{margin:0;font-size:17px;line-height:1.55}
-.quote .meta{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--ink-2)}
+.carousel{max-width:760px;margin:0 auto}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:20px;outline:none;cursor:grab}
+.track::-webkit-scrollbar{display:none}
+.track.drag{cursor:grabbing;scroll-snap-type:none}
+.slide{flex:0 0 100%;scroll-snap-align:center;margin:0;background:#fff;border:1px solid var(--line);border-radius:18px;padding:clamp(28px,4vw,48px);display:flex;flex-direction:column;gap:20px;min-height:340px;user-select:none}
+.slide .stars{color:var(--ink);font-size:20px;letter-spacing:4px}
+.slide blockquote{margin:0;padding:0;font-size:clamp(18px,1.8vw,23px);line-height:1.5}
+.slide blockquote::before{content:none}
+.slide figcaption{margin-top:auto;display:flex;align-items:center;gap:12px;font-size:16px;font-weight:500}
+.slide .av{background:var(--gray)}
+.slide small{display:block;font-weight:400;color:var(--ink-2);font-size:13px}
+.dots{display:flex;justify-content:center;gap:10px;margin-top:26px}
+.dots button{all:unset;cursor:pointer;width:9px;height:9px;border-radius:99px;background:#C4C7CD;transition:width .5s var(--out),background .4s var(--out)}
+.dots button[aria-selected="true"]{width:28px;background:var(--ink)}
+.dots button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 
 /* FAQ */
 .faq-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:clamp(40px,7vw,110px);align-items:start}
@@ -218,12 +229,34 @@ blockquote::before{content:"\201C";position:absolute;left:0;top:-6px;font-size:4
 .fab svg{width:28px;height:28px}
 
 @media (max-width:1000px){
-  .hero{padding:10px}
-  .hero-grid{grid-template-columns:1fr;min-height:0}
-  .hero-left{padding:18px 14px 36px}
-  .hero-copy{padding-top:56px}
-  .hero-media{min-height:0;aspect-ratio:4/5}
-  .nav{display:none}
+  .hero{padding:10px!important}
+  .hero-grid{display:block;position:relative;min-height:calc(100svh - 20px);border-radius:16px;overflow:hidden}
+  .hero-media{position:absolute;inset:0;min-height:0;border-radius:16px}
+  .hero-media::after{background:linear-gradient(180deg,rgba(10,10,12,.55) 0%,rgba(10,10,12,.35) 35%,rgba(10,10,12,.82) 75%,rgba(10,10,12,.92) 100%)}
+  .nav,.hero-review,.hero-left>.logo,.bio{display:none}
+  .hero-left{position:relative;z-index:2;min-height:calc(100svh - 20px);padding:0 20px 24px;justify-content:flex-end}
+  .hero-copy{margin:0;padding-top:0}
+  .hero h1{font-size:clamp(34px,9vw,46px);margin:16px 0 14px}
+  .hero p.sub{font-size:17px;color:rgba(255,255,255,.85);margin-bottom:24px}
+  .hero-actions{gap:14px}
+  .mbar{display:flex;align-items:center;justify-content:space-between;position:absolute;z-index:20;top:22px;left:22px;right:22px;padding:12px 14px 12px 18px;border-radius:12px;background:rgba(12,12,14,.6);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+  .mbar .logo img{height:24px}
+  .mbar .logo span{font-size:6.5px}
+  .burger{all:unset;cursor:pointer;width:40px;height:28px;position:relative}
+  .burger i{position:absolute;left:4px;right:4px;height:2px;background:#fff;border-radius:2px;transition:transform .5s var(--panel),opacity .3s}
+  .burger i:nth-child(1){top:6px}.burger i:nth-child(2){top:13px}.burger i:nth-child(3){top:20px}
+  .menu-open .burger i:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .menu-open .burger i:nth-child(2){opacity:0}
+  .menu-open .burger i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  .menu-open .mbar{position:fixed;top:32px;left:32px;right:32px}
+  .menu{display:flex;flex-direction:column;justify-content:center;gap:6px;position:fixed;inset:10px;z-index:15;border-radius:16px;background:var(--dark);padding:110px 28px 40px;clip-path:inset(0 0 100% 0 round 16px);transition:clip-path .7s var(--panel);pointer-events:none}
+  .menu a:not(.btn){color:#fff;font-size:34px;font-weight:500;letter-spacing:-0.03em;line-height:1.3;opacity:0;transform:translateY(20px);transition:opacity .5s var(--out),transform .6s var(--out)}
+  .menu .btn{margin-top:28px;align-self:flex-start;opacity:0;transition:opacity .5s var(--out) .45s}
+  .menu-open .menu{clip-path:inset(0 0 0 0 round 16px);pointer-events:auto}
+  .menu-open .menu a{opacity:1;transform:none}
+  .menu-open .menu a:nth-child(1){transition-delay:.15s}.menu-open .menu a:nth-child(2){transition-delay:.2s}.menu-open .menu a:nth-child(3){transition-delay:.25s}.menu-open .menu a:nth-child(4){transition-delay:.3s}.menu-open .menu a:nth-child(5){transition-delay:.35s}.menu-open .menu a:nth-child(6){transition-delay:.4s}
+  .menu-open .menu .btn{opacity:1}
+  .menu-open{overflow:hidden}
   .stats{grid-template-columns:1fr 1fr;row-gap:40px}
   .svc{grid-template-columns:1fr}
   .svc-media{display:none}
@@ -260,6 +293,10 @@ blockquote::before{content:"\201C";position:absolute;left:0;top:-6px;font-size:4
 <main>
 <!-- HERO -->
 <section class="hero" style="padding-top:20px;padding-bottom:20px">
+  <div class="mbar ld" style="--d:200">
+    <a class="logo" href="#" aria-label="Estilo Amoblamientos"><img src="img/logo.webp" alt="Estilo" width="379" height="143"><span>AMOBLAMIENTOS</span></a>
+    <button class="burger" aria-label="Abrir menú" aria-expanded="false"><i></i><i></i><i></i></button>
+  </div>
   <div class="hero-grid">
     <div class="hero-left">
       <a class="logo ld" href="#" style="--d:100" aria-label="Estilo Amoblamientos"><img src="img/logo.webp" alt="Estilo" width="379" height="143"><span>AMOBLAMIENTOS</span></a>
@@ -287,14 +324,14 @@ blockquote::before{content:"\201C";position:absolute;left:0;top:-6px;font-size:4
         <a href="#nosotros"><span>Nosotros</span><span aria-hidden="true">Nosotros</span></a>
         <a href="#servicios"><span>Servicios</span><span aria-hidden="true">Servicios</span></a>
         <a href="#proyectos"><span>Proyectos</span><span aria-hidden="true">Proyectos</span></a>
-        <a href="#opiniones"><span>Opiniones</span><span aria-hidden="true">Opiniones</span></a>
+        <a href="#testimonios"><span>Testimonios</span><span aria-hidden="true">Testimonios</span></a>
         <a href="#preguntas"><span>Preguntas</span><span aria-hidden="true">Preguntas</span></a>
         <a href="#contacto"><span>Contacto</span><span aria-hidden="true">Contacto</span></a>
       </nav>
       <div class="hero-review ld" style="--d:1400">
         <span class="stars">★★★★★</span>
         <p>“Muy prolijos, detallistas y nos acompañaron en todo momento hasta que finalizaron la obra. Un 10.”</p>
-        <small>Damián V. · Reseña en Google</small>
+        <small>Damián Vilches</small>
       </div>
     </div>
   </div>
@@ -370,7 +407,7 @@ blockquote::before{content:"\201C";position:absolute;left:0;top:-6px;font-size:4
           <p>Un espacio integrado, funcional y atemporal. La combinación de gris y madera, la isla con listones verticales y la iluminación cálida generan un ambiente donde cada detalle tiene un propósito.</p>
           <div class="tags"><span>Cocina</span><span>Isla a medida</span></div>
           <blockquote>Cumplieron en los plazos de entrega de los muebles, algo muy importante. El trabajo terminado quedó muy bien. Recomendable.</blockquote>
-          <div class="who"><span class="av">LB</span><span>Lautaro Buchicardi Paz<small>Reseña en Google</small></span></div>
+          <div class="who"><span class="av">LB</span><span>Lautaro Buchicardi Paz</span></div>
         </div>
       </article>
       <article class="card dark" style="--i:1">
@@ -380,7 +417,7 @@ blockquote::before{content:"\201C";position:absolute;left:0;top:-6px;font-size:4
           <p>Un pasillo de vitrinas de vidrio con perfil negro y luz LED cálida en cada módulo, junto a placares de frentes lisos hasta el techo. La ropa y el calzado quedan a la vista y en orden.</p>
           <div class="tags"><span>Vestidor</span><span>Placares</span></div>
           <blockquote>Excelente asesoramiento y diseño, muy buen trabajo. El resultado final precioso. El personal muy cuidadoso y amable. Lo recomiendo.</blockquote>
-          <div class="who"><span class="av">AB</span><span>Ana Elena Bidegorry<small>Reseña en Google</small></span></div>
+          <div class="who"><span class="av">AB</span><span>Ana Elena Bidegorry</span></div>
         </div>
       </article>
       <article class="card" style="--i:2">
@@ -390,7 +427,7 @@ blockquote::before{content:"\201C";position:absolute;left:0;top:-6px;font-size:4
           <p>Panel de listones para la TV, cajonera baja, biblioteca en madera y un bar con puertas de vidrio y luz interior. Todo resuelto en una misma línea de materiales.</p>
           <div class="tags"><span>Living</span><span>Bar con vitrina</span></div>
           <blockquote>Excelente trabajo, muy profesionales y siempre dispuestos a recibir los comentarios del diseño. Hicimos unos muebles a medida, quedamos muy conformes.</blockquote>
-          <div class="who"><span class="av">FM</span><span>Fernando Meroni<small>Reseña en Google</small></span></div>
+          <div class="who"><span class="av">FM</span><span>Fernando Meroni</span></div>
         </div>
       </article>
       <article class="card dark" style="--i:3">
@@ -400,7 +437,7 @@ blockquote::before{content:"\201C";position:absolute;left:0;top:-6px;font-size:4
           <p>Vanitory de frentes blancos sin tiradores, mesada negra y bacha de apoyo, con luz indirecta sobre el porcelanato símil mármol. Simple, cálido y fácil de mantener.</p>
           <div class="tags"><span>Baño</span><span>Vanitory</span></div>
           <blockquote>Nos mandaron mil videos y audios con explicación de nuestras dudas, siempre con buena predisposición y compromiso. Los tiempos fueron menores a lo acordado.</blockquote>
-          <div class="who"><span class="av">DV</span><span>Damián Vilches<small>Reseña en Google</small></span></div>
+          <div class="who"><span class="av">DV</span><span>Damián Vilches</span></div>
         </div>
       </article>
     </div>
@@ -408,28 +445,31 @@ blockquote::before{content:"\201C";position:absolute;left:0;top:-6px;font-size:4
 </section>
 
 <!-- OPINIONES -->
-<section class="reviews" id="opiniones">
+<section class="reviews" id="testimonios">
   <div class="wrap">
     <div class="head">
-      <span class="pill on-light rv">Opiniones</span>
-      <h2 class="split" data-split>Resultados reales, opiniones reales</h2>
+      <span class="pill on-light rv">Testimonios</span>
+      <h2 class="split" data-split>Lo que dicen nuestros clientes</h2>
     </div>
     <a class="g-head rv" href="https://www.google.com/maps/search/?api=1&query=Estilo+Amoblamientos+Av.+44+1838+La+Plata" target="_blank" rel="noopener">
       <svg><use href="#google"/></svg>
       <span><b>4,9</b> <span class="stars" style="font-size:17px">★★★★★</span><small>Calificación de clientes en Google · Ver todas las reseñas</small></span>
     </a>
-    <div class="quotes">
-      <div class="quote rv" style="--d:0"><div class="top"><span class="av" style="background:var(--gray)">DV</span><span><b style="font-weight:600">Damián Vilches</b><div class="meta"><span class="stars">★★★★★</span>Hace 4 meses</div></span><svg class="g-mini"><use href="#google"/></svg></div><p>Los chicos son muy prolijos, detallistas y nos acompañaron en todo momento desde que los contactamos hasta que finalizaron con la obra. Los tiempos fueron menores a lo acordado. Muy pero muy recomendables. Buen equilibrio entre costo, calidad y diseño. Un 10.</p></div>
-      <div class="quote rv" style="--d:100"><div class="top"><span class="av" style="background:var(--gray)">FM</span><span><b style="font-weight:600">Fernando Meroni</b><div class="meta"><span class="stars">★★★★★</span>Hace 11 meses</div></span><svg class="g-mini"><use href="#google"/></svg></div><p>Excelente trabajo, muy profesionales y siempre dispuestos a recibir los comentarios del diseño. Hicimos unos muebles a medida, quedamos muy conformes. Muy recomendables.</p></div>
-      <div class="quote rv" style="--d:0"><div class="top"><span class="av" style="background:var(--gray)">LB</span><span><b style="font-weight:600">Lautaro Buchicardi Paz</b><div class="meta"><span class="stars">★★★★★</span>Hace un año</div></span><svg class="g-mini"><use href="#google"/></svg></div><p>Muy buena experiencia con los chicos. Cumplieron en los plazos de entrega de los muebles, algo muy importante. El trabajo terminado quedó muy bien. Recomendable.</p></div>
-      <div class="quote rv" style="--d:100"><div class="top"><span class="av" style="background:var(--gray)">AB</span><span><b style="font-weight:600">Ana Elena Bidegorry</b><div class="meta"><span class="stars">★★★★★</span>Hace un año</div></span><svg class="g-mini"><use href="#google"/></svg></div><p>Excelente asesoramiento y diseño, muy buen trabajo. El resultado final precioso. El personal muy cuidadoso y amable. ¡Lo recomiendo!</p></div>
+    <div class="carousel rv">
+      <div class="track" tabindex="0" aria-label="Testimonios">
+        <figure class="slide"><span class="stars">★★★★★</span><blockquote>Los chicos son muy prolijos, detallistas y nos acompañaron en todo momento desde que los contactamos hasta que finalizaron con la obra. Los tiempos fueron menores a lo acordado. Muy pero muy recomendables. Buen equilibrio entre costo, calidad y diseño. Un 10.</blockquote><figcaption><span class="av">DV</span><span>Damián Vilches<small>Hace 4 meses</small></span></figcaption></figure>
+        <figure class="slide"><span class="stars">★★★★★</span><blockquote>Excelente trabajo, muy profesionales y siempre dispuestos a recibir los comentarios del diseño. Hicimos unos muebles a medida, quedamos muy conformes. Muy recomendables.</blockquote><figcaption><span class="av">FM</span><span>Fernando Meroni<small>Hace 11 meses</small></span></figcaption></figure>
+        <figure class="slide"><span class="stars">★★★★★</span><blockquote>Muy buena experiencia con los chicos. Cumplieron en los plazos de entrega de los muebles, algo muy importante. El trabajo terminado quedó muy bien. Recomendable.</blockquote><figcaption><span class="av">LB</span><span>Lautaro Buchicardi Paz<small>Hace un año</small></span></figcaption></figure>
+        <figure class="slide"><span class="stars">★★★★★</span><blockquote>Excelente asesoramiento y diseño, muy buen trabajo. El resultado final precioso. El personal muy cuidadoso y amable. ¡Lo recomiendo!</blockquote><figcaption><span class="av">AB</span><span>Ana Elena Bidegorry<small>Hace un año</small></span></figcaption></figure>
+      </div>
+      <div class="dots" role="tablist" aria-label="Elegir testimonio"></div>
     </div>
   </div>
 </section>
 
 <!-- FAQ -->
 <section id="preguntas">
-  <div class="wrap faq-grid">
+  <div class="wrap faq-grid on-white">
     <div class="head">
       <span class="pill on-light rv">Preguntas frecuentes</span>
       <h2 class="split" data-split>Lo que más nos preguntan</h2>
@@ -471,6 +511,11 @@ blockquote::before{content:"\201C";position:absolute;left:0;top:-6px;font-size:4
   </div>
 </footer>
 
+<div class="menu" aria-hidden="true">
+  <a href="#nosotros">Nosotros</a><a href="#servicios">Servicios</a><a href="#proyectos">Proyectos</a><a href="#testimonios">Testimonios</a><a href="#preguntas">Preguntas</a><a href="#contacto">Contacto</a>
+  <a class="btn light" href="https://wa.link/twok6r" target="_blank" rel="noopener"><span class="lbl">Escribinos por WhatsApp</span><span class="arw"><svg><use href="#arrow"/></svg></span></a>
+</div>
+
 <a class="fab" href="https://wa.link/twok6r" target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp"><svg><use href="#wa"/></svg></a>
 
 <script>
@@ -508,6 +553,24 @@ blockquote::before{content:"\201C";position:absolute;left:0;top:-6px;font-size:4
       imgs.forEach((im,j)=>im.classList.toggle('on',j===i));
     }));
   });
+  // Menú mobile
+  const burger=document.querySelector('.burger');
+  const setMenu=o=>{document.body.classList.toggle('menu-open',o);burger.setAttribute('aria-expanded',o);document.querySelector('.menu').setAttribute('aria-hidden',!o)};
+  burger.addEventListener('click',()=>setMenu(!document.body.classList.contains('menu-open')));
+  document.querySelectorAll('.menu a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+  // Carrusel de testimonios con dots
+  const track=document.querySelector('.track'),slides=[...track.children],dotsEl=document.querySelector('.dots');
+  const dots=slides.map((_,i)=>{const b=document.createElement('button');b.setAttribute('role','tab');b.setAttribute('aria-label','Testimonio '+(i+1));b.addEventListener('click',()=>{goTo(i);restart()});dotsEl.appendChild(b);return b});
+  let cur=0;
+  const goTo=i=>{cur=(i+slides.length)%slides.length;track.scrollTo({left:slides[cur].offsetLeft-track.offsetLeft,behavior:reduce?'auto':'smooth'})};
+  const mark=()=>{const i=Math.round(track.scrollLeft/(slides[0].offsetWidth+20));cur=i;dots.forEach((d,j)=>d.setAttribute('aria-selected',j===i))};
+  track.addEventListener('scroll',()=>requestAnimationFrame(mark),{passive:true});mark();
+  let timer;const restart=()=>{clearInterval(timer);if(!reduce)timer=setInterval(()=>goTo(cur+1),6000)};restart();
+  track.addEventListener('pointerenter',()=>clearInterval(timer));track.addEventListener('pointerleave',restart);
+  let sx=0,sl=0,si=0,down=false;
+  track.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;down=true;sx=e.clientX;sl=track.scrollLeft;si=cur;track.classList.add('drag')});
+  addEventListener('pointermove',e=>{if(down)track.scrollLeft=sl-(e.clientX-sx)});
+  addEventListener('pointerup',e=>{if(!down)return;down=false;track.classList.remove('drag');const d=e.clientX-sx;goTo(si+(d<-60?1:d>60?-1:0))});
   // Cards apiladas: la de atrás se achica un poco
   const cards=[...document.querySelectorAll('.card')];
   const fab=document.querySelector('.fab');

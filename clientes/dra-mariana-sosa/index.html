@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Dra. Mariana Sosa · Medicina estética en Palermo y Canning</title>
+<meta name="description" content="Armonización facial y medicina estética para mujeres +40 en Palermo y Canning. Más de 20 años como médica, consulta previa y control a los 10 días.">
+<link rel="icon" href="img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="img/favicon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_AR">
+<meta property="og:site_name" content="Dra. Mariana Sosa">
+<meta property="og:title" content="Dra. Mariana Sosa · Medicina estética en Palermo y Canning">
+<meta property="og:description" content="Armonización facial y medicina estética para mujeres +40 en Palermo y Canning. Más de 20 años como médica, consulta previa y control a los 10 días.">
+<meta property="og:image" content="img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["MedicalBusiness", "Physician"], "@id": "#dra-sosa", "name": "Dra. Mariana Sosa · Medicina estética", "description": "Médica con más de 20 años de profesión. Armonización facial y medicina estética para mujeres de más de 40 en Palermo (CABA) y Canning.", "image": "img/og.jpg", "telephone": "+54 9 11 5768-6040", "medicalSpecialty": "Dermatology", "areaServed": ["Palermo, CABA", "Canning, Buenos Aires"], "address": [{"@type": "PostalAddress", "addressLocality": "Palermo", "addressRegion": "CABA", "addressCountry": "AR"}, {"@type": "PostalAddress", "addressLocality": "Canning", "addressRegion": "Buenos Aires", "addressCountry": "AR"}], "sameAs": ["https://www.instagram.com/dra.marianajsosa/"]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Siempre hace falta un tratamiento?", "acceptedAnswer": {"@type": "Answer", "text": "No. En la consulta evalúo tu rostro completo y a veces la respuesta es que no hace falta más, aunque hayas venido pensando lo contrario."}}, {"@type": "Question", "name": "¿Cómo es la primera consulta?", "acceptedAnswer": {"@type": "Answer", "text": "Es una valoración: miro la estructura de tu cara, la calidad de la piel y la simetría, escucho lo que te gustaría cambiar y te explico qué tiene sentido hacer y qué no."}}, {"@type": "Question", "name": "¿Hay control después del tratamiento?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, siempre hay un control a los 10 días. Si corresponde un retoque, no tiene cargo."}}, {"@type": "Question", "name": "¿Los resultados se ven naturales?", "acceptedAnswer": {"@type": "Answer", "text": "Esa es la idea. Buscamos frescura y armonía sin cambiar quién sos."}}, {"@type": "Question", "name": "¿Se puede tratar la flacidez sin cirugía?", "acceptedAnswer": {"@type": "Answer", "text": "En muchos casos sí, con hilos bioestimuladores en zonas puntuales o Radiesse en áreas más grandes. El colágeno se reconstruye desde adentro, así que el resultado aparece en semanas."}}, {"@type": "Question", "name": "¿Atendés hombres?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, por ejemplo para la caída de cabello. Primero estudiamos qué la está produciendo y después vemos el tratamiento."}}, {"@type": "Question", "name": "¿Dónde atendés?", "acceptedAnswer": {"@type": "Answer", "text": "Tengo consultorio en Palermo (CABA) y en Canning. Cuando me escribís por WhatsApp coordinamos en cuál te queda mejor."}}]}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap">
+<link rel="preload" as="image" href="img/hero-dra-sosa.webp" imagesrcset="img/hero-dra-sosa-m.webp 720w, img/hero-dra-sosa.webp 1000w" imagesizes="(max-width:1000px) 100vw, 50vw">
+<style>
+/* Estructura de Dermato (Framer) recortada a lo que da un Instagram: hero con retrato, tira de tratamientos, sobre ella + métricas,
+   tratamientos en acordeón, cómo trabaja, palabras de pacientes, FAQ y cierre a WhatsApp. Grises fríos, bordó de su marca como único acento. */
+:root{
+  color-scheme: light;
+  --bg:#FFFFFF;
+  --gray:#F4F5F7;
+  --card:#E9ECF1;
+  --dark:#141416;
+  --dark-2:#1E1E21;
+  --ink:#141416;
+  --ink-2:#5C5E63;
+  --line:#E2E4E8;
+  --accent:#7A1F2B;
+  --accent-2:#5E1520;
+  --font:"Manrope","Helvetica Neue",Arial,sans-serif;
+  --out:cubic-bezier(0.22,1,0.36,1);
+  --out-long:cubic-bezier(0.16,1,0.3,1);
+  --panel:cubic-bezier(0.32,0.72,0,1);
+  --wrap:1240px;
+  --gut:24px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--font);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gut)}
+h1,h2,h3{font-weight:500;letter-spacing:-0.035em;line-height:1.06;margin:0}
+.pill{display:inline-flex;align-items:center;gap:8px;font:500 13px/1 var(--font);padding:8px 13px;border-radius:99px;background:var(--ink);color:#fff}
+.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.9}
+.pill.soft{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.pill.soft::before{background:var(--accent);opacity:1}
+
+/* Botón con flecha que rota y se reemplaza */
+.btn{--b-bg:var(--accent);--b-fg:#fff;--b-fill:#fff;--b-arrow:var(--accent);--b-fg-h:var(--accent);position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;gap:18px;font:500 16px/1 var(--font);padding:8px 8px 8px 26px;border-radius:99px;background:var(--b-bg);color:var(--b-fg);transition:color .35s var(--out) .05s}
+.btn::before{content:"";position:absolute;z-index:-1;top:8px;right:8px;width:44px;height:44px;border-radius:99px;background:var(--b-fill);transition:width .65s cubic-bezier(0.65,0,0.35,1),height .65s cubic-bezier(0.65,0,0.35,1),top .65s cubic-bezier(0.65,0,0.35,1),right .65s cubic-bezier(0.65,0,0.35,1)}
+.btn .lbl{position:relative}
+.btn .arw{position:relative;width:44px;height:44px;flex:none;display:grid;place-items:center;color:var(--b-arrow)}
+.btn .arw svg{width:17px;height:17px;transition:transform .6s var(--out)}
+.btn .arw svg+svg{display:none}
+@media (hover:hover){
+.btn:hover{color:var(--b-fg-h);transition-delay:.28s}
+.btn:hover::before{top:0;right:0;width:100%;height:100%}
+.btn:hover .arw svg{transform:rotate(45deg)}
+}
+.btn:active{transform:scale(.98)}
+.btn.light{--b-bg:#fff;--b-fg:var(--ink);--b-fill:var(--accent);--b-arrow:#fff;--b-fg-h:#fff}
+
+/* ---------- HERO ---------- */
+.hero{background:var(--gray);padding:20px}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;min-height:min(100svh - 40px,920px)}
+.hero-left{display:flex;flex-direction:column;padding:28px 40px 40px 48px}
+.logo{display:flex;flex-direction:column;align-items:flex-start;gap:6px;width:max-content;line-height:1}
+.logo b{font:500 24px/1 var(--font);letter-spacing:-0.03em}
+.logo span{font:600 8.5px/1 var(--font);letter-spacing:.42em;color:var(--accent);padding-left:1px}
+.hero-copy{margin-top:auto;margin-bottom:auto;padding-top:48px}
+.hero h1{font-size:clamp(44px,5vw,80px);margin:22px 0 24px}
+.hero p.sub{font-size:clamp(17px,1.35vw,20px);color:var(--ink-2);max-width:520px;margin:0 0 26px}
+.bio{list-style:none;padding:0;margin:0 0 34px;display:flex;flex-wrap:wrap;gap:8px}
+.bio li{font-size:14px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:99px;padding:7px 14px}
+.hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:22px}
+.ig-badge{display:inline-flex;align-items:center;gap:12px;padding:8px 16px 8px 8px;border-radius:14px;transition:background .25s var(--out)}
+.ig-badge:hover{background:rgba(0,0,0,.04)}
+.ig-badge .g{width:36px;height:36px;border-radius:10px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;color:var(--ink)}
+.ig-badge .g svg{width:19px;height:19px}
+.ig-badge b{font-size:17px;font-weight:600;margin-right:4px}
+.ig-badge small{display:block;font-size:12.5px;color:var(--ink-2);margin-top:2px}
+
+.hero-media{position:relative;border-radius:18px;overflow:hidden;min-height:560px;background:var(--card)}
+.hero-media>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:40% 30%}
+.hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.32),transparent 20%,transparent 66%,rgba(0,0,0,.5));pointer-events:none}
+.nav{position:absolute;z-index:3;top:26px;left:30px;right:30px;display:flex;gap:4px;flex-wrap:nowrap}
+.nav a{position:relative;display:block;overflow:hidden;font:500 16px/1.2 var(--font);color:#fff;padding:6px 10px;border-radius:99px}
+.nav a span{display:block;transition:transform .45s var(--out)}
+.nav a span+span{position:absolute;left:10px;top:6px;transform:translateY(130%)}
+.nav a span:first-child::after{content:attr(data-t);display:block;height:0;overflow:hidden;visibility:hidden;font-weight:700}
+.nav a span+span{font-weight:700}
+.nav a:hover span:first-child{transform:translateY(-130%)}
+.nav a:hover span+span{transform:translateY(0)}
+.hero-quote{position:absolute;z-index:3;right:24px;bottom:24px;width:min(340px,calc(100% - 48px));padding:20px 22px;border-radius:14px;background:rgba(20,20,22,.4);backdrop-filter:blur(16px) saturate(1.2);-webkit-backdrop-filter:blur(16px) saturate(1.2);border:1px solid rgba(255,255,255,.14);color:#fff}
+.hero-quote p{margin:0 0 10px;font-size:15.5px;line-height:1.5}
+.hero-quote small{color:rgba(255,255,255,.7);font-size:13px}
+
+.mbar{display:none}
+.menu{display:none}
+
+/* Entrada al cargar */
+.ld{opacity:0;transform:translateY(18px);filter:blur(6px);transition:opacity .9s var(--out),transform .9s var(--out),filter .9s var(--out);transition-delay:calc(var(--d,0) * 1ms)}
+.loaded .ld{opacity:1;transform:none;filter:none}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.w>i{display:inline-block;font-style:normal;transform:translateY(105%);transition:transform 1s var(--out-long);transition-delay:calc(var(--d,0) * 1ms)}
+.loaded .hero h1 .w>i,.split.in .w>i{transform:none}
+.hero-media{clip-path:inset(0 0 100% 0 round 18px);transition:clip-path 1.4s var(--panel) .15s}
+.hero-media>img{transform:scale(1.15);transition:transform 2s var(--out-long) .15s}
+.loaded .hero-media{clip-path:inset(0 0 0 0 round 18px)}
+.loaded .hero-media>img{transform:scale(1)}
+
+/* Aparición al bajar */
+.rv{opacity:0;transform:translateY(32px);filter:blur(4px);transition:opacity 1s var(--out),transform 1s var(--out),filter 1s var(--out);transition-delay:calc(var(--d,0) * 1ms)}
+.rv.in{opacity:1;transform:none;filter:none}
+
+/* Tira de tratamientos */
+.strip{background:var(--gray);padding:6px 0 28px;overflow:hidden}
+.strip-track{display:flex;gap:10px;width:max-content;animation:tick 55s linear infinite}
+.strip:hover .strip-track{animation-play-state:paused}
+.strip span{font-size:15px;white-space:nowrap;padding:10px 18px;border-radius:99px;background:#fff;border:1px solid var(--line);color:var(--ink)}
+@keyframes tick{to{transform:translateX(calc(-50% - 5px))}}
+
+/* ---------- SECCIONES ---------- */
+section{padding:clamp(88px,11vw,150px) 0}
+.head{text-align:center;max-width:720px;margin:0 auto clamp(48px,6vw,72px)}
+.head h2{font-size:clamp(30px,3.4vw,46px);margin:16px 0 14px}
+.head p{color:var(--ink-2);margin:0;font-size:17px}
+
+/* Sobre ella */
+.about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(40px,6vw,96px);align-items:center}
+.about-pic{border-radius:18px;overflow:hidden;aspect-ratio:4/5}
+.about-pic img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.about .head{text-align:left;margin:0 0 28px}
+.about .lead{font-size:clamp(19px,1.7vw,23px);line-height:1.5;letter-spacing:-0.015em;margin:0 0 18px}
+.about .lead em{font-style:normal;color:var(--ink-2)}
+.sign{font-size:15px;color:var(--ink-2);margin:0 0 44px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;border-top:1px solid var(--line);padding-top:32px}
+.stat b{display:block;font-size:clamp(40px,4vw,56px);font-weight:500;letter-spacing:-0.04em;line-height:1;margin-bottom:12px}
+.stat h3{font-size:16px;font-weight:600;letter-spacing:-0.01em;margin-bottom:6px}
+.stat p{margin:0;color:var(--ink-2);font-size:14.5px}
+
+/* Tratamientos */
+.services{background:var(--gray)}
+.svc{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,80px);align-items:center}
+[data-acc="svc"] .acc-item:first-child{border-top:0}
+[data-acc="svc"] .acc-item:last-child{border-bottom:0}
+.svc-media{position:sticky;top:40px;aspect-ratio:4/5;border-radius:18px;overflow:hidden;background:var(--card)}
+.svc-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity 1s var(--out-long),transform 1.4s var(--out-long)}
+.svc-media img.on{opacity:1;transform:scale(1)}
+.acc-item{border-bottom:1px solid #D9DCE1}
+.acc-item:first-child{border-top:1px solid #D9DCE1}
+.acc-btn{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:flex;align-items:center;gap:18px;padding:24px 4px;font-size:clamp(20px,1.8vw,24px);font-weight:500;letter-spacing:-0.02em;color:var(--ink-2);transition:color .3s var(--out)}
+.acc-btn:hover,.acc-item.open .acc-btn{color:var(--ink)}
+.acc-btn .n{font-size:13px;font-weight:600;color:var(--accent);width:28px;flex:none;letter-spacing:0}
+.acc-btn .pm{margin-left:auto;width:20px;height:20px;position:relative;flex:none}
+.acc-btn .pm::before,.acc-btn .pm::after{content:"";position:absolute;left:3px;right:3px;top:9.5px;height:1.5px;background:currentColor;transition:transform .5s var(--panel)}
+.acc-btn .pm::after{transform:rotate(90deg)}
+.acc-item.open .pm::after{transform:rotate(0)}
+.acc-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s var(--panel)}
+.acc-item.open .acc-body{grid-template-rows:1fr}
+.acc-body>div{overflow:hidden}
+.acc-body p{margin:0;padding:0 4px 26px 50px;color:var(--ink-2);opacity:0;transform:translateY(-8px);transition:opacity .5s var(--out),transform .5s var(--out)}
+.acc-item.open .acc-body p{opacity:1;transform:none;transition-delay:.12s}
+
+/* Cómo trabajo */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.step{background:var(--gray);border-radius:18px;padding:32px 30px 34px;display:flex;flex-direction:column;min-height:300px}
+.step.dark{background:var(--dark);color:#fff}
+.step .k{font-size:13px;font-weight:600;color:var(--accent);margin-bottom:auto}
+.step.dark .k{color:#E9A3AC}
+.step h3{font-size:clamp(24px,2.2vw,30px);margin:56px 0 12px}
+.step p{margin:0;color:var(--ink-2);font-size:16px}
+.step.dark p{color:rgba(255,255,255,.72)}
+
+/* Pacientes */
+.patients{background:var(--gray)}
+.pt-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:16px;align-items:stretch}
+.pt-pic{border-radius:18px;overflow:hidden;min-height:420px}
+.pt-pic img{width:100%;height:100%;object-fit:cover}
+.quotes{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.q{margin:0;background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px 26px 22px;display:flex;flex-direction:column;gap:18px;transition:transform .4s var(--out),box-shadow .4s var(--out)}
+.q:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(0,0,0,.05)}
+.q blockquote{margin:0;font-size:clamp(17px,1.4vw,20px);line-height:1.4;letter-spacing:-0.01em;position:relative;padding-top:30px}
+.q blockquote::before{content:"\201C";position:absolute;left:0;top:-4px;font-size:44px;line-height:1;font-weight:700;color:var(--accent)}
+.q figcaption{margin-top:auto;font-size:13.5px;color:var(--ink-2)}
+.pt-note{text-align:center;font-size:13.5px;color:var(--ink-2);margin:28px 0 0}
+.pt-note a{color:var(--ink);font-weight:500;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;transition:background-size .4s var(--out)}
+.pt-note a:hover{background-size:0 1px;background-position:100% 100%}
+
+/* FAQ */
+.faq-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:clamp(40px,7vw,110px);align-items:start}
+.faq-grid .head{text-align:left;margin:0;position:sticky;top:60px}
+.faq-grid .head .btn{margin-top:32px}
+.faq .acc-btn{font-size:19px;color:var(--ink);padding:24px 4px}
+.faq .acc-body p{padding:0 40px 26px 4px}
+.faq .acc-item:first-child{border-top:1px solid var(--line)}
+.faq .acc-item{border-color:var(--line)}
+
+/* Cierre WhatsApp */
+.cta{background:var(--dark);color:#fff;border-radius:24px;margin:0 20px 20px;padding:clamp(72px,9vw,120px) 0 40px;overflow:hidden}
+.cta-top{display:grid;grid-template-columns:1.3fr 1fr;gap:48px;align-items:end;padding-bottom:clamp(56px,7vw,96px);border-bottom:1px solid rgba(255,255,255,.12)}
+.cta h2{font-size:clamp(38px,4.6vw,68px);letter-spacing:-0.04em}
+.cta-top p{color:rgba(255,255,255,.7);font-size:18px;margin:0 0 30px}
+.wa{display:inline-flex;align-items:center;gap:14px}
+.wa svg{width:22px;height:22px}
+.cta-info{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;padding:44px 0}
+.cta-info span{display:block;font-size:13px;color:rgba(255,255,255,.5);margin-bottom:8px}
+.cta-info a,.cta-info div div{font-size:16px;line-height:1.5}
+.cta-info a{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .4s var(--out)}
+.cta-info a:hover{background-size:100% 1px}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding-top:32px;border-top:1px solid rgba(255,255,255,.12);font-size:14px;color:rgba(255,255,255,.5)}
+.foot .logo b{color:#fff;font-size:20px}
+.foot .logo span{color:#E9A3AC}
+.ask{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.ask span{margin-right:8px;font-size:13.5px}
+.ask a{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;color:rgba(255,255,255,.55);transition:background .25s var(--out),color .25s var(--out)}
+.ask a:hover{background:rgba(255,255,255,.08);color:#fff}
+.ask svg{width:18px;height:18px}
+.copy{font-size:13px}
+
+/* WhatsApp flotante */
+.fab{position:fixed;right:20px;bottom:20px;z-index:50;width:58px;height:58px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.18);transform:translateY(120px) scale(.8);opacity:0;transition:transform .6s cubic-bezier(0.3,1.45,0.55,1),opacity .4s var(--out)}
+.fab.show{transform:none;opacity:1}
+.fab:hover{transform:scale(1.06)}
+.fab svg{width:28px;height:28px}
+
+@media (max-width:1000px){
+  .hero{padding:10px!important}
+  .hero-grid{display:flex;flex-direction:column;min-height:0;gap:0}
+  .hero-media{order:-1;position:relative;height:min(64svh,560px);min-height:400px;border-radius:16px}
+  .hero-media>img{object-position:30% 25%}
+  .hero-media::after{background:linear-gradient(180deg,rgba(10,10,12,.35) 0%,transparent 26%)}
+  .nav,.hero-quote,.hero-left>.logo,.bio{display:none}
+  .hero-left{padding:26px 12px 22px}
+  .hero-copy{margin:0;padding-top:0}
+  .hero h1{font-size:clamp(36px,10vw,48px);margin:16px 0 14px}
+  .hero p.sub{font-size:16.5px;margin-bottom:24px}
+  .hero-actions{gap:10px}
+  .mbar{display:flex;align-items:center;justify-content:space-between;position:fixed;z-index:20;top:22px;left:22px;right:22px;padding:12px 14px 12px 18px;border-radius:12px;background:rgba(12,12,14,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#fff;transition:top .5s var(--out),left .5s var(--out),right .5s var(--out),background .5s var(--out)}
+  .scrolled .mbar{top:10px;left:10px;right:10px;background:rgba(18,18,20,.88)}
+  .mbar .logo b{font-size:18px}
+  .mbar .logo span{font-size:6.5px;color:#E9A3AC}
+  .burger{all:unset;cursor:pointer;width:40px;height:28px;position:relative}
+  .burger i{position:absolute;left:4px;right:4px;height:2px;background:#fff;border-radius:2px;transition:transform .5s var(--panel),opacity .3s}
+  .burger i:nth-child(1){top:6px}.burger i:nth-child(2){top:13px}.burger i:nth-child(3){top:20px}
+  .menu-open .burger i:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .menu-open .burger i:nth-child(2){opacity:0}
+  .menu-open .burger i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  .menu-open .mbar{top:10px;left:10px;right:10px;background:var(--dark);backdrop-filter:none;-webkit-backdrop-filter:none;border-radius:16px 16px 0 0}
+  .menu{display:flex;flex-direction:column;justify-content:center;gap:10px;position:fixed;inset:10px;z-index:15;border-radius:16px;background:var(--dark);padding:90px 28px 40px;clip-path:inset(0 0 100% 0 round 16px);transition:clip-path .7s var(--panel);pointer-events:none}
+  .menu a:not(.btn){color:#fff;font-size:26px;font-weight:500;letter-spacing:-0.02em;line-height:1.35;opacity:0;transform:translateY(20px);transition:opacity .5s var(--out),transform .6s var(--out)}
+  .menu .btn{margin-top:28px;align-self:flex-start;opacity:0;transition:opacity .5s var(--out) .45s}
+  .menu-open .menu{clip-path:inset(0 0 0 0 round 16px);pointer-events:auto}
+  .menu-open .menu a{opacity:1;transform:none}
+  .menu-open .menu a:nth-child(1){transition-delay:.15s}.menu-open .menu a:nth-child(2){transition-delay:.2s}.menu-open .menu a:nth-child(3){transition-delay:.25s}.menu-open .menu a:nth-child(4){transition-delay:.3s}.menu-open .menu a:nth-child(5){transition-delay:.35s}
+  .menu-open .menu .btn{opacity:1}
+  .menu-open{overflow:hidden}
+  .menu-open .fab{opacity:0;pointer-events:none}
+  .strip{padding:20px 0}
+  .about-grid{grid-template-columns:1fr}
+  .about-pic{aspect-ratio:4/3}
+  .stats{grid-template-columns:1fr;gap:0;padding-top:0}
+  .stat{display:grid;grid-template-columns:100px 1fr;column-gap:14px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line)}
+  .stat b{grid-row:span 2;font-size:40px;margin:0}
+  .stat h3{font-size:16.5px;margin-bottom:2px}
+  .svc{grid-template-columns:1fr}
+  .svc-media{position:relative;top:0;aspect-ratio:4/3}
+  .acc-body p{padding-left:4px}
+  .acc-body{transition:grid-template-rows .95s cubic-bezier(0.65,0,0.35,1)}
+  .acc-body p{transform:none;transition:opacity .45s ease .3s}
+  .acc-item.open .acc-body p{transition:opacity .7s ease .25s}
+  .acc-btn .pm::before,.acc-btn .pm::after{transition-duration:.8s}
+  .steps{grid-template-columns:1fr;gap:12px}
+  .step{min-height:0;padding:26px 24px 28px}
+  .step h3{margin:28px 0 10px}
+  .pt-grid{grid-template-columns:1fr}
+  .pt-pic{min-height:0;aspect-ratio:4/3}
+  .quotes{grid-template-columns:1fr}
+  .faq-grid{grid-template-columns:1fr}
+  .faq-grid .head{position:static}
+  .cta{margin:0 10px 10px;border-radius:18px}
+  .cta-top{grid-template-columns:1fr}
+  .cta-info{grid-template-columns:1fr 1fr}
+  .foot{padding-bottom:64px}
+}
+@media (max-width:640px){
+  .head h2{font-size:30px}
+  .cta h2{font-size:38px}
+  .cta-info{grid-template-columns:1fr;gap:22px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .ld,.rv{opacity:1;transform:none;filter:none}
+  .w>i{transform:none}
+  .hero-media{clip-path:none}
+  .hero-media>img{transform:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="arrow" viewBox="0 0 16 16"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="ig" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/></g><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor"/></symbol>
+  <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3Z"/></symbol>
+</svg>
+
+<main>
+<!-- HERO -->
+<section class="hero" style="padding-top:20px;padding-bottom:20px">
+  <div class="mbar ld" style="--d:200">
+    <a class="logo" href="#" aria-label="Dra. Mariana Sosa"><b>Mariana Sosa</b><span>MEDICINA ESTÉTICA</span></a>
+    <button class="burger" aria-label="Abrir menú" aria-expanded="false"><i></i><i></i><i></i></button>
+  </div>
+  <div class="hero-grid">
+    <div class="hero-left">
+      <a class="logo ld" href="#" style="--d:100" aria-label="Dra. Mariana Sosa"><b>Mariana Sosa</b><span>MEDICINA ESTÉTICA</span></a>
+      <div class="hero-copy">
+        <span class="pill soft ld" style="--d:250">Palermo · Canning</span>
+        <h1 data-split>Recuperá el glow de tu mirada</h1>
+        <p class="sub ld" style="--d:900">Soy la Dra. Mariana Sosa. Acompaño a mujeres de más de 40 con tratamientos que respetan tu rostro: primero te escucho y lo evalúo entero, después decidimos juntas.</p>
+        <ul class="bio ld" style="--d:1020">
+          <li>Armonización facial</li>
+          <li>+20 años como médica</li>
+          <li>Control a los 10 días</li>
+        </ul>
+        <div class="hero-actions ld" style="--d:1150">
+          <a class="btn" href="https://wa.me/5491157686040?text=Hola%20Dra.%20Sosa%2C%20quiero%20agendar%20una%20valoraci%C3%B3n." target="_blank" rel="noopener"><span class="lbl">Agendá tu valoración</span><span class="arw"><svg><use href="#arrow"/></svg><svg><use href="#arrow"/></svg></span></a>
+          <a class="ig-badge" href="https://www.instagram.com/dra.marianajsosa/" target="_blank" rel="noopener">
+            <span class="g"><svg><use href="#ig"/></svg></span>
+            <span><b>+37 mil</b><small>la siguen en Instagram</small></span>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="hero-media">
+      <img src="img/hero-dra-sosa.webp" srcset="img/hero-dra-sosa-m.webp 720w, img/hero-dra-sosa.webp 1000w" sizes="(max-width:1000px) 100vw, 50vw" alt="La Dra. Mariana Sosa en su consultorio, con saco azul y una jeringa de ácido hialurónico en la mano" fetchpriority="high">
+      <nav class="nav ld" style="--d:600" aria-label="Secciones">
+        <a href="#sobre-mi"><span data-t="Sobre mí">Sobre mí</span><span aria-hidden="true">Sobre mí</span></a>
+        <a href="#tratamientos"><span data-t="Tratamientos">Tratamientos</span><span aria-hidden="true">Tratamientos</span></a>
+        <a href="#como-trabajo"><span data-t="Cómo trabajo">Cómo trabajo</span><span aria-hidden="true">Cómo trabajo</span></a>
+        <a href="#pacientes"><span data-t="Pacientes">Pacientes</span><span aria-hidden="true">Pacientes</span></a>
+        <a href="#preguntas"><span data-t="Preguntas">Preguntas</span><span aria-hidden="true">Preguntas</span></a>
+      </nav>
+      <div class="hero-quote ld" style="--d:1400">
+        <p>“No creí que un cambio tan sutil iba a hacer tanta diferencia.”</p>
+        <small>Paciente de la Dra. Sosa</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="strip" aria-hidden="true">
+  <div class="strip-track">
+    <span>Armonización facial</span><span>Ácido hialurónico</span><span>Profhilo</span><span>Plasma rico en plaquetas</span><span>HydraFacial</span><span>Hilos bioestimuladores</span><span>Radiesse</span><span>Flacidez y celulitis</span><span>Caída de cabello</span><span>Remoción de tatuajes</span>
+    <span>Armonización facial</span><span>Ácido hialurónico</span><span>Profhilo</span><span>Plasma rico en plaquetas</span><span>HydraFacial</span><span>Hilos bioestimuladores</span><span>Radiesse</span><span>Flacidez y celulitis</span><span>Caída de cabello</span><span>Remoción de tatuajes</span>
+  </div>
+</div>
+
+<!-- SOBRE MÍ -->
+<section class="about" id="sobre-mi">
+  <div class="wrap about-grid">
+    <div class="about-pic rv"><img src="img/dra-sosa-retrato.webp" srcset="img/dra-sosa-retrato-m.webp 640w, img/dra-sosa-retrato.webp 900w" sizes="(max-width:1000px) 100vw, 45vw" alt="Retrato de la Dra. Mariana Sosa" loading="lazy"></div>
+    <div>
+      <div class="head">
+        <span class="pill rv">Sobre mí</span>
+        <h2 class="split" data-split>Medicina estética con criterio médico</h2>
+      </div>
+      <p class="lead rv">No se trata de “ponerse algo”. <em>Antes de cualquier tratamiento hay una consulta donde miro tu rostro completo: la estructura, la calidad de la piel, la simetría y lo que de verdad necesitás. A veces eso significa decirte que no hace falta más.</em></p>
+      <p class="sign rv">La decisión es tuya. Yo estoy para acompañarte con criterio médico.</p>
+      <div class="stats">
+        <div class="stat rv" style="--d:0"><b data-count="20" data-prefix="+">+20</b><h3>Años como médica</h3><p>Eligiendo esta profesión todos los días.</p></div>
+        <div class="stat rv" style="--d:100"><b data-count="10">10</b><h3>Días de control</h3><p>Siempre hay un control después del tratamiento.</p></div>
+        <div class="stat rv" style="--d:200"><b data-count="2">2</b><h3>Consultorios</h3><p>En Palermo y en Canning.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRATAMIENTOS -->
+<section class="services" id="tratamientos">
+  <div class="wrap">
+    <div class="head">
+      <span class="pill rv">Tratamientos</span>
+      <h2 class="split" data-split>Qué podemos trabajar juntas</h2>
+      <p class="rv">Cada indicación sale de la consulta, no de la moda.</p>
+    </div>
+    <div class="svc">
+      <div class="svc-media rv">
+        <img class="on" src="img/tratamiento-facial.webp" srcset="img/tratamiento-facial-m.webp 640w, img/tratamiento-facial.webp 900w" sizes="(max-width:1000px) 100vw, 50vw" alt="La doctora preparando el rostro de una paciente antes de un tratamiento" loading="lazy">
+      </div>
+      <div class="acc" data-acc="svc">
+        <div class="acc-item open rv"><button class="acc-btn" aria-expanded="true"><span class="n">01</span>Armonización facial<span class="pm"></span></button><div class="acc-body"><div><p>Ácido hialurónico y otros recursos para devolverle armonía, frescura y naturalidad al rostro. La cantidad y la zona las define el análisis previo, no lo que está de moda.</p></div></div></div>
+        <div class="acc-item rv"><button class="acc-btn" aria-expanded="false"><span class="n">02</span>Profhilo y calidad de piel<span class="pm"></span></button><div class="acc-body"><div><p>Un muy buen recurso para hidratar y mejorar la piel, siempre que tu rostro lo necesite. No es una solución universal: lo indico después de evaluarte.</p></div></div></div>
+        <div class="acc-item rv"><button class="acc-btn" aria-expanded="false"><span class="n">03</span>Plasma rico en plaquetas<span class="pm"></span></button><div class="acc-body"><div><p>Se extrae tu sangre, se separa el plasma y se aplica en la piel para estimular tu propio colágeno. No es instantáneo: son varias sesiones, y el resultado es una piel con más textura, hidratación y luminosidad.</p></div></div></div>
+        <div class="acc-item rv"><button class="acc-btn" aria-expanded="false"><span class="n">04</span>HydraFacial<span class="pm"></span></button><div class="acc-body"><div><p>Una limpieza profunda que deja el cutis suave, terso y luminoso. Un rato de pausa para vos, y también se puede regalar con gift card.</p></div></div></div>
+        <div class="acc-item rv"><button class="acc-btn" aria-expanded="false"><span class="n">05</span>Flacidez, celulitis y contorno<span class="pm"></span></button><div class="acc-body"><div><p>Hilos bioestimuladores para zonas puntuales y Radiesse para áreas más grandes, sin quirófano. Para grasa localizada y celulitis armo tratamientos combinados según cada caso. El colágeno se reconstruye desde adentro y lleva semanas.</p></div></div></div>
+        <div class="acc-item rv"><button class="acc-btn" aria-expanded="false"><span class="n">06</span>Caída de cabello<span class="pm"></span></button><div class="acc-body"><div><p>La caída no tiene una sola causa y no se resuelve adivinando. Primero estudiamos qué la está produciendo y después indico el tratamiento, si corresponde. También para hombres.</p></div></div></div>
+        <div class="acc-item rv"><button class="acc-btn" aria-expanded="false"><span class="n">07</span>Remoción de tatuajes<span class="pm"></span></button><div class="acc-body"><div><p>Con tecnología láser ayudamos a tu cuerpo a eliminar el pigmento más rápido. En la consulta te explico cómo funciona y qué esperar en tu caso.</p></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CÓMO TRABAJO -->
+<section id="como-trabajo">
+  <div class="wrap">
+    <div class="head">
+      <span class="pill rv">Cómo trabajo</span>
+      <h2 class="split" data-split>Un proceso, no una aplicación</h2>
+      <p class="rv">Lo que más me dicen mis pacientes es que se sintieron escuchadas.</p>
+    </div>
+    <div class="steps">
+      <div class="step rv" style="--d:0"><span class="k">Paso 1</span><h3>Valoración</h3><p>Observo tu rostro en su totalidad, no solo lo que venís a pedir. Te explico por qué sí y por qué no.</p></div>
+      <div class="step rv" style="--d:100"><span class="k">Paso 2</span><h3>Tratamiento</h3><p>Hacemos solo lo que tu rostro necesita para verse fresco y natural, sin cambiar quién sos.</p></div>
+      <div class="step dark rv" style="--d:200"><span class="k">Paso 3</span><h3>Control a los 10 días</h3><p>Siempre. Y si corresponde un retoque, no tiene cargo.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PACIENTES -->
+<section class="patients" id="pacientes">
+  <div class="wrap">
+    <div class="head">
+      <span class="pill rv">Pacientes</span>
+      <h2 class="split" data-split>Lo que me dicen al terminar</h2>
+    </div>
+    <div class="pt-grid">
+      <div class="pt-pic rv"><img src="img/consulta-rostro.webp" srcset="img/consulta-rostro-m.webp 640w, img/consulta-rostro.webp 900w" sizes="(max-width:1000px) 100vw, 40vw" alt="La Dra. Sosa evaluando el rostro de una paciente en el consultorio" loading="lazy"></div>
+      <div class="quotes">
+        <figure class="q rv" style="--d:0"><blockquote>No creí que un cambio tan sutil iba a hacer tanta diferencia.</blockquote><figcaption>Paciente</figcaption></figure>
+        <figure class="q rv" style="--d:80"><blockquote>Me encantó que priorizaras mi rostro y no simplemente hacerme un tratamiento.</blockquote><figcaption>Paciente</figcaption></figure>
+        <figure class="q rv" style="--d:160"><blockquote>Creí que necesitaba más ácido hialurónico, gracias por tu honestidad.</blockquote><figcaption>Paciente</figcaption></figure>
+        <figure class="q rv" style="--d:240"><blockquote>Gracias por acompañarme a sentirme mejor conmigo misma.</blockquote><figcaption>Paciente</figcaption></figure>
+      </div>
+    </div>
+    <p class="pt-note rv">Frases que compartió en <a href="https://www.instagram.com/p/DdIGcBHlcCl/" target="_blank" rel="noopener">su Instagram</a>.</p>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="preguntas">
+  <div class="wrap faq-grid">
+    <div class="head">
+      <span class="pill rv">Preguntas frecuentes</span>
+      <h2 class="split" data-split>Lo que más me preguntan</h2>
+      <p class="rv">¿Te queda otra duda? Escribime por WhatsApp y lo vemos.</p>
+      <a class="btn rv" href="https://wa.me/5491157686040?text=Hola%20Dra.%20Sosa%2C%20quiero%20agendar%20una%20valoraci%C3%B3n." target="_blank" rel="noopener"><span class="lbl">Escribime</span><span class="arw"><svg><use href="#arrow"/></svg><svg><use href="#arrow"/></svg></span></a>
+    </div>
+    <div class="acc faq" data-acc="faq">
+      <div class="acc-item open rv"><button class="acc-btn" aria-expanded="true">¿Siempre hace falta un tratamiento?<span class="pm"></span></button><div class="acc-body"><div><p>No. En la consulta evalúo tu rostro completo y a veces la respuesta es que no hace falta más, aunque hayas venido pensando lo contrario.</p></div></div></div>
+      <div class="acc-item rv"><button class="acc-btn" aria-expanded="false">¿Cómo es la primera consulta?<span class="pm"></span></button><div class="acc-body"><div><p>Es una valoración: miro la estructura de tu cara, la calidad de la piel y la simetría, escucho lo que te gustaría cambiar y te explico qué tiene sentido hacer y qué no.</p></div></div></div>
+      <div class="acc-item rv"><button class="acc-btn" aria-expanded="false">¿Hay control después del tratamiento?<span class="pm"></span></button><div class="acc-body"><div><p>Sí, siempre hay un control a los 10 días. Si corresponde un retoque, no tiene cargo.</p></div></div></div>
+      <div class="acc-item rv"><button class="acc-btn" aria-expanded="false">¿Los resultados se ven naturales?<span class="pm"></span></button><div class="acc-body"><div><p>Esa es la idea. Buscamos frescura y armonía sin cambiar quién sos.</p></div></div></div>
+      <div class="acc-item rv"><button class="acc-btn" aria-expanded="false">¿Se puede tratar la flacidez sin cirugía?<span class="pm"></span></button><div class="acc-body"><div><p>En muchos casos sí, con hilos bioestimuladores en zonas puntuales o Radiesse en áreas más grandes. El colágeno se reconstruye desde adentro, así que el resultado aparece en semanas.</p></div></div></div>
+      <div class="acc-item rv"><button class="acc-btn" aria-expanded="false">¿Atendés hombres?<span class="pm"></span></button><div class="acc-body"><div><p>Sí, por ejemplo para la caída de cabello. Primero estudiamos qué la está produciendo y después vemos el tratamiento.</p></div></div></div>
+      <div class="acc-item rv"><button class="acc-btn" aria-expanded="false">¿Dónde atendés?<span class="pm"></span></button><div class="acc-body"><div><p>Tengo consultorio en Palermo (CABA) y en Canning. Cuando me escribís por WhatsApp coordinamos en cuál te queda mejor.</p></div></div></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- CIERRE -->
+<footer class="cta" id="contacto">
+  <div class="wrap">
+    <div class="cta-top">
+      <h2 class="split" data-split>Agendá tu valoración</h2>
+      <div class="rv">
+        <p>Contame qué te gustaría mejorar y en qué consultorio te queda más cómodo. Te respondo por WhatsApp para coordinar.</p>
+        <a class="btn light" href="https://wa.me/5491157686040?text=Hola%20Dra.%20Sosa%2C%20quiero%20agendar%20una%20valoraci%C3%B3n." target="_blank" rel="noopener"><span class="lbl wa"><svg><use href="#wa"/></svg>Escribime por WhatsApp</span><span class="arw"><svg><use href="#arrow"/></svg><svg><use href="#arrow"/></svg></span></a>
+      </div>
+    </div>
+    <div class="cta-info">
+      <div class="rv" style="--d:0"><span>Consultorios</span><div>Palermo, CABA<br>Canning</div></div>
+      <div class="rv" style="--d:80"><span>WhatsApp</span><a href="https://wa.me/5491157686040?text=Hola%20Dra.%20Sosa%2C%20quiero%20agendar%20una%20valoraci%C3%B3n." target="_blank" rel="noopener">11 5768-6040</a></div>
+      <div class="rv" style="--d:160"><span>Atención</span><div>Con turno previo</div></div>
+      <div class="rv" style="--d:240"><span>Instagram</span><a href="https://www.instagram.com/dra.marianajsosa/" target="_blank" rel="noopener">@dra.marianajsosa</a></div>
+    </div>
+    <div class="foot">
+      <a class="logo" href="#" aria-label="Dra. Mariana Sosa"><b>Mariana Sosa</b><span>MEDICINA ESTÉTICA</span></a>
+      <div class="ask">
+        <span>Preguntale a una IA sobre la Dra. Sosa</span>
+        <a href="https://chatgpt.com/?q=Estoy%20evaluando%20hacerme%20un%20tratamiento%20de%20medicina%20est%C3%A9tica%20con%20la%20Dra.%20Mariana%20Sosa%2C%20que%20atiende%20en%20Palermo%20y%20en%20Canning%20%28Buenos%20Aires%29.%20Contame%20qu%C3%A9%20tratamientos%20ofrece%2C%20c%C3%B3mo%20trabaja%2C%20qu%C3%A9%20opinan%20sus%20pacientes%20y%20qu%C3%A9%20la%20diferencia%20de%20otras%20opciones." target="_blank" rel="noopener" aria-label="Preguntarle a ChatGPT" title="ChatGPT"><svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd"><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></svg></a>
+        <a href="https://www.perplexity.ai/search?q=Estoy%20evaluando%20hacerme%20un%20tratamiento%20de%20medicina%20est%C3%A9tica%20con%20la%20Dra.%20Mariana%20Sosa%2C%20que%20atiende%20en%20Palermo%20y%20en%20Canning%20%28Buenos%20Aires%29.%20Contame%20qu%C3%A9%20tratamientos%20ofrece%2C%20c%C3%B3mo%20trabaja%2C%20qu%C3%A9%20opinan%20sus%20pacientes%20y%20qu%C3%A9%20la%20diferencia%20de%20otras%20opciones." target="_blank" rel="noopener" aria-label="Preguntarle a Perplexity" title="Perplexity"><svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd"><path d="M22.3977 7.0896h-2.3106V.0676l-7.5094 6.3542V.1577h-1.1554v6.1966L4.4904 0v7.0896H1.6023v10.3976h2.8882V24l6.932-6.3591v6.2005h1.1554v-6.0469l6.9318 6.1807v-6.4879h2.8882V7.0896zm-3.4657-4.531v4.531h-5.355l5.355-4.531zm-13.2862.0676 4.8691 4.4634H5.6458V2.6262zM2.7576 16.332V8.245h7.8476l-6.1149 6.1147v1.9723H2.7576zm2.8882 5.0404v-3.8852h.0001v-2.6488l5.7763-5.7764v7.0111l-5.7764 5.2993zm12.7086.0248-5.7766-5.1509V9.0618l5.7766 5.7766v6.5588zm2.8882-5.0652h-1.733v-1.9723L13.3948 8.245h7.8478v8.087z"/></svg></a>
+        <a href="https://www.google.com/search?udm=50&q=Estoy%20evaluando%20hacerme%20un%20tratamiento%20de%20medicina%20est%C3%A9tica%20con%20la%20Dra.%20Mariana%20Sosa%2C%20que%20atiende%20en%20Palermo%20y%20en%20Canning%20%28Buenos%20Aires%29.%20Contame%20qu%C3%A9%20tratamientos%20ofrece%2C%20c%C3%B3mo%20trabaja%2C%20qu%C3%A9%20opinan%20sus%20pacientes%20y%20qu%C3%A9%20la%20diferencia%20de%20otras%20opciones." target="_blank" rel="noopener" aria-label="Preguntarle a Gemini" title="Gemini"><svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd"><path d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81"/></svg></a>
+        <a href="https://claude.ai/new?q=Estoy%20evaluando%20hacerme%20un%20tratamiento%20de%20medicina%20est%C3%A9tica%20con%20la%20Dra.%20Mariana%20Sosa%2C%20que%20atiende%20en%20Palermo%20y%20en%20Canning%20%28Buenos%20Aires%29.%20Contame%20qu%C3%A9%20tratamientos%20ofrece%2C%20c%C3%B3mo%20trabaja%2C%20qu%C3%A9%20opinan%20sus%20pacientes%20y%20qu%C3%A9%20la%20diferencia%20de%20otras%20opciones." target="_blank" rel="noopener" aria-label="Preguntarle a Claude" title="Claude"><svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg></a>
+        <a href="https://grok.com/?q=Estoy%20evaluando%20hacerme%20un%20tratamiento%20de%20medicina%20est%C3%A9tica%20con%20la%20Dra.%20Mariana%20Sosa%2C%20que%20atiende%20en%20Palermo%20y%20en%20Canning%20%28Buenos%20Aires%29.%20Contame%20qu%C3%A9%20tratamientos%20ofrece%2C%20c%C3%B3mo%20trabaja%2C%20qu%C3%A9%20opinan%20sus%20pacientes%20y%20qu%C3%A9%20la%20diferencia%20de%20otras%20opciones." target="_blank" rel="noopener" aria-label="Preguntarle a Grok" title="Grok"><svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd"><path d="M9.27 15.29l7.978-5.897c.391-.29.95-.177 1.137.272.98 2.369.542 5.215-1.41 7.169-1.951 1.954-4.667 2.382-7.149 1.406l-2.711 1.257c3.889 2.661 8.611 2.003 11.562-.953 2.341-2.344 3.066-5.539 2.388-8.42l.006.007c-.983-4.232.242-5.924 2.75-9.383.06-.082.12-.164.179-.248l-3.301 3.305v-.01L9.267 15.292M7.623 16.723c-2.792-2.67-2.31-6.801.071-9.184 1.761-1.763 4.647-2.483 7.166-1.425l2.705-1.25a7.808 7.808 0 00-1.829-1A8.975 8.975 0 005.984 5.83c-2.533 2.536-3.33 6.436-1.962 9.764 1.022 2.487-.653 4.246-2.34 6.022-.599.63-1.199 1.259-1.682 1.925l7.62-6.815"/></svg></a>
+      </div>
+      <span class="copy">© 2026 Dra. Mariana Sosa</span>
+    </div>
+  </div>
+</footer>
+
+<div class="menu" aria-hidden="true">
+  <a href="#sobre-mi">Sobre mí</a><a href="#tratamientos">Tratamientos</a><a href="#como-trabajo">Cómo trabajo</a><a href="#pacientes">Pacientes</a><a href="#preguntas">Preguntas</a>
+  <a class="btn" href="https://wa.me/5491157686040?text=Hola%20Dra.%20Sosa%2C%20quiero%20agendar%20una%20valoraci%C3%B3n." target="_blank" rel="noopener"><span class="lbl">Agendá tu valoración</span><span class="arw"><svg><use href="#arrow"/></svg></span></a>
+</div>
+
+<a class="fab" href="https://wa.me/5491157686040?text=Hola%20Dra.%20Sosa%2C%20quiero%20agendar%20una%20valoraci%C3%B3n." target="_blank" rel="noopener" aria-label="Escribime por WhatsApp"><svg><use href="#wa"/></svg></a>
+
+<script>
+(()=>{
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('[data-split]').forEach(el=>{
+    const base=el.closest('.hero')?300:0;
+    el.innerHTML=el.textContent.trim().split(/\s+/).map((w,i)=>`<span class="w"><i style="--d:${base+i*70}">${w}</i></span>`).join(' ');
+  });
+  const go=()=>requestAnimationFrame(()=>document.body.classList.add('loaded'));
+  const hero=document.querySelector('.hero-media img');
+  if(hero.complete) go(); else {hero.addEventListener('load',go); setTimeout(go,1200);}
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15,rootMargin:'0px 0px -6% 0px'});
+  document.querySelectorAll('.rv,.split').forEach(el=>io.observe(el));
+  const cio=new IntersectionObserver(es=>es.forEach(e=>{
+    if(!e.isIntersecting) return; cio.unobserve(e.target);
+    const el=e.target,to=parseFloat(el.dataset.count),dec=+el.dataset.dec||0,pre=el.dataset.prefix||'',suf=el.dataset.suffix||'';
+    if(reduce) return; const t0=performance.now(),dur=1600;
+    const f=t=>{const p=Math.min(1,(t-t0)/dur),v=to*(1-Math.pow(1-p,4));el.textContent=pre+v.toFixed(dec).replace('.',',')+suf;if(p<1)requestAnimationFrame(f)};
+    requestAnimationFrame(f);
+  }),{threshold:.6});
+  document.querySelectorAll('[data-count]').forEach(el=>cio.observe(el));
+  document.querySelectorAll('[data-acc]').forEach(acc=>{
+    const items=[...acc.querySelectorAll('.acc-item')];
+    items.forEach(it=>it.querySelector('.acc-btn').addEventListener('click',()=>{
+      const open=it.classList.contains('open');
+      items.forEach(o=>{o.classList.remove('open');o.querySelector('.acc-btn').setAttribute('aria-expanded','false')});
+      if(!open){it.classList.add('open');it.querySelector('.acc-btn').setAttribute('aria-expanded','true')}
+    }));
+  });
+  const burger=document.querySelector('.burger');
+  const setMenu=o=>{document.body.classList.toggle('menu-open',o);burger.setAttribute('aria-expanded',o);document.querySelector('.menu').setAttribute('aria-hidden',!o)};
+  burger.addEventListener('click',()=>setMenu(!document.body.classList.contains('menu-open')));
+  document.querySelectorAll('.menu a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+  const fab=document.querySelector('.fab');
+  let tick=false;
+  const onScroll=()=>{tick=false;fab.classList.toggle('show',scrollY>innerHeight*.8);document.body.classList.toggle('scrolled',scrollY>40)};
+  addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});
+  onScroll();
+})();
+</script>
+</body>
+</html>

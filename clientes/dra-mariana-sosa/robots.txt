@@ -1,0 +1,4 @@
+# Mientras sea muestra, el noindex del <head> y de vercel.json manda.
+User-agent: *
+Allow: /
+Sitemap: https://dra-mariana-sosa.vercel.app/sitemap.xml

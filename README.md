@@ -3,6 +3,8 @@
 Una carpeta por cliente en `clientes/`. Cada carpeta es un proyecto de Vercel con el mismo nombre.
 
 ## Proceso por web
+Paso a paso detallado, kit de componentes y checklists: `plantillas/README.md`. Para arrancar un cliente nuevo desde la base: `scripts/nuevo-cliente.sh <cliente>`.
+
 1. Brief corto: qué es el negocio, a quién le habla, qué tiene que hacer la gente en la web.
 2. Plan de la web (secciones, look, fotos) y OK de Mati antes de construir.
 3. Construcción siguiendo el Taste base: fondo claro, foto real, un solo acento, movimiento con trabajo.

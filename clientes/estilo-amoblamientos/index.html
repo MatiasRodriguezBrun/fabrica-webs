@@ -290,8 +290,10 @@ blockquote::before{content:"\201C";position:absolute;left:0;top:-6px;font-size:4
   .acc-body img{display:block;width:calc(100% - 8px);aspect-ratio:4/3;object-fit:cover;border-radius:12px;margin:0 4px 26px}
   .acc-body p{padding-left:4px}
   .acc-body{transition:grid-template-rows .95s cubic-bezier(0.65,0,0.35,1)}
-  .acc-body p,.acc-body img{transition:opacity .7s ease,transform .8s cubic-bezier(0.22,1,0.36,1)}
-  .acc-body img{opacity:0;transform:translateY(-10px)}
+  .acc-body p,.acc-body img{transition:opacity .45s ease .3s,transform .7s cubic-bezier(0.65,0,0.35,1)}
+  .acc-body img{opacity:0;transform:scale(.97);transform-origin:50% 0}
+  .acc-body p{transform:none}
+  .acc-item.open .acc-body img,.acc-item.open .acc-body p{transition:opacity .7s ease,transform .9s cubic-bezier(0.22,1,0.36,1)}
   .acc-item.open .acc-body img{opacity:1;transform:none;transition-delay:.15s}
   .acc-item.open .acc-body p{transition-delay:.25s}
   .acc-btn .pm::before,.acc-btn .pm::after{transition-duration:.8s}

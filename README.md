@@ -15,6 +15,7 @@ Paso a paso detallado, kit de componentes y checklists: `plantillas/README.md`. 
 ## Hosting
 - Previews y prototipos: Vercel, plan gratis.
 - Producción de clientes que pagan: Vercel Pro o Cloudflare Pages (el plan gratis de Vercel no permite uso comercial). Se decide al pasar cada web a producción.
+- El `vercel.json` de la raíz apaga los deploys automáticos desde GitHub: sin él, cada push o merge a main publicaría la raíz del repo en producción de todos los proyectos y pisaría las webs. Se publica solo con `scripts/deploy.sh`.
 - Las previews llevan `noindex` para que Google no las indexe.
 
 ## Clientes

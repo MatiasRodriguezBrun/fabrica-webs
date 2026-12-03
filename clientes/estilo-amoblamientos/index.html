@@ -245,6 +245,17 @@ blockquote::before{content:"\201C";position:absolute;left:0;top:-6px;font-size:4
 /* WhatsApp flotante */
 .fab{position:fixed;right:20px;bottom:20px;z-index:50;width:58px;height:58px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.18);transform:translateY(120px) scale(.8);opacity:0;transition:transform .6s cubic-bezier(0.3,1.45,0.55,1),opacity .4s var(--out)}
 .fab.show{transform:none;opacity:1}
+/* Aviso de web en desarrollo (sacar al entregar) */
+.dev{position:fixed;left:20px;bottom:20px;z-index:49;display:flex;align-items:center;gap:12px;max-width:calc(100% - 120px);padding:10px 10px 10px 16px;border-radius:14px;background:rgba(18,18,20,.86);color:#fff;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 10px 30px rgba(0,0,0,.18);font-size:13px;line-height:1.35;opacity:0;transform:translateY(16px);transition:opacity .6s var(--out),transform .7s var(--out);pointer-events:none}
+.dev.show{opacity:1;transform:none;pointer-events:auto}
+.dev i{flex:none;width:7px;height:7px;border-radius:50%;background:#F5B544;animation:blink 1.8s ease-in-out infinite}
+.dev b{display:block;font-weight:600}
+.dev small{display:block;color:rgba(255,255,255,.68);font-size:12px;white-space:nowrap}
+.dev{border:1px solid rgba(255,255,255,.1)}
+@media (max-width:640px){.dev{left:12px;bottom:24px;max-width:calc(100% - 96px);padding-left:14px;gap:10px}.dev small{font-size:11.5px}}
+.dev button{all:unset;cursor:pointer;flex:none;width:28px;height:28px;display:grid;place-items:center;border-radius:99px;color:rgba(255,255,255,.7);font-size:18px;line-height:1}
+.dev button:hover{background:rgba(255,255,255,.1);color:#fff}
+.menu-open .dev{opacity:0;pointer-events:none}
 .fab:hover{transform:scale(1.06)}
 .fab svg{width:28px;height:28px}
 
@@ -583,6 +594,7 @@ blockquote::before{content:"\201C";position:absolute;left:0;top:-6px;font-size:4
   <a class="btn" href="https://wa.me/5492215765169?text=Hola%2C%20c%C3%B3mo%20est%C3%A1n%3F%0AVi%20sus%20trabajos%20en%20la%20web%20y%20me%20gustar%C3%ADa%20consultar%20por%20amoblamientos%20a%20medida.%0AGracias%21" target="_blank" rel="noopener"><span class="lbl">Escribinos por WhatsApp</span><span class="arw"><svg><use href="#arrow"/></svg></span></a>
 </div>
 
+<div class="dev" role="status"><i></i><span><b>Web en desarrollo</b><small>Diseñada por Matías Rodríguez Brun</small></span><button aria-label="Cerrar aviso">×</button></div>
 <a class="fab" href="https://wa.me/5492215765169?text=Hola%2C%20c%C3%B3mo%20est%C3%A1n%3F%0AVi%20sus%20trabajos%20en%20la%20web%20y%20me%20gustar%C3%ADa%20consultar%20por%20amoblamientos%20a%20medida.%0AGracias%21" target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp"><svg><use href="#wa"/></svg></a>
 
 <script>
@@ -637,6 +649,10 @@ blockquote::before{content:"\201C";position:absolute;left:0;top:-6px;font-size:4
   track.addEventListener('scroll',()=>requestAnimationFrame(mark),{passive:true});
   track.addEventListener('pointerenter',()=>clearInterval(timer));track.addEventListener('pointerleave',restart);
   let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(build,200)});build();
+  // Aviso de web en desarrollo
+  const dev=document.querySelector('.dev');let devOff=false;try{devOff=sessionStorage.getItem('devOff')==='1'}catch(e){}
+  if(!devOff)setTimeout(()=>dev.classList.add('show'),2500);
+  dev.querySelector('button').addEventListener('click',()=>{dev.classList.remove('show');try{sessionStorage.setItem('devOff','1')}catch(e){}});
   // Cards apiladas: la de atrás se achica un poco
   const cards=[...document.querySelectorAll('.card')];
   const fab=document.querySelector('.fab');

@@ -84,11 +84,12 @@ h1,h2,h3{font-weight:500;letter-spacing:-0.035em;line-height:1.06;margin:0}
 .hero-media{position:relative;border-radius:18px;overflow:hidden;min-height:560px}
 .hero-media>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
 .hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),transparent 22%,transparent 62%,rgba(0,0,0,.55));pointer-events:none}
-.nav{position:absolute;z-index:3;top:26px;left:30px;right:30px;display:flex;gap:6px;flex-wrap:wrap}
-.nav a{position:relative;display:block;overflow:hidden;font:500 16px/1.2 var(--font);color:#fff;padding:6px 12px;border-radius:99px;transition:background .3s var(--out)}
+.nav{position:absolute;z-index:3;top:26px;left:30px;right:30px;display:flex;gap:4px;flex-wrap:nowrap}
+.nav a{position:relative;display:block;overflow:hidden;font:500 16px/1.2 var(--font);color:#fff;padding:6px 10px;border-radius:99px}
 .nav a span{display:block;transition:transform .45s var(--out)}
-.nav a span+span{position:absolute;left:12px;top:6px;transform:translateY(130%)}
-.nav a:hover{background:rgba(255,255,255,.12)}
+.nav a span+span{position:absolute;left:10px;top:6px;transform:translateY(130%)}
+.nav a span:first-child::after{content:attr(data-t);display:block;height:0;overflow:hidden;visibility:hidden;font-weight:700}
+.nav a span+span{font-weight:700}
 .nav a:hover span:first-child{transform:translateY(-130%)}
 .nav a:hover span+span{transform:translateY(0)}
 .hero-review{position:absolute;z-index:3;right:24px;bottom:24px;width:min(360px,calc(100% - 48px));padding:22px 24px;border-radius:14px;background:rgba(20,20,22,.42);backdrop-filter:blur(16px) saturate(1.2);-webkit-backdrop-filter:blur(16px) saturate(1.2);border:1px solid rgba(255,255,255,.12)}
@@ -207,7 +208,8 @@ blockquote::before{content:"\201C";position:absolute;left:0;top:-6px;font-size:4
 .dots button[aria-selected="true"]{width:26px;background:var(--ink)}
 .dots button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 @media (max-width:1100px){.slide{flex-basis:calc((100% - 16px)/2)}}
-@media (max-width:640px){.slide{flex-basis:100%;height:auto;min-height:250px;scroll-snap-align:center}.dots{gap:6px;flex-wrap:wrap;max-width:300px;margin-left:auto;margin-right:auto}.dots button{width:6px;height:6px}.dots button[aria-selected="true"]{width:18px}}
+.prog{display:none}
+@media (max-width:640px){.slide{flex-basis:calc(100% - 36px);height:auto;min-height:250px;scroll-snap-align:start}.dots{display:none}.prog{display:block;width:120px;height:2px;margin:26px auto 0;border-radius:2px;background:#D9DCE1;overflow:hidden}.prog i{display:block;height:100%;width:100%;background:var(--ink);transform-origin:0 50%;transform:scaleX(var(--p,0));transition:transform .7s cubic-bezier(0.65,0,0.35,1)}}
 
 /* FAQ */
 .faq-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:clamp(40px,7vw,110px);align-items:start}
@@ -256,7 +258,8 @@ blockquote::before{content:"\201C";position:absolute;left:0;top:-6px;font-size:4
   .hero h1{font-size:clamp(34px,9vw,46px);margin:16px 0 14px}
   .hero p.sub{font-size:17px;color:rgba(255,255,255,.85);margin-bottom:24px}
   .hero-actions{gap:14px}
-  .mbar{display:flex;align-items:center;justify-content:space-between;position:absolute;z-index:20;top:22px;left:22px;right:22px;padding:12px 14px 12px 18px;border-radius:12px;background:rgba(12,12,14,.6);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+  .mbar{display:flex;align-items:center;justify-content:space-between;position:fixed;z-index:20;top:22px;left:22px;right:22px;padding:12px 14px 12px 18px;border-radius:12px;background:rgba(12,12,14,.6);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:top .5s var(--out),left .5s var(--out),right .5s var(--out),background .5s var(--out)}
+  .scrolled .mbar{top:10px;left:10px;right:10px;background:rgba(18,18,20,.88)}
   .mbar .logo img{height:24px}
   .mbar .logo span{font-size:6.5px}
   .burger{all:unset;cursor:pointer;width:40px;height:28px;position:relative}
@@ -265,23 +268,38 @@ blockquote::before{content:"\201C";position:absolute;left:0;top:-6px;font-size:4
   .menu-open .burger i:nth-child(1){transform:translateY(7px) rotate(45deg)}
   .menu-open .burger i:nth-child(2){opacity:0}
   .menu-open .burger i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
-  .menu-open .mbar{position:fixed;top:32px;left:32px;right:32px}
-  .menu{display:flex;flex-direction:column;justify-content:center;gap:6px;position:fixed;inset:10px;z-index:15;border-radius:16px;background:var(--dark);padding:110px 28px 40px;clip-path:inset(0 0 100% 0 round 16px);transition:clip-path .7s var(--panel);pointer-events:none}
-  .menu a:not(.btn){color:#fff;font-size:34px;font-weight:500;letter-spacing:-0.03em;line-height:1.3;opacity:0;transform:translateY(20px);transition:opacity .5s var(--out),transform .6s var(--out)}
+  .menu-open .mbar{top:10px;left:10px;right:10px;background:var(--dark);backdrop-filter:none;-webkit-backdrop-filter:none;border-radius:16px 16px 0 0}
+  .menu{display:flex;flex-direction:column;justify-content:center;gap:10px;position:fixed;inset:10px;z-index:15;border-radius:16px;background:var(--dark);padding:90px 28px 40px;clip-path:inset(0 0 100% 0 round 16px);transition:clip-path .7s var(--panel);pointer-events:none}
+  .menu a:not(.btn){color:#fff;font-size:26px;font-weight:500;letter-spacing:-0.02em;line-height:1.35;opacity:0;transform:translateY(20px);transition:opacity .5s var(--out),transform .6s var(--out)}
   .menu .btn{margin-top:28px;align-self:flex-start;opacity:0;transition:opacity .5s var(--out) .45s}
   .menu-open .menu{clip-path:inset(0 0 0 0 round 16px);pointer-events:auto}
   .menu-open .menu a{opacity:1;transform:none}
   .menu-open .menu a:nth-child(1){transition-delay:.15s}.menu-open .menu a:nth-child(2){transition-delay:.2s}.menu-open .menu a:nth-child(3){transition-delay:.25s}.menu-open .menu a:nth-child(4){transition-delay:.3s}.menu-open .menu a:nth-child(5){transition-delay:.35s}.menu-open .menu a:nth-child(6){transition-delay:.4s}
   .menu-open .menu .btn{opacity:1}
   .menu-open{overflow:hidden}
-  .stats{grid-template-columns:1fr 1fr;row-gap:40px}
+  .menu-open .fab{opacity:0;pointer-events:none}
+  .stats{grid-template-columns:1fr;gap:0;border-top:1px solid #D9DCE1}
+  .stat{display:grid;grid-template-columns:116px 1fr;column-gap:14px;align-items:center;padding:20px 0;border-bottom:1px solid #D9DCE1}
+  .stat b{grid-row:span 2;font-size:44px;margin:0}
+  .stat h3{font-size:17px;margin-bottom:4px}
+  .stat p{font-size:14.5px}
   .svc{grid-template-columns:1fr}
   .svc-media{display:none}
   .acc-body img{display:block;width:calc(100% - 8px);aspect-ratio:4/3;object-fit:cover;border-radius:12px;margin:0 4px 26px}
   .acc-body p{padding-left:4px}
+  .acc-body{transition:grid-template-rows .95s cubic-bezier(0.65,0,0.35,1)}
+  .acc-body p,.acc-body img{transition:opacity .7s ease,transform .8s cubic-bezier(0.22,1,0.36,1)}
+  .acc-body img{opacity:0;transform:translateY(-10px)}
+  .acc-item.open .acc-body img{opacity:1;transform:none;transition-delay:.15s}
+  .acc-item.open .acc-body p{transition-delay:.25s}
+  .acc-btn .pm::before,.acc-btn .pm::after{transition-duration:.8s}
   .card{grid-template-columns:1fr;padding:16px;min-height:0;top:calc(20px + var(--i) * 14px)}
-  .card .pic{aspect-ratio:4/3}
-  .card .txt{padding:8px 6px 12px}
+  .card{top:calc(70px + var(--i) * 12px);gap:18px}
+  .card .pic{aspect-ratio:16/11}
+  .card .txt{padding:0 6px 8px}
+  .card h3{font-size:24px;margin-bottom:12px}
+  .card .txt>p{display:none}
+  .card .tags{margin-bottom:20px}
   .quotes{grid-template-columns:1fr}
   .faq-grid{grid-template-columns:1fr}
   .faq-grid .head{position:static}
@@ -339,12 +357,12 @@ blockquote::before{content:"\201C";position:absolute;left:0;top:-6px;font-size:4
     <div class="hero-media">
       <img src="img/hero-cocina.webp" srcset="img/hero-cocina-m.webp 700w, img/hero-cocina.webp 1200w" sizes="(max-width:1000px) 100vw, 50vw" alt="Cocina con isla negra, mesada de mármol y muebles de madera" fetchpriority="high">
       <nav class="nav ld" style="--d:600" aria-label="Secciones">
-        <a href="#nosotros"><span>Nosotros</span><span aria-hidden="true">Nosotros</span></a>
-        <a href="#servicios"><span>Servicios</span><span aria-hidden="true">Servicios</span></a>
-        <a href="#proyectos"><span>Proyectos</span><span aria-hidden="true">Proyectos</span></a>
-        <a href="#testimonios"><span>Testimonios</span><span aria-hidden="true">Testimonios</span></a>
-        <a href="#preguntas"><span>Preguntas</span><span aria-hidden="true">Preguntas</span></a>
-        <a href="#contacto"><span>Contacto</span><span aria-hidden="true">Contacto</span></a>
+        <a href="#nosotros"><span data-t="Nosotros">Nosotros</span><span aria-hidden="true">Nosotros</span></a>
+        <a href="#servicios"><span data-t="Servicios">Servicios</span><span aria-hidden="true">Servicios</span></a>
+        <a href="#proyectos"><span data-t="Proyectos">Proyectos</span><span aria-hidden="true">Proyectos</span></a>
+        <a href="#testimonios"><span data-t="Testimonios">Testimonios</span><span aria-hidden="true">Testimonios</span></a>
+        <a href="#preguntas"><span data-t="Preguntas">Preguntas</span><span aria-hidden="true">Preguntas</span></a>
+        <a href="#contacto"><span data-t="Contacto">Contacto</span><span aria-hidden="true">Contacto</span></a>
       </nav>
       <div class="hero-review ld" style="--d:1400">
         <span class="stars">★★★★★</span>
@@ -469,7 +487,7 @@ blockquote::before{content:"\201C";position:absolute;left:0;top:-6px;font-size:4
       <span class="pill on-light rv">Testimonios</span>
       <h2 class="split" data-split>Lo que dicen nuestros clientes</h2>
     </div>
-    <div class="g-head rv"><svg><use href="#google"/></svg><b>4,9</b><span class="stars">★★★★★</span><span>37 reseñas en Google</span><a href="https://www.google.com/maps/search/?api=1&query=Estilo+Amoblamientos+Av.+44+1838+La+Plata" target="_blank" rel="noopener">Ver todas las reseñas</a></div>
+    <div class="g-head rv"><svg><use href="#google"/></svg><b>4,9</b><span class="stars">★★★★★</span><span>37 reseñas en Google</span></div>
     <div class="carousel rv">
       <div class="track" tabindex="0" aria-label="Testimonios">
         <figure class="slide"><span class="stars">★★★★★</span><blockquote>Los chicos son muy prolijos, detallistas y nos acompañaron en todo momento desde que los contactamos hasta que finalizaron con la obra. Nos mandaron mil videos, audios con explicación de nuestras dudas, siempre con buena predisposición y compromiso. Los tiempos fueron menores a lo acordado. Muy pero muy recomendables. Buen equilibrio entre costo, calidad y diseño. Un 10.</blockquote><figcaption><span class="av">DV</span><span>Damián Vilches<small><svg><use href="#google"/></svg>Hace 4 meses</small></span></figcaption></figure>
@@ -604,12 +622,13 @@ blockquote::before{content:"\201C";position:absolute;left:0;top:-6px;font-size:4
   document.querySelectorAll('.menu a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
   // Carrusel de testimonios: dots solo si no entran todos
   const track=document.querySelector('.track'),slides=[...track.children],dotsEl=document.querySelector('.dots');
+  const progEl=document.createElement('div');progEl.className='prog';progEl.setAttribute('aria-hidden','true');progEl.innerHTML='<i></i>';dotsEl.after(progEl);
   let dots=[],pages=1,cur=0,timer,perV=1;
   const step=()=>slides[1]?slides[1].offsetLeft-slides[0].offsetLeft:slides[0].offsetWidth;
   const build=()=>{const per=Math.max(1,Math.round(track.clientWidth/step()));perV=per;pages=Math.max(1,Math.ceil(slides.length/per));dotsEl.innerHTML='';
     dots=pages>1?Array.from({length:pages},(_,i)=>{const b=document.createElement('button');b.setAttribute('role','tab');b.setAttribute('aria-label','Testimonio '+(i+1));b.addEventListener('click',()=>{goTo(i);restart()});dotsEl.appendChild(b);return b}):[];mark();restart()};
   const goTo=i=>{cur=(i+pages)%pages;track.scrollTo({left:cur*perV*step(),behavior:reduce?'auto':'smooth'})};
-  const mark=()=>{cur=Math.min(pages-1,Math.round(track.scrollLeft/(step()*perV)));if(track.scrollLeft+track.clientWidth>=track.scrollWidth-4)cur=pages-1;dots.forEach((d,j)=>d.setAttribute('aria-selected',j===cur))};
+  const mark=()=>{cur=Math.min(pages-1,Math.round(track.scrollLeft/(step()*perV)));if(track.scrollLeft+track.clientWidth>=track.scrollWidth-4)cur=pages-1;dots.forEach((d,j)=>d.setAttribute('aria-selected',j===cur));progEl.style.setProperty('--p',(cur+1)/pages)};
   const restart=()=>{clearInterval(timer);if(!reduce&&pages>1)timer=setInterval(()=>goTo(cur+1),6000)};
   track.addEventListener('scroll',()=>requestAnimationFrame(mark),{passive:true});
   track.addEventListener('pointerenter',()=>clearInterval(timer));track.addEventListener('pointerleave',restart);
@@ -621,6 +640,7 @@ blockquote::before{content:"\201C";position:absolute;left:0;top:-6px;font-size:4
   const onScroll=()=>{
     tick=false;
     fab.classList.toggle('show',scrollY>innerHeight*.8);
+    document.body.classList.toggle('scrolled',scrollY>40);
     if(reduce) return;
     cards.forEach((c,i)=>{const n=cards[i+1]; if(!n) return;
       const r=n.getBoundingClientRect(),top=parseFloat(getComputedStyle(c).top);

@@ -94,3 +94,14 @@ Tiempos y curvas: los del doc Taste base (entradas 600-900ms `cubic-bezier(0.22,
 
 ## Prompt para foto de hero con IA (ChatGPT)
 Describir la foto de referencia en inglés en este orden: tipo de foto y fotógrafo, encuadre, primer plano, fondo, luces, luz ambiente, paleta, estilo. Cerrar con "no people, no text, no logos". Pedirla cuadrada o vertical (en mobile el hero recorta los costados). ChatGPT saca hasta ~1536 px, alcanza. Ejemplo usado: ver el hilo de Estilo Amoblamientos.
+
+## 6. Checklist de seguridad (sitio estático)
+- [ ] `vercel.json` con headers: HSTS, Content-Security-Policy, nosniff, X-Frame-Options DENY, Referrer-Policy, Permissions-Policy, COOP (copiar el de `clientes/estilo-amoblamientos`).
+- [ ] Nada de JS inline: todo en `app.js`, así la CSP queda en `script-src 'self'` (los JSON-LD no cuentan).
+- [ ] Recursos externos solo los necesarios (hoy: Google Fonts). Cada dominio nuevo hay que sumarlo a la CSP.
+- [ ] Links externos con `target="_blank" rel="noopener"`.
+- [ ] Sin formularios ni datos personales: el contacto va a WhatsApp, no guardamos nada.
+- [ ] No publicar dirección ni datos que el cliente no quiera mostrar (tampoco en el schema).
+- [ ] Cuentas: 2FA en Vercel, GitHub, Google y NIC.ar. `VERCEL_TOKEN` solo en el entorno, nunca en el repo.
+- [ ] Dominio a nombre del cliente, con renovación automática.
+- [ ] Después de publicar: revisar en securityheaders.com y developer.mozilla.org/observatory.

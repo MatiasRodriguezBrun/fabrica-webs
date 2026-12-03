@@ -128,7 +128,8 @@ section{padding:clamp(88px,11vw,150px) 0}
 .ticker:hover .ticker-track{animation-play-state:paused}
 .ticker img{height:clamp(320px,34vw,500px);width:auto;aspect-ratio:3/4;object-fit:cover;border-radius:16px}
 @keyframes tick{to{transform:translateX(calc(-50% - 9px))}}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(24px,3vw,48px)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,3vw,48px);max-width:1000px;margin:0 auto;text-align:center}
+.stat p{max-width:260px;margin-left:auto!important;margin-right:auto!important}
 .stat b{display:block;font-size:clamp(48px,5vw,72px);font-weight:500;letter-spacing:-0.04em;line-height:1;margin-bottom:16px}
 .stat h3{font-size:18px;font-weight:600;letter-spacing:-0.01em;margin-bottom:8px}
 .stat p{margin:0;color:var(--ink-2);font-size:15px}
@@ -278,7 +279,8 @@ blockquote::before{content:"\201C";position:absolute;left:0;top:-6px;font-size:4
   .menu-open .menu .btn{opacity:1}
   .menu-open{overflow:hidden}
   .menu-open .fab{opacity:0;pointer-events:none}
-  .stats{grid-template-columns:1fr;gap:0;border-top:1px solid #D9DCE1}
+  .stats{grid-template-columns:1fr;gap:0;border-top:1px solid #D9DCE1;text-align:left}
+  .stat p{margin:0!important;max-width:none}
   .stat{display:grid;grid-template-columns:116px 1fr;column-gap:14px;align-items:center;padding:20px 0;border-bottom:1px solid #D9DCE1}
   .stat b{grid-row:span 2;font-size:44px;margin:0}
   .stat h3{font-size:17px;margin-bottom:4px}
@@ -393,7 +395,6 @@ blockquote::before{content:"\201C";position:absolute;left:0;top:-6px;font-size:4
       <div class="stat rv" style="--d:0"><b data-count="10" data-prefix="+">+10</b><h3>Años de experiencia</h3><p>Diseñando y fabricando muebles para casas, locales y estudios.</p></div>
       <div class="stat rv" style="--d:100"><b data-count="4.9" data-dec="1">4,9</b><h3>Calificación en Google</h3><p>Lo que dicen los clientes después de cada proyecto.</p></div>
       <div class="stat rv" style="--d:200"><b data-count="100" data-suffix="%">100%</b><h3>A medida</h3><p>Cada mueble se diseña para tu espacio.</p></div>
-      <div class="stat rv" style="--d:300"><b data-count="1">1</b><h3>Solo equipo</h3><p>Diseño, fabricación e instalación de punta a punta, con fábrica propia.</p></div>
     </div>
   </div>
 </section>

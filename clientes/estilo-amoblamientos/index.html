@@ -299,7 +299,8 @@ blockquote::before{content:"\201C";position:absolute;left:0;top:-6px;font-size:4
   .acc-btn .pm::before,.acc-btn .pm::after{transition-duration:.8s}
   .card{grid-template-columns:1fr;padding:16px;min-height:0;top:calc(20px + var(--i) * 14px)}
   .card{top:calc(70px + var(--i) * 12px);gap:18px}
-  .card .pic{aspect-ratio:16/11}
+  .card .pic{aspect-ratio:auto;align-self:start;height:auto}
+  .card .pic img{display:block;width:100%;height:auto;aspect-ratio:16/11;object-fit:cover}
   .card .txt{padding:0 6px 8px}
   .card h3{font-size:24px;margin-bottom:12px}
   .card .txt>p{display:none}

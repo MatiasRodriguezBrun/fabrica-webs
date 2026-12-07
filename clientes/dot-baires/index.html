@@ -35,8 +35,12 @@ p{margin:0}
 .it{font-family:var(--ital);font-style:italic;font-weight:300;text-transform:none;letter-spacing:-.02em;color:var(--acc)}
 .eyebrow{font:500 12px/1 var(--body);letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
 .eyebrow .dotm{display:inline-block;width:6px;height:6px;border-radius:50%;background:currentColor;margin-right:10px;vertical-align:2px}
-.btn{display:inline-flex;align-items:center;gap:12px;background:var(--cta);color:var(--cta-ink);text-decoration:none;font:600 14px/1 var(--body);letter-spacing:.04em;padding:16px 24px;border-radius:999px;border:0;cursor:pointer;transition:transform .3s var(--ease),background .3s}
-.btn:hover{transform:translateY(-2px);background:#f59a3e}
+.btn,.hcta{--d:42px;position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;gap:16px;background:var(--cta);color:var(--cta-ink);text-decoration:none;font:600 15px/1 var(--body);letter-spacing:.01em;padding:6px 6px 6px 26px;border-radius:999px;border:0;cursor:pointer;white-space:nowrap}
+.btn::before,.hcta::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--ink);clip-path:circle(calc(var(--d)/2) at calc(100% - 6px - var(--d)/2) 50%);transition:clip-path .8s cubic-bezier(.16,1,.3,1)}
+.btn:hover::before,.hcta:hover::before,.btn:focus-visible::before,.hcta:focus-visible::before{clip-path:circle(150% at calc(100% - 6px - var(--d)/2) 50%)}
+.btn .ar,.hcta .ar{width:var(--d);height:var(--d);border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;flex:none;transition:transform .8s cubic-bezier(.16,1,.3,1)}
+.btn .ar svg,.hcta .ar svg{transition:transform .8s cubic-bezier(.16,1,.3,1)}
+.btn:hover .ar svg,.hcta:hover .ar svg{transform:rotate(45deg)}
 .btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 1px currentColor}
 .btn.ghost:hover{background:rgba(255,255,255,.12)}
 .link{font:500 12px/1 var(--body);letter-spacing:.2em;text-transform:uppercase;text-decoration:none;display:inline-flex;gap:12px;align-items:center}
@@ -78,8 +82,7 @@ p{margin:0}
 .lang-menu button:hover{background:var(--bg)}
 .lang-menu button[aria-current="true"]{font-weight:600}
 .lang-menu button small{color:var(--muted);font-weight:500;letter-spacing:.06em}
-.hcta{background:var(--cta);color:var(--cta-ink);text-decoration:none;font:600 14px/1 var(--body);letter-spacing:.02em;padding:13px 22px;border-radius:999px;white-space:nowrap;transition:background .5s var(--ease)}
-.hcta:hover{background:#f59a3e}
+.hcta{--d:34px;font-size:14px;padding:5px 5px 5px 20px;gap:12px}
 .burger{display:none;width:44px;height:44px;border:0;background:none;color:inherit;cursor:pointer;padding:10px}
 .burger span{display:block;height:1.5px;background:currentColor;margin:6px 0}
 
@@ -306,7 +309,7 @@ footer{background:var(--char);color:#fff;padding:70px 0 34px}
   .nav{display:none}
   .lang{margin-left:auto}
   .lang-btn .lbl{display:none}
-  .hcta{padding:11px 16px;font-size:13px}
+  .hcta{--d:30px;padding:4px 4px 4px 14px;font-size:13px;gap:8px}
   .top .wrap{gap:10px}
   .burger{flex:none;margin-right:-10px}
   .burger{display:block}
@@ -349,7 +352,7 @@ footer{background:var(--char);color:#fff;padding:70px 0 34px}
 
 /* DOTi */
 .doti{position:fixed;right:clamp(16px,2.4vw,32px);bottom:clamp(16px,2.4vw,32px);z-index:80;font-family:var(--body)}
-.dt-btn{position:relative;width:64px;height:64px;border-radius:50%;border:0;background:var(--ink);color:#fff;cursor:pointer;display:grid;place-items:center;box-shadow:0 14px 34px rgba(35,29,26,.28);transition:transform .5s cubic-bezier(.3,1.45,.55,1),box-shadow .5s var(--ease)}
+.dt-btn{position:relative;width:64px;height:64px;border-radius:50%;border:0;background:var(--ink);color:#fff;cursor:pointer;display:grid;place-items:center;box-shadow:0 14px 34px rgba(35,29,26,.28),0 0 0 1px rgba(255,255,255,.18);transition:transform .5s cubic-bezier(.3,1.45,.55,1),box-shadow .5s var(--ease)}
 .doti .dt-btn{opacity:0;transform:scale(.6);pointer-events:none;transition:opacity .6s var(--ease),transform .7s cubic-bezier(.3,1.45,.55,1),box-shadow .5s var(--ease)}
 .doti.show .dt-btn{opacity:1;transform:none;pointer-events:auto}
 .doti.show .dt-btn:hover{transform:scale(1.06)}
@@ -401,6 +404,20 @@ footer{background:var(--char);color:#fff;padding:70px 0 34px}
 .zm{position:absolute;inset:0;transition:transform 1.6s cubic-bezier(.16,1,.3,1)}
 .ccard:hover .zm,.scard:hover .zm{transform:scale(1.07)}
 @media (hover:none){.ccard:hover .zm,.scard:hover .zm{transform:none}}
+
+/* Historia: foto grande + tres datos sueltos */
+.hist{padding:0 0 clamp(70px,8vw,120px);border-top:0}
+.hband{position:relative;margin:0;height:clamp(460px,78vh,820px);overflow:hidden;color:#fff}
+.hband img{position:absolute;inset:0;width:100%;height:118%;object-fit:cover;object-position:62% 50%;top:-9%}
+.hband::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,14,12,.72) 0%,rgba(20,14,12,.25) 55%,rgba(20,14,12,0) 75%),linear-gradient(0deg,rgba(20,14,12,.55) 0%,rgba(20,14,12,0) 50%)}
+.hband figcaption{position:absolute;left:0;right:0;bottom:clamp(36px,6vw,80px);z-index:1}
+.hband h2{font-size:clamp(52px,7vw,112px);line-height:.92}
+.hband p{font:400 clamp(16px,1.3vw,19px)/1.6 var(--body);max-width:44ch;margin-top:22px;color:rgba(255,255,255,.9)}
+.hfacts{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,4vw,64px);margin:clamp(56px,6vw,96px) 0 0}
+.hfacts dt{font:500 18px/1 var(--body);color:var(--muted)}
+.hfacts b{font-family:var(--display);font-weight:400;font-size:clamp(64px,7vw,120px);line-height:.9;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.005em}
+.hfacts dd{margin:12px 0 0;font:400 16px/1.5 var(--body);color:var(--muted)}
+@media (max-width:700px){.hband{height:82vh}.hband::after{background:linear-gradient(0deg,rgba(20,14,12,.8) 0%,rgba(20,14,12,.2) 60%,rgba(20,14,12,0) 100%)}.hfacts{grid-template-columns:1fr;gap:34px}}
 </style>
 </head>
 <body>
@@ -419,7 +436,7 @@ footer{background:var(--char);color:#fff;padding:70px 0 34px}
       <a href="#servicios" data-t="Servicios">Servicios</a>
     </nav>
     <div class="lang" id="lang"><button class="lang-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Cambiar idioma"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span class="lbl" id="langLbl">ES</span><svg class="chev" width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5"/></svg></button><ul class="lang-menu" role="menu"><li><button type="button" role="menuitem" data-l="ES" aria-current="true">Español</button></li><li><button type="button" role="menuitem" data-l="EN">English</button></li><li><button type="button" role="menuitem" data-l="PT">Português</button></li></ul></div>
-    <a class="hcta" href="#visita">Cómo llegar</a>
+    <a class="hcta" href="#visita">Cómo llegar<span class="ar" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span></a>
     <button class="burger" type="button" id="openMenu" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span><span></span></button>
   </div>
 </header>
@@ -457,7 +474,7 @@ footer{background:var(--char);color:#fff;padding:70px 0 34px}
             <h3>Las marcas que buscás, en cuatro pisos.</h3>
             <div class="foot"><span class="tags">Moda, deporte, tecnología y hogar</span><a class="link" href="#marcas">Ver marcas <span class="arr" aria-hidden="true">→</span></a></div>
           </div>
-          <div class="ph"><div class="zm"><img src="img/atrio.webp" alt="Atrio central del DOT con escaleras mecánicas" loading="lazy" width="1600" height="1069"></div></div>
+          <div class="ph"><div class="zm"><img src="img/pasillo.webp" alt="Pasillo de locales del DOT" loading="lazy" width="1600" height="1069"></div></div>
         </article>
         <article class="ccard tall c2" data-card>
           <div class="ph inv"><div class="zm"><img src="img/terraza-mesas.webp" alt="Mesas al aire libre en la Terraza del DOT" loading="lazy" width="1600" height="1069"></div></div>
@@ -573,23 +590,19 @@ footer{background:var(--char);color:#fff;padding:70px 0 34px}
   </section>
 
   <section class="hist" id="historia" aria-labelledby="h-hist">
+    <figure class="hband">
+      <img src="img/atrio.webp" srcset="img/atrio-m.webp 800w, img/atrio.webp 1600w" sizes="100vw" alt="Atrio central del DOT con las hojas de la marca y las escaleras mecánicas" loading="lazy">
+      <figcaption class="wrap">
+        <h2 class="d" id="h-hist"><span class="line"><span>Desde 2009</span></span><span class="line"><span>en Saavedra</span></span></h2>
+        <p data-r>Abrió el 12 de mayo de 2009 en Vedia y General Paz. Con los años sumó el food market, Ronda y oficinas, y hoy es mucho más que un lugar de compras.</p>
+      </figcaption>
+    </figure>
     <div class="wrap">
-      <div class="sec-head">
-        <h2 id="h-hist"><span class="d line"><span>De shopping a distrito</span></span></h2>
-        <p data-r>Cómo cambió el DOT desde que abrió en Saavedra.</p>
-      </div>
-      <div class="years" data-s>
-        <div class="yr"><div class="y">2009</div><p>Abre el 12 de mayo en Vedia y General Paz. Lo construye y opera IRSA.</p></div>
-        <div class="yr"><div class="y">2021</div><p>Suma centro médico, food market de 3.000 m², fútbol 5 techado, Sportclub y Neverland.<span class="src">BAE Negocios, 28/7/2021</span></p></div>
-        <div class="yr"><div class="y">2024</div><p>Abre Ronda: 4.000 m² cubiertos y 1.500 al aire libre con bowling, minigolf y gastronomía.<span class="src">Forbes Argentina, 10/5/2024</span></p></div>
-        <div class="yr"><div class="y">Hoy</div><p>El Polo DOT suma oficinas clase A y será sede del IAE Business School.<span class="src">El Economista, 12/2/2026 · a confirmar con el DOT</span></p></div>
-      </div>
-      <div class="facts" data-r>
-        <div><b data-n="173000">173.000</b><span>m² en 4 niveles y 3 subsuelos</span></div>
-        <div><b data-n="150" data-pre="~">~150</b><span>locales</span></div>
-        <div><b data-n="2200">2.200</b><span>cocheras</span></div>
-        <div><b data-n="10">10</b><span>salas de cine</span></div>
-      </div>
+      <dl class="hfacts" data-s>
+        <div><dt><b data-n="173000">173.000</b> m²</dt><dd>en 4 niveles y 3 subsuelos</dd></div>
+        <div><dt><b data-n="150" data-pre="~">~150</b></dt><dd>marcas y locales</dd></div>
+        <div><dt><b data-n="2200">2.200</b></dt><dd>cocheras</dd></div>
+      </dl>
     </div>
   </section>
 
@@ -612,7 +625,7 @@ footer{background:var(--char);color:#fff;padding:70px 0 34px}
           <dt>Cómo llegar</dt><dd>Al lado de la General Paz, en el límite con Vicente López.</dd>
           <dt>Contacto</dt><dd>0800-222-2299 · WhatsApp +54 9 11 3606-5221</dd>
         </dl>
-        <a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=DOT+Baires+Shopping,+Vedia+3626,+CABA" target="_blank" rel="noopener">Abrir en Google Maps <span aria-hidden="true">→</span></a>
+        <a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=DOT+Baires+Shopping,+Vedia+3626,+CABA" target="_blank" rel="noopener">Abrir en Google Maps<span class="ar" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span></a>
       </div>
     </div>
   </section>
@@ -633,7 +646,7 @@ footer{background:var(--char);color:#fff;padding:70px 0 34px}
 <nav class="menu" id="menu" aria-label="Menú" aria-hidden="true">
   <button class="close" type="button" id="closeMenu" aria-label="Cerrar menú">×</button>
   <a href="#marcas">Marcas</a><a href="#vivilo">Qué hacer</a><a href="#novedades">Novedades</a><a href="#servicios">Servicios</a><a href="#historia">Historia</a>
-  <a class="btn" href="#visita">Cómo llegar <span aria-hidden="true">→</span></a>
+  <a class="btn" href="#visita">Cómo llegar<span class="ar" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span></a>
 </nav>
 
 <div id="doti" class="doti">

@@ -259,6 +259,10 @@
     gsap.to(o, { v: end, duration: 2, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 90%' }, onUpdate: function () { el.textContent = pre + Math.round(o.v).toLocaleString('es-AR'); } });
   });
 
+  /* Historia: la foto se mueve lento y el título sube */
+  gsap.fromTo('.hband img', { yPercent: -6, scale: 1.08 }, { yPercent: 6, scale: 1, ease: 'none', scrollTrigger: { trigger: '.hband', start: 'top bottom', end: 'bottom top', scrub: true } });
+  gsap.from('.hband', { clipPath: 'inset(8% 6% 8% 6%)', duration: 1.6, ease: 'expo.out', scrollTrigger: { trigger: '.hband', start: 'top 80%' } });
+
   /* Footer: la marca grande sube */
   gsap.from('.fbig', { yPercent: 40, opacity: 0, duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: '.fbig', start: 'top 95%' } });
 

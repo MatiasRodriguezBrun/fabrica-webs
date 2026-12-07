@@ -58,8 +58,6 @@ p{margin:0}
 .nav a{text-decoration:none;font:400 15px/1 var(--body);letter-spacing:.02em;position:relative;padding:8px 0;display:inline-grid;transition:font-weight .6s var(--ease),opacity .6s var(--ease)}
 .nav a::before{content:attr(data-t);font-weight:600;visibility:hidden;height:0;overflow:hidden}
 .nav a:hover{font-weight:600}
-.nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .7s var(--ease)}
-.nav a:hover::after{transform:scaleX(1);transform-origin:left}
 .hours{display:inline-flex;align-items:center;gap:8px;font:500 13px/1 var(--body);white-space:nowrap}
 .hours .pulse{width:8px;height:8px;border-radius:50%;background:#3fbf6a;box-shadow:0 0 0 0 rgba(63,191,106,.6);animation:pulse 2.2s infinite}
 .hours.closed .pulse{background:#b9b0a6;animation:none}

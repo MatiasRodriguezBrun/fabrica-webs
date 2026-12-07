@@ -29,7 +29,14 @@
   } catch (e) {}
 
   /* Idioma (prototipo: solo cambia el estado visual) */
-  $$('.lang button').forEach(function (b) { b.onclick = function () { $$('.lang button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); }; });
+  var lang = $('#lang'), lbtn = $('.lang-btn', lang);
+  function setLang(o) { lang.classList.toggle('open', o); lbtn.setAttribute('aria-expanded', o); }
+  lbtn.onclick = function (e) { e.stopPropagation(); setLang(!lang.classList.contains('open')); };
+  $$('.lang-menu button').forEach(function (b) {
+    b.onclick = function () { $$('.lang-menu button').forEach(function (x) { x.setAttribute('aria-current', x === b); }); $('#langLbl').textContent = b.dataset.l; setLang(false); };
+  });
+  document.addEventListener('click', function (e) { if (!lang.contains(e.target)) setLang(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setLang(false); });
 
   /* Menú celular */
   var menu = $('#menu');
@@ -56,7 +63,15 @@
 
   /* Cinta de logos (la de siempre) */
   var mq = $('#marquee');
-  var tiles = B.map(function (b) { return '<img src="img/logos/' + b[3] + '.webp" alt="" width="300" height="225" loading="lazy">'; }).join('');
+  var LM = {"cheeky-1": [799, 133, 0.352], "cinemark-logo-web": [763, 141, 0.319], "converse": [649, 437, 0.252], "crocs": [614, 136, 0.446], "el-mundo-del-juguete": [900, 675, 0.956], "equus": [824, 209, 0.331], "fravega": [654, 509, 0.254], "grimoldi": [670, 367, 0.132], "havanna": [709, 636, 0.393], "homecollection": [817, 547, 0.12], "isadora-1": [506, 137, 0.148], "kfc": [384, 353, 0.33], "lacardeuse": [894, 146, 0.281], "lacoste-1": [646, 113, 0.247], "levis-1": [664, 285, 0.591], "macowens": [900, 109, 0.313], "markova-1": [616, 102, 0.313], "mas-vision": [864, 182, 0.21], "mcdonalds": [813, 542, 0.267], "mostaza": [766, 474, 0.312], "motorola": [881, 212, 0.28], "neverland": [838, 480, 0.18], "oneclick": [798, 159, 0.391], "pandora-logo": [878, 196, 0.281], "paulacahen": [866, 287, 0.098], "penguin": [693, 249, 0.299], "prune": [768, 212, 0.178], "puma": [515, 404, 0.214], "samsung": [597, 107, 0.425], "santander": [695, 139, 0.236], "selu-1": [900, 320, 0.223], "simmons-1": [647, 409, 0.494], "starbucks-ok": [437, 439, 0.407], "swiss-medical": [859, 141, 0.187], "tascani": [620, 125, 0.276], "vacunar": [824, 252, 0.187], "wanama-2": [868, 145, 0.228]};
+  var tiles = B.map(function (b) {
+    var m = LM[b[3]]; if (!m) return '';
+    var r = m[0] / m[1], area = 5600 * Math.min(1.6, Math.max(.75, Math.sqrt(.32 / m[2])));
+    var h = Math.sqrt(area / r); h = Math.max(22, Math.min(72, h)); var w = h * r;
+    if (w > 170) { w = 170; h = w / r; }
+    var sz = ' width="' + Math.round(w) + '" height="' + Math.round(h) + '" style="width:' + Math.round(w) + 'px;height:' + Math.round(h) + 'px"';
+    return '<span class="lg" title="' + b[0] + '"><img class="k" src="img/logos-k/' + b[3] + '.webp" alt=""' + sz + '><img class="c" src="img/logos-c/' + b[3] + '.webp" alt=""' + sz + '></span>';
+  }).join('');
   mq.innerHTML = tiles + tiles;
 
   /* Buscador + tarjetas por marca */

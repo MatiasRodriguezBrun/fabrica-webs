@@ -162,7 +162,7 @@
   var tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
   tl.from('.hero video, .hero .poster', { scale: 1.18, duration: 2.4, ease: 'power3.out' }, 0)
     .to('.hero-copy .line > span', { y: 0, duration: 1.5, stagger: .14 }, .25)
-    .from('[data-h]', { y: 26, opacity: 0, duration: 1.1, stagger: .1 }, .9)
+    .from('[data-h]', { y: 24, opacity: 0, duration: 1.2 }, .8)
     .from('.top .wrap > *', { y: -20, opacity: 0, duration: 1, stagger: .06 }, .7);
   gsap.to('.hero-copy', { yPercent: 18, opacity: .2, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
   gsap.to('#heroVideo', { yPercent: 12, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });

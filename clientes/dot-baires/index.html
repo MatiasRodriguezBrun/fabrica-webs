@@ -13,7 +13,7 @@
 <style>
 :root{
   --bg:#FBF7F2; --paper:#ffffff; --ink:#231D1A; --muted:#6E655E; --line:#E7DED3;
-  --cta:#F28C28; --cta-ink:#1f1408;
+  --cta:#F28C28; --cta-ink:#fff;
   --l1:#ECB940; --l2:#E19636; --l3:#DA7C38; --acc:#C8682C;
   --green:#22382C; --wine:#4A2A24; --dark:#2A211E; --char:#1E1A18;
   --display:"Bebas Neue",Impact,"Arial Narrow",sans-serif;
@@ -130,7 +130,7 @@ p{margin:0}
 .chap{padding:clamp(72px,9vw,140px) 0 40px}
 .sec-head{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:end;margin-bottom:clamp(36px,5vw,64px)}
 .sec-head h2{display:grid}
-.sec-head h2 .d{font-size:clamp(44px,5vw,80px)}
+.sec-head h2 .d{font-size:clamp(40px,4.2vw,68px)}
 .sec-head h2 .it{font-size:clamp(40px,5.6vw,92px);line-height:1}
 .sec-head p{font:300 clamp(17px,1.4vw,21px)/1.6 var(--body);max-width:44ch}
 .cgrid{display:grid;grid-template-columns:1.45fr 1fr;gap:20px}
@@ -140,7 +140,7 @@ p{margin:0}
 .ccard.tall{grid-template-rows:1fr auto;padding:22px}
 .ccard .txt{display:flex;flex-direction:column;justify-content:space-between;padding:30px 10px 10px 30px;gap:30px}
 .ccard.tall .txt{padding:36px 30px 22px}
-.ccard .num{font:500 12px/1 var(--body);letter-spacing:.22em;text-transform:uppercase;opacity:.85}
+.ccard .num{font:600 13px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;opacity:.9}
 .ccard h3{font:500 clamp(26px,2.5vw,40px)/1.12 var(--body);letter-spacing:-.015em}
 .ccard h3 em{font-family:var(--ital);font-style:italic;font-weight:300}
 .ccard .foot{display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
@@ -158,29 +158,31 @@ p{margin:0}
 /* Novedades (Antara: Lo nuevo en Antara) */
 .news{background:var(--dark);color:#fff;padding:clamp(80px,9vw,140px) 0 clamp(70px,8vw,120px);margin-top:clamp(60px,8vw,120px);overflow:hidden}
 .news-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:clamp(40px,5vw,70px)}
-.news-head h2{font-size:clamp(44px,5vw,80px)}
+.news-head h2{font-size:clamp(40px,4.2vw,68px)}
 .news-head h2 em{color:#EE9A6E;font-family:var(--ital);font-style:italic;font-weight:300}
 .news-head p{font:300 18px/1.6 var(--body);color:rgba(255,255,255,.72);margin-top:18px;max-width:40ch}
 .ctrl{display:flex;align-items:center;gap:14px;flex:none}
-.ctrl .count{font:500 13px/1 var(--body);letter-spacing:.24em;color:rgba(255,255,255,.7);margin-right:16px;font-variant-numeric:tabular-nums}
+.ctrl .count-x{font:500 13px/1 var(--body);letter-spacing:.24em;color:rgba(255,255,255,.7);margin-right:16px;font-variant-numeric:tabular-nums}
 .circ{width:56px;height:56px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:none;color:#fff;cursor:pointer;display:grid;place-items:center;transition:background .3s,border-color .3s,opacity .3s}
 .circ:hover{background:rgba(255,255,255,.1);border-color:#fff}
 .circ:disabled{opacity:.3;cursor:default;background:none}
 .ntrack-wrap{padding-left:var(--pad);max-width:1440px;margin:0 auto}
 .ntrack{display:flex;gap:20px;transition:transform 1s var(--ease);touch-action:pan-y;cursor:grab}
 .ntrack.drag{cursor:grabbing}
-.ncard{position:relative;flex:none;height:clamp(440px,38vw,560px);overflow:hidden;border-radius:4px;transition:width 1s var(--ease),height 1s var(--ease);background:#3a2e2a}
+.ncard{position:relative;flex:none;height:clamp(380px,30vw,500px);overflow:hidden;border-radius:4px;transition:width 1s var(--ease),height 1s var(--ease);background:#3a2e2a}
 .ncard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
 .ncard:not(.on) img{transform:scale(1.08)}
-.ncard img{object-position:top}
-.ncard::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(42,33,30,0) 30%,rgba(42,33,30,.82) 58%,#2A211E 78%)}
+.ncard img{object-position:center}
+.ncard::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,14,12,0) 34%,rgba(20,14,12,.45) 60%,rgba(20,14,12,.88) 100%);transition:opacity 1s var(--ease)}
 .ncard .in{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:clamp(22px,2.4vw,40px)}
-.ncard .when{font:500 11px/1.4 var(--body);letter-spacing:.2em;text-transform:uppercase;opacity:.8;display:block;margin-bottom:10px}
-.ncard h3{font:300 clamp(26px,2.6vw,44px)/1.05 var(--body);letter-spacing:-.025em;transition:font-size .8s var(--ease)}
+.ncard .when{font:500 11px/1.4 var(--body);letter-spacing:.14em;text-transform:uppercase;opacity:.8;display:block;margin-bottom:10px}
+.ncard h3{font:400 clamp(26px,2.4vw,40px)/1.08 var(--body);letter-spacing:-.025em;transition:font-size .8s var(--ease)}
 .ncard p{font:300 16px/1.5 var(--body);opacity:.9;margin-top:12px;max-width:42ch;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.ncard:not(.on) h3{font-size:clamp(22px,1.8vw,28px)}
-.ncard:not(.on) p{-webkit-line-clamp:3;font-size:15px}
-.ncard:not(.on) .when{opacity:.6}
+.ncard:not(.on):not(.hov) h3{font-size:clamp(20px,1.6vw,24px)}
+.ncard:not(.on):not(.hov) p{-webkit-line-clamp:2;font-size:14px}
+.ncard .when{transition:opacity .6s var(--ease)}
+.ncard:not(.on):not(.hov) .when{opacity:0;height:0;margin:0;overflow:hidden}
+.ncard.hov img{transform:none}
 .nprog{height:1px;background:rgba(255,255,255,.2);margin-top:56px;position:relative}
 .nprog i{position:absolute;left:0;top:-.5px;height:2px;background:#fff;transition:width 1s var(--ease)}
 .news .note{font:400 12px/1.5 var(--body);color:rgba(255,255,255,.5);margin-top:18px}
@@ -219,7 +221,7 @@ p{margin:0}
 /* Servicios (Westfield) */
 .svc{padding:clamp(60px,8vw,120px) 0}
 .svc-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:40px}
-.svc-head .d{font-size:clamp(44px,5vw,80px)}
+.svc-head .d{font-size:clamp(40px,4.2vw,68px)}
 .svc-head p{font:300 18px/1.6 var(--body);max-width:40ch}
 .sgrid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .scard{display:grid;grid-template-columns:1fr 1fr;min-height:clamp(420px,36vw,560px);border-radius:4px;overflow:hidden}
@@ -394,7 +396,7 @@ footer{background:var(--char);color:#fff;padding:70px 0 34px}
       <div class="cgrid">
         <article class="ccard wide c1" data-card>
           <div class="txt">
-            <span class="num"><span class="dotm" aria-hidden="true"></span>Nº 01 · Comprar</span>
+            <span class="num"><span class="dotm" aria-hidden="true"></span>Comprar</span>
             <h3>Las marcas que buscás, en cuatro pisos.</h3>
             <div class="foot"><span class="tags">Moda, deporte, tecnología y hogar</span><a class="link" href="#marcas">Ver marcas <span class="arr" aria-hidden="true">→</span></a></div>
           </div>
@@ -403,7 +405,7 @@ footer{background:var(--char);color:#fff;padding:70px 0 34px}
         <article class="ccard tall c2" data-card>
           <div class="ph inv"><img src="img/terraza-mesas.webp" alt="Mesas al aire libre en la Terraza del DOT" loading="lazy" width="1600" height="1069"></div>
           <div class="txt">
-            <span class="num"><span class="dotm" aria-hidden="true"></span>Nº 02 · Comer</span>
+            <span class="num"><span class="dotm" aria-hidden="true"></span>Comer</span>
             <h3>Del café de la mañana a la cena del viernes.</h3>
             <div class="foot"><span class="tags">Patio de comidas, cafés y restaurantes</span></div>
           </div>
@@ -413,18 +415,18 @@ footer{background:var(--char);color:#fff;padding:70px 0 34px}
         <article class="ccard tall c3" data-card>
           <div class="ph"><img src="img/terraza-paseo.webp" alt="Paseo de la Terraza con canteros, palmeras y luces colgantes" loading="lazy" width="1600" height="1069"></div>
           <div class="txt">
-            <span class="num"><span class="dotm" aria-hidden="true"></span>Nº 03 · Terraza</span>
+            <span class="num"><span class="dotm" aria-hidden="true"></span>Terraza</span>
             <h3>Al aire libre, con sol y sombra.</h3>
             <div class="foot"><span class="tags">Barras, mesas y espacio para tu perro</span></div>
           </div>
         </article>
         <article class="ccard wide c4" data-card>
           <div class="txt">
-            <span class="num"><span class="dotm" aria-hidden="true"></span>Nº 04 · Ronda y cine</span>
+            <span class="num"><span class="dotm" aria-hidden="true"></span>Ronda y cine</span>
             <h3>Planes para quedarse toda la tarde.</h3>
             <div class="foot"><span class="tags">11 pistas de bowling, minigolf y 10 salas de Cinemark Hoyts</span></div>
           </div>
-          <div class="ph inv"><div class="pend">Foto de Ronda y del cine<br>pendiente: la manda FeedGuru</div></div>
+          <div class="ph inv"><img src="img/fachada.webp" alt="Fachada del DOT Baires Shopping" loading="lazy" width="1600" height="1200"></div>
         </article>
       </div>
     </div>
@@ -437,22 +439,20 @@ footer{background:var(--char);color:#fff;padding:70px 0 34px}
         <p data-r>Promos, eventos y experiencias de esta temporada.</p>
       </div>
       <div class="ctrl" data-r>
-        <span class="count" id="nCount">01 / 04</span>
         <button class="circ" type="button" id="nPrev" aria-label="Novedad anterior"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
         <button class="circ" type="button" id="nNext" aria-label="Novedad siguiente"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       </div>
     </div>
     <div class="ntrack-wrap">
       <div class="ntrack" id="ntrack" aria-live="polite">
-        <article class="ncard on"><img src="img/news/PlacaWeb-1.webp" alt="Pieza de Pasito: en DOT tus pasitos valen doble" draggable="false"><div class="in"><span class="when">19 de noviembre al 19 de enero</span><h3>Tus pasos valen doble</h3><p>Caminá el shopping con la app Pasito y duplicá tus pasos.</p></div></article>
-        <article class="ncard"><img src="img/news/MACRO-PROMO.webp" alt="Pieza de la promo Macro: 20% de ahorro los jueves" draggable="false"><div class="in"><span class="when">Jueves hasta el 10 de diciembre</span><h3>20% de ahorro con Macro</h3><p>Con tarjetas de crédito Macro, sin tope de reintegro y hasta 6 cuotas sin interés en locales adheridos.</p></div></article>
-        <article class="ncard"><img src="img/news/PostDTO_conLegales.webp" alt="Pieza de Black Shopping Days, hasta 50% off" draggable="false"><div class="in"><span class="when">27, 28 y 29 de noviembre</span><h3>Black Shopping Days</h3><p>Hasta 50% off en los locales adheridos.</p></div></article>
-        <article class="ncard"><img src="img/news/Mailing_comprimido.webp" alt="Pieza del sorteo para conocer al elenco de Margarita" draggable="false"><div class="in"><span class="when">Facturas hasta el 14 de noviembre</span><h3>Conocé al elenco de Margarita</h3><p>Cargá en ¡appa! una factura desde $50.000 y participás por la experiencia.</p></div></article>
+        <article class="ncard on"><img src="img/terraza-vista.webp" srcset="img/terraza-vista-m.webp 800w, img/terraza-vista.webp 1600w" sizes="(max-width:700px) 90vw, 50vw" alt="Paseo de la Terraza del DOT al sol" draggable="false" loading="lazy" decoding="async"><div class="in"><span class="when">19 de noviembre al 19 de enero</span><h3>Tus pasos valen doble</h3><p>Caminá el shopping con la app Pasito y duplicá tus pasos.</p></div></article>
+        <article class="ncard"><img src="img/terraza-barra.webp" srcset="img/terraza-barra-m.webp 800w, img/terraza-barra.webp 1600w" sizes="(max-width:700px) 90vw, 50vw" alt="Barra de la Terraza del DOT" draggable="false" loading="lazy" decoding="async"><div class="in"><span class="when">Jueves hasta el 10 de diciembre</span><h3>20% de ahorro con Macro</h3><p>Con tarjetas de crédito Macro, sin tope de reintegro y hasta 6 cuotas sin interés en locales adheridos.</p></div></article>
+        <article class="ncard"><img src="img/pasillo.webp" srcset="img/pasillo-m.webp 800w, img/pasillo.webp 1600w" sizes="(max-width:700px) 90vw, 50vw" alt="Pasillo de locales del DOT" draggable="false" loading="lazy" decoding="async"><div class="in"><span class="when">27, 28 y 29 de noviembre</span><h3>Black Shopping Days</h3><p>Hasta 50% off en los locales adheridos.</p></div></article>
+        <article class="ncard"><img src="img/terraza-palmera.webp" srcset="img/terraza-palmera-m.webp 800w, img/terraza-palmera.webp 1600w" sizes="(max-width:700px) 90vw, 50vw" alt="Detalle de la Terraza con palmeras" draggable="false" loading="lazy" decoding="async"><div class="in"><span class="when">Facturas hasta el 14 de noviembre</span><h3>Conocé al elenco de Margarita</h3><p>Cargá en ¡appa! una factura desde $50.000 y participás por la experiencia.</p></div></article>
       </div>
     </div>
     <div class="wrap">
       <div class="nprog"><i id="nBar" style="width:25%"></i></div>
-      <p class="note">Novedades tomadas de la web actual del DOT. En la versión final se cargan desde el administrador.</p>
     </div>
   </section>
 

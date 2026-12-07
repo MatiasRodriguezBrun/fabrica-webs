@@ -116,19 +116,23 @@
   function sizes() {
     var w = track.parentNode.clientWidth;
     if (mobile.matches) return { on: Math.min(w - 40, 520), off: Math.min(w - 40, 520) * 0.78 };
-    return { on: Math.min(w * 0.56, 1060), off: Math.min(w * 0.17, 320) };
+    return { on: Math.min(w * 0.46, 860), off: Math.max(Math.min(w * 0.16, 280), 220) };
   }
+  var hov = -1, fine = matchMedia('(hover:hover) and (pointer:fine)');
   function layout() {
     var s = sizes();
-    cards.forEach(function (c, i) { c.style.width = (i === idx ? s.on : s.off) + 'px'; c.classList.toggle('on', i === idx); c.setAttribute('aria-hidden', i !== idx); });
+    cards.forEach(function (c, i) { var big = i === idx || (i === hov && !mobile.matches); c.style.width = (big ? s.on : s.off) + 'px'; c.classList.toggle('on', i === idx); c.classList.toggle('hov', i === hov && i !== idx); c.setAttribute('aria-hidden', i !== idx); });
     track.style.transform = 'translateX(' + (-idx * (s.off + GAP)) + 'px)';
-    $('#nCount').textContent = String(idx + 1).padStart(2, '0') + ' / ' + String(n).padStart(2, '0');
     $('#nBar').style.width = ((idx + 1) / n * 100) + '%';
     $('#nPrev').disabled = idx === 0; $('#nNext').disabled = idx === n - 1;
   }
-  function go(i) { idx = Math.max(0, Math.min(n - 1, i)); layout(); }
+  function go(i) { idx = Math.max(0, Math.min(n - 1, i)); hov = -1; layout(); }
   $('#nPrev').onclick = function () { go(idx - 1); };
   $('#nNext').onclick = function () { go(idx + 1); };
+  cards.forEach(function (c, i) {
+    c.addEventListener('mouseenter', function () { if (!fine.matches || i <= idx) return; hov = i; layout(); });
+    c.addEventListener('mouseleave', function () { if (hov !== i) return; hov = -1; layout(); });
+  });
   cards.forEach(function (c, i) { c.addEventListener('click', function () { if (!moved && i !== idx) go(i); }); });
   var sx0 = null, moved = false;
   track.addEventListener('pointerdown', function (e) { sx0 = e.clientX; moved = false; track.classList.add('drag'); });

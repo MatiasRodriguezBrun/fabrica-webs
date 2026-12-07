@@ -118,6 +118,7 @@ T = {
 "Abrir en Google Maps": ("Open in Google Maps", "Abrir no Google Maps"),
 "Explorá": ("Explore", "Explore"),
 "Seguinos": ("Follow us", "Siga a gente"),
+"Ilustración del edificio del DOT con las hojas de la marca": ("Illustration of the DOT building with the brand’s leaves", "Ilustração do prédio do DOT com as folhas da marca"),
 "Preguntale a una IA sobre el DOT": ("Ask an AI about DOT", "Pergunte a uma IA sobre o DOT"),
 "Preguntarle a ChatGPT": ("Ask ChatGPT", "Perguntar ao ChatGPT"),
 "Preguntarle a Perplexity": ("Ask Perplexity", "Perguntar ao Perplexity"),

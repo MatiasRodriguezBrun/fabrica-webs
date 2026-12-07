@@ -257,8 +257,8 @@
   });
 
   /* Historia: la foto se mueve lento y el título sube */
-  gsap.fromTo('.hband img', { yPercent: -6, scale: 1.08 }, { yPercent: 6, scale: 1, ease: 'none', scrollTrigger: { trigger: '.hband', start: 'top bottom', end: 'bottom top', scrub: true } });
-  gsap.from('.hband', { clipPath: 'inset(8% 6% 8% 6%)', duration: 1.6, ease: 'expo.out', scrollTrigger: { trigger: '.hband', start: 'top 80%' } });
+  gsap.fromTo('.hill img', { scale: 1.08, yPercent: 4 }, { scale: 1, yPercent: -4, ease: 'none', scrollTrigger: { trigger: '.hill', start: 'top bottom', end: 'bottom top', scrub: true } });
+  gsap.from('.hill', { opacity: 0, y: 40, duration: 1.6, ease: 'expo.out', scrollTrigger: { trigger: '.hill', start: 'top 85%' } });
 
   /* Footer: la marca grande sube */
   gsap.from('.fbig', { yPercent: 40, opacity: 0, duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: '.fbig', start: 'top 95%' } });

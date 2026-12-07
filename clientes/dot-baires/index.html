@@ -53,15 +53,10 @@ p{margin:0}
 .logo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .4s}
 .logo .lc{opacity:0}
 .top.scrolled .logo .lc{opacity:1}.top.scrolled .logo .lw{opacity:0}
-.nav{display:flex;gap:6px;margin-left:auto}
-.nav a{text-decoration:none;font:500 15px/1 var(--body);letter-spacing:.01em;position:relative;padding:12px 16px;border-radius:999px;overflow:hidden;transition:opacity .35s var(--ease),background .35s}
-.nav a .t{display:block;position:relative;height:1em;overflow:hidden}
-.nav a .t span{display:block;transition:transform .5s var(--ease)}
-.nav a .t span+span{position:absolute;left:0;top:100%}
-.nav a:hover .t span{transform:translateY(-100%)}
-.nav:hover a:not(:hover){opacity:.55}
-.nav a:hover{background:rgba(255,255,255,.14)}
-.top.scrolled .nav a:hover{background:rgba(35,29,26,.07)}
+.nav{display:flex;gap:36px;margin-left:auto}
+.nav a{text-decoration:none;font:500 15px/1 var(--body);letter-spacing:.01em;position:relative;padding:8px 0}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .4s var(--ease)}
+.nav a:hover::after{transform:scaleX(1);transform-origin:left}
 .hours{display:inline-flex;align-items:center;gap:8px;font:500 13px/1 var(--body);white-space:nowrap}
 .hours .pulse{width:8px;height:8px;border-radius:50%;background:#3fbf6a;box-shadow:0 0 0 0 rgba(63,191,106,.6);animation:pulse 2.2s infinite}
 .hours.closed .pulse{background:#b9b0a6;animation:none}
@@ -257,7 +252,7 @@ footer{background:var(--char);color:#fff;padding:70px 0 34px}
 .js .line>span{transform:translateY(105%)}
 
 @media (max-width:1024px){
-  .nav{gap:0}.nav a{padding:12px 10px}
+  .nav{gap:24px}
   .ccard.wide{grid-template-columns:1fr;grid-template-rows:auto 1fr}
   .ccard.wide .ph{min-height:300px;order:-1}
   .ccard.wide .txt{padding:10px 8px 6px}
@@ -312,13 +307,12 @@ footer{background:var(--char);color:#fff;padding:70px 0 34px}
       <img class="lc" src="img/dot-logo.webp" alt="DOT Baires Shopping" width="345" height="151">
     </a>
     <nav class="nav" aria-label="Principal">
-      <a href="#marcas"><span class="t"><span>Marcas</span><span aria-hidden="true">Marcas</span></span></a>
-      <a href="#vivilo"><span class="t"><span>Qué hacer</span><span aria-hidden="true">Qué hacer</span></span></a>
-      <a href="#novedades"><span class="t"><span>Novedades</span><span aria-hidden="true">Novedades</span></span></a>
-      <a href="#servicios"><span class="t"><span>Servicios</span><span aria-hidden="true">Servicios</span></span></a>
-      <a href="#visita"><span class="t"><span>Cómo llegar</span><span aria-hidden="true">Cómo llegar</span></span></a>
+      <a href="#marcas">Marcas</a>
+      <a href="#vivilo">Qué hacer</a>
+      <a href="#novedades">Novedades</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#visita">Cómo llegar</a>
     </nav>
-    <span class="hours" id="hours"><span class="pulse" aria-hidden="true"></span><span id="hText">Abierto hasta las 22 h</span></span>
     <button class="burger" type="button" id="openMenu" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span><span></span></button>
   </div>
 </header>
@@ -329,14 +323,12 @@ footer{background:var(--char);color:#fff;padding:70px 0 34px}
     <video id="heroVideo" autoplay muted loop playsinline preload="auto" poster="img/hero-poster.webp" aria-label="Video del shopping"></video>
     <div class="shade"></div>
     <div class="hero-copy wrap">
-      <span class="eyebrow"><span class="line"><span>DOT Baires Shopping · Saavedra</span></span></span>
       <h1 id="h1">
         <span class="d line"><span>Viví el shopping</span></span>
         <span class="it line"><span>como una experiencia.</span></span>
       </h1>
       <p class="sub" data-h>Unas 150 marcas, la Terraza al aire libre, Ronda y cine. Todos los días, en Vedia 3626.</p>
     </div>
-    <span class="hero-cap">Video de stock de prueba</span>
   </section>
 
   <div class="strip" aria-label="Horario de hoy">

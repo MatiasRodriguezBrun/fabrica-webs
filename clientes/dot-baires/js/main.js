@@ -26,10 +26,9 @@
     var now = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Argentina/Buenos_Aires' }));
     var h = now.getHours() + now.getMinutes() / 60;
     var open = h >= 10 && h < 22;
-    $('#hText').textContent = open ? 'Abierto hasta las 22 h' : 'Cerrado · abre a las 10 h';
-    $('#nState').textContent = open ? 'Abierto' : 'Cerrado';
+        $('#nState').textContent = open ? 'Abierto' : 'Cerrado';
     $('#nText').textContent = open ? 'Hoy de 10:00 a 22:00' : 'Abre mañana a las 10:00';
-    if (!open) { $('#hours').classList.add('closed'); $('#now').classList.add('closed'); }
+    if (!open) { $('#now').classList.add('closed'); }
   } catch (e) {}
 
   /* Menú celular */

@@ -173,7 +173,7 @@ p{margin:0}
 .ntrack{display:flex;gap:20px;transition:transform 1s var(--ease);touch-action:pan-y;cursor:grab}
 .ntrack.drag{cursor:grabbing}
 .ncard{position:relative;flex:none;height:clamp(320px,24vw,420px);overflow:hidden;border-radius:4px;transition:width 1s var(--ease),height 1s var(--ease);background:#3a2e2a}
-.ncard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+.ncard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:30% 50%}
 .ncard img{object-position:center}
 .ncard::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,14,12,0) 34%,rgba(20,14,12,.45) 60%,rgba(20,14,12,.88) 100%);transition:opacity 1s var(--ease)}
 .ncard .in{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:clamp(22px,2.4vw,40px)}
@@ -185,7 +185,8 @@ p{margin:0}
 .ncard .when{transition:opacity .6s var(--ease)}
 .ncard:not(.on):not(.hov) .when{opacity:0;height:0;margin:0;overflow:hidden}
 .ncard.past{pointer-events:none;background:transparent}
-.ncard>*,.ncard::after{transition:opacity .8s var(--ease),transform 1.4s var(--ease)}
+.ncard>*,.ncard::after{transition:opacity .8s var(--ease)}
+.ncard>img{transition:transform 1s var(--ease),opacity .8s var(--ease)}
 .ncard.past>*,.ncard.past::after{opacity:0}
 .ncard:hover img,.ncard.hov img{transform:scale(1.07)}
 .nprog{height:1px;background:rgba(255,255,255,.2);margin-top:56px;position:relative}

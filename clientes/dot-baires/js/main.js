@@ -63,6 +63,7 @@
     ['Starbucks','Comer','PB','starbucks-ok'],['Havanna','Comer','2','havanna'],["McDonald's",'Comer','3','mcdonalds'],['Mostaza','Comer','3','mostaza'],['KFC','Comer','3','kfc'],
     ['Swiss Medical','Servicios','PB','swiss-medical'],['Vacunar','Servicios','PB','vacunar'],['Santander','Servicios','PB','santander'],['Cinemark Hoyts','Servicios','3','cinemark-logo-web']
   ];
+  window.DOT_B = B;
 
   /* Cinta de logos (la de siempre) */
   var mq = $('#marquee');
@@ -118,19 +119,19 @@
     if (mobile.matches) return { on: Math.min(w - 40, 520), off: Math.min(w - 40, 520) * 0.78 };
     return { on: Math.min(w * 0.46, 860), off: Math.max(Math.min(w * 0.16, 280), 220) };
   }
-  var hov = -1, fine = matchMedia('(hover:hover) and (pointer:fine)');
+  var calm = 0, hov = -1, fine = matchMedia('(hover:hover) and (pointer:fine)');
   function layout() {
     var s = sizes();
-    cards.forEach(function (c, i) { var big = i === idx || (i === hov && !mobile.matches); c.style.width = (big ? s.on : s.off) + 'px'; c.classList.toggle('on', i === idx); c.classList.toggle('hov', i === hov && i !== idx); c.setAttribute('aria-hidden', i !== idx); });
+    cards.forEach(function (c, i) { var big = i === idx || (i === hov && !mobile.matches); c.style.width = (big ? s.on : s.off) + 'px'; c.classList.toggle('on', i === idx); c.classList.toggle('past', i < idx); c.classList.toggle('hov', i === hov && i !== idx); c.setAttribute('aria-hidden', i !== idx); });
     track.style.transform = 'translateX(' + (-idx * (s.off + GAP)) + 'px)';
     $('#nBar').style.width = ((idx + 1) / n * 100) + '%';
     $('#nPrev').disabled = idx === 0; $('#nNext').disabled = idx === n - 1;
   }
-  function go(i) { idx = Math.max(0, Math.min(n - 1, i)); hov = -1; layout(); }
+  function go(i) { idx = Math.max(0, Math.min(n - 1, i)); hov = -1; calm = Date.now() + 1100; layout(); }
   $('#nPrev').onclick = function () { go(idx - 1); };
   $('#nNext').onclick = function () { go(idx + 1); };
   cards.forEach(function (c, i) {
-    c.addEventListener('mouseenter', function () { if (!fine.matches || i <= idx) return; hov = i; layout(); });
+    c.addEventListener('mouseenter', function () { if (!fine.matches || i <= idx || Date.now() < calm) return; hov = i; layout(); });
     c.addEventListener('mouseleave', function () { if (hov !== i) return; hov = -1; layout(); });
   });
   cards.forEach(function (c, i) { c.addEventListener('click', function () { if (!moved && i !== idx) go(i); }); });
@@ -145,6 +146,16 @@
     var r = track.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
     if (e.key === 'ArrowRight') go(idx + 1); if (e.key === 'ArrowLeft') go(idx - 1);
   });
+  /* Trackpad: deslizar en horizontal pasa de novedad */
+  var wx = 0, wlock = false, wend;
+  $('.ntrack-wrap').addEventListener('wheel', function (e) {
+    if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+    e.preventDefault();
+    clearTimeout(wend); wend = setTimeout(function () { wlock = false; wx = 0; }, 160);
+    if (wlock) return;
+    wx += e.deltaX;
+    if (Math.abs(wx) > 30) { go(idx + (wx > 0 ? 1 : -1)); wx = 0; wlock = true; }
+  }, { passive: false });
   addEventListener('resize', layout);
   layout();
 

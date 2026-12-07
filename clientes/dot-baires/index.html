@@ -169,9 +169,8 @@ p{margin:0}
 .ntrack-wrap{padding-left:var(--pad);max-width:1440px;margin:0 auto}
 .ntrack{display:flex;gap:20px;transition:transform 1s var(--ease);touch-action:pan-y;cursor:grab}
 .ntrack.drag{cursor:grabbing}
-.ncard{position:relative;flex:none;height:clamp(380px,30vw,500px);overflow:hidden;border-radius:4px;transition:width 1s var(--ease),height 1s var(--ease);background:#3a2e2a}
+.ncard{position:relative;flex:none;height:clamp(320px,24vw,420px);overflow:hidden;border-radius:4px;transition:width 1s var(--ease),height 1s var(--ease);background:#3a2e2a}
 .ncard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
-.ncard:not(.on) img{transform:scale(1.08)}
 .ncard img{object-position:center}
 .ncard::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,14,12,0) 34%,rgba(20,14,12,.45) 60%,rgba(20,14,12,.88) 100%);transition:opacity 1s var(--ease)}
 .ncard .in{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:clamp(22px,2.4vw,40px)}
@@ -182,7 +181,10 @@ p{margin:0}
 .ncard:not(.on):not(.hov) p{-webkit-line-clamp:2;font-size:14px}
 .ncard .when{transition:opacity .6s var(--ease)}
 .ncard:not(.on):not(.hov) .when{opacity:0;height:0;margin:0;overflow:hidden}
-.ncard.hov img{transform:none}
+.ncard.past{pointer-events:none;background:transparent}
+.ncard>*,.ncard::after{transition:opacity .8s var(--ease),transform 1.4s var(--ease)}
+.ncard.past>*,.ncard.past::after{opacity:0}
+.ncard:hover img,.ncard.hov img{transform:scale(1.07)}
 .nprog{height:1px;background:rgba(255,255,255,.2);margin-top:56px;position:relative}
 .nprog i{position:absolute;left:0;top:-.5px;height:2px;background:#fff;transition:width 1s var(--ease)}
 .news .note{font:400 12px/1.5 var(--body);color:rgba(255,255,255,.5);margin-top:18px}
@@ -323,7 +325,7 @@ footer{background:var(--char);color:#fff;padding:70px 0 34px}
   .ccard .ph.inv{border-radius:80px 0 80px 0}
   .ccard .txt,.ccard.tall .txt{padding:18px 10px 12px;gap:22px}
   .news-head{flex-direction:column;align-items:flex-start}
-  .ncard{height:460px}
+  .ncard{height:400px}
   .sgrid{grid-template-columns:1fr}
   .svc-head{flex-direction:column;align-items:flex-start}
   .years{grid-template-columns:1fr 1fr}
@@ -344,6 +346,61 @@ footer{background:var(--char);color:#fff;padding:70px 0 34px}
   .js .top .wrap>*,.js [data-h],.js [data-s]>*{opacity:1}
   .hero video{opacity:1}
 }
+
+/* DOTi */
+.doti{position:fixed;right:clamp(16px,2.4vw,32px);bottom:clamp(16px,2.4vw,32px);z-index:80;font-family:var(--body)}
+.dt-btn{position:relative;width:64px;height:64px;border-radius:50%;border:0;background:var(--ink);color:#fff;cursor:pointer;display:grid;place-items:center;box-shadow:0 14px 34px rgba(35,29,26,.28);transition:transform .5s cubic-bezier(.3,1.45,.55,1),box-shadow .5s var(--ease)}
+.doti .dt-btn{opacity:0;transform:scale(.6);pointer-events:none;transition:opacity .6s var(--ease),transform .7s cubic-bezier(.3,1.45,.55,1),box-shadow .5s var(--ease)}
+.doti.show .dt-btn{opacity:1;transform:none;pointer-events:auto}
+.doti.show .dt-btn:hover{transform:scale(1.06)}
+.dt-btn:hover{transform:scale(1.06);box-shadow:0 18px 40px rgba(35,29,26,.34)}
+.dt-ic{position:absolute;inset:0;display:grid;place-items:center;transition:opacity .4s var(--ease),transform .6s var(--ease)}
+.dt-ic .dt-leaf{width:30px;height:24px}
+.dt-c{opacity:0;transform:rotate(-90deg) scale(.6)}
+.doti.open .dt-o{opacity:0;transform:rotate(90deg) scale(.6)}
+.doti.open .dt-c{opacity:1;transform:none}
+.dt-panel{position:absolute;right:0;bottom:80px;width:380px;height:min(580px,calc(100vh - 140px));background:#fff;border-radius:22px;box-shadow:0 30px 80px rgba(35,29,26,.22),0 0 0 1px rgba(35,29,26,.06);display:flex;flex-direction:column;overflow:hidden;transform-origin:bottom right;opacity:0;transform:translateY(16px) scale(.96);pointer-events:none;transition:opacity .45s cubic-bezier(.32,.72,0,1),transform .6s cubic-bezier(.32,.72,0,1)}
+.doti.open .dt-panel{opacity:1;transform:none;pointer-events:auto}
+.dt-head{display:flex;align-items:center;gap:12px;padding:18px 18px 16px 20px;border-bottom:1px solid var(--line)}
+.dt-av{width:40px;height:40px;border-radius:50%;background:var(--bg);display:grid;place-items:center;flex:none}
+.dt-av .dt-leaf{width:22px;height:18px}
+.dt-head div{flex:1;display:flex;flex-direction:column;line-height:1.25}
+.dt-head strong{font-weight:700;font-size:16px}
+.dt-head span{font-size:13px;color:var(--muted)}
+.dt-x{width:38px;height:38px;border-radius:50%;border:0;background:none;color:var(--ink);cursor:pointer;display:grid;place-items:center;transition:background .3s}
+.dt-x:hover{background:var(--bg)}
+.dt-log{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:20px 18px;display:flex;flex-direction:column;gap:10px}
+.dt-msg{max-width:86%;padding:12px 16px;border-radius:18px;font-size:15px;line-height:1.5;opacity:0;transform:translateY(8px);transition:opacity .5s var(--ease),transform .6s var(--ease)}
+.dt-msg.in{opacity:1;transform:none}
+.dt-msg.bot{background:var(--bg);border-bottom-left-radius:6px;align-self:flex-start}
+.dt-msg.me{background:var(--ink);color:#fff;border-bottom-right-radius:6px;align-self:flex-end}
+.dt-msg a{color:inherit;font-weight:600;text-underline-offset:3px}
+.dt-msg b{font-weight:700}
+.dt-dots{display:inline-flex;gap:4px;padding:4px 0}
+.dt-dots i{width:6px;height:6px;border-radius:50%;background:var(--muted);animation:dtb 1s infinite ease-in-out}
+.dt-dots i:nth-child(2){animation-delay:.15s}.dt-dots i:nth-child(3){animation-delay:.3s}
+@keyframes dtb{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-3px)}}
+.dt-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px;opacity:0;transform:translateY(8px);transition:opacity .5s var(--ease),transform .6s var(--ease)}
+.dt-chips.in{opacity:1;transform:none}
+.dt-chips button{border:1px solid var(--line);background:#fff;color:var(--ink);font:500 14px/1 var(--body);padding:10px 14px;border-radius:999px;cursor:pointer;transition:border-color .3s,background .3s}
+.dt-chips button:hover{border-color:var(--ink);background:var(--bg)}
+.dt-form{display:flex;gap:8px;padding:12px 12px 12px 18px;border-top:1px solid var(--line)}
+.dt-form input{flex:1;border:0;outline:0;font:400 15px/1.4 var(--body);color:var(--ink);background:none;min-width:0}
+.dt-form button{width:42px;height:42px;border-radius:50%;border:0;background:var(--ink);color:#fff;cursor:pointer;display:grid;place-items:center;flex:none;transition:transform .3s var(--ease)}
+.dt-form button:hover{transform:translateX(2px)}
+@media (max-width:700px){
+  .dt-btn{width:56px;height:56px}
+  .dt-panel{position:fixed;inset:0;width:auto;height:auto;border-radius:0;transform:translateY(24px);transform-origin:bottom}
+  .doti.open .dt-btn{opacity:0;pointer-events:none}
+  .dt-head{padding-top:max(18px,env(safe-area-inset-top))}
+  .dt-form{padding-bottom:max(12px,env(safe-area-inset-bottom))}
+  .dt-form input{font-size:16px}
+  html.dt-lock,html.dt-lock body{overflow:hidden}
+}
+@media (prefers-reduced-motion:reduce){.dt-panel,.dt-msg,.dt-chips,.dt-ic,.dt-btn{transition:none}.dt-dots i{animation:none}}
+.zm{position:absolute;inset:0;transition:transform 1.6s cubic-bezier(.16,1,.3,1)}
+.ccard:hover .zm,.scard:hover .zm{transform:scale(1.07)}
+@media (hover:none){.ccard:hover .zm,.scard:hover .zm{transform:none}}
 </style>
 </head>
 <body>
@@ -400,10 +457,10 @@ footer{background:var(--char);color:#fff;padding:70px 0 34px}
             <h3>Las marcas que buscás, en cuatro pisos.</h3>
             <div class="foot"><span class="tags">Moda, deporte, tecnología y hogar</span><a class="link" href="#marcas">Ver marcas <span class="arr" aria-hidden="true">→</span></a></div>
           </div>
-          <div class="ph"><img src="img/atrio.webp" alt="Atrio central del DOT con escaleras mecánicas" loading="lazy" width="1600" height="1069"></div>
+          <div class="ph"><div class="zm"><img src="img/atrio.webp" alt="Atrio central del DOT con escaleras mecánicas" loading="lazy" width="1600" height="1069"></div></div>
         </article>
         <article class="ccard tall c2" data-card>
-          <div class="ph inv"><img src="img/terraza-mesas.webp" alt="Mesas al aire libre en la Terraza del DOT" loading="lazy" width="1600" height="1069"></div>
+          <div class="ph inv"><div class="zm"><img src="img/terraza-mesas.webp" alt="Mesas al aire libre en la Terraza del DOT" loading="lazy" width="1600" height="1069"></div></div>
           <div class="txt">
             <span class="num"><span class="dotm" aria-hidden="true"></span>Comer</span>
             <h3>Del café de la mañana a la cena del viernes.</h3>
@@ -413,7 +470,7 @@ footer{background:var(--char);color:#fff;padding:70px 0 34px}
       </div>
       <div class="cgrid b">
         <article class="ccard tall c3" data-card>
-          <div class="ph"><img src="img/terraza-paseo.webp" alt="Paseo de la Terraza con canteros, palmeras y luces colgantes" loading="lazy" width="1600" height="1069"></div>
+          <div class="ph"><div class="zm"><img src="img/terraza-paseo.webp" alt="Paseo de la Terraza con canteros, palmeras y luces colgantes" loading="lazy" width="1600" height="1069"></div></div>
           <div class="txt">
             <span class="num"><span class="dotm" aria-hidden="true"></span>Terraza</span>
             <h3>Al aire libre, con sol y sombra.</h3>
@@ -426,7 +483,7 @@ footer{background:var(--char);color:#fff;padding:70px 0 34px}
             <h3>Planes para quedarse toda la tarde.</h3>
             <div class="foot"><span class="tags">11 pistas de bowling, minigolf y 10 salas de Cinemark Hoyts</span></div>
           </div>
-          <div class="ph inv"><img src="img/fachada.webp" alt="Fachada del DOT Baires Shopping" loading="lazy" width="1600" height="1200"></div>
+          <div class="ph inv"><div class="zm"><img src="img/fachada.webp" alt="Fachada del DOT Baires Shopping" loading="lazy" width="1600" height="1200"></div></div>
         </article>
       </div>
     </div>
@@ -486,14 +543,14 @@ footer{background:var(--char);color:#fff;padding:70px 0 34px}
       </div>
       <div class="sgrid">
         <article class="scard s1" data-r>
-          <div class="ph"><img src="img/fachada.webp" alt="Fachada del DOT con el ingreso" loading="lazy" width="1600" height="1200"></div>
+          <div class="ph"><div class="zm"><img src="img/fachada.webp" alt="Fachada del DOT con el ingreso" loading="lazy" width="1600" height="1200"></div></div>
           <div class="tx">
             <h3 class="d">2 horas de parking gratis</h3>
             <p>Escaneá tu ticket en la app ¡appa! y estacionás 2 horas sin cargo. Si te pasás, pagás solo la diferencia. Una vez por día.</p>
           </div>
         </article>
         <article class="scard s2" data-r>
-          <div class="ph"><img src="img/verde.webp" alt="Espacio verde de la Terraza para venir con perros" loading="lazy" width="1600" height="2396"></div>
+          <div class="ph"><div class="zm"><img src="img/verde.webp" alt="Espacio verde de la Terraza para venir con perros" loading="lazy" width="1600" height="2396"></div></div>
           <div class="tx">
             <h3 class="d">Pet friendly</h3>
             <p>Vení con tu mascota y recorran el DOT juntos, con espacios pensados para que estén cómodos.</p>
@@ -579,9 +636,29 @@ footer{background:var(--char);color:#fff;padding:70px 0 34px}
   <a class="btn" href="#visita">Cómo llegar <span aria-hidden="true">→</span></a>
 </nav>
 
+<div id="doti" class="doti">
+  <section class="dt-panel" role="dialog" aria-label="DOTi, asistente del DOT" inert>
+    <header class="dt-head">
+      <span class="dt-av"><svg class="dt-leaf" viewBox="0 0 40 32" aria-hidden="true"><path d="M19 30C8 30 2 21 3 9c9-1 17 5 17 15 0 2-.3 4-1 6z" fill="#ECB940"/><path d="M21 30c-.7-2-1-4-1-6 0-10 8-16 17-15 1 12-5 21-16 21z" fill="#DA7C38"/></svg></span>
+      <div><strong>DOTi</strong><span>Asistente del DOT</span></div>
+      <button class="dt-x" type="button" aria-label="Cerrar DOTi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </header>
+    <div class="dt-log" aria-live="polite" data-lenis-prevent></div>
+    <form class="dt-form" autocomplete="off">
+      <input type="text" placeholder="Escribí una marca o una pregunta" aria-label="Escribile a DOTi">
+      <button type="submit" aria-label="Enviar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    </form>
+  </section>
+  <button class="dt-btn" type="button" aria-expanded="false" aria-label="Abrir DOTi">
+    <span class="dt-ic dt-o"><svg class="dt-leaf" viewBox="0 0 40 32" aria-hidden="true"><path d="M19 30C8 30 2 21 3 9c9-1 17 5 17 15 0 2-.3 4-1 6z" fill="#ECB940"/><path d="M21 30c-.7-2-1-4-1-6 0-10 8-16 17-15 1 12-5 21-16 21z" fill="#DA7C38"/></svg></span>
+    <span class="dt-ic dt-c"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 6l12 12M18 6L6 18"/></svg></span>
+  </button>
+</div>
+
 <script src="js/gsap.min.js" defer></script>
 <script src="js/ScrollTrigger.min.js" defer></script>
 <script src="js/lenis.min.js" defer></script>
 <script src="js/main.js" defer></script>
+<script src="js/doti.js" defer></script>
 </body>
 </html>

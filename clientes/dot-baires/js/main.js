@@ -7,9 +7,12 @@
 
   /* Video del hero: versión liviana en celular */
   var video = $('#heroVideo');
-  video.src = mobile.matches ? 'img/hero-m.mp4' : 'img/hero.mp4';
-  if (reduce) { video.removeAttribute('autoplay'); video.pause(); }
-  else { var vp = video.play && video.play(); if (vp && vp.catch) vp.catch(function () {}); }
+  function startVideo() {
+    if (reduce || video.dataset.go) return; video.dataset.go = 1;
+    video.src = mobile.matches ? 'img/hero-m.mp4' : 'img/hero.mp4';
+    video.addEventListener('playing', function () { video.classList.add('on'); }, { once: true });
+    var vp = video.play && video.play(); if (vp && vp.catch) vp.catch(function () {});
+  }
 
   /* Header transparente que toma color al bajar */
   var top = $('#top'), lastY = 0;
@@ -70,7 +73,7 @@
     var h = Math.sqrt(area / r); h = Math.max(22, Math.min(72, h)); var w = h * r;
     if (w > 170) { w = 170; h = w / r; }
     var sz = ' width="' + Math.round(w) + '" height="' + Math.round(h) + '" style="width:' + Math.round(w) + 'px;height:' + Math.round(h) + 'px"';
-    return '<span class="lg" title="' + b[0] + '"><img class="k" src="img/logos-k/' + b[3] + '.webp" alt=""' + sz + '><img class="c" src="img/logos-c/' + b[3] + '.webp" alt=""' + sz + '></span>';
+    return '<span class="lg" title="' + b[0] + '"><img class="k" src="img/logos-k/' + b[3] + '.webp" alt="" loading="lazy" decoding="async"' + sz + '><img class="c" src="img/logos-c/' + b[3] + '.webp" alt="" loading="lazy" decoding="async"' + sz + '></span>';
   }).join('');
   mq.innerHTML = tiles + tiles;
 
@@ -157,7 +160,7 @@
 
   /* Scroll suave y animaciones (estilo Antara) */
   var lenis = null;
-  if (!hasG || reduce) { document.documentElement.classList.remove('js'); return; }
+  if (!hasG || reduce) { document.documentElement.classList.remove('js'); startVideo(); return; }
   gsap.registerPlugin(ScrollTrigger);
   if (window.Lenis) {
     lenis = new Lenis({ duration: 1.15, smoothWheel: true });
@@ -173,13 +176,21 @@
   }
 
   /* Hero: el título sube línea por línea, el video entra con zoom suave */
-  var tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
-  tl.from('.hero video, .hero .poster', { scale: 1.18, duration: 2.4, ease: 'power3.out' }, 0)
-    .to('.hero-copy .line > span', { y: 0, duration: 1.5, stagger: .14 }, .25)
-    .from('[data-h]', { y: 24, opacity: 0, duration: 1.2 }, .8)
-    .from('.top .wrap > *', { y: -20, opacity: 0, duration: 1, stagger: .06 }, .7);
+  function intro() {
+    if (intro.done) return; intro.done = true;
+    var tl = gsap.timeline({ defaults: { ease: 'expo.out' }, onComplete: startVideo });
+    tl.fromTo('.hero .poster', { scale: 1.12 }, { scale: 1, duration: 2.2, ease: 'power3.out' }, 0)
+      .to('.hero-copy .line > span', { y: 0, duration: 1.4, stagger: .12 }, .2)
+      .fromTo('[data-h]', { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 1.1 }, .7)
+      .fromTo('.top .wrap > *', { y: -16, opacity: 0 }, { y: 0, opacity: 1, duration: 1, stagger: .06 }, .5);
+    setTimeout(startVideo, 1400);
+  }
+  var poster = $('.hero .poster');
+  var ready = [document.fonts ? document.fonts.ready : Promise.resolve(), poster.decode ? poster.decode().catch(function () {}) : Promise.resolve()];
+  Promise.all(ready).then(function () { requestAnimationFrame(intro); ScrollTrigger.refresh(); });
+  setTimeout(intro, 1200);
   gsap.to('.hero-copy', { yPercent: 18, opacity: .2, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
-  gsap.to('#heroVideo', { yPercent: 12, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+  gsap.to('#heroVideo, .hero .poster', { yPercent: 12, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
 
   /* Títulos fuera del hero: líneas que suben */
   $$('main section:not(.hero)').forEach(function (sec) {
@@ -203,8 +214,17 @@
     if (img) gsap.fromTo(img, { scale: 1.2, yPercent: -6 }, { scale: 1.05, yPercent: 6, ease: 'none', scrollTrigger: { trigger: c, start: 'top bottom', end: 'bottom top', scrub: true } });
   });
 
-  /* Novedades: el carril entra deslizando */
-  gsap.from('#ntrack', { x: 160, opacity: 0, duration: 1.6, ease: 'expo.out', scrollTrigger: { trigger: '#ntrack', start: 'top 85%' } });
+  /* Novedades: cada tarjeta entra de a una */
+  gsap.from('#ntrack .ncard', { x: 120, opacity: 0, duration: 1.4, ease: 'expo.out', stagger: .1, scrollTrigger: { trigger: '#ntrack', start: 'top 85%' } });
+  gsap.from('.nprog', { scaleX: 0, transformOrigin: 'left', duration: 1.6, ease: 'expo.out', scrollTrigger: { trigger: '.nprog', start: 'top 95%' } });
+
+  /* Cinta de logos: aparece suave */
+  gsap.from('.mwrap', { opacity: 0, y: 30, duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: '.mwrap', start: 'top 90%' } });
+
+  /* Grupos que nacen de a uno (servicios, historia, footer) */
+  $$('[data-s]').forEach(function (g) {
+    gsap.fromTo(g.children, { y: 34, opacity: 0 }, { y: 0, opacity: 1, duration: 1.1, ease: 'expo.out', stagger: .07, scrollTrigger: { trigger: g, start: 'top 88%' } });
+  });
 
   /* Marcas: tarjetas en cascada */
   gsap.from('#rail .bcard', { y: 50, opacity: 0, duration: 1.1, ease: 'expo.out', stagger: .06, scrollTrigger: { trigger: '#rail', start: 'top 88%' } });
@@ -228,4 +248,5 @@
   gsap.from('.fbig', { yPercent: 40, opacity: 0, duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: '.fbig', start: 'top 95%' } });
 
   addEventListener('load', function () { ScrollTrigger.refresh(); });
+  if (document.fonts) document.fonts.ready.then(function () { ScrollTrigger.refresh(); });
 })();

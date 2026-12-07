@@ -84,30 +84,30 @@
   cats.forEach(function (c) {
     var b = document.createElement('button');
     b.type = 'button'; b.className = 'chip'; b.textContent = T(c); b.setAttribute('aria-pressed', c === st.c);
-    b.onclick = function () { st.c = c; $$('.chip', chips).forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); render(true); };
+    b.onclick = function () { st.c = c; st.all = false; $$('.chip', chips).forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); render(true); };
     chips.appendChild(b);
   });
   function render(anim) {
     var q = norm(st.q.trim());
     var list = B.filter(function (b) { return (st.c === 'Todas' || b[1] === st.c) && (!q || norm(b[0]).indexOf(q) > -1); });
-    rail.innerHTML = list.length ? list.map(function (b, i) {
-      return '<div class="bcard k' + (i % 5 + 1) + '"><span class="plate"><img src="' + ROOT + 'img/logos/' + b[3] + '.webp" alt="' + T('Logo de') + ' ' + b[0] + '" width="300" height="225"></span><span class="nm">' + b[0] + '</span><span class="meta"><span>' + T(b[1]) + '</span><span class="fl">' + fname(b[2]) + '</span></span></div>';
+    var lim = mobile.matches ? 8 : 12, more = !st.all && list.length > lim;
+    var shown = more ? list.slice(0, lim) : list;
+    rail.innerHTML = list.length ? shown.map(function (b) {
+      var m = LM[b[3]] || [300, 225, .4], r = m[0] / m[1], area = 4200 * Math.min(1.6, Math.max(.75, Math.sqrt(.32 / m[2])));
+      var h = Math.max(20, Math.min(64, Math.sqrt(area / r))), w = h * r; if (w > 140) { w = 140; h = w / r; }
+      var sz = ' style="width:' + Math.round(w) + 'px;height:' + Math.round(h) + 'px"';
+      return '<div class="bitem"><div class="blogo"><img class="k" src="' + ROOT + 'img/logos-k/' + b[3] + '.webp" alt="' + T('Logo de') + ' ' + b[0] + '" loading="lazy" decoding="async"' + sz + '><img class="c" src="' + ROOT + 'img/logos-c/' + b[3] + '.webp" alt="" loading="lazy" decoding="async"' + sz + '></div><div class="binfo"><span class="nm">' + b[0] + '</span><span class="fl">' + fname(b[2]) + '</span></div><span class="cat">' + T(b[1]) + '</span></div>';
     }).join('') : '<p class="empty">' + T('No encontramos esa marca.') + '</p>';
-    rail.scrollLeft = 0;
+    var mb = $('#bMore');
+    mb.hidden = !(list.length > lim);
+    mb.textContent = st.all ? T('Ver menos') : T('Ver todas las marcas') + ' (' + list.length + ')';
     
-    if (anim && hasG && !reduce) gsap.from($$('.bcard', rail).slice(0, 6), { y: 30, opacity: 0, duration: .7, ease: 'power3.out', stagger: .05 });
+    if (anim && hasG && !reduce) gsap.from($$('.bitem', rail).slice(0, 12), { y: 24, opacity: 0, duration: .8, ease: 'expo.out', stagger: .03 });
   }
-  $('#q').addEventListener('input', function (e) { st.q = e.target.value; render(false); });
+  $('#q').addEventListener('input', function (e) { st.q = e.target.value; st.all = false; render(false); });
+  $('#bMore').onclick = function () { st.all = !st.all; render(false); if (!st.all) $('#marcas').scrollIntoView({ behavior: 'smooth' }); };
   render(false);
-  var step = function () { return Math.max(240, rail.clientWidth * .8); };
-  $('#bPrev').onclick = function () { rail.scrollBy({ left: -step(), behavior: 'smooth' }); };
-  $('#bNext').onclick = function () { rail.scrollBy({ left: step(), behavior: 'smooth' }); };
-  (function () {
-    var down = false, sx = 0, sl = 0;
-    rail.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse') return; down = true; sx = e.clientX; sl = rail.scrollLeft; });
-    addEventListener('pointermove', function (e) { if (!down) return; var dx = e.clientX - sx; if (Math.abs(dx) > 4) rail.classList.add('drag'); rail.scrollLeft = sl - dx; });
-    addEventListener('pointerup', function () { down = false; rail.classList.remove('drag'); });
-  })();
+
 
   /* Novedades: la tarjeta activa se agranda y el carril avanza */
   var track = $('#ntrack'), cards = $$('.ncard', track), idx = 0, n = cards.length, GAP = 20;
@@ -239,7 +239,7 @@
   });
 
   /* Marcas: tarjetas en cascada */
-  gsap.from('#rail .bcard', { y: 50, opacity: 0, duration: 1.1, ease: 'expo.out', stagger: .06, scrollTrigger: { trigger: '#rail', start: 'top 88%' } });
+  gsap.from('#rail .bitem', { y: 50, opacity: 0, duration: 1.1, ease: 'expo.out', stagger: .06, scrollTrigger: { trigger: '#rail', start: 'top 88%' } });
 
   /* Servicios: la foto se revela */
   $$('.scard .ph img').forEach(function (img) {

@@ -4,7 +4,7 @@
   var D = {
     en: {
       'Todas': 'All', 'Moda': 'Fashion', 'Comer': 'Food', 'Servicios': 'Services', 'Deporte': 'Sports', 'Tecnología': 'Tech', 'Hogar': 'Home', 'Belleza': 'Beauty', 'Chicos': 'Kids',
-      'Planta baja': 'Ground floor', 'Piso': 'Floor', 'Logo de': 'Logo of', 'No encontramos esa marca.': 'We couldn’t find that brand.',
+      'Planta baja': 'Ground floor', 'Piso': 'Floor', 'Logo de': 'Logo of', 'No encontramos esa marca.': 'We couldn’t find that brand.', 'Ver todas las marcas': 'See all brands', 'Ver menos': 'Show less',
       'Plano del': 'Map of', 'planta baja': 'ground floor', 'piso': 'floor', 'con locales, servicios y gastronomía': 'with stores, services and dining',
       'dt.hi': 'Hi, I’m <b>DOTi</b>. I can help you plan your visit to DOT.',
       'dt.horarios': 'Stores are open <b>every day from 10 am to 10 pm</b>.<br>Restaurants: Monday to Thursday from 10 am to 11 pm, and Friday to Sunday, holidays and the day before holidays from 10 am to midnight.',
@@ -20,7 +20,7 @@
     },
     pt: {
       'Todas': 'Todas', 'Moda': 'Moda', 'Comer': 'Comer', 'Servicios': 'Serviços', 'Deporte': 'Esporte', 'Tecnología': 'Tecnologia', 'Hogar': 'Casa', 'Belleza': 'Beleza', 'Chicos': 'Infantil',
-      'Planta baja': 'Térreo', 'Piso': 'Piso', 'Logo de': 'Logo de', 'No encontramos esa marca.': 'Não encontramos essa marca.',
+      'Planta baja': 'Térreo', 'Piso': 'Piso', 'Logo de': 'Logo de', 'No encontramos esa marca.': 'Não encontramos essa marca.', 'Ver todas las marcas': 'Ver todas as marcas', 'Ver menos': 'Ver menos',
       'Plano del': 'Mapa do', 'planta baja': 'térreo', 'piso': 'piso', 'con locales, servicios y gastronomía': 'com lojas, serviços e gastronomia',
       'dt.hi': 'Oi, eu sou a <b>DOTi</b>. Posso te ajudar com a sua visita ao DOT.',
       'dt.horarios': 'As lojas abrem <b>todos os dias das 10h às 22h</b>.<br>A gastronomia, de segunda a quinta das 10h às 23h, e de sexta a domingo, feriados e vésperas das 10h à meia-noite.',

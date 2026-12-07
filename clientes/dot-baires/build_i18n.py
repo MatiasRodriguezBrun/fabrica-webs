@@ -63,7 +63,7 @@ T = {
 "Conocé al elenco de Margarita": ("Meet the cast of Margarita", "Conheça o elenco de Margarita"),
 "Cargá en ¡appa! una factura desde $50.000 y participás por la experiencia.": ("Upload a receipt of $50,000 or more in ¡appa! for a chance to win.", "Envie no ¡appa! uma nota a partir de $50.000 e concorra à experiência."),
 "Buscá tu marca": ("Find your brand", "Encontre sua marca"),
-"Escribí el nombre o elegí un rubro. Cada tarjeta te dice el piso para que vayas directo.": ("Type a name or pick a category. Each card tells you the floor so you can go straight there.", "Digite o nome ou escolha uma categoria. Cada cartão mostra o andar para você ir direto."),
+"Escribí el nombre o elegí un rubro y te decimos en qué piso está.": ("Type a name or pick a category and we’ll tell you which floor it’s on.", "Digite o nome ou escolha uma categoria e a gente te diz em que andar fica."),
 "Buscar marca": ("Search brands", "Buscar marca"),
 "Buscar por nombre": ("Search by name", "Buscar pelo nome"),
 "Rubros": ("Categories", "Categorias"),

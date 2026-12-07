@@ -63,8 +63,12 @@ p{margin:0}
 .hours.closed .pulse{background:#b9b0a6;animation:none}
 @keyframes pulse{70%{box-shadow:0 0 0 8px rgba(63,191,106,0)}100%{box-shadow:0 0 0 0 rgba(63,191,106,0)}}
 .lang{position:relative}
-.lang-btn{display:flex;align-items:center;gap:8px;border:0;background:none;color:inherit;font:500 14px/1 var(--body);letter-spacing:.04em;cursor:pointer;padding:10px 4px;transition:opacity .5s var(--ease)}
-.lang-btn:hover{opacity:.7}
+.lang-btn{display:flex;align-items:center;gap:8px;border:0;background:none;color:inherit;font:400 15px/1 var(--body);letter-spacing:.04em;cursor:pointer;padding:10px 4px;transition:font-weight .6s var(--ease)}
+.lang-btn .lbl{display:inline-grid}
+.lang-btn .lbl::before{content:"ES";font-weight:600;visibility:hidden;height:0;overflow:hidden;grid-area:1/1}
+.lang-btn:hover,.lang.open .lang-btn{font-weight:600}
+.lang-btn svg{transition:transform .8s var(--ease)}
+.lang-btn:hover svg:first-child{transform:rotate(25deg)}
 .lang-btn .chev{transition:transform .6s var(--ease)}
 .lang.open .lang-btn .chev{transform:rotate(180deg)}
 .lang-menu{position:absolute;right:-8px;top:calc(100% + 8px);min-width:150px;background:#fff;color:var(--ink);border-radius:14px;box-shadow:0 18px 40px rgba(35,29,26,.16);padding:8px;list-style:none;margin:0;opacity:0;transform:translateY(-8px);pointer-events:none;transition:opacity .5s var(--ease),transform .6s var(--ease)}
@@ -73,6 +77,8 @@ p{margin:0}
 .lang-menu button:hover{background:var(--bg)}
 .lang-menu button[aria-current="true"]{font-weight:600}
 .lang-menu button small{color:var(--muted);font-weight:500;letter-spacing:.06em}
+.hcta{background:var(--cta);color:var(--cta-ink);text-decoration:none;font:600 14px/1 var(--body);letter-spacing:.02em;padding:13px 22px;border-radius:999px;white-space:nowrap;transition:background .5s var(--ease)}
+.hcta:hover{background:#f59a3e}
 .burger{display:none;width:44px;height:44px;border:0;background:none;color:inherit;cursor:pointer;padding:10px}
 .burger span{display:block;height:1.5px;background:currentColor;margin:6px 0}
 
@@ -291,6 +297,9 @@ footer{background:var(--char);color:#fff;padding:70px 0 34px}
   .nav{display:none}
   .lang{margin-left:auto}
   .lang-btn .lbl{display:none}
+  .hcta{padding:11px 16px;font-size:13px}
+  .top .wrap{gap:10px}
+  .burger{flex:none;margin-right:-10px}
   .burger{display:block}
   .top .wrap{height:70px}
   .hero-copy{bottom:48px}
@@ -342,9 +351,9 @@ footer{background:var(--char);color:#fff;padding:70px 0 34px}
       <a href="#vivilo" data-t="Qué hacer">Qué hacer</a>
       <a href="#novedades" data-t="Novedades">Novedades</a>
       <a href="#servicios" data-t="Servicios">Servicios</a>
-      <a href="#visita" data-t="Cómo llegar">Cómo llegar</a>
     </nav>
     <div class="lang" id="lang"><button class="lang-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Cambiar idioma"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span class="lbl" id="langLbl">ES</span><svg class="chev" width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5"/></svg></button><ul class="lang-menu" role="menu"><li><button type="button" role="menuitem" data-l="ES" aria-current="true">Español</button></li><li><button type="button" role="menuitem" data-l="EN">English</button></li><li><button type="button" role="menuitem" data-l="PT">Português</button></li></ul></div>
+    <a class="hcta" href="#visita">Cómo llegar</a>
     <button class="burger" type="button" id="openMenu" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span><span></span></button>
   </div>
 </header>

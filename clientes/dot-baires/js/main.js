@@ -156,6 +156,16 @@
   addEventListener('resize', layout);
   layout();
 
+  /* Mapa interactivo: se carga al acercarse; en celular se activa con un toque para no trabar el scroll */
+  var im = $('.imap');
+  if (im) {
+    var fr = $('iframe', im), go = $('.imgo', im);
+    var load = function () { if (fr.src) return; fr.onload = function () { im.classList.add('ld'); }; fr.src = fr.dataset.src; };
+    if ('IntersectionObserver' in window) { var io = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { load(); io.disconnect(); } }, { rootMargin: '600px' }); io.observe(im); } else load();
+    go.onclick = function () { load(); im.classList.add('on'); };
+    addEventListener('scroll', function () { if (im.classList.contains('on')) { var r = im.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) im.classList.remove('on'); } }, { passive: true });
+  }
+
   /* Plano por piso */
   var alts = { plantabaja: 'planta baja', 'piso1-1': 'piso 1', 'piso2-1': 'piso 2', piso3: 'piso 3' };
   $$('#ftabs .chip').forEach(function (b) {

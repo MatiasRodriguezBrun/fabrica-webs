@@ -36,11 +36,9 @@ p{margin:0}
 .eyebrow{font:500 12px/1 var(--body);letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
 .eyebrow .dotm{display:inline-block;width:6px;height:6px;border-radius:50%;background:currentColor;margin-right:10px;vertical-align:2px}
 .btn,.hcta{--d:42px;position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;gap:16px;background:var(--cta);color:var(--cta-ink);text-decoration:none;font:600 15px/1 var(--body);letter-spacing:.01em;padding:6px 6px 6px 26px;border-radius:999px;border:0;cursor:pointer;white-space:nowrap}
-.btn::before,.hcta::before{content:"";position:absolute;inset:0;z-index:-1;background:#fff;clip-path:circle(calc(var(--d)/2) at calc(100% - 6px - var(--d)/2) 50%);transition:clip-path .8s cubic-bezier(.16,1,.3,1)}
+.btn::before,.hcta::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--ink);clip-path:circle(calc(var(--d)/2) at calc(100% - 6px - var(--d)/2) 50%);transition:clip-path .8s cubic-bezier(.16,1,.3,1)}
 .btn:hover::before,.hcta:hover::before,.btn:focus-visible::before,.hcta:focus-visible::before{clip-path:circle(150% at calc(100% - 6px - var(--d)/2) 50%)}
-.btn,.hcta{transition:color .6s cubic-bezier(.16,1,.3,1)}
-.btn:hover,.hcta:hover,.btn:focus-visible,.hcta:focus-visible{color:var(--ink);box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
-.btn .ar,.hcta .ar{width:var(--d);height:var(--d);border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;flex:none;transition:transform .8s cubic-bezier(.16,1,.3,1)}
+.btn .ar,.hcta .ar{width:var(--d);height:var(--d);border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;flex:none;transition:transform .8s cubic-bezier(.16,1,.3,1)}
 .btn .ar svg,.hcta .ar svg{transition:transform .8s cubic-bezier(.16,1,.3,1)}
 .btn:hover .ar svg,.hcta:hover .ar svg{transform:rotate(45deg)}
 .btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 1px currentColor}

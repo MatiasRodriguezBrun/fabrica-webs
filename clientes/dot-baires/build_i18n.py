@@ -118,6 +118,12 @@ T = {
 "Abrir en Google Maps": ("Open in Google Maps", "Abrir no Google Maps"),
 "Explorá": ("Explore", "Explore"),
 "Seguinos": ("Follow us", "Siga a gente"),
+"Preguntale a una IA sobre el DOT": ("Ask an AI about DOT", "Pergunte a uma IA sobre o DOT"),
+"Preguntarle a ChatGPT": ("Ask ChatGPT", "Perguntar ao ChatGPT"),
+"Preguntarle a Perplexity": ("Ask Perplexity", "Perguntar ao Perplexity"),
+"Preguntarle a Gemini": ("Ask Gemini", "Perguntar ao Gemini"),
+"Preguntarle a Claude": ("Ask Claude", "Perguntar ao Claude"),
+"Preguntarle a Grok": ("Ask Grok", "Perguntar ao Grok"),
 "DOTi, asistente del DOT": ("DOTi, DOT’s assistant", "DOTi, assistente do DOT"),
 "Asistente del DOT": ("DOT’s assistant", "Assistente do DOT"),
 "Cerrar DOTi": ("Close DOTi", "Fechar DOTi"),
@@ -126,6 +132,12 @@ T = {
 "Enviar": ("Send", "Enviar"),
 "Abrir DOTi": ("Open DOTi", "Abrir DOTi"),
 }
+AIQ = {
+ 'es': 'Estoy pensando en visitar el DOT Baires Shopping, en Vedia 3626, Saavedra (Buenos Aires). Contame qué marcas, gastronomía y entretenimiento tiene, qué servicios ofrece, cómo llegar y qué opinan quienes lo visitan.',
+ 'en': "I'm thinking of visiting DOT Baires Shopping, at Vedia 3626, Saavedra (Buenos Aires, Argentina). Tell me about its brands, dining and entertainment, the services it offers, how to get there and what visitors think of it.",
+ 'pt': 'Estou pensando em visitar o DOT Baires Shopping, na Vedia 3626, Saavedra (Buenos Aires, Argentina). Me conte quais marcas, gastronomia e entretenimento ele tem, que serviços oferece, como chegar e o que os visitantes acham.',
+}
+import urllib.parse
 LANGS = {'es': ('es-AR', '', None), 'en': ('en', '../', 0), 'pt': ('pt-BR', '../', 1)}
 LINKS = {'es': {'es': './', 'en': 'en/', 'pt': 'pt/'}, 'en': {'es': '../', 'en': './', 'pt': '../pt/'}, 'pt': {'es': '../', 'en': '../en/', 'pt': './'}}
 CODE = {'es': 'ES', 'en': 'EN', 'pt': 'PT'}
@@ -159,6 +171,7 @@ for lg, (code, root, i) in LANGS.items():
     s = s.replace('<span class="lbl" id="langLbl">ES</span>', '<span class="lbl" id="langLbl">%s</span>' % CODE[lg], 1)
     alt = '<link rel="alternate" hreflang="es" href="/">\n<link rel="alternate" hreflang="en" href="/en/">\n<link rel="alternate" hreflang="pt" href="/pt/">\n'
     s = s.replace('</head>', alt + '</head>', 1)
+    s = s.replace('{AIQ}', urllib.parse.quote(AIQ[lg], safe=''))
     out = 'index.html' if lg == 'es' else lg + '/index.html'
     if lg != 'es': os.makedirs(lg, exist_ok=True)
     open(out, 'w').write(s)

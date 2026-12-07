@@ -87,16 +87,16 @@
     root.classList.add('open'); btn.setAttribute('aria-expanded', 'true'); panel.removeAttribute('inert');
     if (!started) {
       started = true;
-      setTimeout(function () { add(T('dt.hi', 'Hola, soy <b>DOTi</b>. Te ayudo con tu visita al DOT.'), null, true); }, 250);
-      setTimeout(chips, 600);
+      setTimeout(function () { add(T('dt.hi', 'Hola, soy <b>DOTi</b>. Te ayudo con tu visita al DOT.'), null, true); }, 420);
+      setTimeout(chips, 760);
     }
-    setTimeout(function () { if (!matchMedia('(max-width:700px)').matches) input.focus(); }, 450);
+    setTimeout(function () { if (!matchMedia('(max-width:700px)').matches) input.focus({ preventScroll: true }); }, 650);
     document.documentElement.classList.toggle('dt-lock', matchMedia('(max-width:700px)').matches);
   }
   function close() {
     root.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); panel.setAttribute('inert', '');
     document.documentElement.classList.remove('dt-lock');
-    if (lastFocus && lastFocus.focus) lastFocus.focus();
+    if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
   }
   /* El botón aparece después del intro; en celular, recién al bajar del hero */
   var mob = matchMedia('(max-width:700px)');

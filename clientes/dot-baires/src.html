@@ -496,6 +496,52 @@ footer{background:var(--char);color:#fff;padding:70px 0 34px}
 .info{display:grid;grid-template-columns:1fr 1.3fr;grid-template-rows:auto 1fr;gap:0 clamp(28px,5vw,80px);align-items:start}.info .d{grid-column:1;grid-row:1}.info>.btn{grid-column:1;grid-row:2;justify-self:start}.info dl{grid-column:2;grid-row:1/3}
 @media (max-width:860px){.info{grid-template-columns:1fr}.info .d,.info>.btn,.info dl{grid-column:1;grid-row:auto}}
 @media (max-width:700px){.imhead{flex-direction:column;align-items:flex-start;gap:10px}.imap{height:72vh;margin-left:calc(-1*var(--pad));margin-right:calc(-1*var(--pad));border-radius:0;border-left:0;border-right:0}.imgo{display:block}.imap.on .imgo{display:none}}
+
+/* Nuestras marcas: 3 carriles */
+.mrows{display:grid;gap:clamp(6px,1vw,14px)}
+.mrows .lg{height:74px;padding:0 clamp(22px,2.4vw,38px)}
+.marquee.rv{animation-direction:reverse}
+/* Filtro por piso */
+.fchips{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.fchip{font:500 13px/1 var(--body);padding:9px 14px;border-radius:999px;border:1px solid transparent;background:none;color:var(--muted);cursor:pointer;transition:color .4s var(--ease),border-color .4s var(--ease)}
+.fchip:hover{color:var(--ink)}
+.fchip[aria-pressed="true"]{color:var(--ink);border-color:var(--ink)}
+.brands .imhead{margin-top:clamp(64px,8vw,112px)}
+.brands .imap{margin-bottom:0}
+/* Beneficios ¡appa! */
+.appa{padding:clamp(80px,9vw,140px) 0;background:var(--paper)}
+.agrid{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(32px,5vw,88px);align-items:center}
+.atx .d{font-size:clamp(40px,4.4vw,68px);margin-bottom:18px}
+.atx>p{font:300 18px/1.55 var(--body);color:var(--muted);max-width:44ch;margin:0 0 30px}
+.alist{list-style:none;margin:0 0 34px;padding:0;border-top:1px solid var(--line)}
+.alist li{display:grid;grid-template-columns:1fr 1.3fr;gap:20px;padding:18px 0;border-bottom:1px solid var(--line)}
+.alist b{font:600 16px/1.35 var(--body)}
+.alist span{font:300 15px/1.5 var(--body);color:var(--muted)}
+.abtns{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.store{font:500 14px/1 var(--body);color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:4px;transition:border-color .4s var(--ease)}
+.store:hover{border-color:var(--ink)}
+.aph{position:relative;border-radius:4px;overflow:hidden;aspect-ratio:4/5}
+.aph .zm{position:absolute;inset:0}
+.aph img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.16,1,.3,1)}
+.aph:hover img{transform:scale(1.05)}
+.abig{position:absolute;left:clamp(18px,2vw,28px);bottom:clamp(18px,2vw,28px);background:var(--cta);color:#fff;border-radius:4px;padding:20px 24px 18px;display:grid;gap:4px}
+.abig .d{font-size:clamp(56px,6vw,96px);line-height:.9}
+.abig span{font:500 14px/1.2 var(--body)}
+.sgrid{grid-template-columns:1fr}
+.news{margin-top:0}
+.aph{aspect-ratio:auto;height:clamp(420px,40vw,580px)}
+/* Newsletter */
+.nl p{margin:0 0 14px;opacity:.75;font:300 15px/1.5 var(--body)}
+.nlf{display:flex;border-bottom:1px solid rgba(255,255,255,.35);max-width:340px}
+.nlf input{flex:1;background:none;border:0;color:inherit;font:400 16px/1 var(--body);padding:12px 0;outline:none}
+.nlf input::placeholder{color:inherit;opacity:.55}
+.nlf button{background:none;border:0;color:inherit;cursor:pointer;padding:0 4px;transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.nlf button:hover{transform:translateX(4px)}
+.nlok{opacity:.85}
+.fgrid{grid-template-columns:1.2fr 1fr 1fr 1.3fr}
+@media (max-width:1100px){.fgrid{grid-template-columns:1fr 1fr}}
+@media (max-width:860px){.agrid{grid-template-columns:1fr}.aph{height:320px}.alist li{grid-template-columns:1fr;gap:4px}}
+@media (max-width:700px){.mrows .lg{height:56px;padding:0 16px}.fgrid{grid-template-columns:1fr}.fchips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-left:calc(-1*var(--pad));margin-right:calc(-1*var(--pad));padding:0 var(--pad)}.fchip{flex:none}}
 </style>
 </head>
 <body>
@@ -508,9 +554,10 @@ footer{background:var(--char);color:#fff;padding:70px 0 34px}
       <img class="lc" src="img/dot-logo.webp" alt="DOT Baires Shopping" width="345" height="151">
     </a>
     <nav class="nav" aria-label="Principal">
+      <a href="#novedades" data-t="Novedades">Novedades</a>
       <a href="#marcas" data-t="Marcas">Marcas</a>
       <a href="#vivilo" data-t="Qué hacer">Qué hacer</a>
-      <a href="#novedades" data-t="Novedades">Novedades</a>
+      <a href="#beneficios" data-t="Beneficios">Beneficios</a>
       <a href="#servicios" data-t="Servicios">Servicios</a>
     </nav>
     <div class="lang" id="lang"><button class="lang-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Cambiar idioma"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span class="lbl" id="langLbl">ES</span><svg class="chev" width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5"/></svg></button><ul class="lang-menu" role="menu"><li><a role="menuitem" hreflang="es" href="{L_ES}"{C_ES}>Español</a></li><li><a role="menuitem" hreflang="en" href="{L_EN}"{C_EN}>English</a></li><li><a role="menuitem" hreflang="pt" href="{L_PT}"{C_PT}>Português</a></li></ul></div>
@@ -535,14 +582,66 @@ footer{background:var(--char);color:#fff;padding:70px 0 34px}
 
   <section class="tape" aria-labelledby="h-tape">
     <h2 class="d tape-title" id="h-tape" data-r>Nuestras marcas</h2>
-    <div class="mwrap"><div class="marquee" id="marquee" aria-hidden="true"></div></div>
+    <div class="mrows" aria-hidden="true"><div class="mwrap"><div class="marquee" data-row></div></div><div class="mwrap"><div class="marquee rv" data-row></div></div><div class="mwrap"><div class="marquee" data-row></div></div></div>
 
+  </section>
+
+  <section class="news" id="novedades" aria-labelledby="h-news">
+    <div class="wrap news-head">
+      <div>
+        <h2 id="h-news" class="d"><span class="line"><span>Lo nuevo en el DOT</span></span></h2>
+        <p data-r>Promos, eventos y experiencias de esta temporada.</p>
+      </div>
+      <div class="ctrl" data-r>
+        <button class="circ" type="button" id="nPrev" aria-label="Novedad anterior"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+        <button class="circ" type="button" id="nNext" aria-label="Novedad siguiente"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </div>
+    </div>
+    <div class="ntrack-wrap">
+      <div class="ntrack" id="ntrack" aria-live="polite">
+        <article class="ncard on"><img src="img/terraza-vista.webp" srcset="img/terraza-vista-m.webp 800w, img/terraza-vista.webp 1600w" sizes="(max-width:700px) 90vw, 50vw" alt="Paseo de la Terraza del DOT al sol" draggable="false" loading="lazy" decoding="async"><div class="in"><span class="when">19 de noviembre al 19 de enero</span><h3>Tus pasos valen doble</h3><p>Caminá el shopping con la app Pasito y duplicá tus pasos.</p></div></article>
+        <article class="ncard"><img src="img/terraza-barra.webp" srcset="img/terraza-barra-m.webp 800w, img/terraza-barra.webp 1600w" sizes="(max-width:700px) 90vw, 50vw" alt="Barra de la Terraza del DOT" draggable="false" loading="lazy" decoding="async"><div class="in"><span class="when">Jueves hasta el 10 de diciembre</span><h3>20% de ahorro con Macro</h3><p>Con tarjetas de crédito Macro, sin tope de reintegro y hasta 6 cuotas sin interés en locales adheridos.</p></div></article>
+        <article class="ncard"><img src="img/pasillo.webp" srcset="img/pasillo-m.webp 800w, img/pasillo.webp 1600w" sizes="(max-width:700px) 90vw, 50vw" alt="Pasillo de locales del DOT" draggable="false" loading="lazy" decoding="async"><div class="in"><span class="when">27, 28 y 29 de noviembre</span><h3>Black Shopping Days</h3><p>Hasta 50% off en los locales adheridos.</p></div></article>
+        <article class="ncard"><img src="img/terraza-palmera.webp" srcset="img/terraza-palmera-m.webp 800w, img/terraza-palmera.webp 1600w" sizes="(max-width:700px) 90vw, 50vw" alt="Detalle de la Terraza con palmeras" draggable="false" loading="lazy" decoding="async"><div class="in"><span class="when">Facturas hasta el 14 de noviembre</span><h3>Conocé al elenco de Margarita</h3><p>Cargá en ¡appa! una factura desde $50.000 y participás por la experiencia.</p></div></article>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="nprog"><i id="nBar" style="width:25%"></i></div>
+    </div>
+  </section>
+
+  <section class="brands" id="marcas" aria-labelledby="h-marcas">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="h-marcas"><span class="d line"><span>Buscá tu marca</span></span></h2>
+        <p data-r>Escribí el nombre o filtrá por rubro y por piso. Te decimos dónde está y cómo llegar.</p>
+      </div>
+      <div class="bbar" data-r>
+        <label class="find" for="q">
+          <svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5.5" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+          <span class="sr">Buscar marca</span>
+          <input id="q" type="search" placeholder="Buscar por nombre" autocomplete="off">
+        </label>
+        <div class="chips" id="chips" role="group" aria-label="Rubros"></div>
+        <div class="fchips" id="fchips" role="group" aria-label="Pisos"></div>
+      </div>
+      <div class="bgrid" id="rail" aria-live="polite"></div>
+      <div class="bmore"><button class="mbtn" type="button" id="bMore" hidden></button></div>
+      <div class="imhead" data-r>
+        <h3 class="d" id="h-mapa">Recorré el DOT piso por piso</h3>
+        <p>Buscá un local y el mapa te arma el camino hasta la puerta.</p>
+      </div>
+      <div class="imap" data-r data-lenis-prevent>
+        <iframe data-src="https://dotbairesshopping.qr.mapvx.com/es/?placeid=-P-KK9s6CYbWnLOmLlF3" title="Mapa interactivo del DOT" allow="clipboard-read; clipboard-write" sandbox="allow-scripts allow-same-origin allow-forms allow-popups" loading="lazy"></iframe>
+        <button class="imgo" type="button"><span>Tocá para usar el mapa</span></button>
+      </div>
+    </div>
   </section>
 
   <section class="chap" id="vivilo" aria-labelledby="h-vivilo">
     <div class="wrap">
       <div class="sec-head">
-        <h2 id="h-vivilo"><span class="d line"><span>Un día entero en el DOT</span></span></h2>
+        <h2 id="h-vivilo"><span class="d line"><span>Armá tu plan en el DOT</span></span></h2>
         <p data-r>Comprar, comer, salir a la Terraza o ver una película. De las 10 de la mañana a la medianoche, en el mismo lugar.</p>
       </div>
       <div class="cgrid">
@@ -584,46 +683,26 @@ footer{background:var(--char);color:#fff;padding:70px 0 34px}
     </div>
   </section>
 
-  <section class="news" id="novedades" aria-labelledby="h-news">
-    <div class="wrap news-head">
-      <div>
-        <h2 id="h-news" class="d"><span class="line"><span>Lo nuevo en el DOT</span></span></h2>
-        <p data-r>Promos, eventos y experiencias de esta temporada.</p>
+  <section class="appa" id="beneficios" aria-labelledby="h-appa">
+    <div class="wrap agrid">
+      <div class="atx">
+        <h2 class="d" id="h-appa"><span class="line"><span>Beneficios con ¡appa!</span></span></h2>
+        <p data-r>La app de beneficios de tus shoppings. Accedé a descuentos, beneficios exclusivos y experiencias, reservá eventos y gestioná tu estacionamiento desde el celular.</p>
+        <ul class="alist" data-s>
+          <li><b>2 horas de parking sin cargo</b><span>Escaneá tu ticket en la app. Si te pasás, pagás solo la diferencia. Una vez por día.</span></li>
+          <li><b>Descuentos en los locales</b><span>Promos y beneficios exclusivos en las marcas del DOT.</span></li>
+          <li><b>Eventos y experiencias</b><span>Reservá tu lugar en las actividades del shopping.</span></li>
+        </ul>
+        <div class="abtns" data-r>
+          <a class="btn" href="https://www.weareappa.com/" target="_blank" rel="noopener">Conocé ¡appa!<span class="ar" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span></a>
+          <a class="store" href="https://apps.apple.com/ar/app/appa/id1297337354" target="_blank" rel="noopener">App Store</a>
+          <a class="store" href="https://play.google.com/store/apps/details?id=ar.com.paretopago" target="_blank" rel="noopener">Google Play</a>
+        </div>
       </div>
-      <div class="ctrl" data-r>
-        <button class="circ" type="button" id="nPrev" aria-label="Novedad anterior"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
-        <button class="circ" type="button" id="nNext" aria-label="Novedad siguiente"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <div class="aph" data-r>
+        <div class="zm"><img src="img/fachada.webp" alt="Fachada del DOT con el ingreso al estacionamiento" loading="lazy" width="1600" height="1200"></div>
+        <div class="abig"><b class="d">2 h</b><span>de parking sin cargo</span></div>
       </div>
-    </div>
-    <div class="ntrack-wrap">
-      <div class="ntrack" id="ntrack" aria-live="polite">
-        <article class="ncard on"><img src="img/terraza-vista.webp" srcset="img/terraza-vista-m.webp 800w, img/terraza-vista.webp 1600w" sizes="(max-width:700px) 90vw, 50vw" alt="Paseo de la Terraza del DOT al sol" draggable="false" loading="lazy" decoding="async"><div class="in"><span class="when">19 de noviembre al 19 de enero</span><h3>Tus pasos valen doble</h3><p>Caminá el shopping con la app Pasito y duplicá tus pasos.</p></div></article>
-        <article class="ncard"><img src="img/terraza-barra.webp" srcset="img/terraza-barra-m.webp 800w, img/terraza-barra.webp 1600w" sizes="(max-width:700px) 90vw, 50vw" alt="Barra de la Terraza del DOT" draggable="false" loading="lazy" decoding="async"><div class="in"><span class="when">Jueves hasta el 10 de diciembre</span><h3>20% de ahorro con Macro</h3><p>Con tarjetas de crédito Macro, sin tope de reintegro y hasta 6 cuotas sin interés en locales adheridos.</p></div></article>
-        <article class="ncard"><img src="img/pasillo.webp" srcset="img/pasillo-m.webp 800w, img/pasillo.webp 1600w" sizes="(max-width:700px) 90vw, 50vw" alt="Pasillo de locales del DOT" draggable="false" loading="lazy" decoding="async"><div class="in"><span class="when">27, 28 y 29 de noviembre</span><h3>Black Shopping Days</h3><p>Hasta 50% off en los locales adheridos.</p></div></article>
-        <article class="ncard"><img src="img/terraza-palmera.webp" srcset="img/terraza-palmera-m.webp 800w, img/terraza-palmera.webp 1600w" sizes="(max-width:700px) 90vw, 50vw" alt="Detalle de la Terraza con palmeras" draggable="false" loading="lazy" decoding="async"><div class="in"><span class="when">Facturas hasta el 14 de noviembre</span><h3>Conocé al elenco de Margarita</h3><p>Cargá en ¡appa! una factura desde $50.000 y participás por la experiencia.</p></div></article>
-      </div>
-    </div>
-    <div class="wrap">
-      <div class="nprog"><i id="nBar" style="width:25%"></i></div>
-    </div>
-  </section>
-
-  <section class="brands" id="marcas" aria-labelledby="h-marcas">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2 id="h-marcas"><span class="d line"><span>Buscá tu marca</span></span></h2>
-        <p data-r>Escribí el nombre o elegí un rubro y te decimos en qué piso está.</p>
-      </div>
-      <div class="bbar" data-r>
-        <label class="find" for="q">
-          <svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5.5" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
-          <span class="sr">Buscar marca</span>
-          <input id="q" type="search" placeholder="Buscar por nombre" autocomplete="off">
-        </label>
-        <div class="chips" id="chips" role="group" aria-label="Rubros"></div>
-      </div>
-      <div class="bgrid" id="rail" aria-live="polite"></div>
-      <div class="bmore"><button class="mbtn" type="button" id="bMore" hidden></button></div>
     </div>
   </section>
 
@@ -634,13 +713,6 @@ footer{background:var(--char);color:#fff;padding:70px 0 34px}
         <p data-r>Todo lo que necesitás para disfrutar tu visita, en un solo lugar.</p>
       </div>
       <div class="sgrid">
-        <article class="scard s1" data-r>
-          <div class="ph"><div class="zm"><img src="img/fachada.webp" alt="Fachada del DOT con el ingreso" loading="lazy" width="1600" height="1200"></div></div>
-          <div class="tx">
-            <h3 class="d">2 horas de parking gratis</h3>
-            <p>Escaneá tu ticket en la app ¡appa! y estacionás 2 horas sin cargo. Si te pasás, pagás solo la diferencia. Una vez por día.</p>
-          </div>
-        </article>
         <article class="scard s2" data-r>
           <div class="ph"><div class="zm"><img src="img/verde.webp" alt="Espacio verde de la Terraza para venir con perros" loading="lazy" width="1600" height="2396"></div></div>
           <div class="tx">
@@ -684,16 +756,6 @@ footer{background:var(--char);color:#fff;padding:70px 0 34px}
   </section>
 
   <section class="visit" id="visita" aria-labelledby="h-visita">
-    <div class="wrap">
-      <div class="imhead" data-r>
-        <h2 class="d" id="h-mapa">Recorré el DOT piso por piso</h2>
-        <p>Buscá un local y el mapa te arma el camino hasta la puerta.</p>
-      </div>
-      <div class="imap" data-r data-lenis-prevent>
-        <iframe data-src="https://dotbairesshopping.qr.mapvx.com/es/?placeid=-P-KK9s6CYbWnLOmLlF3" title="Mapa interactivo del DOT" allow="clipboard-read; clipboard-write" sandbox="allow-scripts allow-same-origin allow-forms allow-popups" loading="lazy"></iframe>
-        <button class="imgo" type="button"><span>Tocá para usar el mapa</span></button>
-      </div>
-    </div>
     <div class="wrap vgrid">
       <div class="info" data-r>
         <h2 class="d" id="h-visita">Vedia 3626, Saavedra</h2>
@@ -707,14 +769,16 @@ footer{background:var(--char);color:#fff;padding:70px 0 34px}
       </div>
     </div>
   </section>
+
 </main>
 
 <footer>
   <div class="wrap">
     <div class="fgrid" data-s>
       <div><h3>DOT Baires Shopping</h3><p>Vedia 3626, Saavedra, CABA<br>0800-222-2299<br>marketingdot@irsa.com.ar</p></div>
-      <div><h3>Explorá</h3><ul><li><a href="#marcas">Marcas</a></li><li><a href="#vivilo">Qué hacer</a></li><li><a href="#novedades">Novedades</a></li><li><a href="#visita">Cómo llegar</a></li></ul></div>
+      <div><h3>Explorá</h3><ul><li><a href="#marcas">Marcas</a></li><li><a href="#vivilo">Qué hacer</a></li><li><a href="#novedades">Novedades</a></li><li><a href="#visita">Cómo llegar</a></li><li><a href="#historia">Historia</a></li><li><a href="mailto:marketingdot@irsa.com.ar?subject=Comercializar%20un%20local%20en%20el%20DOT">Comercializá tu local</a></li></ul></div>
       <div><h3>Seguinos</h3><ul><li><a href="https://www.instagram.com/dotbaires/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.tiktok.com/@dotbairesok" target="_blank" rel="noopener">TikTok</a></li><li><a href="https://www.facebook.com/DotBaires/" target="_blank" rel="noopener">Facebook</a></li></ul></div>
+      <div class="nl"><h3>Recibí novedades</h3><p>Eventos, promos y experiencias del DOT en tu mail.</p><form class="nlf" id="nlf"><label class="sr" for="nlm">Tu mail</label><input id="nlm" type="email" required placeholder="Tu mail" autocomplete="email"><button type="submit" aria-label="Suscribirme"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form><p class="nlok" id="nlok" hidden>Listo, ya estás en la lista.</p></div>
     </div>
     <div class="fbig" aria-hidden="true">DOT Baires Shopping</div>
     <div class="ask"><span>Preguntale a una IA sobre el DOT</span><div class="ask-ic">
@@ -724,13 +788,13 @@ footer{background:var(--char);color:#fff;padding:70px 0 34px}
       <a href="https://claude.ai/new?q={AIQ}" target="_blank" rel="noopener" aria-label="Preguntarle a Claude" title="Claude"><svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg></a>
       <a href="https://grok.com/?q={AIQ}" target="_blank" rel="noopener" aria-label="Preguntarle a Grok" title="Grok"><svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd"><path d="M9.27 15.29l7.978-5.897c.391-.29.95-.177 1.137.272.98 2.369.542 5.215-1.41 7.169-1.951 1.954-4.667 2.382-7.149 1.406l-2.711 1.257c3.889 2.661 8.611 2.003 11.562-.953 2.341-2.344 3.066-5.539 2.388-8.42l.006.007c-.983-4.232.242-5.924 2.75-9.383.06-.082.12-.164.179-.248l-3.301 3.305v-.01L9.267 15.292M7.623 16.723c-2.792-2.67-2.31-6.801.071-9.184 1.761-1.763 4.647-2.483 7.166-1.425l2.705-1.25a7.808 7.808 0 00-1.829-1A8.975 8.975 0 005.984 5.83c-2.533 2.536-3.33 6.436-1.962 9.764 1.022 2.487-.653 4.246-2.34 6.022-.599.63-1.199 1.259-1.682 1.925l7.62-6.815"/></svg></a>
     </div></div>
-    <div class="legal"><span>© 2026 DOT Baires Shopping · Panamerican Mall S.A.</span><span>Prototipo v4 para validar con FeedGuru y el DOT. Video de stock de prueba.</span></div>
+    <div class="legal"><span>© 2026 DOT Baires Shopping · Panamerican Mall S.A.</span></div>
   </div>
 </footer>
 
 <nav class="menu" id="menu" aria-label="Menú" aria-hidden="true">
   <button class="close" type="button" id="closeMenu" aria-label="Cerrar menú">×</button>
-  <a href="#marcas">Marcas</a><a href="#vivilo">Qué hacer</a><a href="#novedades">Novedades</a><a href="#servicios">Servicios</a><a href="#historia">Historia</a>
+  <a href="#novedades">Novedades</a><a href="#marcas">Marcas</a><a href="#vivilo">Qué hacer</a><a href="#beneficios">Beneficios</a><a href="#servicios">Servicios</a>
   <div class="mlang" aria-label="Idioma"><a hreflang="es" href="{L_ES}"{C_ES}>ES</a><a hreflang="en" href="{L_EN}"{C_EN}>EN</a><a hreflang="pt" href="{L_PT}"{C_PT}>PT</a></div>
   <a class="btn" href="#visita">Cómo llegar<span class="ar" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span></a>
 </nav>

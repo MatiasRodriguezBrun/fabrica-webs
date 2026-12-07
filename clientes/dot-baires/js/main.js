@@ -63,21 +63,25 @@
   window.DOT_B = B;
 
   /* Cinta de logos (la de siempre) */
-  var mq = $('#marquee');
   var LM = {"cheeky-1": [799, 133, 0.352], "cinemark-logo-web": [763, 141, 0.319], "converse": [649, 437, 0.252], "crocs": [614, 136, 0.446], "el-mundo-del-juguete": [900, 675, 0.956], "equus": [824, 209, 0.331], "fravega": [654, 509, 0.254], "grimoldi": [670, 367, 0.132], "havanna": [709, 636, 0.393], "homecollection": [817, 547, 0.12], "isadora-1": [506, 137, 0.148], "kfc": [384, 353, 0.33], "lacardeuse": [894, 146, 0.281], "lacoste-1": [646, 113, 0.247], "levis-1": [664, 285, 0.591], "macowens": [900, 109, 0.313], "markova-1": [616, 102, 0.313], "mas-vision": [864, 182, 0.21], "mcdonalds": [813, 542, 0.267], "mostaza": [766, 474, 0.312], "motorola": [881, 212, 0.28], "neverland": [838, 480, 0.18], "oneclick": [798, 159, 0.391], "pandora-logo": [878, 196, 0.281], "paulacahen": [866, 287, 0.098], "penguin": [693, 249, 0.299], "prune": [768, 212, 0.178], "puma": [515, 404, 0.214], "samsung": [597, 107, 0.425], "santander": [695, 139, 0.236], "selu-1": [900, 320, 0.223], "simmons-1": [647, 409, 0.494], "starbucks-ok": [437, 439, 0.407], "swiss-medical": [859, 141, 0.187], "tascani": [620, 125, 0.276], "vacunar": [824, 252, 0.187], "wanama-2": [868, 145, 0.228]};
   var tiles = B.map(function (b) {
     var m = LM[b[3]]; if (!m) return '';
-    var r = m[0] / m[1], area = 5600 * Math.min(1.6, Math.max(.75, Math.sqrt(.32 / m[2])));
-    var h = Math.sqrt(area / r); h = Math.max(22, Math.min(72, h)); var w = h * r;
-    if (w > 170) { w = 170; h = w / r; }
+    var r = m[0] / m[1], area = 3700 * Math.min(1.6, Math.max(.75, Math.sqrt(.32 / m[2])));
+    var h = Math.sqrt(area / r); h = Math.max(18, Math.min(56, h)); var w = h * r;
+    if (w > 132) { w = 132; h = w / r; }
     var sz = ' width="' + Math.round(w) + '" height="' + Math.round(h) + '" style="width:' + Math.round(w) + 'px;height:' + Math.round(h) + 'px"';
     return '<span class="lg" title="' + b[0] + '"><img class="k" src="' + ROOT + 'img/logos-k/' + b[3] + '.webp" alt="" loading="lazy" decoding="async"' + sz + '><img class="c" src="' + ROOT + 'img/logos-c/' + b[3] + '.webp" alt="" loading="lazy" decoding="async"' + sz + '></span>';
-  }).join('');
-  mq.innerHTML = tiles + tiles;
+  }).filter(Boolean);
+  /* 3 carriles: se reparten las marcas y cada uno va a su ritmo */
+  $$('[data-row]').forEach(function (row, k) {
+    var t = tiles.filter(function (_, i) { return i % 3 === k; }).join('');
+    row.innerHTML = t + t + t;
+    row.style.animationDuration = [95, 115, 105][k] + 's';
+  });
 
   /* Buscador + tarjetas por marca */
   var cats = ['Todas'].concat(B.map(function (b) { return b[1]; }).filter(function (v, i, a) { return a.indexOf(v) === i; }));
-  var st = { c: 'Todas', q: '' };
+  var st = { c: 'Todas', q: '', f: 'all' };
   var fname = function (f) { return f === 'PB' ? T('Planta baja') : T('Piso') + ' ' + f; };
   var norm = function (s) { return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); };
   var chips = $('#chips'), rail = $('#rail');
@@ -87,9 +91,17 @@
     b.onclick = function () { st.c = c; st.all = false; $$('.chip', chips).forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); render(true); };
     chips.appendChild(b);
   });
+  var fchips = $('#fchips');
+  [['all', 'Todos los pisos'], ['PB', 'Planta baja'], ['1', 'Piso 1'], ['2', 'Piso 2'], ['3', 'Piso 3']].forEach(function (f) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'fchip'; b.setAttribute('aria-pressed', f[0] === st.f);
+    b.textContent = f[0] === 'all' ? T('Todos los pisos') : f[0] === 'PB' ? T('Planta baja') : T('Piso') + ' ' + f[0];
+    b.onclick = function () { st.f = f[0]; st.all = false; $$('.fchip', fchips).forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); render(true); };
+    fchips.appendChild(b);
+  });
   function render(anim) {
     var q = norm(st.q.trim());
-    var list = B.filter(function (b) { return (st.c === 'Todas' || b[1] === st.c) && (!q || norm(b[0]).indexOf(q) > -1); });
+    var list = B.filter(function (b) { return (st.c === 'Todas' || b[1] === st.c) && (st.f === 'all' || b[2] === st.f) && (!q || norm(b[0]).indexOf(q) > -1); });
     var lim = mobile.matches ? 8 : 12, more = !st.all && list.length > lim;
     var shown = more ? list.slice(0, lim) : list;
     rail.innerHTML = list.length ? shown.map(function (b) {
@@ -170,6 +182,10 @@
     tapB.onclick = function () { load(); im.classList.add('on'); };
     addEventListener('scroll', function () { if (im.classList.contains('on')) { var r = im.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) im.classList.remove('on'); } }, { passive: true });
   }
+
+  /* Newsletter (demo) */
+  var nlf = $('#nlf');
+  if (nlf) nlf.addEventListener('submit', function (e) { e.preventDefault(); nlf.hidden = true; $('#nlok').hidden = false; });
 
   /* Plano por piso */
   var alts = { plantabaja: 'planta baja', 'piso1-1': 'piso 1', 'piso2-1': 'piso 2', piso3: 'piso 3' };

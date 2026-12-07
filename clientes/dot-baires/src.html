@@ -288,7 +288,10 @@ footer{background:var(--char);color:#fff;padding:70px 0 34px}
 .menu{position:fixed;inset:0;z-index:60;background:var(--bg);display:flex;flex-direction:column;padding:96px var(--pad) 40px;gap:4px;transform:translateY(-100%);transition:transform .7s var(--ease);visibility:hidden}
 .menu.open{transform:none;visibility:visible}
 .menu a:not(.btn){font-family:var(--display);font-size:56px;line-height:1.05;text-decoration:none}
-.menu .btn{margin-top:auto;align-self:flex-start}
+.menu .btn{margin-top:20px;align-self:flex-start}
+.mlang{display:flex;gap:8px;margin-top:auto}
+.menu .mlang a{font:600 14px/1 var(--body);letter-spacing:.08em;padding:12px 16px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--ink)}
+.menu .mlang a[aria-current="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
 .menu .close{position:absolute;top:22px;right:var(--pad);width:44px;height:44px;border:0;background:none;font-size:34px;cursor:pointer;color:var(--ink)}
 
 /* Reveal base (sin JS todo queda visible) */
@@ -310,7 +313,11 @@ footer{background:var(--char);color:#fff;padding:70px 0 34px}
   .nav{display:none}
   .lang{margin-left:auto}
   .lang-btn .lbl{display:none}
-  .hcta{--d:30px;padding:4px 4px 4px 14px;font-size:13px;gap:8px}
+  .hcta{padding:11px 16px;font-size:13px;gap:0}
+  .hcta .ar,.hcta::before{display:none}
+  .hcta:active{background:#e07d1c}
+  .top .lang{display:none}
+  .hcta{margin-left:auto}
   .top .wrap{gap:10px}
   .burger{flex:none;margin-right:-10px}
   .burger{display:block}
@@ -660,6 +667,7 @@ footer{background:var(--char);color:#fff;padding:70px 0 34px}
 <nav class="menu" id="menu" aria-label="Menú" aria-hidden="true">
   <button class="close" type="button" id="closeMenu" aria-label="Cerrar menú">×</button>
   <a href="#marcas">Marcas</a><a href="#vivilo">Qué hacer</a><a href="#novedades">Novedades</a><a href="#servicios">Servicios</a><a href="#historia">Historia</a>
+  <div class="mlang" aria-label="Idioma"><a hreflang="es" href="{L_ES}"{C_ES}>ES</a><a hreflang="en" href="{L_EN}"{C_EN}>EN</a><a hreflang="pt" href="{L_PT}"{C_PT}>PT</a></div>
   <a class="btn" href="#visita">Cómo llegar<span class="ar" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span></a>
 </nav>
 

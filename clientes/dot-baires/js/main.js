@@ -128,7 +128,8 @@
   $('#nPrev').onclick = function () { go(idx - 1); };
   $('#nNext').onclick = function () { go(idx + 1); };
   cards.forEach(function (c, i) {
-    c.addEventListener('mouseenter', function () { if (!fine.matches || i <= idx || Date.now() < calm) return; hov = i; layout(); });
+    var enter = function () { if (!fine.matches || i <= idx || hov === i || Date.now() < calm) return; hov = i; layout(); };
+    c.addEventListener('mouseenter', enter); c.addEventListener('mousemove', enter);
     c.addEventListener('mouseleave', function () { if (hov !== i) return; hov = -1; layout(); });
   });
   cards.forEach(function (c, i) { c.addEventListener('click', function () { if (!moved && i !== idx) go(i); }); });
@@ -143,26 +144,30 @@
     var r = track.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
     if (e.key === 'ArrowRight') go(idx + 1); if (e.key === 'ArrowLeft') go(idx - 1);
   });
-  /* Trackpad: deslizar en horizontal pasa de novedad */
-  var wx = 0, wlock = false, wend;
-  $('.ntrack-wrap').addEventListener('wheel', function (e) {
-    if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
-    e.preventDefault();
-    clearTimeout(wend); wend = setTimeout(function () { wlock = false; wx = 0; }, 160);
+  /* Trackpad: deslizar en horizontal pasa de novedad (antes que Lenis, para que no mueva la página) */
+  var wx = 0, wlock = false, wend, wlast = 0, newsSec = $('#novedades');
+  addEventListener('wheel', function (e) {
+    if (!newsSec.contains(e.target) || e.ctrlKey) return;
+    var ax = Math.abs(e.deltaX);
+    if (ax < 2 || ax <= Math.abs(e.deltaY) * 0.8) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    clearTimeout(wend); wend = setTimeout(function () { wlock = false; wx = 0; wlast = 0; }, 140);
+    if (wlock && ax > wlast * 1.8 && ax > 12) { wlock = false; wx = 0; }
+    wlast = ax;
     if (wlock) return;
     wx += e.deltaX;
-    if (Math.abs(wx) > 30) { go(idx + (wx > 0 ? 1 : -1)); wx = 0; wlock = true; }
-  }, { passive: false });
+    if (Math.abs(wx) > 24) { go(idx + (wx > 0 ? 1 : -1)); wx = 0; wlock = true; }
+  }, { passive: false, capture: true });
   addEventListener('resize', layout);
   layout();
 
   /* Mapa interactivo: se carga al acercarse; en celular se activa con un toque para no trabar el scroll */
   var im = $('.imap');
   if (im) {
-    var fr = $('iframe', im), go = $('.imgo', im);
+    var fr = $('iframe', im), tapB = $('.imgo', im);
     var load = function () { if (fr.src) return; fr.onload = function () { im.classList.add('ld'); }; fr.src = fr.dataset.src; };
     if ('IntersectionObserver' in window) { var io = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { load(); io.disconnect(); } }, { rootMargin: '600px' }); io.observe(im); } else load();
-    go.onclick = function () { load(); im.classList.add('on'); };
+    tapB.onclick = function () { load(); im.classList.add('on'); };
     addEventListener('scroll', function () { if (im.classList.contains('on')) { var r = im.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) im.classList.remove('on'); } }, { passive: true });
   }
 

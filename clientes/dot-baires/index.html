@@ -78,9 +78,9 @@ p{margin:0}
 .lang.open .lang-btn .chev{transform:rotate(180deg)}
 .lang-menu{position:absolute;right:-8px;top:calc(100% + 8px);min-width:150px;background:#fff;color:var(--ink);border-radius:14px;box-shadow:0 18px 40px rgba(35,29,26,.16);padding:8px;list-style:none;margin:0;opacity:0;transform:translateY(-8px);pointer-events:none;transition:opacity .5s var(--ease),transform .6s var(--ease)}
 .lang.open .lang-menu{opacity:1;transform:none;pointer-events:auto}
-.lang-menu button{display:flex;justify-content:space-between;width:100%;border:0;background:none;font:400 15px/1 var(--body);color:inherit;padding:12px 12px;border-radius:9px;cursor:pointer;transition:background .4s var(--ease),font-weight .4s}
-.lang-menu button:hover{background:var(--bg)}
-.lang-menu button[aria-current="true"]{font-weight:600}
+.lang-menu a{text-decoration:none;display:flex;justify-content:space-between;width:100%;border:0;background:none;font:400 15px/1 var(--body);color:inherit;padding:12px 12px;border-radius:9px;cursor:pointer;transition:background .4s var(--ease),font-weight .4s}
+.lang-menu a:hover{background:var(--bg)}
+.lang-menu a[aria-current="true"]{font-weight:600}
 .lang-menu button small{color:var(--muted);font-weight:500;letter-spacing:.06em}
 .hcta{--d:34px;font-size:14px;padding:5px 5px 5px 20px;gap:12px}
 .burger{display:none;width:44px;height:44px;border:0;background:none;color:inherit;cursor:pointer;padding:10px}
@@ -207,7 +207,7 @@ p{margin:0}
 .rail.drag{cursor:grabbing;scroll-snap-type:none}
 .bcard{flex:0 0 clamp(220px,19vw,280px);aspect-ratio:3/4.2;border-radius:4px;position:relative;overflow:hidden;scroll-snap-align:start;color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:22px;user-select:none}
 .bcard .plate{align-self:flex-start;background:#fff;border-radius:10px;width:96px;height:64px;display:grid;place-items:center;padding:8px}
-.bcard .plate img{max-width:100%;max-height:100%;object-fit:contain;pointer-events:none}
+.bcard .plate img{width:100%;height:100%;min-height:0;object-fit:contain;pointer-events:none}
 .bcard .nm{font-family:var(--display);font-size:clamp(40px,3.4vw,54px);line-height:.9;text-transform:uppercase;text-align:center;margin:auto 0;transition:transform .6s var(--ease)}
 .bcard:hover .nm{transform:scale(1.05)}
 .bcard .meta{display:flex;justify-content:space-between;font:500 11px/1 var(--body);letter-spacing:.16em;text-transform:uppercase}
@@ -419,6 +419,9 @@ footer{background:var(--char);color:#fff;padding:70px 0 34px}
 .hfacts dd{margin:12px 0 0;font:400 16px/1.5 var(--body);color:var(--muted)}
 @media (max-width:700px){.hband{height:82vh}.hband::after{background:linear-gradient(0deg,rgba(20,14,12,.8) 0%,rgba(20,14,12,.2) 60%,rgba(20,14,12,0) 100%)}.hfacts{grid-template-columns:1fr;gap:34px}}
 </style>
+<link rel="alternate" hreflang="es" href="/">
+<link rel="alternate" hreflang="en" href="/en/">
+<link rel="alternate" hreflang="pt" href="/pt/">
 </head>
 <body>
 <script>document.documentElement.classList.add('js')</script>
@@ -435,7 +438,7 @@ footer{background:var(--char);color:#fff;padding:70px 0 34px}
       <a href="#novedades" data-t="Novedades">Novedades</a>
       <a href="#servicios" data-t="Servicios">Servicios</a>
     </nav>
-    <div class="lang" id="lang"><button class="lang-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Cambiar idioma"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span class="lbl" id="langLbl">ES</span><svg class="chev" width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5"/></svg></button><ul class="lang-menu" role="menu"><li><button type="button" role="menuitem" data-l="ES" aria-current="true">Español</button></li><li><button type="button" role="menuitem" data-l="EN">English</button></li><li><button type="button" role="menuitem" data-l="PT">Português</button></li></ul></div>
+    <div class="lang" id="lang"><button class="lang-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Cambiar idioma"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span class="lbl" id="langLbl">ES</span><svg class="chev" width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5"/></svg></button><ul class="lang-menu" role="menu"><li><a role="menuitem" hreflang="es" href="./" aria-current="true">Español</a></li><li><a role="menuitem" hreflang="en" href="en/">English</a></li><li><a role="menuitem" hreflang="pt" href="pt/">Português</a></li></ul></div>
     <a class="hcta" href="#visita">Cómo llegar<span class="ar" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span></a>
     <button class="burger" type="button" id="openMenu" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span><span></span></button>
   </div>
@@ -639,7 +642,7 @@ footer{background:var(--char);color:#fff;padding:70px 0 34px}
       <div><h3>Seguinos</h3><ul><li><a href="https://www.instagram.com/dotbaires/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.tiktok.com/@dotbairesok" target="_blank" rel="noopener">TikTok</a></li><li><a href="https://www.facebook.com/DotBaires/" target="_blank" rel="noopener">Facebook</a></li></ul></div>
     </div>
     <div class="fbig" aria-hidden="true">DOT Baires Shopping</div>
-    <div class="legal"><span>© 2026 DOT Baires Shopping · Panamerican Mall S.A.</span><span>Prototipo v4 para validar con FeedGuru y el DOT. Video de stock de prueba.</span></div>
+    <div class="legal"><span>© 2026 DOT Baires Shopping · Panamerican Mall S.A.</span></div>
   </div>
 </footer>
 
@@ -671,6 +674,7 @@ footer{background:var(--char);color:#fff;padding:70px 0 34px}
 <script src="js/gsap.min.js" defer></script>
 <script src="js/ScrollTrigger.min.js" defer></script>
 <script src="js/lenis.min.js" defer></script>
+<script src="js/i18n.js" defer></script>
 <script src="js/main.js" defer></script>
 <script src="js/doti.js" defer></script>
 </body>

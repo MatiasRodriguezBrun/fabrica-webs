@@ -9,7 +9,7 @@
   var video = $('#heroVideo');
   function startVideo() {
     if (reduce || video.dataset.go) return; video.dataset.go = 1;
-    video.src = mobile.matches ? 'img/hero-m.mp4' : 'img/hero.mp4';
+    video.src = mobile.matches ? ROOT + 'img/hero-m.mp4' : ROOT + 'img/hero.mp4';
     video.addEventListener('playing', function () { video.classList.add('on'); }, { once: true });
     var vp = video.play && video.play(); if (vp && vp.catch) vp.catch(function () {});
   }
@@ -35,9 +35,6 @@
   var lang = $('#lang'), lbtn = $('.lang-btn', lang);
   function setLang(o) { lang.classList.toggle('open', o); lbtn.setAttribute('aria-expanded', o); }
   lbtn.onclick = function (e) { e.stopPropagation(); setLang(!lang.classList.contains('open')); };
-  $$('.lang-menu button').forEach(function (b) {
-    b.onclick = function () { $$('.lang-menu button').forEach(function (x) { x.setAttribute('aria-current', x === b); }); $('#langLbl').textContent = b.dataset.l; setLang(false); };
-  });
   document.addEventListener('click', function (e) { if (!lang.contains(e.target)) setLang(false); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setLang(false); });
 
@@ -74,19 +71,19 @@
     var h = Math.sqrt(area / r); h = Math.max(22, Math.min(72, h)); var w = h * r;
     if (w > 170) { w = 170; h = w / r; }
     var sz = ' width="' + Math.round(w) + '" height="' + Math.round(h) + '" style="width:' + Math.round(w) + 'px;height:' + Math.round(h) + 'px"';
-    return '<span class="lg" title="' + b[0] + '"><img class="k" src="img/logos-k/' + b[3] + '.webp" alt="" loading="lazy" decoding="async"' + sz + '><img class="c" src="img/logos-c/' + b[3] + '.webp" alt="" loading="lazy" decoding="async"' + sz + '></span>';
+    return '<span class="lg" title="' + b[0] + '"><img class="k" src="' + ROOT + 'img/logos-k/' + b[3] + '.webp" alt="" loading="lazy" decoding="async"' + sz + '><img class="c" src="' + ROOT + 'img/logos-c/' + b[3] + '.webp" alt="" loading="lazy" decoding="async"' + sz + '></span>';
   }).join('');
   mq.innerHTML = tiles + tiles;
 
   /* Buscador + tarjetas por marca */
   var cats = ['Todas'].concat(B.map(function (b) { return b[1]; }).filter(function (v, i, a) { return a.indexOf(v) === i; }));
   var st = { c: 'Todas', q: '' };
-  var fname = function (f) { return f === 'PB' ? 'Planta baja' : 'Piso ' + f; };
+  var fname = function (f) { return f === 'PB' ? T('Planta baja') : T('Piso') + ' ' + f; };
   var norm = function (s) { return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); };
   var chips = $('#chips'), rail = $('#rail');
   cats.forEach(function (c) {
     var b = document.createElement('button');
-    b.type = 'button'; b.className = 'chip'; b.textContent = c; b.setAttribute('aria-pressed', c === st.c);
+    b.type = 'button'; b.className = 'chip'; b.textContent = T(c); b.setAttribute('aria-pressed', c === st.c);
     b.onclick = function () { st.c = c; $$('.chip', chips).forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); render(true); };
     chips.appendChild(b);
   });
@@ -94,10 +91,10 @@
     var q = norm(st.q.trim());
     var list = B.filter(function (b) { return (st.c === 'Todas' || b[1] === st.c) && (!q || norm(b[0]).indexOf(q) > -1); });
     rail.innerHTML = list.length ? list.map(function (b, i) {
-      return '<div class="bcard k' + (i % 5 + 1) + '"><span class="plate"><img src="img/logos/' + b[3] + '.webp" alt="Logo de ' + b[0] + '" width="300" height="225"></span><span class="nm">' + b[0] + '</span><span class="meta"><span>' + b[1] + '</span><span class="fl">' + fname(b[2]) + '</span></span></div>';
-    }).join('') : '<p class="empty">No encontramos esa marca en la muestra. En la web final van a estar las ~150.</p>';
+      return '<div class="bcard k' + (i % 5 + 1) + '"><span class="plate"><img src="' + ROOT + 'img/logos/' + b[3] + '.webp" alt="' + T('Logo de') + ' ' + b[0] + '" width="300" height="225"></span><span class="nm">' + b[0] + '</span><span class="meta"><span>' + T(b[1]) + '</span><span class="fl">' + fname(b[2]) + '</span></span></div>';
+    }).join('') : '<p class="empty">' + T('No encontramos esa marca.') + '</p>';
     rail.scrollLeft = 0;
-    $('#bCount').textContent = list.length + ' de ' + B.length + ' marcas de muestra. En la web final, cada tarjeta lleva una foto de campaña de la marca (pendiente).';
+    
     if (anim && hasG && !reduce) gsap.from($$('.bcard', rail).slice(0, 6), { y: 30, opacity: 0, duration: .7, ease: 'power3.out', stagger: .05 });
   }
   $('#q').addEventListener('input', function (e) { st.q = e.target.value; render(false); });
@@ -166,8 +163,8 @@
       $$('#ftabs .chip').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
       var img = $('#mapImg'); img.classList.add('out');
       setTimeout(function () {
-        img.src = 'img/mapa/' + b.dataset.map + '.webp';
-        img.alt = 'Plano del ' + alts[b.dataset.map] + ' con locales, servicios y gastronomía';
+        img.src = ROOT + 'img/mapa/' + b.dataset.map + '.webp';
+        img.alt = T('Plano del') + ' ' + (b.dataset.map === 'plantabaja' ? T('planta baja') : alts[b.dataset.map].replace('piso', T('piso'))) + ' ' + T('con locales, servicios y gastronomía');
         img.onload = function () { img.classList.remove('out'); };
       }, 300);
     };

@@ -7,17 +7,17 @@
   var WA = 'https://wa.me/5491136065221';
   var MAPS = 'https://www.google.com/maps/dir/?api=1&destination=DOT+Baires+Shopping,+Vedia+3626,+CABA';
   var A = {
-    horarios: 'Los locales abren <b>todos los días de 10 a 22 h</b>.<br>La gastronomía, de lunes a jueves de 10 a 23 h, y de viernes a domingo, feriados y vísperas de 10 a 00 h.',
-    llegar: 'Estamos en <b>Vedia 3626, Saavedra</b>, al lado de la General Paz y en el límite con Vicente López.<br><a href="' + MAPS + '" target="_blank" rel="noopener">Abrir en Google Maps →</a>',
-    parking: 'Escaneá tu ticket en la app <b>¡appa!</b> y estacionás <b>2 horas sin cargo</b>. Si te pasás, pagás solo la diferencia. Vale una vez por día.',
-    ronda: '<b>Ronda</b> tiene 11 pistas de bowling, minigolf y gastronomía. El cine es <b>Cinemark Hoyts</b>, con 10 salas en el piso 3.',
-    persona: 'Te atiende el equipo del DOT por <a href="' + WA + '" target="_blank" rel="noopener">WhatsApp</a> o al <b>0800-222-2299</b>.',
-    marca: 'Decime qué marca buscás y te digo en qué piso está.'
+    horarios: T('dt.horarios', 'Los locales abren <b>todos los días de 10 a 22 h</b>.<br>La gastronomía, de lunes a jueves de 10 a 23 h, y de viernes a domingo, feriados y vísperas de 10 a 00 h.'),
+    llegar: T('dt.llegar', 'Estamos en <b>Vedia 3626, Saavedra</b>, al lado de la General Paz y en el límite con Vicente López.') + '<br><a href="' + MAPS + '" target="_blank" rel="noopener">' + T('dt.maps', 'Abrir en Google Maps →') + '</a>',
+    parking: T('dt.parking', 'Escaneá tu ticket en la app <b>¡appa!</b> y estacionás <b>2 horas sin cargo</b>. Si te pasás, pagás solo la diferencia. Vale una vez por día.'),
+    ronda: T('dt.ronda', '<b>Ronda</b> tiene 11 pistas de bowling, minigolf y gastronomía. El cine es <b>Cinemark Hoyts</b>, con 10 salas en el piso 3.'),
+    persona: T('dt.persona', 'Te atiende el equipo del DOT por <a href="{WA}" target="_blank" rel="noopener">WhatsApp</a> o al <b>0800-222-2299</b>.').replace('{WA}', WA),
+    marca: T('dt.marca', 'Decime qué marca buscás y te digo en qué piso está.')
   };
   var CHIPS = [['horarios', 'Horarios'], ['llegar', 'Cómo llegar'], ['marca', 'Buscar una marca'], ['parking', 'Estacionamiento'], ['ronda', 'Ronda y cine'], ['persona', 'Hablar con una persona']];
   var started = false, lastFocus = null;
   var norm = function (t) { return t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[’']/g, ''); };
-  var floor = function (f) { return f === 'PB' ? 'la planta baja' : 'el piso ' + f; };
+  var floor = function (f) { return f === 'PB' ? T('dt.pb', 'la planta baja') : T('dt.floor', 'el piso') + ' ' + f; };
 
   function add(html, who) {
     var m = document.createElement('div');
@@ -31,7 +31,7 @@
     log.querySelectorAll('.dt-chips').forEach(function (o) { o.remove(); });
     var w = document.createElement('div'); w.className = 'dt-chips';
     CHIPS.forEach(function (c) {
-      var b = document.createElement('button'); b.type = 'button'; b.textContent = c[1];
+      var b = document.createElement('button'); b.type = 'button'; b.textContent = T(c[1]);
       b.onclick = function () { ask(c[1], c[0]); };
       w.appendChild(b);
     });
@@ -51,13 +51,13 @@
     var n = norm(q);
     var brands = window.DOT_B || [];
     var hit = brands.filter(function (b) { var k = norm(b[0]); return k.length > 2 && (n.indexOf(k) > -1 || (n.length > 2 && k.indexOf(n) === 0)); })[0];
-    if (hit) return '<b>' + hit[0] + '</b> está en ' + floor(hit[2]) + '.';
-    if (/horario|hora|abre|cierra|abierto/.test(n)) return A.horarios;
-    if (/llegar|direccion|donde|ubic|colectivo|como voy/.test(n)) return A.llegar;
-    if (/estacion|parking|auto|cochera/.test(n)) return A.parking;
-    if (/cine|ronda|bowling|minigolf|pelicula/.test(n)) return A.ronda;
-    if (/persona|humano|whatsapp|telefono|contacto|reclamo/.test(n)) return A.persona;
-    if (/marca|local|tienda|negocio/.test(n)) return A.marca;
+    if (hit) return '<b>' + hit[0] + '</b> ' + T('dt.at', 'está en') + ' ' + floor(hit[2]) + '.';
+    if (/horario|hora|abre|cierra|abierto|hour|open|close|abert|fecha/.test(n)) return A.horarios;
+    if (/llegar|direccion|donde|ubic|colectivo|como voy|where|address|direction|get there|chegar|endereco|onde/.test(n)) return A.llegar;
+    if (/estacion|parking|auto|cochera|park|carro/.test(n)) return A.parking;
+    if (/cine|ronda|bowling|boliche|minigol|pelicula|movie|filme/.test(n)) return A.ronda;
+    if (/persona|humano|whatsapp|telefono|contacto|reclamo|person|human|contact|phone|pessoa/.test(n)) return A.persona;
+    if (/marca|local|tienda|negocio|brand|store|shop|loja/.test(n)) return A.marca;
     return null;
   }
   function ask(label, key) {
@@ -71,7 +71,7 @@
     add(q.replace(/[<>&]/g, ''), 'me');
     var r = answer(q);
     if (r) reply(r, false);
-    else reply('No tengo esa respuesta todavía. Probá con una de estas opciones o escribile al equipo por <a href="' + WA + '" target="_blank" rel="noopener">WhatsApp</a>.', true);
+    else reply(T('dt.nope', 'No tengo esa respuesta todavía. Probá con una de estas opciones o escribile al equipo por <a href="{WA}" target="_blank" rel="noopener">WhatsApp</a>.').replace('{WA}', WA), true);
   });
 
   function open() {
@@ -79,7 +79,7 @@
     root.classList.add('open'); btn.setAttribute('aria-expanded', 'true'); panel.removeAttribute('inert');
     if (!started) {
       started = true;
-      setTimeout(function () { add('Hola, soy <b>DOTi</b>. Te ayudo con tu visita al DOT.'); }, 250);
+      setTimeout(function () { add(T('dt.hi', 'Hola, soy <b>DOTi</b>. Te ayudo con tu visita al DOT.')); }, 250);
       setTimeout(chips, 600);
     }
     setTimeout(function () { if (!matchMedia('(max-width:700px)').matches) input.focus(); }, 450);

@@ -19,12 +19,19 @@
   var norm = function (t) { return t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[’']/g, ''); };
   var floor = function (f) { return f === 'PB' ? T('dt.pb', 'la planta baja') : T('dt.floor', 'el piso') + ' ' + f; };
 
-  function add(html, who) {
+  var MINI = '<span class="dt-mini"><img src="' + (window.ROOT || '') + 'img/doti-128.webp" alt=""></span>';
+  function add(html, who, meta) {
     var m = document.createElement('div');
     m.className = 'dt-msg ' + (who || 'bot');
     m.innerHTML = html;
-    log.appendChild(m);
-    requestAnimationFrame(function () { m.classList.add('in'); log.scrollTo({ top: log.scrollHeight, behavior: 'smooth' }); });
+    var node = m;
+    if (!who || who.indexOf('bot') === 0) {
+      node = document.createElement('div'); node.className = 'dt-row';
+      node.innerHTML = MINI; node.appendChild(m);
+    }
+    log.appendChild(node);
+    if (meta) { var t = document.createElement('div'); t.className = 'dt-meta'; var n = new Date(); t.textContent = 'DOTi · ' + String(n.getHours()).padStart(2, '0') + ':' + String(n.getMinutes()).padStart(2, '0'); log.appendChild(t); }
+    requestAnimationFrame(function () { node.classList.add('in'); log.scrollTo({ top: log.scrollHeight, behavior: 'smooth' }); });
     return m;
   }
   function chips() {
@@ -64,10 +71,11 @@
     add(label, 'me');
     reply(A[key], key !== 'marca');
   }
+  input.addEventListener('input', function () { form.classList.toggle('has', !!input.value.trim()); });
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var q = input.value.trim(); if (!q) return;
-    input.value = '';
+    input.value = ''; form.classList.remove('has');
     add(q.replace(/[<>&]/g, ''), 'me');
     var r = answer(q);
     if (r) reply(r, false);
@@ -79,7 +87,7 @@
     root.classList.add('open'); btn.setAttribute('aria-expanded', 'true'); panel.removeAttribute('inert');
     if (!started) {
       started = true;
-      setTimeout(function () { add(T('dt.hi', 'Hola, soy <b>DOTi</b>. Te ayudo con tu visita al DOT.')); }, 250);
+      setTimeout(function () { add(T('dt.hi', 'Hola, soy <b>DOTi</b>. Te ayudo con tu visita al DOT.'), null, true); }, 250);
       setTimeout(chips, 600);
     }
     setTimeout(function () { if (!matchMedia('(max-width:700px)').matches) input.focus(); }, 450);

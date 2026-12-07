@@ -457,6 +457,35 @@ footer{background:var(--char);color:#fff;padding:70px 0 34px}
 .hill{margin:clamp(30px,4vw,56px) 0 0;position:relative;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%),linear-gradient(180deg,transparent 0,#000 14%,#000 86%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%),linear-gradient(180deg,transparent 0,#000 14%,#000 86%,transparent 100%);mask-composite:intersect}
 .hill img{display:block;width:100%;height:auto;mix-blend-mode:multiply}
 @media (max-width:700px){.hhead{grid-template-columns:1fr;gap:18px}.hill{margin-left:calc(-1*var(--pad));margin-right:calc(-1*var(--pad))}.hill img{width:180%;max-width:none;margin-left:-40%}}
+
+/* DOTi v2 (ref. Calm) */
+.dt-shadow{display:none}
+.dt-panel{width:400px;height:min(640px,calc(100vh - 140px));border-radius:26px}
+.dt-head{position:relative;flex-direction:column;align-items:center;text-align:center;gap:0;padding:30px 24px 22px;border-bottom:0;background:linear-gradient(180deg,#FCEBD7 0%,#FDF5EC 55%,#fff 100%)}
+.dt-head .dt-av{width:76px;height:76px;background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.9),0 10px 24px rgba(218,124,56,.22);margin-bottom:14px}
+.dt-head .dt-av img{width:54px}
+.dt-name{font:700 20px/1.2 var(--body);letter-spacing:-.01em}
+.dt-sub{font:400 15px/1.4 var(--body);color:var(--muted);margin-top:4px}
+.dt-team{display:flex;align-items:center;gap:8px;font:400 13.5px/1.4 var(--body);color:var(--muted);margin-top:6px}
+.dt-team i{width:8px;height:8px;border-radius:50%;background:#3DBE7A;box-shadow:0 0 0 3px rgba(61,190,122,.18);flex:none}
+.dt-x{position:absolute;top:14px;right:14px}
+.dt-x:hover{background:rgba(255,255,255,.7)}
+.dt-log{padding:8px 18px 20px;gap:8px}
+.dt-day{align-self:center;font:500 12.5px/1 var(--body);color:var(--muted);opacity:.8;margin:2px 0 8px}
+.dt-row{display:flex;align-items:flex-end;gap:10px;max-width:90%;opacity:0;transform:translateY(8px);transition:opacity .5s var(--ease),transform .6s var(--ease)}
+.dt-row.in{opacity:1;transform:none}
+.dt-row .dt-mini{width:30px;height:30px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 1px var(--line);display:grid;place-items:center;flex:none}
+.dt-row .dt-mini img{width:22px;height:auto}
+.dt-row .dt-msg{max-width:none;opacity:1;transform:none;background:#F4F1EC;border-radius:20px;border-bottom-left-radius:6px}
+.dt-meta{font:400 12px/1 var(--body);color:var(--muted);margin:2px 0 6px 40px}
+.dt-msg.me{border-radius:20px;border-bottom-right-radius:6px}
+.dt-chips{margin-left:40px}
+.dt-form{margin:0 14px 14px;padding:6px 6px 6px 18px;border:1px solid var(--line);border-radius:999px;box-shadow:0 8px 24px rgba(35,29,26,.08);background:#fff;transition:border-color .4s var(--ease),box-shadow .4s var(--ease)}
+.dt-form:focus-within{border-color:#d9cbbb;box-shadow:0 10px 28px rgba(35,29,26,.12)}
+.dt-form button{background:#EFEAE3;color:var(--muted);transition:background .4s var(--ease),color .4s var(--ease),transform .3s var(--ease)}
+.dt-form.has button{background:var(--ink);color:#fff}
+.dt-form button:hover{transform:translateY(-1px)}
+@media (max-width:700px){.dt-panel{border-radius:0;width:auto;height:auto;inset:0}.dt-head .dt-av{width:64px;height:64px}.dt-head .dt-av img{width:46px}.dt-head{padding-top:max(30px,env(safe-area-inset-top))}.dt-form{margin-bottom:max(14px,env(safe-area-inset-bottom))}}
 </style>
 <link rel="alternate" hreflang="es" href="/">
 <link rel="alternate" hreflang="en" href="/en/">
@@ -705,17 +734,19 @@ footer{background:var(--char);color:#fff;padding:70px 0 34px}
   <section class="dt-panel" role="dialog" aria-label="DOTi, asistente del DOT" inert>
     <header class="dt-head">
       <span class="dt-av"><img src="img/doti-128.webp" alt="" width="128" height="76"></span>
-      <div><strong>DOTi</strong><span>Asistente del DOT</span></div>
+      <strong class="dt-name">DOTi</strong>
+      <span class="dt-sub">Responde al instante</span>
+      <span class="dt-team"><i aria-hidden="true"></i>El equipo del DOT también te atiende por WhatsApp</span>
       <button class="dt-x" type="button" aria-label="Cerrar DOTi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </header>
-    <div class="dt-log" aria-live="polite" data-lenis-prevent></div>
+    <div class="dt-log" aria-live="polite" data-lenis-prevent><span class="dt-day">Hoy</span></div>
     <form class="dt-form" autocomplete="off">
       <input type="text" placeholder="Escribí una marca o una pregunta" aria-label="Escribile a DOTi">
-      <button type="submit" aria-label="Enviar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <button type="submit" aria-label="Enviar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
     </form>
   </section>
   <button class="dt-btn" type="button" aria-expanded="false" aria-label="Abrir DOTi">
-    <span class="dt-ic dt-o"><img class="dt-mascot" src="img/doti-256.webp" alt="" width="256" height="152"><i class="dt-shadow"></i></span>
+    <span class="dt-ic dt-o"><img class="dt-mascot" src="img/doti-256.webp" alt="" width="256" height="152"></span>
     <span class="dt-ic dt-c"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 6l12 12M18 6L6 18"/></svg></span>
   </button>
 </div>

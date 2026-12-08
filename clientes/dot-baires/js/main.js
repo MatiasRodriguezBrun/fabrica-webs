@@ -174,7 +174,7 @@
     c.addEventListener('mouseenter', enter); c.addEventListener('mousemove', enter);
     c.addEventListener('mouseleave', function () { if (hov !== i) return; hov = -1; layout(); });
   });
-  cards.forEach(function (c, i) { c.addEventListener('click', function () { if (!moved && i !== idx) go(i); }); });
+  cards.forEach(function (c, i) { c.addEventListener('click', function () { if (moved) return; if (i !== idx) go(i); else openDet(c); }); });
   var sx0 = null, moved = false;
   track.addEventListener('pointerdown', function (e) { sx0 = e.clientX; moved = false; track.classList.add('drag'); });
   addEventListener('pointerup', function (e) {
@@ -214,8 +214,42 @@
   }
 
   /* Newsletter (demo) */
+  /* Detalle de cada novedad */
+  var nm = $('#nmodal'), lastF = null;
+  function openDet(c) {
+    lastF = document.activeElement;
+    $('#nm-img').src = ROOT + c.getAttribute('data-big'); $('#nm-img').alt = c.querySelector('img').alt;
+    $('#nm-w').textContent = c.querySelector('.when').textContent;
+    $('#nm-t').textContent = c.querySelector('h3').textContent;
+    $('#nm-b').innerHTML = c.querySelector('.ndet').innerHTML;
+    nm.hidden = false; void nm.offsetWidth; nm.classList.add('open');
+    if (lenis) lenis.stop(); document.documentElement.style.overflow = 'hidden';
+    $('.nm-x', nm).focus();
+  }
+  function closeDet() {
+    nm.classList.remove('open'); if (lenis) lenis.start(); document.documentElement.style.overflow = '';
+    setTimeout(function () { nm.hidden = true; }, 600); if (lastF) lastF.focus();
+  }
+  $$('[data-close]', nm).forEach(function (b) { b.addEventListener('click', closeDet); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !nm.hidden) closeDet(); });
+
+  /* Pop-up de newsletter: una vez por visita, cuando ya se bajó un buen tramo */
+  var pop = $('#nlpop'), popDone = false;
+  var ss = function (k, v) { try { if (v === undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k, v); } catch (e) { return null; } };
+  function showPop() {
+    if (popDone || ss('dotnl')) return; popDone = true;
+    pop.hidden = false; void pop.offsetWidth; pop.classList.add('open');
+  }
+  function hidePop() { pop.classList.remove('open'); ss('dotnl', '1'); setTimeout(function () { pop.hidden = true; }, 700); }
+  if (pop) {
+    var onSc = function () { var d = document.documentElement; if ((d.scrollTop || window.scrollY) / Math.max(1, d.scrollHeight - innerHeight) > .42) { showPop(); window.removeEventListener('scroll', onSc); } };
+    window.addEventListener('scroll', onSc, { passive: true });
+    setTimeout(showPop, 45000);
+    $('.nlp-x', pop).onclick = hidePop;
+    $('#nlpf').addEventListener('submit', function (e) { e.preventDefault(); $('#nlpf').hidden = true; $('#nlpok').hidden = false; ss('dotnl', '1'); setTimeout(hidePop, 2200); });
+  }
   var nlf = $('#nlf');
-  if (nlf) nlf.addEventListener('submit', function (e) { e.preventDefault(); nlf.hidden = true; $('#nlok').hidden = false; });
+  if (nlf) nlf.addEventListener('submit', function (e) { e.preventDefault(); nlf.hidden = true; $('#nlok').hidden = false; ss('dotnl', '1'); if (pop && !pop.hidden) hidePop(); });
 
   /* Plano por piso */
   var alts = { plantabaja: 'planta baja', 'piso1-1': 'piso 1', 'piso2-1': 'piso 2', piso3: 'piso 3' };

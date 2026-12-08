@@ -773,6 +773,25 @@ body{overflow-x:clip}
 .vhrs dt{text-transform:none!important;letter-spacing:0!important}
 @media (max-width:560px){.vhrs>div{display:grid;grid-template-columns:1fr auto;column-gap:16px;align-items:center}.vhrs dt{grid-column:1;margin:0}.vhrs .hc{grid-column:1;margin:4px 0 0}.vhrs .hn{grid-column:2;grid-row:1/span 2;font-size:44px}}
 .nlp-ok[hidden],.nlp-f[hidden],.nlp-legal[hidden]{display:none}
+/* Mapas: no atrapan la rueda hasta que se activan */
+.mapx .imgo{display:block;z-index:2}
+.mapx.on .imgo{display:none}
+.mapx .imgo span{opacity:0;transform:translate(-50%,8px);transition:opacity .35s var(--ease),transform .35s var(--ease);font-weight:500}
+.mapx .imgo span b{font-weight:500}
+.mapx:hover .imgo span,.mapx .imgo:focus-visible span{opacity:1;transform:translate(-50%,0)}
+.m-m{display:none}
+@media (hover:none),(max-width:700px){.m-m{display:inline}.m-d{display:none}.mapx .imgo span{opacity:1;transform:translate(-50%,0)}}
+/* Botones de un solo color: naranja (o negro), flecha sin círculo que sale y vuelve a entrar */
+.btn,.hcta{padding:15px 24px 15px 26px;gap:10px;transition:background-color .5s cubic-bezier(.16,1,.3,1),color .5s}
+.btn::before,.hcta::before{display:none}
+.btn .ar,.hcta .ar{width:16px;height:16px;background:none;color:currentColor;overflow:hidden;border-radius:0;transition:none}
+.btn .ar svg,.hcta .ar svg{transition:none}
+.btn:hover .ar svg,.hcta:hover .ar svg,.btn:focus-visible .ar svg{transform:none;animation:arw .7s cubic-bezier(.65,0,.2,1)}
+@keyframes arw{0%{transform:none}45%{transform:translate(120%,-120%)}46%{transform:translate(-120%,120%)}100%{transform:none}}
+.btn:hover,.hcta:hover{background:#E07A14}
+.btn.dark{background:var(--ink);color:#fff}
+.btn.dark:hover{background:#000}
+@media (prefers-reduced-motion:reduce){.btn:hover .ar svg,.hcta:hover .ar svg{animation:none}}
 </style>
 <link rel="alternate" hreflang="es" href="/">
 <link rel="alternate" hreflang="en" href="/en/">
@@ -811,7 +830,7 @@ body{overflow-x:clip}
         <span class="d line"><span>Viva o shopping</span></span>
         <span class="it line"><span>como uma experiência.</span></span>
       </h1>
-      <p class="sub" data-h>Cerca de 150 marcas, o Terraço ao ar livre, o Ronda e cinema. Todos os dias, na Vedia 3626.</p>
+      <p class="sub" data-h>Cerca de 150 marcas, terraço ao ar livre, Ronda e cinema. Todos os dias, na Vedia 3626.</p>
     </div>
   </section>
 
@@ -871,9 +890,9 @@ body{overflow-x:clip}
         <h3 class="d" id="h-mapa">Percorra o DOT andar por andar</h3>
         <p>Busque uma loja e o mapa mostra o caminho até a porta.</p>
       </div>
-      <div class="imap" data-r data-lenis-prevent>
+      <div class="imap mapx" data-r>
         <iframe data-src="https://dotbairesshopping.qr.mapvx.com/es/?placeid=-P-KK9s6CYbWnLOmLlF3" title="Mapa interativo do DOT" allow="clipboard-read; clipboard-write" sandbox="allow-scripts allow-same-origin allow-forms allow-popups" loading="lazy"></iframe>
-        <button class="imgo" type="button"><span>Toque para usar o mapa</span></button>
+        <button class="imgo" type="button"><span><b class="m-d">Clique para usar o mapa</b><b class="m-m">Toque para usar o mapa</b></span></button>
       </div>
     </div>
   </section>
@@ -907,7 +926,7 @@ body{overflow-x:clip}
           <li><b>Eventos e experiências</b><span>Reserve seu lugar nas atividades do shopping.</span></li>
         </ul>
         <div class="abtns" data-r>
-          <a class="btn" href="https://www.weareappa.com/" target="_blank" rel="noopener">Conheça o ¡appa!<span class="ar" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span></a>
+          <a class="btn dark" href="https://www.weareappa.com/" target="_blank" rel="noopener">Conheça o ¡appa!<span class="ar" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span></a>
           <a class="store" href="https://apps.apple.com/ar/app/appa/id1297337354" target="_blank" rel="noopener" aria-label="Baixe o ¡appa! na App Store"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span><small>Baixe na</small>App Store</span></a>
           <a class="store" href="https://play.google.com/store/apps/details?id=ar.com.paretopago" target="_blank" rel="noopener" aria-label="Baixe o ¡appa! no Google Play"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zm12.207 10.065l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973zm0 2.067l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z"/></svg><span><small>Disponível no</small>Google Play</span></a>
         </div>
@@ -970,8 +989,9 @@ body{overflow-x:clip}
 
   <section class="visit" id="visita" aria-labelledby="h-visita">
     <div class="wrap vmap">
-      <div class="gmap" data-r>
+      <div class="gmap mapx" data-r>
         <iframe src="https://www.google.com/maps?q=DOT+Baires+Shopping,+Vedia+3626,+CABA&amp;z=16&amp;output=embed" title="Mapa do Google do DOT Baires Shopping" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        <button class="imgo" type="button"><span><b class="m-d">Clique para usar o mapa</b><b class="m-m">Toque para usar o mapa</b></span></button>
       </div>
       <div class="vtx" data-r>
         <h2 class="d" id="h-visita">Encontre o DOT</h2>

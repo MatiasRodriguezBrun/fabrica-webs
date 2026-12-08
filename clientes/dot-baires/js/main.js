@@ -209,9 +209,14 @@
     var fr = $('iframe', im), tapB = $('.imgo', im);
     var load = function () { if (fr.src) return; fr.onload = function () { im.classList.add('ld'); }; fr.src = fr.dataset.src; };
     if ('IntersectionObserver' in window) { var io = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { load(); io.disconnect(); } }, { rootMargin: '600px' }); io.observe(im); } else load();
-    tapB.onclick = function () { load(); im.classList.add('on'); };
-    addEventListener('scroll', function () { if (im.classList.contains('on')) { var r = im.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) im.classList.remove('on'); } }, { passive: true });
+    tapB.onclick = function () { load(); };
   }
+  /* Los dos mapas: el scroll pasa de largo hasta que hacés clic; se desactivan al salir */
+  document.querySelectorAll('.mapx').forEach(function (mx) {
+    $('.imgo', mx).addEventListener('click', function () { mx.classList.add('on'); });
+    mx.addEventListener('mouseleave', function () { mx.classList.remove('on'); });
+    addEventListener('scroll', function () { if (mx.classList.contains('on')) { var r = mx.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) mx.classList.remove('on'); } }, { passive: true });
+  });
 
   /* Newsletter (demo) */
   /* Cómo llegar: abierto o cerrado ahora (hora de Buenos Aires) */

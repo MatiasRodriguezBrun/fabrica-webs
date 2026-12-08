@@ -159,10 +159,14 @@
   var calm = 0, hov = -1, fine = matchMedia('(hover:hover) and (pointer:fine)');
   function layout() {
     var s = sizes();
-    cards.forEach(function (c, i) { var big = i === idx || (i === hov && !mobile.matches); c.style.width = (big ? s.on : s.off) + 'px'; c.classList.toggle('on', i === idx); c.classList.toggle('past', i < idx); c.classList.toggle('prev', i === idx - 1); c.classList.toggle('hov', i === hov && i !== idx); c.setAttribute('aria-hidden', i !== idx); });
+    var peek = idx > 0 ? (mobile.matches ? 26 : 0) : 0, step = s.off + GAP;
+    /* Al llegar al final, el carril se frena contra el borde derecho: no queda hueco y las anteriores vuelven a verse */
+    var L = parseFloat(getComputedStyle(track.parentNode).paddingLeft) || 0, vis = track.parentNode.clientWidth - 2 * L;
+    var S = Math.max(0, Math.min(idx * step - peek, (n - 1) * step + s.on - vis));
+    if (idx === n - 1) S = Math.max(S, (n - 1) * step + s.on - vis);
+    cards.forEach(function (c, i) { var big = i === idx || (i === hov && !mobile.matches); c.style.width = (big ? s.on : s.off) + 'px'; var x = i * step, gone = i < idx && x + s.off <= S + 1; c.classList.toggle('on', i === idx); c.classList.toggle('past', gone || (i < idx && x < S - 1)); c.classList.toggle('prev', i < idx && !gone && x < S - 1); c.classList.toggle('hov', i === hov && i !== idx); c.setAttribute('aria-hidden', i !== idx); });
     track.style.setProperty('--on', s.on + 'px');
-    var peek = idx > 0 ? (mobile.matches ? 26 : 0) : 0;
-    track.style.transform = 'translateX(' + (-idx * (s.off + GAP) + peek) + 'px)';
+    track.style.transform = 'translateX(' + (-S) + 'px)';
     $('#nBar').style.width = ((idx + 1) / n * 100) + '%';
     $('#nPrev').disabled = idx === 0; $('#nNext').disabled = idx === n - 1;
   }

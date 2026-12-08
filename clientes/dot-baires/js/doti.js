@@ -57,7 +57,9 @@
   function answer(q) {
     var n = norm(q);
     var brands = window.DOT_B || [];
-    var hit = brands.filter(function (b) { var k = norm(b[0]); return k.length > 2 && (n.indexOf(k) > -1 || (n.length > 2 && k.indexOf(n) === 0)); })[0];
+    var kq = SKEY(q), ws = q.split(/\s+/).filter(function (w) { return w.length > 2; });
+    var hit = brands.filter(function (b) { var k = SKEY(b[0]); return k.length > 2 && (kq.indexOf(k) > -1 || (kq.length > 2 && k.indexOf(kq) === 0)); })[0]
+      || brands.filter(function (b) { return ws.some(function (w) { return SKEY(w).length > 3 && FUZZY(b[0], w); }); })[0];
     if (hit) return '<b>' + hit[0] + '</b> ' + T('dt.at', 'está en') + ' ' + floor(hit[2]) + '.';
     if (/horario|hora|abre|cierra|abierto|hour|open|close|abert|fecha/.test(n)) return A.horarios;
     if (/llegar|direccion|donde|ubic|colectivo|como voy|where|address|direction|get there|chegar|endereco|onde/.test(n)) return A.llegar;

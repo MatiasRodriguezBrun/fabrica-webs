@@ -3,7 +3,7 @@
   var L = (document.documentElement.lang || 'es').slice(0, 2);
   var D = {
     en: {
-      'Todas': 'All', 'Moda': 'Fashion', 'Comer': 'Food', 'Servicios': 'Services', 'Deporte': 'Sports', 'Tecnología': 'Tech', 'Hogar': 'Home', 'Belleza': 'Beauty', 'Chicos': 'Kids', 'Bebés y Niños': 'Kids & Babies', 'Calzado': 'Footwear', 'Electro': 'Electronics', 'Estética': 'Beauty', 'Gastronomía': 'Dining', 'Hogar y Deco': 'Home & Decor', 'Hombre': 'Men', 'Hombre y Mujer': 'Men & Women', 'Mujer': 'Women', 'Varios': 'Other',
+      'Todas': 'All', 'Moda': 'Fashion', 'Comer': 'Food', 'Servicios': 'Services', 'Deporte': 'Sports', 'Tecnología': 'Tech', 'Hogar': 'Home', 'Belleza': 'Beauty', 'Chicos': 'Kids', 'Niños': 'Kids', 'Tecnología': 'Tech', 'Belleza': 'Beauty', 'Unisex': 'Unisex', 'Entretenimiento': 'Entertainment', 'Salud': 'Health', 'Accesorios': 'Accessories', 'Bebés y Niños': 'Kids & Babies', 'Calzado': 'Footwear', 'Electro': 'Electronics', 'Estética': 'Beauty', 'Gastronomía': 'Dining', 'Hogar y Deco': 'Home & Decor', 'Hombre': 'Men', 'Hombre y Mujer': 'Men & Women', 'Mujer': 'Women', 'Varios': 'Other',
       'Planta baja': 'Ground floor', 'Piso': 'Floor', 'Logo de': 'Logo of', 'No encontramos esa marca.': 'We couldn’t find that brand.', 'Ver todas las marcas': 'See all brands', 'Ver menos': 'Show less', 'Todos los pisos': 'All floors',
       'Plano del': 'Map of', 'planta baja': 'ground floor', 'piso': 'floor', 'con locales, servicios y gastronomía': 'with stores, services and dining',
       'dt.hi': 'Hi, I’m <b>DOTi</b>. I can help you plan your visit to DOT.',
@@ -19,7 +19,7 @@
       'Horarios': 'Opening hours', 'Cómo llegar': 'Getting here', 'Buscar una marca': 'Find a brand', 'Estacionamiento': 'Parking', 'Ronda y cine': 'Ronda & cinema', 'Hablar con una persona': 'Talk to a person'
     },
     pt: {
-      'Todas': 'Todas', 'Moda': 'Moda', 'Comer': 'Comer', 'Servicios': 'Serviços', 'Deporte': 'Esporte', 'Tecnología': 'Tecnologia', 'Hogar': 'Casa', 'Belleza': 'Beleza', 'Chicos': 'Infantil', 'Bebés y Niños': 'Bebês e Crianças', 'Calzado': 'Calçados', 'Electro': 'Eletrônicos', 'Estética': 'Estética', 'Gastronomía': 'Gastronomia', 'Hogar y Deco': 'Casa e Decoração', 'Hombre': 'Masculino', 'Hombre y Mujer': 'Masculino e Feminino', 'Mujer': 'Feminino', 'Varios': 'Outros',
+      'Todas': 'Todas', 'Moda': 'Moda', 'Comer': 'Comer', 'Servicios': 'Serviços', 'Deporte': 'Esporte', 'Tecnología': 'Tecnologia', 'Hogar': 'Casa', 'Belleza': 'Beleza', 'Chicos': 'Infantil', 'Niños': 'Infantil', 'Tecnología': 'Tecnologia', 'Belleza': 'Beleza', 'Unisex': 'Unissex', 'Entretenimiento': 'Entretenimento', 'Salud': 'Saúde', 'Accesorios': 'Acessórios', 'Bebés y Niños': 'Bebês e Crianças', 'Calzado': 'Calçados', 'Electro': 'Eletrônicos', 'Estética': 'Estética', 'Gastronomía': 'Gastronomia', 'Hogar y Deco': 'Casa e Decoração', 'Hombre': 'Masculino', 'Hombre y Mujer': 'Masculino e Feminino', 'Mujer': 'Feminino', 'Varios': 'Outros',
       'Planta baja': 'Térreo', 'Piso': 'Piso', 'Logo de': 'Logo de', 'No encontramos esa marca.': 'Não encontramos essa marca.', 'Ver todas las marcas': 'Ver todas as marcas', 'Ver menos': 'Ver menos', 'Todos los pisos': 'Todos os andares',
       'Plano del': 'Mapa do', 'planta baja': 'térreo', 'piso': 'piso', 'con locales, servicios y gastronomía': 'com lojas, serviços e gastronomia',
       'dt.hi': 'Oi, eu sou a <b>DOTi</b>. Posso te ajudar com a sua visita ao DOT.',
@@ -34,6 +34,29 @@
       'dt.at': 'fica no', 'dt.pb': 'térreo', 'dt.floor': 'piso',
       'Horarios': 'Horários', 'Cómo llegar': 'Como chegar', 'Buscar una marca': 'Buscar uma marca', 'Estacionamiento': 'Estacionamento', 'Ronda y cine': 'Ronda e cinema', 'Hablar con una persona': 'Falar com uma pessoa'
     }
+  };
+  /* Búsqueda que entiende cómo se escribe de oído: Levis = Lebis = Leviss */
+  var deacc = function (t) { return String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); };
+  window.SKEY = function (t) {
+    return deacc(t).replace(/[^a-z0-9ñ]/g, '').replace(/ph/g, 'f').replace(/v/g, 'b').replace(/w/g, 'u').replace(/z/g, 's')
+      .replace(/c([ei])/g, 's$1').replace(/qu/g, 'k').replace(/c/g, 'k').replace(/ll/g, 'y').replace(/h/g, '').replace(/(.)\1+/g, '$1');
+  };
+  window.LEV = function (a, b) {
+    var m = a.length, n = b.length, d = [], x, y;
+    for (x = 0; x <= m; x++) d[x] = [x];
+    for (y = 0; y <= n; y++) d[0][y] = y;
+    for (x = 1; x <= m; x++) for (y = 1; y <= n; y++) d[x][y] = Math.min(d[x - 1][y] + 1, d[x][y - 1] + 1, d[x - 1][y - 1] + (a[x - 1] === b[y - 1] ? 0 : 1));
+    return d[m][n];
+  };
+  /* ¿La búsqueda q coincide con la marca name? Tolera una letra mal (dos en palabras largas) */
+  window.FUZZY = function (name, q) {
+    var kn = SKEY(name), kq = SKEY(q);
+    if (!kq) return true;
+    if (kn.indexOf(kq) > -1) return true;
+    var tol = kq.length >= 7 ? 2 : kq.length >= 4 ? 1 : 0;
+    if (!tol) return false;
+    var words = deacc(name).split(/[^a-z0-9ñ]+/).map(SKEY).filter(Boolean).concat([kn]);
+    return words.some(function (w) { return LEV(kq, w.slice(0, kq.length)) <= tol || LEV(kq, w) <= tol; });
   };
   window.LANG = L;
   window.ROOT = document.documentElement.getAttribute('data-root') || '';

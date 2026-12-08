@@ -51,14 +51,14 @@
 
   /* Marcas reales con su piso (muestra de la web actual) */
   var B = [
-    ['Lacoste','Hombre y Mujer','1','lacoste-1'],["Levi's",'Hombre y Mujer','1','levis-1'],['Paula Cahen D’Anvers','Mujer','2','paulacahen'],['Markova','Mujer','1','markova-1'],['Wanama','Mujer','1','wanama-2'],['Selú','Mujer','1','selu-1'],['Equus','Hombre','1','equus'],['Macowens','Hombre','2','macowens'],['Tascani','Hombre','2','tascani'],['Penguin','Hombre','2','penguin'],
-    ['Converse','Hombre y Mujer','2','converse'],['Crocs','Calzado','2','crocs'],['Grimoldi','Calzado','1','grimoldi'],['Puma','Deporte','1','puma'],
-    ['Samsung','Electro','1','samsung'],['Motorola','Electro','1','motorola'],['Frávega','Electro','2','fravega'],['OneClick','Electro','1','oneclick'],
-    ['Isadora','Estética','2','isadora-1'],['Pandora','Varios','1','pandora-logo'],['Prüne','Mujer','2','prune'],['Más Visión','Varios','1','mas-vision'],
+    ['Lacoste','Unisex','1','lacoste-1'],["Levi's",'Unisex','1','levis-1'],['Paula Cahen D’Anvers','Mujer','2','paulacahen'],['Markova','Mujer','1','markova-1'],['Wanama','Mujer','1','wanama-2'],['Selú','Mujer','1','selu-1'],['Equus','Hombre','1','equus'],['Macowens','Hombre','2','macowens'],['Tascani','Hombre','2','tascani'],['Penguin','Hombre','2','penguin'],
+    ['Converse','Unisex','2','converse'],['Crocs','Calzado','2','crocs'],['Grimoldi','Calzado','1','grimoldi'],['Puma','Deporte','1','puma'],
+    ['Samsung','Tecnología','1','samsung'],['Motorola','Tecnología','1','motorola'],['Frávega','Tecnología','2','fravega'],['OneClick','Tecnología','1','oneclick'],
+    ['Isadora','Belleza','2','isadora-1'],['Pandora','Accesorios','1','pandora-logo'],['Prüne','Mujer','2','prune'],['Más Visión','Salud','1','mas-vision'],
     ['Home Collection','Hogar y Deco','2','homecollection'],['La Cardeuse','Hogar y Deco','1','lacardeuse'],['Simmons','Hogar y Deco','2','simmons-1'],
-    ['Cheeky','Bebés y Niños','1','cheeky-1'],['El Mundo del Juguete','Bebés y Niños','2','el-mundo-del-juguete'],['Neverland','Varios','3','neverland'],
+    ['Cheeky','Niños','1','cheeky-1'],['El Mundo del Juguete','Niños','2','el-mundo-del-juguete'],['Neverland','Entretenimiento','3','neverland'],
     ['Starbucks','Gastronomía','PB','starbucks-ok'],['Havanna','Gastronomía','2','havanna'],["McDonald's",'Gastronomía','3','mcdonalds'],['Mostaza','Gastronomía','3','mostaza'],['KFC','Gastronomía','3','kfc'],
-    ['Swiss Medical','Servicios','PB','swiss-medical'],['Vacunar','Varios','PB','vacunar'],['Santander','Servicios','PB','santander'],['Cinemark Hoyts','Varios','3','cinemark-logo-web']
+    ['Swiss Medical','Salud','PB','swiss-medical'],['Vacunar','Salud','PB','vacunar'],['Santander','Servicios','PB','santander'],['Cinemark Hoyts','Entretenimiento','3','cinemark-logo-web']
   ];
   window.DOT_B = B;
 
@@ -80,7 +80,7 @@
   });
 
   /* Buscador + tarjetas por marca */
-  var cats = ['Todas', 'Bebés y Niños', 'Calzado', 'Deporte', 'Electro', 'Estética', 'Gastronomía', 'Hogar y Deco', 'Hombre', 'Hombre y Mujer', 'Mujer', 'Servicios', 'Varios'];
+  var cats = ['Todas', 'Mujer', 'Hombre', 'Unisex', 'Niños', 'Calzado', 'Deporte', 'Tecnología', 'Belleza', 'Accesorios', 'Hogar y Deco', 'Gastronomía', 'Entretenimiento', 'Salud', 'Servicios'];
   var st = { c: 'Todas', q: '', f: 'all' };
   var fname = function (f) { return f === 'PB' ? T('Planta baja') : T('Piso') + ' ' + f; };
   var norm = function (s) { return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); };
@@ -101,7 +101,7 @@
   });
   function render(anim) {
     var q = norm(st.q.trim());
-    var list = B.filter(function (b) { return (st.c === 'Todas' || b[1] === st.c) && (st.f === 'all' || b[2] === st.f) && (!q || norm(b[0]).indexOf(q) > -1); });
+    var list = B.filter(function (b) { return (st.c === 'Todas' || b[1] === st.c) && (st.f === 'all' || b[2] === st.f) && (!q || FUZZY(b[0], st.q)); });
     var lim = mobile.matches ? 8 : 12, more = !st.all && list.length > lim;
     var shown = more ? list.slice(0, lim) : list;
     rail.innerHTML = list.length ? shown.map(function (b) {
@@ -112,7 +112,7 @@
     }).join('') : '<p class="empty">' + T('No encontramos esa marca.') + '</p>';
     var mb = $('#bMore');
     mb.hidden = !(list.length > lim);
-    mb.textContent = st.all ? T('Ver menos') : T('Ver todas las marcas') + ' (' + list.length + ')';
+    mb.classList.toggle('open', !!st.all); mb.textContent = st.all ? T('Ver menos') : T('Ver todas las marcas') + ' (' + list.length + ')';
     
     if (anim && hasG && !reduce) gsap.from($$('.bitem', rail).slice(0, 12), { y: 24, opacity: 0, duration: .8, ease: 'expo.out', stagger: .03 });
   }
@@ -132,6 +132,7 @@
   function layout() {
     var s = sizes();
     cards.forEach(function (c, i) { var big = i === idx || (i === hov && !mobile.matches); c.style.width = (big ? s.on : s.off) + 'px'; c.classList.toggle('on', i === idx); c.classList.toggle('past', i < idx); c.classList.toggle('hov', i === hov && i !== idx); c.setAttribute('aria-hidden', i !== idx); });
+    track.style.setProperty('--on', s.on + 'px');
     track.style.transform = 'translateX(' + (-idx * (s.off + GAP)) + 'px)';
     $('#nBar').style.width = ((idx + 1) / n * 100) + '%';
     $('#nPrev').disabled = idx === 0; $('#nNext').disabled = idx === n - 1;

@@ -561,6 +561,39 @@ footer{background:var(--char);color:#fff;padding:70px 0 34px}
 .bbar .chips{gap:6px}
 .bbar .fchips{margin-top:-8px}
 @media (max-width:700px){.mwrap{-webkit-mask-image:none;mask-image:none}.bbar .chips{width:auto;align-self:stretch}}
+
+/* Ondas del DOT */
+.hero,.news,footer{position:relative}
+.wv{position:absolute;left:0;right:0;height:clamp(34px,5.2vw,86px);pointer-events:none;z-index:3;line-height:0}
+.wv svg{width:100%;height:100%;display:block}
+.wv path{fill:var(--c)}
+.wv path.b{opacity:.45}
+.wv-top{top:-1px}
+.wv-bot{bottom:-1px;transform:scaleY(-1) scaleX(-1)}
+.news{padding-top:clamp(120px,12vw,190px);padding-bottom:clamp(110px,11vw,170px)}
+footer{padding-top:clamp(110px,10vw,150px)}
+.visit{border-top:0}
+/* Cinta: fade corto y a los dos lados */
+.mrows{grid-template-columns:minmax(0,1fr)}
+.mwrap{min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 4%,#000 96%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 4%,#000 96%,transparent 100%)}
+/* Novedades: agranda y hace zoom en el mismo gesto */
+.ncard{transition:width .7s cubic-bezier(.7,0,.2,1),height .7s cubic-bezier(.7,0,.2,1)}
+.ncard>img{width:var(--on,100%);max-width:none;left:50%;right:auto;margin:0;transform:translateX(-50%);transform-origin:50% 50%;transition:transform .7s cubic-bezier(.7,0,.2,1),opacity .6s var(--ease)}
+.ncard.on:hover>img,.ncard.hov>img{transform:translateX(-50%) scale(1.08)}
+/* Buscá tu marca: un solo lenguaje */
+.bgrid{border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.bitem{border:0;box-shadow:1px 0 0 var(--line),0 1px 0 var(--line)}
+.fchips{display:inline-flex;flex-wrap:nowrap;gap:2px;padding:4px;border:1px solid var(--line);border-radius:999px;background:var(--paper);margin-top:0}
+.fchip{border:0;border-radius:999px;padding:9px 15px;color:var(--muted);transition:background .45s var(--ease),color .45s var(--ease)}
+.fchip:hover{color:var(--ink)}
+.fchip[aria-pressed="true"]{background:var(--ink);color:#fff;border:0}
+.bbar .fchips{margin-top:-6px}
+.chip:hover{border-color:var(--ink);background:var(--paper)}
+.mbtn{display:inline-flex;align-items:center;gap:10px;border-color:var(--line);transition:border-color .45s var(--ease),background .45s var(--ease),color .45s var(--ease)}
+.mbtn:hover{background:var(--paper);color:var(--ink);border-color:var(--ink)}
+.mbtn::after{content:"";width:8px;height:8px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .5s var(--ease)}
+.mbtn.open::after{transform:translateY(2px) rotate(-135deg)}
+@media (max-width:700px){.mwrap{-webkit-mask-image:none;mask-image:none}.fchips{max-width:100%;overflow-x:auto;scrollbar-width:none}.fchip{flex:none}}
 </style>
 <link rel="alternate" hreflang="es" href="/">
 <link rel="alternate" hreflang="en" href="/en/">
@@ -590,6 +623,7 @@ footer{background:var(--char);color:#fff;padding:70px 0 34px}
 
 <main>
   <section class="hero" id="inicio" aria-labelledby="h1">
+    <div class="wv wv-bot" aria-hidden="true" style="--c:#fff"><svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path class="b" d="M0,0H1440V52C1190,92 900,30 600,56C360,76 170,86 0,66Z"/><path d="M0,0H1440V30C1150,74 850,10 540,38C320,58 150,66 0,44Z"/></svg></div>
     <img class="poster" src="../img/hero-poster.webp" alt="" aria-hidden="true">
     <video id="heroVideo" muted loop playsinline preload="none" poster="../img/hero-poster.webp" aria-label="Vídeo do shopping"></video>
     <div class="shade"></div>
@@ -609,6 +643,8 @@ footer{background:var(--char);color:#fff;padding:70px 0 34px}
   </section>
 
   <section class="news" id="novedades" aria-labelledby="h-news">
+    <div class="wv wv-top" aria-hidden="true" style="--c:#fff"><svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path class="b" d="M0,0H1440V52C1190,92 900,30 600,56C360,76 170,86 0,66Z"/><path d="M0,0H1440V30C1150,74 850,10 540,38C320,58 150,66 0,44Z"/></svg></div>
+    <div class="wv wv-bot" aria-hidden="true" style="--c:var(--bg)"><svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path class="b" d="M0,0H1440V52C1190,92 900,30 600,56C360,76 170,86 0,66Z"/><path d="M0,0H1440V30C1150,74 850,10 540,38C320,58 150,66 0,44Z"/></svg></div>
     <div class="wrap news-head">
       <div>
         <h2 id="h-news" class="d"><span class="line"><span>Novidades no DOT</span></span></h2>
@@ -798,6 +834,7 @@ footer{background:var(--char);color:#fff;padding:70px 0 34px}
 </main>
 
 <footer>
+  <div class="wv wv-top" aria-hidden="true" style="--c:var(--paper)"><svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path class="b" d="M0,0H1440V52C1190,92 900,30 600,56C360,76 170,86 0,66Z"/><path d="M0,0H1440V30C1150,74 850,10 540,38C320,58 150,66 0,44Z"/></svg></div>
   <div class="wrap">
     <div class="fgrid" data-s>
       <div><h3>DOT Baires Shopping</h3><p>Vedia 3626, Saavedra, CABA<br>0800-222-2299<br>marketingdot@irsa.com.ar</p></div>

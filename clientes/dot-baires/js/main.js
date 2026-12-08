@@ -261,7 +261,7 @@
     setTimeout(showPop, 45000);
     $('.nlp-x', pop).onclick = hidePop;
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && pop.classList.contains('open')) hidePop(); });
-    $('#nlpf').addEventListener('submit', function (e) { e.preventDefault(); var nm1 = ($('#nlpn').value || '').trim().split(/\s+/)[0]; $('#nlpokT').textContent = nm1 ? T('¡Listo,') + ' ' + nm1 + '!' : T('¡Listo!'); $('#nlpf').hidden = true; $('#nlplegal').hidden = true; $('#nlpok').hidden = false; ss('dotnl', '1'); setTimeout(hidePop, 2200); });
+    $('#nlpf').addEventListener('submit', function (e) { e.preventDefault(); var nm1 = ($('#nlpn').value || '').trim().split(/\s+/)[0]; $('#nlpokT').textContent = nm1 ? T('¡Listo,') + ' ' + nm1 + '!' : T('¡Listo!'); $('#nlpf').hidden = true; $('#nlpok').hidden = false; ss('dotnl', '1'); setTimeout(hidePop, 2200); });
   }
   var nlf = $('#nlf');
   if (nlf) nlf.addEventListener('submit', function (e) { e.preventDefault(); nlf.hidden = true; $('#nlok').hidden = false; ss('dotnl', '1'); if (pop && !pop.hidden) hidePop(); });

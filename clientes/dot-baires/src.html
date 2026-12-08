@@ -35,7 +35,7 @@ p{margin:0}
 .wrap{max-width:1440px;margin:0 auto;padding-inline:var(--pad)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .d{font-family:var(--display);letter-spacing:.01em;line-height:.9;text-transform:uppercase}
-.it{font-family:var(--ital);font-style:italic;font-weight:300;text-transform:none;letter-spacing:-.02em;color:var(--acc)}
+.it{font-family:var(--ital);font-style:normal;font-weight:300;text-transform:none;letter-spacing:-.02em;color:var(--acc)}
 .eyebrow{font:500 12px/1 var(--body);letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
 .eyebrow .dotm{display:inline-block;width:6px;height:6px;border-radius:50%;background:currentColor;margin-right:10px;vertical-align:2px}
 .btn,.hcta{--d:42px;position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;gap:16px;background:var(--cta);color:var(--cta-ink);text-decoration:none;font:600 15px/1 var(--body);letter-spacing:.01em;padding:6px 6px 6px 26px;border-radius:999px;border:0;cursor:pointer;white-space:nowrap}
@@ -752,8 +752,9 @@ body{overflow-x:clip}
 .vhrs .hc{margin:10px 0 0;font:300 14px/1.45 var(--body);color:#5a524d}
 @media (max-width:560px){.vhrs{grid-template-columns:1fr}.vhrs>div{padding:18px 0}.vhrs>div+div{padding-left:0;border-left:0;border-top:1px solid var(--line)}}
 /* Pop-up: foto arriba, campos livianos */
-.nlpop{padding:0;overflow:hidden;width:min(360px,calc(100vw - 24px))}
-.nlp-ph{height:132px;overflow:hidden}
+.nlpop{padding:0;overflow:hidden;border:0;isolation:isolate;width:min(360px,calc(100vw - 24px))}
+.nlp-ph{height:140px;overflow:hidden;border-radius:20px 20px 0 0}
+.nlp-ph img{display:block}
 .nlp-ph img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 1.6s cubic-bezier(.16,1,.3,1)}
 .nlpop.open .nlp-ph img{transform:none}
 .nlp-x{top:12px;right:12px;width:34px;height:34px;background:rgba(255,255,255,.92);color:var(--ink)}
@@ -1002,7 +1003,6 @@ body{overflow-x:clip}
     <h3 id="nlp-t">Enterate primero</h3>
     <p class="nlp-p">Promos, eventos y experiencias del DOT, antes que nadie.</p>
     <form class="nlp-f" id="nlpf"><label class="sr" for="nlpn">Tu nombre</label><input id="nlpn" type="text" required placeholder="Tu nombre" autocomplete="given-name"><label class="sr" for="nlpm">Tu mail</label><input id="nlpm" type="email" required placeholder="Tu mail" autocomplete="email"><button class="btn" type="submit">Suscribirme<span class="ar" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span></button></form>
-    <p class="nlp-legal" id="nlplegal">Un mail cada tanto. Te das de baja cuando quieras.</p>
     <p class="nlp-ok" id="nlpok" hidden><b id="nlpokT">¡Listo!</b><span>Te vamos a avisar primero.</span></p>
   </div>
 </aside>

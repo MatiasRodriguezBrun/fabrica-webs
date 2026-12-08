@@ -609,6 +609,25 @@ footer{padding-top:clamp(110px,10vw,150px)}
 a.soc{display:inline-flex;align-items:center;gap:12px}
 a.soc svg{width:18px;height:18px;fill:currentColor;flex:none;opacity:.85;transition:opacity .5s var(--ease)}
 a.soc:hover svg{opacity:1}
+
+/* Cómo llegar con Google Maps */
+.vmap{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(32px,5vw,88px);align-items:stretch}
+.gmap{position:relative;border-radius:20px;overflow:hidden;min-height:clamp(380px,42vw,620px);background:#e9e5dd}
+.gmap iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:grayscale(.25) contrast(1.02)}
+.vtx{align-self:center}
+.vtx .eyb{font:500 11px/1 var(--body);letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin:0 0 18px}
+.vtx .d{font-size:clamp(44px,4.6vw,76px);margin:0 0 18px}
+.vaddr{font:300 18px/1.55 var(--body);margin:0 0 28px;max-width:34ch}
+.vtx dl{margin:0 0 30px;display:grid;gap:14px}
+.vtx dt{font:500 11px/1 var(--body);letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+.vtx dd{margin:0;font:300 16px/1.5 var(--body)}
+.vpark{border-top:1px solid var(--line);padding-top:24px;margin:0 0 32px}
+.vpark h3{font:500 20px/1.3 var(--body);margin:0 0 10px}
+.vpark p{font:300 16px/1.6 var(--body);margin:0 0 10px;max-width:46ch}
+.vpark small{font:400 13px/1.5 var(--body);color:var(--muted)}
+@media (max-width:860px){.vmap{grid-template-columns:1fr}.gmap{min-height:360px;order:2}.vtx{order:1}}
+/* newsletter: nombre + mail */
+.nlf{flex-wrap:wrap}.nlf input#nln{flex:0 0 100%;border-bottom:1px solid rgba(255,255,255,.2)}
 </style>
 </head>
 <body>
@@ -829,16 +848,25 @@ a.soc:hover svg{opacity:1}
   </section>
 
   <section class="visit" id="visita" aria-labelledby="h-visita">
-    <div class="wrap vgrid">
-      <div class="info" data-r>
-        <h2 class="d" id="h-visita">Vedia 3626, Saavedra</h2>
+    <div class="wrap vmap">
+      <div class="gmap" data-r>
+        <iframe src="https://www.google.com/maps?q=DOT+Baires+Shopping,+Vedia+3626,+CABA&amp;z=16&amp;output=embed" title="Mapa de Google del DOT Baires Shopping" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      </div>
+      <div class="vtx" data-r>
+        <p class="eyb">Ubicación</p>
+        <h2 class="d" id="h-visita">Encontrá el DOT</h2>
+        <p class="vaddr">Vedia 3626, Saavedra. Al lado de la General Paz, en el límite con Vicente López.</p>
         <dl>
           <dt>Locales</dt><dd>Todos los días de 10 a 22 h.</dd>
           <dt>Gastronomía</dt><dd>Lunes a jueves de 10 a 23 h. Viernes a domingo, feriados y vísperas de 10 a 00 h.</dd>
-          <dt>Cómo llegar</dt><dd>Al lado de la General Paz, en el límite con Vicente López.</dd>
           <dt>Contacto</dt><dd>0800-222-2299 · WhatsApp +54 9 11 3606-5221</dd>
         </dl>
-        <a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=DOT+Baires+Shopping,+Vedia+3626,+CABA" target="_blank" rel="noopener">Abrir en Google Maps<span class="ar" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span></a>
+        <div class="vpark">
+          <h3>2 horas de parking sin cargo</h3>
+          <p>Usando la app ¡appa! accedés a estacionamiento gratuito. Escaneá tu ticket desde la app. Si superás las 2 horas, abonás solo la diferencia según tarifa vigente.</p>
+          <small>Válido únicamente en DOT. Un uso por día. No acumulable.</small>
+        </div>
+        <a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=DOT+Baires+Shopping,+Vedia+3626,+CABA" target="_blank" rel="noopener">Cómo llegar<span class="ar" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span></a>
       </div>
     </div>
   </section>
@@ -852,7 +880,7 @@ a.soc:hover svg{opacity:1}
       <div><h3>DOT Baires Shopping</h3><p>Vedia 3626, Saavedra, CABA<br>0800-222-2299<br>marketingdot@irsa.com.ar</p></div>
       <div><h3>Explorá</h3><ul><li><a href="#marcas">Marcas</a></li><li><a href="#vivilo">Qué hacer</a></li><li><a href="#novedades">Novedades</a></li><li><a href="#visita">Cómo llegar</a></li><li><a href="#historia">Historia</a></li><li><a href="mailto:marketingdot@irsa.com.ar?subject=Comercializar%20un%20local%20en%20el%20DOT">Comercializá tu local</a></li></ul></div>
       <div><h3>Seguinos</h3><ul><li><a href="https://www.instagram.com/dotbaires/" target="_blank" rel="noopener" class="soc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg><span>Instagram</span></a></li><li><a href="https://www.tiktok.com/@dotbairesok" target="_blank" rel="noopener" class="soc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg><span>TikTok</span></a></li><li><a href="https://www.facebook.com/DotBaires/" target="_blank" rel="noopener" class="soc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg><span>Facebook</span></a></li></ul></div>
-      <div class="nl"><h3>Recibí novedades</h3><p>Eventos, promos y experiencias del DOT en tu mail.</p><form class="nlf" id="nlf"><label class="sr" for="nlm">Tu mail</label><input id="nlm" type="email" required placeholder="Tu mail" autocomplete="email"><button type="submit" aria-label="Suscribirme"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form><p class="nlok" id="nlok" hidden>Listo, ya estás en la lista.</p></div>
+      <div class="nl"><h3>Recibí novedades</h3><p>Eventos, promos y experiencias del DOT en tu mail.</p><form class="nlf" id="nlf"><label class="sr" for="nln">Tu nombre</label><input id="nln" type="text" required placeholder="Tu nombre" autocomplete="given-name"><label class="sr" for="nlm">Tu mail</label><input id="nlm" type="email" required placeholder="Tu mail" autocomplete="email"><button type="submit" aria-label="Suscribirme"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form><p class="nlok" id="nlok" hidden>Listo, ya estás en la lista.</p></div>
     </div>
     <div class="fbig" aria-hidden="true">DOT Baires Shopping</div>
     <div class="ask"><span>Preguntale a una IA sobre el DOT</span><div class="ask-ic">

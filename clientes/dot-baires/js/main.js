@@ -8,7 +8,7 @@
   /* Video del hero: versión liviana en celular */
   var video = $('#heroVideo');
   function loadVideo() {
-    if (reduce || video.dataset.src) return; video.dataset.src = 1;
+    if (reduce || video.dataset.src || video.getAttribute('src')) return; video.dataset.src = 1;
     video.preload = 'auto'; video.src = mobile.matches ? ROOT + 'img/hero-m.mp4' : ROOT + 'img/hero.mp4'; video.load();
   }
   function startVideo() {
@@ -19,8 +19,9 @@
       else video.addEventListener('timeupdate', function t() { if (video.currentTime > 0.05) { video.removeEventListener('timeupdate', t); show(); } });
       var vp = video.play && video.play(); if (vp && vp.catch) vp.catch(function () {});
     }
-    if (video.readyState >= 3) go(); else video.addEventListener('canplaythrough', go, { once: true });
+    if (video.readyState >= 2) go(); else video.addEventListener('canplay', go, { once: true });
   }
+  startVideo();
 
   /* Header transparente que toma color al bajar */
   var top = $('#top'), lastY = 0;
@@ -261,7 +262,7 @@
   }
 
   /* Servicios: cada uno se despliega */
-  $$('.sbtn').forEach(function (b) { b.addEventListener('click', function () { var li = b.parentNode, op = !li.classList.contains('open'); li.classList.toggle('open', op); b.setAttribute('aria-expanded', op); if (window.ScrollTrigger) setTimeout(function () { ScrollTrigger.refresh(); }, 750); }); });
+  $$('.sbtn').forEach(function (b) { b.addEventListener('click', function () { var li = b.parentNode, op = !li.classList.contains('open'); $$('.sacc li.open').forEach(function (o) { if (o !== li) { o.classList.remove('open'); $('.sbtn', o).setAttribute('aria-expanded', false); } }); li.classList.toggle('open', op); b.setAttribute('aria-expanded', op); if (window.ScrollTrigger) setTimeout(function () { ScrollTrigger.refresh(); }, 1000); }); });
 
   /* Detalle de cada novedad */
   var nm = $('#nmodal'), lastF = null;
@@ -286,7 +287,7 @@
   var pop = $('#nlpop'), popDone = false;
   var ss = function (k, v) { try { if (v === undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k, v); } catch (e) { return null; } };
   function showPop() {
-    if (popDone || ss('dotnl')) return; popDone = true;
+    if (popDone || ss('dotnl') || mobile.matches) return; popDone = true;
     pop.hidden = false; void pop.offsetWidth; pop.classList.add('open');
   }
   function hidePop() { pop.classList.remove('open'); ss('dotnl', '1'); setTimeout(function () { pop.hidden = true; }, 700); }
@@ -334,7 +335,7 @@
 
   /* Hero: el título sube línea por línea, el video entra con zoom suave */
   function intro() {
-    if (intro.done) return; intro.done = true;
+    if (intro.done) return; intro.done = true; document.documentElement.classList.add('intro');
     loadVideo();
     var tl = gsap.timeline({ defaults: { ease: 'expo.out' }, onComplete: startVideo });
     tl.fromTo('.hero .poster, #heroVideo', { scale: 1.12 }, { scale: 1, duration: 2.2, ease: 'power3.out' }, 0)
@@ -344,9 +345,9 @@
     setTimeout(startVideo, 2000);
   }
   var poster = $('.hero .poster');
-  var ready = [document.fonts ? document.fonts.ready : Promise.resolve(), poster.decode ? poster.decode().catch(function () {}) : Promise.resolve()];
+  var F = document.fonts, ready = [F ? Promise.all([F.load('1em "Bebas Neue"'), F.load('300 1em Quicksand'), F.load('500 1em Quicksand'), F.load('300 1em Montserrat')]).catch(function () {}) : Promise.resolve(), poster.decode ? poster.decode().catch(function () {}) : Promise.resolve()];
   Promise.all(ready).then(function () { requestAnimationFrame(intro); ScrollTrigger.refresh(); });
-  setTimeout(intro, 1200);
+  setTimeout(intro, 1800);
   gsap.to('.hero-copy', { yPercent: 18, opacity: .2, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
   gsap.to('#heroVideo, .hero .poster', { yPercent: 12, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
 

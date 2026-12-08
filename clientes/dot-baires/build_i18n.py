@@ -225,6 +225,8 @@ T = {
 "Escaneá tu ticket en la app. Si superás el tiempo, abonás solo la diferencia. Válido una vez al día.": ("Scan your ticket in the app. If you go over the time, you only pay the difference. Valid once a day.", "Escaneie seu tíquete no app. Se passar do tempo, você paga só a diferença. Válido uma vez por dia."),
 "La app ¡appa! en dos celulares": ("The ¡appa! app on two phones", "O app ¡appa! em dois celulares"),
 "Vení con tu mascota y recorran el DOT juntos.": ("Bring your pet and explore DOT together.", "Venha com seu pet e percorram o DOT juntos."),
+"Ver menos": ("Show less", "Ver menos"),
+"Tocá una promo para ver el detalle.": ("Tap a promo to see the details.", "Toque uma promoção para ver os detalhes."),
 "Tu mail": ("Your email", "Seu e-mail"),
 "Suscribirme": ("Subscribe", "Inscrever-me"),
 "Listo, ya estás en la lista.": ("Done, you’re on the list.", "Pronto, você está na lista."),

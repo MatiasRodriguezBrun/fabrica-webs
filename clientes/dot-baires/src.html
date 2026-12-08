@@ -826,6 +826,67 @@ body{overflow-x:clip}
 .afl{animation:afloat 6s ease-in-out infinite}
 .aphn img{animation:none}
 @media (prefers-reduced-motion:reduce){.afl{animation:none}}
+/* ===== Pasada mobile 08/12 ===== */
+/* chips: el hover pegado del touch ya no pisa al activo */
+.chip[aria-pressed="true"],.chip[aria-pressed="true"]:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+/* flecha de los botones: diagonal que se acuesta, como antes */
+.btn:hover .ar svg,.hcta:hover .ar svg,.btn:focus-visible .ar svg{animation:none;transform:rotate(45deg)}
+.btn .ar svg,.hcta .ar svg{transition:transform .7s cubic-bezier(.16,1,.3,1)}
+/* ¡appa!: badges de tiendas más chicos que el CTA */
+.store{padding:7px 13px 7px 11px;gap:8px;border-radius:10px}
+.store svg{width:16px;height:16px}
+.store span{font-size:13px}
+.store small{font-size:9px}
+@media (max-width:700px){
+  .dsk{display:none}
+  .atx>p{margin-bottom:22px}
+  .abtns .btn{flex:1 0 100%;justify-content:space-between;margin:0 0 4px}
+  .aph.aphn{margin-top:8px}
+  .aphn img{width:min(64vw,300px)}
+}
+/* Lo nuevo en mobile: menos aire muerto y detalle que se lee entero */
+@media (max-width:700px){
+  .news{padding-top:96px;padding-bottom:80px}
+  .nprog{margin-top:28px}
+  .nm-box{max-height:94vh;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+  .nm-img{padding:16px 16px 0;background:var(--paper)}
+  .nm-img img{max-height:none;width:100%;border-radius:10px;box-shadow:none}
+  .nm-x{top:24px;right:24px;width:38px;height:38px;background:rgba(255,255,255,.92)}
+  .nm-tx{padding:22px 22px 36px}
+  .nm-tx h3{font-size:28px;margin-bottom:16px}
+}
+/* mapa en mobile: velo suave y aviso centrado, no tapa los botones del mapa */
+@media (hover:none),(max-width:700px){
+  .mapx .imgo{background:rgba(20,14,12,.16)}
+  .mapx .imgo span{top:50%;bottom:auto;transform:translate(-50%,-50%)!important}
+}
+/* Servicios desplegables */
+.sacc li{display:block;padding:0}
+.sbtn{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:28px 1fr 18px;align-items:center;column-gap:14px;padding:24px 20px 24px 0;cursor:pointer}
+.sbtn:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+.sbtn b{font:700 16px/1.3 var(--body)}
+.sic{display:grid;color:var(--acc);transition:transform .8s cubic-bezier(.3,1.5,.5,1)}
+.sic svg{grid-row:auto;margin:0}
+.sbtn:hover .sic{transform:translateY(-3px) rotate(-8deg) scale(1.08)}
+li.open .sic{transform:scale(1.18) rotate(6deg)}
+.spl{position:relative;width:14px;height:14px}
+.spl::before,.spl::after{content:"";position:absolute;left:0;right:0;top:50%;height:1.5px;margin-top:-.75px;background:currentColor;transition:transform .6s cubic-bezier(.16,1,.3,1)}
+.spl::after{transform:rotate(90deg)}
+li.open .spl::after{transform:rotate(0)}
+.sdet{display:grid;grid-template-rows:0fr;transition:grid-template-rows .7s cubic-bezier(.16,1,.3,1)}
+.sdet>div{overflow:hidden}
+.sdet span{display:block;padding:0 24px 22px 42px;font:400 15px/1.55 var(--body);color:var(--muted)}
+li.open .sdet{grid-template-rows:1fr}
+.slist.sacc{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px,4vw,64px);align-items:start}
+@media (max-width:700px){.slist.sacc{grid-template-columns:1fr}.sbtn{padding:20px 0}.sdet span{padding:0 0 18px 42px}}
+/* marcas: ver más / ver menos */
+.bmore{gap:10px;flex-wrap:wrap}
+.mbtn.ghost2{border-color:transparent}.mbtn.ghost2::after{transform:translateY(2px) rotate(-135deg)}
+.slist.sacc{display:block;columns:2;column-gap:clamp(24px,4vw,64px)}
+.slist.sacc li{break-inside:avoid}
+@media (max-width:700px){.slist.sacc{columns:1}}
+.nhint{display:none}
+@media (hover:none),(max-width:700px){.ncard.hz .in{display:none}.nhint{display:block;margin:16px 0 0;font:400 14px/1.4 var(--body);color:rgba(255,255,255,.6)}.nprog{margin-top:18px}}
 </style>
 </head>
 <body>
@@ -896,7 +957,7 @@ body{overflow-x:clip}
       </div>
     </div>
     <div class="wrap">
-      <div class="nprog"><i id="nBar" style="width:14%"></i></div>
+      <p class="nhint">Tocá una promo para ver el detalle.</p><div class="nprog"><i id="nBar" style="width:14%"></i></div>
     </div>
   </section>
 
@@ -916,7 +977,7 @@ body{overflow-x:clip}
         <div class="fchips" id="fchips" role="group" aria-label="Pisos"></div>
       </div>
       <div class="bgrid" id="rail" aria-live="polite"></div>
-      <div class="bmore"><button class="mbtn" type="button" id="bMore" hidden></button></div>
+      <div class="bmore"><button class="mbtn" type="button" id="bMore" hidden></button><button class="mbtn ghost2" type="button" id="bLess" hidden>Ver menos</button></div>
       <div class="imhead" data-r>
         <h3 class="d" id="h-mapa">Recorré el DOT piso por piso</h3>
         <p>Buscá un local y el mapa te arma el camino hasta la puerta.</p>
@@ -950,7 +1011,7 @@ body{overflow-x:clip}
     <div class="wrap agrid">
       <div class="atx">
         <h2 class="d" id="h-appa"><span class="line"><span>Beneficios con <img class="appalogo" src="img/appa-logo.svg" alt="¡appa!" width="697" height="204"></span></span></h2>
-        <p data-r>La app de beneficios de tus shoppings.<br>Accedé a descuentos, beneficios exclusivos y experiencias, reservá eventos y gestioná tu estacionamiento desde el celular.</p>
+        <p data-r>La app de beneficios de tus shoppings.<br class="dsk"><span class="dsk">Accedé a descuentos, beneficios exclusivos y experiencias, reservá eventos y gestioná tu estacionamiento desde el celular.</span></p>
         <ul class="alist" data-s>
           <li><b>2 horas de parking sin cargo</b><span>Escaneá tu ticket en la app. Si superás el tiempo, abonás solo la diferencia. Válido una vez al día.</span></li>
           <li><b>Descuentos en los locales</b><span>Promos y beneficios exclusivos en las marcas del DOT.</span></li>
@@ -974,17 +1035,17 @@ body{overflow-x:clip}
         <h2 class="d" id="h-svc"><span class="line"><span>Todo para tu visita</span></span></h2>
         <p data-r>Todo lo que necesitás para disfrutar tu visita, en un solo lugar.</p>
       </div>
-      <ul class="slist" data-s>
-        <li><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="16.5" rx="4" ry="3.3"/><circle cx="6" cy="11" r="1.7"/><circle cx="18" cy="11" r="1.7"/><circle cx="9.3" cy="6.6" r="1.7"/><circle cx="14.7" cy="6.6" r="1.7"/></svg><b>Pet friendly</b><span>Vení con tu mascota y recorran el DOT juntos.</span></li>
-        <li><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9a13 13 0 0 1 18 0M6 12.5a8.5 8.5 0 0 1 12 0M9 16a4 4 0 0 1 6 0"/><circle cx="12" cy="19" r=".9" fill="currentColor"/></svg><b>Wi-Fi gratis</b><span>Conectate mientras recorrés el shopping.</span></li>
-        <li><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="5" r="1.6"/><circle cx="16.5" cy="5" r="1.6"/><path d="M7.5 8v12M5.5 9h4v6h-4zM16.5 8l-2.5 7h5l-2.5-7zM15 15v5M18 15v5"/></svg><b>Baños</b><span>Instalaciones accesibles, pensadas para todos.</span></li>
-        <li><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="18" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M7.8 16.2 18 4M10.2 16.2 6 4"/></svg><b>Peluquería</b><span>Cuidado personal durante tu visita.</span></li>
-        <li><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="14" r="3.5"/><circle cx="17" cy="14" r="3.5"/><path d="M10.5 14h3M3.5 14 5 7h2M20.5 14 19 7h-2"/></svg><b>Óptica</b><span>Atención visual especializada.</span></li>
-        <li><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/></svg><b>Centro médico</b><span>Swiss Medical, dentro del DOT.</span></li>
-        <li><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 4 5 5M17.5 6.5 9 15l-3-3 8.5-8.5M6 12l-2 2M9 15l-2 2M4 20l3-3"/></svg><b>Vacunatorio</b><span>Vacunar, sin salir del shopping.</span></li>
-        <li><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/></svg><b>Telefonía</b><span>Movistar y atención para tu celular.</span></li>
-        <li><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16h14M6 16l1.3-5.4A2 2 0 0 1 9.2 9h5.6a2 2 0 0 1 1.9 1.6L18 16M7 16v2.5M17 16v2.5"/><path d="M9 5.5c0-1 .8-2 1-2.5.2.5 1 1.5 1 2.5a1 1 0 0 1-2 0zM13.5 5.5c0-1 .8-2 1-2.5.2.5 1 1.5 1 2.5a1 1 0 0 1-2 0z"/></svg><b>Lavadero de autos</b><span>Exellssior Car Detailing · Nivel -1.</span></li>
-        <li><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><b>Programa TEACEPTO</b><span>Inclusión de personas con condición del espectro autista.</span></li>
+      <ul class="slist sacc" data-s>
+        <li><button class="sbtn" type="button" aria-expanded="false"><span class="sic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="16.5" rx="4" ry="3.3"/><circle cx="6" cy="11" r="1.7"/><circle cx="18" cy="11" r="1.7"/><circle cx="9.3" cy="6.6" r="1.7"/><circle cx="14.7" cy="6.6" r="1.7"/></svg></span><b>Pet friendly</b><i class="spl" aria-hidden="true"></i></button><div class="sdet"><div><span>Vení con tu mascota y recorran el DOT juntos.</span></div></div></li>
+        <li><button class="sbtn" type="button" aria-expanded="false"><span class="sic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9a13 13 0 0 1 18 0M6 12.5a8.5 8.5 0 0 1 12 0M9 16a4 4 0 0 1 6 0"/><circle cx="12" cy="19" r=".9" fill="currentColor"/></svg></span><b>Wi-Fi gratis</b><i class="spl" aria-hidden="true"></i></button><div class="sdet"><div><span>Conectate mientras recorrés el shopping.</span></div></div></li>
+        <li><button class="sbtn" type="button" aria-expanded="false"><span class="sic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="5" r="1.6"/><circle cx="16.5" cy="5" r="1.6"/><path d="M7.5 8v12M5.5 9h4v6h-4zM16.5 8l-2.5 7h5l-2.5-7zM15 15v5M18 15v5"/></svg></span><b>Baños</b><i class="spl" aria-hidden="true"></i></button><div class="sdet"><div><span>Instalaciones accesibles, pensadas para todos.</span></div></div></li>
+        <li><button class="sbtn" type="button" aria-expanded="false"><span class="sic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="18" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M7.8 16.2 18 4M10.2 16.2 6 4"/></svg></span><b>Peluquería</b><i class="spl" aria-hidden="true"></i></button><div class="sdet"><div><span>Cuidado personal durante tu visita.</span></div></div></li>
+        <li><button class="sbtn" type="button" aria-expanded="false"><span class="sic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="14" r="3.5"/><circle cx="17" cy="14" r="3.5"/><path d="M10.5 14h3M3.5 14 5 7h2M20.5 14 19 7h-2"/></svg></span><b>Óptica</b><i class="spl" aria-hidden="true"></i></button><div class="sdet"><div><span>Atención visual especializada.</span></div></div></li>
+        <li><button class="sbtn" type="button" aria-expanded="false"><span class="sic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/></svg></span><b>Centro médico</b><i class="spl" aria-hidden="true"></i></button><div class="sdet"><div><span>Swiss Medical, dentro del DOT.</span></div></div></li>
+        <li><button class="sbtn" type="button" aria-expanded="false"><span class="sic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 4 5 5M17.5 6.5 9 15l-3-3 8.5-8.5M6 12l-2 2M9 15l-2 2M4 20l3-3"/></svg></span><b>Vacunatorio</b><i class="spl" aria-hidden="true"></i></button><div class="sdet"><div><span>Vacunar, sin salir del shopping.</span></div></div></li>
+        <li><button class="sbtn" type="button" aria-expanded="false"><span class="sic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/></svg></span><b>Telefonía</b><i class="spl" aria-hidden="true"></i></button><div class="sdet"><div><span>Movistar y atención para tu celular.</span></div></div></li>
+        <li><button class="sbtn" type="button" aria-expanded="false"><span class="sic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16h14M6 16l1.3-5.4A2 2 0 0 1 9.2 9h5.6a2 2 0 0 1 1.9 1.6L18 16M7 16v2.5M17 16v2.5"/><path d="M9 5.5c0-1 .8-2 1-2.5.2.5 1 1.5 1 2.5a1 1 0 0 1-2 0zM13.5 5.5c0-1 .8-2 1-2.5.2.5 1 1.5 1 2.5a1 1 0 0 1-2 0z"/></svg></span><b>Lavadero de autos</b><i class="spl" aria-hidden="true"></i></button><div class="sdet"><div><span>Exellssior Car Detailing · Nivel -1.</span></div></div></li>
+        <li><button class="sbtn" type="button" aria-expanded="false"><span class="sic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span><b>Programa TEACEPTO</b><i class="spl" aria-hidden="true"></i></button><div class="sdet"><div><span>Inclusión de personas con condición del espectro autista.</span></div></div></li>
       </ul>
       <p class="shelp" data-r>¿Necesitás algo durante tu visita? Escribinos por <a href="https://wa.me/5491136065221" target="_blank" rel="noopener">WhatsApp</a> o llamá al 0800-222-2299.</p>
     </div>
@@ -1035,7 +1096,7 @@ body{overflow-x:clip}
 
 <div class="nmodal" id="nmodal" hidden>
   <div class="nm-bg" data-close></div>
-  <div class="nm-box" role="dialog" aria-modal="true" aria-labelledby="nm-t">
+  <div class="nm-box" data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="nm-t">
     <button class="nm-x" type="button" data-close aria-label="Cerrar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <div class="nm-img"><img alt="" id="nm-img"></div>
     <div class="nm-tx"><span class="when" id="nm-w"></span><h3 id="nm-t"></h3><div class="nm-body" id="nm-b"></div></div>

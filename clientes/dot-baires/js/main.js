@@ -116,7 +116,7 @@
   cats.forEach(function (c) {
     var b = document.createElement('button');
     b.type = 'button'; b.className = 'chip'; b.textContent = T(c); b.setAttribute('aria-pressed', c === st.c);
-    b.onclick = function () { st.c = c; st.all = false; $$('.chip', chips).forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); render(true); };
+    b.onclick = function () { st.c = c; st.n = 0; $$('.chip', chips).forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); render(true); };
     chips.appendChild(b);
   });
   var fchips = $('#fchips');
@@ -124,28 +124,32 @@
     var b = document.createElement('button');
     b.type = 'button'; b.className = 'fchip'; b.setAttribute('aria-pressed', f[0] === st.f);
     b.textContent = f[0] === 'all' ? T('Todos los pisos') : f[0] === 'PB' ? T('Planta baja') : T('Piso') + ' ' + f[0];
-    b.onclick = function () { st.f = f[0]; st.all = false; $$('.fchip', fchips).forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); render(true); };
+    b.onclick = function () { st.f = f[0]; st.n = 0; $$('.fchip', fchips).forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); render(true); };
     fchips.appendChild(b);
   });
   function render(anim) {
     var q = norm(st.q.trim());
     var list = B.filter(function (b) { return (st.c === 'Todas' || b[1] === st.c) && (st.f === 'all' || b[2] === st.f) && (!q || FUZZY(b[0], st.q)); });
-    var lim = mobile.matches ? 8 : 12, more = !st.all && list.length > lim;
-    var shown = more ? list.slice(0, lim) : list;
+    var lim = mobile.matches ? 8 : 12; if (!st.n) st.n = lim;
+    var prevN = rail.children.length, shown = list.slice(0, st.n);
     rail.innerHTML = list.length ? shown.map(function (b) {
       var m = LM[b[3]] || [300, 225, .4], r = m[0] / m[1], area = 4200 * Math.min(1.6, Math.max(.75, Math.sqrt(.32 / m[2])));
       var h = Math.max(20, Math.min(64, Math.sqrt(area / r))), w = h * r; if (w > 140) { w = 140; h = w / r; }
       var sz = ' style="width:' + Math.round(w) + 'px;height:' + Math.round(h) + 'px"';
       return '<div class="bitem"><div class="blogo"><img class="k" src="' + ROOT + 'img/logos-k/' + b[3] + '.webp" alt="' + T('Logo de') + ' ' + b[0] + '" loading="lazy" decoding="async"' + sz + '><img class="c" src="' + ROOT + 'img/logos-c/' + b[3] + '.webp" alt="" loading="lazy" decoding="async"' + sz + '></div><div class="binfo"><span class="nm">' + b[0] + '</span><span class="fl">' + fname(b[2]) + '</span></div><span class="cat">' + T(b[1]) + '</span></div>';
     }).join('') : '<p class="empty">' + T('No encontramos esa marca.') + '</p>';
-    var mb = $('#bMore');
-    mb.hidden = !(list.length > lim);
-    mb.classList.toggle('open', !!st.all); mb.textContent = st.all ? T('Ver menos') : T('Ver todas las marcas') + ' (' + list.length + ')';
+    /* De a tandas: "Ver más" suma una tanda y "Ver menos" vuelve a la primera, sin cargar las 124 de golpe */
+    var mb = $('#bMore'), ml = $('#bLess'), left = list.length - shown.length;
+    mb.hidden = left <= 0; mb.textContent = T('Ver más marcas') + ' (' + left + ')';
+    ml.hidden = st.n <= lim || list.length <= lim;
     
-    if (anim && hasG && !reduce) gsap.from($$('.bitem', rail).slice(0, 12), { y: 24, opacity: 0, duration: .8, ease: 'expo.out', stagger: .03 });
+    if (hasG && !reduce) { if (anim) gsap.from($$('.bitem', rail).slice(0, 12), { y: 24, opacity: 0, duration: .8, ease: 'expo.out', stagger: .03 }); else if (st.grow) gsap.from($$('.bitem', rail).slice(prevN), { y: 24, opacity: 0, duration: .8, ease: 'expo.out', stagger: .025 }); }
+    st.grow = false;
+    if (window.ScrollTrigger) ScrollTrigger.refresh();
   }
-  $('#q').addEventListener('input', function (e) { st.q = e.target.value; st.all = false; render(false); });
-  $('#bMore').onclick = function () { st.all = !st.all; render(false); if (!st.all) $('#marcas').scrollIntoView({ behavior: 'smooth' }); };
+  $('#q').addEventListener('input', function (e) { st.q = e.target.value; st.n = 0; render(false); });
+  $('#bMore').onclick = function () { st.n += mobile.matches ? 8 : 12; st.grow = true; render(false); };
+  $('#bLess').onclick = function () { st.n = 0; render(false); var t = $('#marcas'); if (lenis) lenis.scrollTo(t, { offset: -40, duration: 1.2 }); else t.scrollIntoView({ behavior: 'smooth' }); };
   render(false);
 
 
@@ -237,17 +241,20 @@
     paintNow(); setInterval(paintNow, 60000);
   }
 
+  /* Servicios: cada uno se despliega */
+  $$('.sbtn').forEach(function (b) { b.addEventListener('click', function () { var li = b.parentNode, op = !li.classList.contains('open'); li.classList.toggle('open', op); b.setAttribute('aria-expanded', op); if (window.ScrollTrigger) setTimeout(function () { ScrollTrigger.refresh(); }, 750); }); });
+
   /* Detalle de cada novedad */
   var nm = $('#nmodal'), lastF = null;
   function openDet(c) {
     lastF = document.activeElement;
-    $('#nm-img').src = ROOT + c.getAttribute('data-big'); $('#nm-img').alt = c.querySelector('img').alt;
+    $('#nm-img').src = mobile.matches ? (c.querySelector('img').currentSrc || c.querySelector('img').src) : ROOT + c.getAttribute('data-big'); $('#nm-img').alt = c.querySelector('img').alt;
     $('#nm-w').textContent = c.querySelector('.when').textContent;
     $('#nm-t').textContent = c.querySelector('h3').textContent;
     $('#nm-b').innerHTML = c.querySelector('.ndet').innerHTML;
     nm.hidden = false; void nm.offsetWidth; nm.classList.add('open');
     if (lenis) lenis.stop(); document.documentElement.style.overflow = 'hidden';
-    $('.nm-x', nm).focus();
+    $('.nm-box', nm).scrollTop = 0; $('.nm-x', nm).focus();
   }
   function closeDet() {
     nm.classList.remove('open'); if (lenis) lenis.start(); document.documentElement.style.overflow = '';
@@ -382,7 +389,6 @@
 
   /* Novedades: cada tarjeta entra de a una */
   gsap.from('#ntrack .ncard', { x: 120, opacity: 0, duration: 1.4, ease: 'expo.out', stagger: .1, scrollTrigger: { trigger: '#ntrack', start: 'top 85%' } });
-  gsap.from('.nprog', { scaleX: 0, transformOrigin: 'left', duration: 1.6, ease: 'expo.out', scrollTrigger: { trigger: '.nprog', start: 'top 95%' } });
 
   /* Cinta de logos: aparece suave */
   gsap.from('.mwrap', { opacity: 0, y: 30, duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: '.mwrap', start: 'top 90%' } });

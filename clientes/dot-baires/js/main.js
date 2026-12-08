@@ -161,6 +161,8 @@
   var box = $('#bscroll');
   function boxEnd() { box.classList.toggle('end', box.scrollTop + box.clientHeight >= box.scrollHeight - 4); }
   function fitBox(top) {
+    /* solo en celular la caja scrollea adentro; en desktop la rueda sigue con la página */
+    if (mobile.matches) box.setAttribute('data-lenis-prevent', ''); else box.removeAttribute('data-lenis-prevent');
     if (!mobile.matches) { box.style.maxHeight = ''; box.classList.add('end'); return; }
     var it = rail.querySelector('.bitem'); box.style.maxHeight = it ? Math.round(it.offsetHeight * 3.4) + 'px' : '';
     if (top) box.scrollTop = 0; boxEnd();
@@ -262,7 +264,7 @@
   }
 
   /* Servicios: cada uno se despliega */
-  $$('.sbtn').forEach(function (b) { b.addEventListener('click', function () { var li = b.parentNode, op = !li.classList.contains('open'); $$('.sacc li.open').forEach(function (o) { if (o !== li) { o.classList.remove('open'); $('.sbtn', o).setAttribute('aria-expanded', false); } }); li.classList.toggle('open', op); b.setAttribute('aria-expanded', op); if (window.ScrollTrigger) setTimeout(function () { ScrollTrigger.refresh(); }, 1000); }); });
+  $$('.sbtn').forEach(function (b) { b.addEventListener('click', function () { var li = b.parentNode, op = !li.classList.contains('open'); $$('.sacc li.open').forEach(function (o) { if (o !== li) { o.classList.remove('open'); $('.sbtn', o).setAttribute('aria-expanded', false); } }); li.classList.toggle('open', op); b.setAttribute('aria-expanded', op); if (window.ScrollTrigger) setTimeout(function () { ScrollTrigger.refresh(); }, 800); }); });
 
   /* Detalle de cada novedad */
   var nm = $('#nmodal'), lastF = null;

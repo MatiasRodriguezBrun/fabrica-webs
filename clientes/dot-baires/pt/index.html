@@ -926,18 +926,19 @@ li.open .sph img{transform:none}
 .js.intro .hero-copy{visibility:visible}
 .js .hero .poster,.js #heroVideo{transform:scale(1.12)}
 /* Servicios: apertura pesada y suave, como Estilo */
-.sdet{transition:grid-template-rows .95s cubic-bezier(.65,0,.35,1)}
-.sdet span,.sph{opacity:0;transition:opacity .45s ease .3s,transform .7s cubic-bezier(.65,0,.35,1)}
+.sdet{transition:grid-template-rows .72s cubic-bezier(.65,0,.35,1)}
+.sdet span,.sph{opacity:0;transition:opacity .35s ease .2s,transform .55s cubic-bezier(.65,0,.35,1)}
 .sph{transform:scale(.97);transform-origin:50% 0}
 .sph img{transform:none;transition:none}
-li.open .sdet span,li.open .sph{opacity:1;transform:none;transition:opacity .7s ease,transform .9s cubic-bezier(.22,1,.36,1)}
-li.open .sph{transition-delay:.15s}
-li.open .sdet span{transition-delay:.25s}
+li.open .sdet span,li.open .sph{opacity:1;transform:none;transition:opacity .55s ease,transform .7s cubic-bezier(.22,1,.36,1)}
+li.open .sph{transition-delay:.1s}
+li.open .sdet span{transition-delay:.18s}
 .sic{transition:transform .6s cubic-bezier(.22,1,.36,1),color .4s}
 .sbtn:hover .sic{transform:translateY(-2px)}
 li.open .sic{transform:none}
 .spl::before,.spl::after{transition-duration:.8s}
 @media (prefers-reduced-motion:reduce){.js .hero-copy{visibility:visible}}
+.mbtn[hidden]{display:none}
 </style>
 <link rel="alternate" hreflang="es" href="/">
 <link rel="alternate" hreflang="en" href="/en/">
@@ -1031,7 +1032,7 @@ li.open .sic{transform:none}
         <div class="chips" id="chips" role="group" aria-label="Categorias"></div>
         <div class="fchips" id="fchips" role="group" aria-label="Pisos"></div>
       </div>
-      <div class="bscroll" id="bscroll" data-lenis-prevent><div class="bgrid" id="rail" aria-live="polite"></div></div>
+      <div class="bscroll" id="bscroll"><div class="bgrid" id="rail" aria-live="polite"></div></div>
       <div class="bmore"><button class="mbtn" type="button" id="bMore" hidden></button><button class="mbtn ghost2" type="button" id="bLess" hidden>Ver menos</button></div>
       <div class="imhead" data-r>
         <h3 class="d" id="h-mapa">Percorra o DOT andar por andar</h3>

@@ -227,6 +227,8 @@ T = {
 "Vení con tu mascota y recorran el DOT juntos.": ("Bring your pet and explore DOT together.", "Venha com seu pet e percorram o DOT juntos."),
 "Ver menos": ("Show less", "Ver menos"),
 "Tocá una promo para ver el detalle.": ("Tap a promo to see the details.", "Toque uma promoção para ver os detalhes."),
+"Vení con tu mascota y recorran el DOT juntos. En la Terraza hay un circuito de agility para perros.": ("Bring your pet and explore DOT together. The Terrace has a dog agility course.", "Venha com seu pet e percorram o DOT juntos. No Terraço há um circuito de agility para cães."),
+"Circuito de agility para perros en la Terraza del DOT": ("Dog agility course on the DOT Terrace", "Circuito de agility para cães no Terraço do DOT"),
 "Tu mail": ("Your email", "Seu e-mail"),
 "Suscribirme": ("Subscribe", "Inscrever-me"),
 "Listo, ya estás en la lista.": ("Done, you’re on the list.", "Pronto, você está na lista."),

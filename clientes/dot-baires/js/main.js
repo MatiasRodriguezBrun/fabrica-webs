@@ -153,7 +153,7 @@
   var track = $('#ntrack'), cards = $$('.ncard', track), idx = 0, n = cards.length, GAP = 20;
   function sizes() {
     var w = track.parentNode.clientWidth;
-    if (mobile.matches) return { on: Math.min(w - 40, 520), off: Math.min(w - 40, 520) * 0.78 };
+    if (mobile.matches) return { on: Math.min(w - 66, 520), off: Math.min(w - 66, 520) * 0.78 };
     return { on: Math.min(w * 0.46, 860), off: Math.max(Math.min(w * 0.16, 280), 220) };
   }
   var calm = 0, hov = -1, fine = matchMedia('(hover:hover) and (pointer:fine)');

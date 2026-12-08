@@ -51,14 +51,14 @@
 
   /* Marcas reales con su piso (muestra de la web actual) */
   var B = [
-    ['Lacoste','Moda','1','lacoste-1'],["Levi's",'Moda','1','levis-1'],['Paula Cahen D’Anvers','Moda','2','paulacahen'],['Markova','Moda','1','markova-1'],['Wanama','Moda','1','wanama-2'],['Selú','Moda','1','selu-1'],['Equus','Moda','1','equus'],['Macowens','Moda','2','macowens'],['Tascani','Moda','2','tascani'],['Penguin','Moda','2','penguin'],
-    ['Converse','Deporte','2','converse'],['Crocs','Deporte','2','crocs'],['Grimoldi','Deporte','1','grimoldi'],['Puma','Deporte','1','puma'],
-    ['Samsung','Tecnología','1','samsung'],['Motorola','Tecnología','1','motorola'],['Frávega','Tecnología','2','fravega'],['OneClick','Tecnología','1','oneclick'],
-    ['Isadora','Belleza','2','isadora-1'],['Pandora','Belleza','1','pandora-logo'],['Prüne','Belleza','2','prune'],['Más Visión','Belleza','1','mas-vision'],
-    ['Home Collection','Hogar','2','homecollection'],['La Cardeuse','Hogar','1','lacardeuse'],['Simmons','Hogar','2','simmons-1'],
-    ['Cheeky','Chicos','1','cheeky-1'],['El Mundo del Juguete','Chicos','2','el-mundo-del-juguete'],['Neverland','Chicos','3','neverland'],
-    ['Starbucks','Comer','PB','starbucks-ok'],['Havanna','Comer','2','havanna'],["McDonald's",'Comer','3','mcdonalds'],['Mostaza','Comer','3','mostaza'],['KFC','Comer','3','kfc'],
-    ['Swiss Medical','Servicios','PB','swiss-medical'],['Vacunar','Servicios','PB','vacunar'],['Santander','Servicios','PB','santander'],['Cinemark Hoyts','Servicios','3','cinemark-logo-web']
+    ['Lacoste','Hombre y Mujer','1','lacoste-1'],["Levi's",'Hombre y Mujer','1','levis-1'],['Paula Cahen D’Anvers','Mujer','2','paulacahen'],['Markova','Mujer','1','markova-1'],['Wanama','Mujer','1','wanama-2'],['Selú','Mujer','1','selu-1'],['Equus','Hombre','1','equus'],['Macowens','Hombre','2','macowens'],['Tascani','Hombre','2','tascani'],['Penguin','Hombre','2','penguin'],
+    ['Converse','Hombre y Mujer','2','converse'],['Crocs','Calzado','2','crocs'],['Grimoldi','Calzado','1','grimoldi'],['Puma','Deporte','1','puma'],
+    ['Samsung','Electro','1','samsung'],['Motorola','Electro','1','motorola'],['Frávega','Electro','2','fravega'],['OneClick','Electro','1','oneclick'],
+    ['Isadora','Estética','2','isadora-1'],['Pandora','Varios','1','pandora-logo'],['Prüne','Mujer','2','prune'],['Más Visión','Varios','1','mas-vision'],
+    ['Home Collection','Hogar y Deco','2','homecollection'],['La Cardeuse','Hogar y Deco','1','lacardeuse'],['Simmons','Hogar y Deco','2','simmons-1'],
+    ['Cheeky','Bebés y Niños','1','cheeky-1'],['El Mundo del Juguete','Bebés y Niños','2','el-mundo-del-juguete'],['Neverland','Varios','3','neverland'],
+    ['Starbucks','Gastronomía','PB','starbucks-ok'],['Havanna','Gastronomía','2','havanna'],["McDonald's",'Gastronomía','3','mcdonalds'],['Mostaza','Gastronomía','3','mostaza'],['KFC','Gastronomía','3','kfc'],
+    ['Swiss Medical','Servicios','PB','swiss-medical'],['Vacunar','Varios','PB','vacunar'],['Santander','Servicios','PB','santander'],['Cinemark Hoyts','Varios','3','cinemark-logo-web']
   ];
   window.DOT_B = B;
 
@@ -80,7 +80,7 @@
   });
 
   /* Buscador + tarjetas por marca */
-  var cats = ['Todas'].concat(B.map(function (b) { return b[1]; }).filter(function (v, i, a) { return a.indexOf(v) === i; }));
+  var cats = ['Todas', 'Bebés y Niños', 'Calzado', 'Deporte', 'Electro', 'Estética', 'Gastronomía', 'Hogar y Deco', 'Hombre', 'Hombre y Mujer', 'Mujer', 'Servicios', 'Varios'];
   var st = { c: 'Todas', q: '', f: 'all' };
   var fname = function (f) { return f === 'PB' ? T('Planta baja') : T('Piso') + ' ' + f; };
   var norm = function (s) { return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); };
@@ -243,18 +243,28 @@
   });
 
   /* Bloques que aparecen */
-  $$('[data-r]').forEach(function (el) {
-    gsap.to(el, { y: 0, opacity: 1, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 88%' } });
+  var groups = new Map();
+  $$('[data-r], [data-s]').forEach(function (el) {
+    var p = el.parentElement; if (!groups.has(p)) groups.set(p, []); groups.get(p).push(el);
+  });
+  groups.forEach(function (els, p) {
+    var items = [];
+    els.forEach(function (el) { if (el.hasAttribute('data-s')) items = items.concat([].slice.call(el.children)); else items.push(el); });
+    gsap.fromTo(items, { y: 36, opacity: 0 }, { y: 0, opacity: 1, duration: 1.2, ease: 'expo.out', stagger: .06, scrollTrigger: { trigger: p, start: 'top 85%' } });
   });
 
-  /* Capítulos: la tarjeta sube, la foto se revela y hace parallax */
-  $$('[data-card]').forEach(function (c) {
-    var ph = $('.ph', c), img = $('.ph img', c);
-    var t = gsap.timeline({ scrollTrigger: { trigger: c, start: 'top 82%' } });
-    t.from(c, { y: 80, opacity: 0, duration: 1.3, ease: 'expo.out' })
-     .from(ph, { clipPath: 'inset(100% 0 0 0)', duration: 1.4, ease: 'expo.inOut' }, .1)
-     .from($$('.num, h3, .foot', c), { y: 30, opacity: 0, duration: 1, ease: 'expo.out', stagger: .08 }, .35);
-    if (img) gsap.fromTo(img, { scale: 1.2, yPercent: -6 }, { scale: 1.05, yPercent: 6, ease: 'none', scrollTrigger: { trigger: c, start: 'top bottom', end: 'bottom top', scrub: true } });
+  /* Armá tu plan: cada fila aparece junta; la foto se abre desde el centro como una ventana */
+  $$('.cgrid').forEach(function (row) {
+    var cs = $$('[data-card]', row);
+    var t = gsap.timeline({ scrollTrigger: { trigger: row, start: 'top 80%' } });
+    t.from(cs, { opacity: 0, duration: 1.2, ease: 'power2.out', stagger: .08 })
+     .fromTo($$('.ph', row), { clipPath: 'inset(18% 22% 18% 22% round 200px)' }, { clipPath: 'inset(0% 0% 0% 0% round 0px)', duration: 1.6, ease: 'expo.inOut', stagger: .08, clearProps: 'clipPath' }, 0)
+     .from($$('.ph .zm', row), { scale: 1.35, duration: 2, ease: 'expo.out', stagger: .08 }, .2)
+     .from($$('.num, h3, .foot', row), { y: 24, opacity: 0, duration: 1, ease: 'expo.out', stagger: .05 }, .45);
+    cs.forEach(function (c) {
+      var img = $('.ph img', c);
+      if (img) gsap.fromTo(img, { yPercent: -5, scale: 1.12 }, { yPercent: 5, scale: 1.12, ease: 'none', scrollTrigger: { trigger: c, start: 'top bottom', end: 'bottom top', scrub: true } });
+    });
   });
 
   /* Novedades: cada tarjeta entra de a una */
@@ -265,9 +275,7 @@
   gsap.from('.mwrap', { opacity: 0, y: 30, duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: '.mwrap', start: 'top 90%' } });
 
   /* Grupos que nacen de a uno (servicios, historia, footer) */
-  $$('[data-s]').forEach(function (g) {
-    gsap.fromTo(g.children, { y: 34, opacity: 0 }, { y: 0, opacity: 1, duration: 1.1, ease: 'expo.out', stagger: .07, scrollTrigger: { trigger: g, start: 'top 88%' } });
-  });
+
 
   /* Marcas: tarjetas en cascada */
   gsap.from('#rail .bitem', { y: 50, opacity: 0, duration: 1.1, ease: 'expo.out', stagger: .06, scrollTrigger: { trigger: '#rail', start: 'top 88%' } });

@@ -542,6 +542,25 @@ footer{background:var(--char);color:#fff;padding:70px 0 34px}
 @media (max-width:1100px){.fgrid{grid-template-columns:1fr 1fr}}
 @media (max-width:860px){.agrid{grid-template-columns:1fr}.aph{height:320px}.alist li{grid-template-columns:1fr;gap:4px}}
 @media (max-width:700px){.mrows .lg{height:56px;padding:0 16px}.fgrid{grid-template-columns:1fr}.fchips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-left:calc(-1*var(--pad));margin-right:calc(-1*var(--pad));padding:0 var(--pad)}.fchip{flex:none}}
+
+/* Ajustes noche */
+.mwrap{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%)}
+.circ{width:44px;height:44px}
+.circ svg{width:15px;height:15px}
+.ncard{transition:width .9s cubic-bezier(.77,0,.18,1),height .9s cubic-bezier(.77,0,.18,1)}
+.ncard>img{transition:transform .9s cubic-bezier(.77,0,.18,1),opacity .8s var(--ease)}
+.ncard.on:hover img,.ncard.hov img{transform:scale(1.06)}
+.store{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:#fff;border:0;border-radius:12px;padding:9px 16px 9px 13px;text-decoration:none;transition:transform .5s cubic-bezier(.16,1,.3,1),background .4s var(--ease)}
+.store:hover{transform:translateY(-2px);background:#000}
+.store span{display:grid;font:600 15px/1.1 var(--body);letter-spacing:-.01em}
+.store small{font:400 10px/1.2 var(--body);letter-spacing:.02em;opacity:.8}
+.abtns{gap:12px}
+.abtns .btn{margin-right:8px}
+.bbar{flex-direction:column;align-items:flex-start;gap:22px}
+.bbar .find{width:100%;flex:none}
+.bbar .chips{gap:6px}
+.bbar .fchips{margin-top:-8px}
+@media (max-width:700px){.mwrap{-webkit-mask-image:none;mask-image:none}.bbar .chips{width:auto;align-self:stretch}}
 </style>
 <link rel="alternate" hreflang="es" href="/">
 <link rel="alternate" hreflang="en" href="/en/">
@@ -602,14 +621,17 @@ footer{background:var(--char);color:#fff;padding:70px 0 34px}
     </div>
     <div class="ntrack-wrap">
       <div class="ntrack" id="ntrack" aria-live="polite">
-        <article class="ncard on"><img src="img/terraza-vista.webp" srcset="img/terraza-vista-m.webp 800w, img/terraza-vista.webp 1600w" sizes="(max-width:700px) 90vw, 50vw" alt="Paseo de la Terraza del DOT al sol" draggable="false" loading="lazy" decoding="async"><div class="in"><span class="when">19 de noviembre al 19 de enero</span><h3>Tus pasos valen doble</h3><p>Caminá el shopping con la app Pasito y duplicá tus pasos.</p></div></article>
-        <article class="ncard"><img src="img/terraza-barra.webp" srcset="img/terraza-barra-m.webp 800w, img/terraza-barra.webp 1600w" sizes="(max-width:700px) 90vw, 50vw" alt="Barra de la Terraza del DOT" draggable="false" loading="lazy" decoding="async"><div class="in"><span class="when">Jueves hasta el 10 de diciembre</span><h3>20% de ahorro con Macro</h3><p>Con tarjetas de crédito Macro, sin tope de reintegro y hasta 6 cuotas sin interés en locales adheridos.</p></div></article>
-        <article class="ncard"><img src="img/pasillo.webp" srcset="img/pasillo-m.webp 800w, img/pasillo.webp 1600w" sizes="(max-width:700px) 90vw, 50vw" alt="Pasillo de locales del DOT" draggable="false" loading="lazy" decoding="async"><div class="in"><span class="when">27, 28 y 29 de noviembre</span><h3>Black Shopping Days</h3><p>Hasta 50% off en los locales adheridos.</p></div></article>
-        <article class="ncard"><img src="img/terraza-palmera.webp" srcset="img/terraza-palmera-m.webp 800w, img/terraza-palmera.webp 1600w" sizes="(max-width:700px) 90vw, 50vw" alt="Detalle de la Terraza con palmeras" draggable="false" loading="lazy" decoding="async"><div class="in"><span class="when">Facturas hasta el 14 de noviembre</span><h3>Conocé al elenco de Margarita</h3><p>Cargá en ¡appa! una factura desde $50.000 y participás por la experiencia.</p></div></article>
+        <article class="ncard on"><img src="img/pasillo.webp" srcset="img/pasillo-m.webp 800w, img/pasillo.webp 1600w" sizes="(max-width:700px) 90vw, 50vw" alt="Pasillo de locales del DOT" draggable="false" loading="lazy" decoding="async"><div class="in"><span class="when">Del 9 al 11 de diciembre</span><h3>¡Tus compras tienen extra magia!</h3><p>Cargá en ¡appa! una factura desde $180.000 y te llevás un ¡appa! GIFT de hasta $50.000.</p></div></article>
+        <article class="ncard"><img src="img/atrio.webp" srcset="img/atrio-m.webp 800w, img/atrio.webp 1600w" sizes="(max-width:700px) 90vw, 50vw" alt="Atrio central del DOT" draggable="false" loading="lazy" decoding="async"><div class="in"><span class="when">Del 8 al 24 de diciembre</span><h3>Sacate tu foto con Papá Noel</h3><p>Todos los días de 12 a 00 h. Gratis, con QR desde la app ¡appa!.</p></div></article>
+        <article class="ncard"><img src="img/terraza-vista.webp" srcset="img/terraza-vista-m.webp 800w, img/terraza-vista.webp 1600w" sizes="(max-width:700px) 90vw, 50vw" alt="Paseo de la Terraza del DOT al sol" draggable="false" loading="lazy" decoding="async"><div class="in"><span class="when">19 de noviembre al 19 de enero</span><h3>Tus pasitos valen doble</h3><p>Caminá el DOT con Pasito en ¡appa! y tus pasos suman el doble.</p></div></article>
+        <article class="ncard"><img src="img/terraza-barra.webp" srcset="img/terraza-barra-m.webp 800w, img/terraza-barra.webp 1600w" sizes="(max-width:700px) 90vw, 50vw" alt="Barra de la Terraza del DOT" draggable="false" loading="lazy" decoding="async"><div class="in"><span class="when">Beneficio Macro</span><h3>Macro</h3><p>Hasta 20% de descuento y hasta 6 cuotas sin interés en locales adheridos.</p></div></article>
+        <article class="ncard"><img src="img/terraza-mesas.webp" srcset="img/terraza-mesas-m.webp 800w, img/terraza-mesas.webp 1600w" sizes="(max-width:700px) 90vw, 50vw" alt="Mesas al aire libre en la Terraza del DOT" draggable="false" loading="lazy" decoding="async"><div class="in"><span class="when">Miércoles hasta el 30 de diciembre</span><h3>Santander</h3><p>Hasta 25% de descuento y hasta 6 cuotas sin interés pagando con QR.</p></div></article>
+        <article class="ncard"><img src="img/terraza-palmera.webp" srcset="img/terraza-palmera-m.webp 800w, img/terraza-palmera.webp 1600w" sizes="(max-width:700px) 90vw, 50vw" alt="Detalle de la Terraza con palmeras" draggable="false" loading="lazy" decoding="async"><div class="in"><span class="when">Beneficio American Express</span><h3>American Express</h3><p>20% de descuento y hasta 6 cuotas sin interés en locales adheridos.</p></div></article>
+        <article class="ncard"><img src="img/terraza-paseo.webp" srcset="img/terraza-paseo-m.webp 800w, img/terraza-paseo.webp 1600w" sizes="(max-width:700px) 90vw, 50vw" alt="Paseo de la Terraza con canteros y luces" draggable="false" loading="lazy" decoding="async"><div class="in"><span class="when">Hasta el 31 de diciembre</span><h3>Banco Nación</h3><p>Hasta 20% de ahorro y hasta 9 cuotas sin interés en locales adheridos.</p></div></article>
       </div>
     </div>
     <div class="wrap">
-      <div class="nprog"><i id="nBar" style="width:25%"></i></div>
+      <div class="nprog"><i id="nBar" style="width:14%"></i></div>
     </div>
   </section>
 
@@ -698,8 +720,8 @@ footer{background:var(--char);color:#fff;padding:70px 0 34px}
         </ul>
         <div class="abtns" data-r>
           <a class="btn" href="https://www.weareappa.com/" target="_blank" rel="noopener">Conocé ¡appa!<span class="ar" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span></a>
-          <a class="store" href="https://apps.apple.com/ar/app/appa/id1297337354" target="_blank" rel="noopener">App Store</a>
-          <a class="store" href="https://play.google.com/store/apps/details?id=ar.com.paretopago" target="_blank" rel="noopener">Google Play</a>
+          <a class="store" href="https://apps.apple.com/ar/app/appa/id1297337354" target="_blank" rel="noopener" aria-label="Descargá ¡appa! en App Store"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span><small>Descargala en</small>App Store</span></a>
+          <a class="store" href="https://play.google.com/store/apps/details?id=ar.com.paretopago" target="_blank" rel="noopener" aria-label="Descargá ¡appa! en Google Play"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zm12.207 10.065l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973zm0 2.067l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z"/></svg><span><small>Disponible en</small>Google Play</span></a>
         </div>
       </div>
       <div class="aph" data-r>

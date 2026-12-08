@@ -3,7 +3,7 @@
   var L = (document.documentElement.lang || 'es').slice(0, 2);
   var D = {
     en: {
-      'Todas': 'All', 'Moda': 'Fashion', 'Comer': 'Food', 'Servicios': 'Services', 'Deporte': 'Sports', 'Tecnología': 'Tech', 'Hogar': 'Home', 'Belleza': 'Beauty', 'Chicos': 'Kids',
+      'Todas': 'All', 'Moda': 'Fashion', 'Comer': 'Food', 'Servicios': 'Services', 'Deporte': 'Sports', 'Tecnología': 'Tech', 'Hogar': 'Home', 'Belleza': 'Beauty', 'Chicos': 'Kids', 'Bebés y Niños': 'Kids & Babies', 'Calzado': 'Footwear', 'Electro': 'Electronics', 'Estética': 'Beauty', 'Gastronomía': 'Dining', 'Hogar y Deco': 'Home & Decor', 'Hombre': 'Men', 'Hombre y Mujer': 'Men & Women', 'Mujer': 'Women', 'Varios': 'Other',
       'Planta baja': 'Ground floor', 'Piso': 'Floor', 'Logo de': 'Logo of', 'No encontramos esa marca.': 'We couldn’t find that brand.', 'Ver todas las marcas': 'See all brands', 'Ver menos': 'Show less', 'Todos los pisos': 'All floors',
       'Plano del': 'Map of', 'planta baja': 'ground floor', 'piso': 'floor', 'con locales, servicios y gastronomía': 'with stores, services and dining',
       'dt.hi': 'Hi, I’m <b>DOTi</b>. I can help you plan your visit to DOT.',
@@ -19,7 +19,7 @@
       'Horarios': 'Opening hours', 'Cómo llegar': 'Getting here', 'Buscar una marca': 'Find a brand', 'Estacionamiento': 'Parking', 'Ronda y cine': 'Ronda & cinema', 'Hablar con una persona': 'Talk to a person'
     },
     pt: {
-      'Todas': 'Todas', 'Moda': 'Moda', 'Comer': 'Comer', 'Servicios': 'Serviços', 'Deporte': 'Esporte', 'Tecnología': 'Tecnologia', 'Hogar': 'Casa', 'Belleza': 'Beleza', 'Chicos': 'Infantil',
+      'Todas': 'Todas', 'Moda': 'Moda', 'Comer': 'Comer', 'Servicios': 'Serviços', 'Deporte': 'Esporte', 'Tecnología': 'Tecnologia', 'Hogar': 'Casa', 'Belleza': 'Beleza', 'Chicos': 'Infantil', 'Bebés y Niños': 'Bebês e Crianças', 'Calzado': 'Calçados', 'Electro': 'Eletrônicos', 'Estética': 'Estética', 'Gastronomía': 'Gastronomia', 'Hogar y Deco': 'Casa e Decoração', 'Hombre': 'Masculino', 'Hombre y Mujer': 'Masculino e Feminino', 'Mujer': 'Feminino', 'Varios': 'Outros',
       'Planta baja': 'Térreo', 'Piso': 'Piso', 'Logo de': 'Logo de', 'No encontramos esa marca.': 'Não encontramos essa marca.', 'Ver todas las marcas': 'Ver todas as marcas', 'Ver menos': 'Ver menos', 'Todos los pisos': 'Todos os andares',
       'Plano del': 'Mapa do', 'planta baja': 'térreo', 'piso': 'piso', 'con locales, servicios y gastronomía': 'com lojas, serviços e gastronomia',
       'dt.hi': 'Oi, eu sou a <b>DOTi</b>. Posso te ajudar com a sua visita ao DOT.',

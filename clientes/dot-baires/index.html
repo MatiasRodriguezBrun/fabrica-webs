@@ -291,6 +291,13 @@ footer{background:var(--char);color:#fff;padding:70px 0 34px}
 /* Menú celular */
 .menu{position:fixed;inset:0;z-index:60;background:var(--bg);display:flex;flex-direction:column;padding:96px var(--pad) 40px;gap:4px;transform:translateY(-100%);transition:transform .7s var(--ease);visibility:hidden}
 .menu.open{transform:none;visibility:visible}
+/* menú mobile smooth: cortina que baja + items que entran escalonados; al cerrar sube sin cortes */
+.menu{transform:none;clip-path:inset(0 0 100% 0);transition:clip-path .85s cubic-bezier(.76,0,.24,1),visibility 0s linear .85s}
+.menu.open{clip-path:inset(0 0 0 0);transition:clip-path .85s cubic-bezier(.76,0,.24,1),visibility 0s}
+.menu>*{opacity:0;transform:translateY(18px);transition:opacity .3s ease,transform .45s ease}
+.menu.open>*{opacity:1;transform:none;transition:opacity .7s ease,transform .9s cubic-bezier(.16,1,.3,1)}
+.menu.open>:nth-child(2){transition-delay:.28s}.menu.open>:nth-child(3){transition-delay:.33s}.menu.open>:nth-child(4){transition-delay:.38s}.menu.open>:nth-child(5){transition-delay:.43s}.menu.open>:nth-child(6){transition-delay:.48s}.menu.open>:nth-child(7){transition-delay:.53s}.menu.open>:nth-child(8){transition-delay:.58s}.menu.open>:nth-child(1){transition-delay:.4s}
+@media (prefers-reduced-motion:reduce){.menu,.menu.open,.menu>*,.menu.open>*{transition:none}}
 .menu a:not(.btn){font-family:var(--display);font-size:40px;line-height:1.12;letter-spacing:.01em;text-decoration:none}
 .menu .btn{margin-top:20px;align-self:flex-start}
 .mlang{display:flex;gap:8px;margin-top:auto}
@@ -629,7 +636,7 @@ a.soc:hover svg{opacity:1}
 .vpark h3{font:500 20px/1.3 var(--body);margin:0 0 10px}
 .vpark p{font:300 16px/1.6 var(--body);margin:0 0 10px;max-width:46ch}
 .vpark small{font:400 13px/1.5 var(--body);color:var(--muted)}
-@media (max-width:860px){.vmap{grid-template-columns:1fr}.gmap{min-height:360px;order:2}.vtx{order:1}}
+@media (max-width:860px){.vmap{grid-template-columns:1fr;row-gap:0}.gmap{min-height:360px;order:2;margin:0 0 32px}.vtx{display:contents}.vtx>*{order:3}.vtx>.d,.vtx>.vaddr{order:1}.vtx>.vaddr{margin-bottom:24px}.vtx .btn{justify-self:start}}
 /* newsletter: nombre + mail */
 .nlf{flex-wrap:wrap}.nlf input#nln{flex:0 0 100%;border-bottom:1px solid rgba(255,255,255,.2)}
 
@@ -840,12 +847,12 @@ body{overflow-x:clip}
 .store small{font-size:9px}
 /* ¡appa! mobile: badges centrados debajo de los celulares, sin el botón largo */
 .amob{display:none}
-@media (max-width:860px){.atx .abtns{display:none}.amob{display:flex;justify-content:center;gap:12px;margin-top:32px}.amob .store{padding:9px 16px 9px 13px;gap:10px;border-radius:12px}.amob .store svg{width:20px;height:20px}.amob .store span{font-size:15px}.amob .store small{font-size:10px}}
+@media (max-width:860px){.atx .abtns{display:none}.amob{display:flex;justify-content:center;gap:12px;margin-top:-34px;position:relative;z-index:1}.amob .store{padding:9px 16px 9px 13px;gap:10px;border-radius:12px}.amob .store svg{width:20px;height:20px}.amob .store span{font-size:15px}.amob .store small{font-size:10px}}
 @media (max-width:700px){
   .dsk{display:none}
   .atx>p{margin-bottom:22px}
   .abtns .btn{flex:1 0 100%;justify-content:space-between;margin:0 0 4px}
-  .aph.aphn{margin-top:8px}
+  .aph.aphn{margin-top:8px;padding-bottom:0}
   .aphn img{width:min(64vw,300px)}
 }
 /* Lo nuevo en mobile: menos aire muerto y detalle que se lee entero */

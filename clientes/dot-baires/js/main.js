@@ -393,7 +393,8 @@
     /* ¡appa!: los celulares suben más rápido que la página y giran apenas con el scroll; con el mouse se inclinan hacia el cursor */
     var apar = $('.apar');
     if (apar && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      gsap.fromTo(apar, { y: 90, rotate: 4 }, { y: -90, rotate: -5, ease: 'none', scrollTrigger: { trigger: '.appa', start: 'top bottom', end: 'bottom top', scrub: 1.2 } });
+      var amp = mobile.matches ? 14 : 90; /* en celular casi quieto: los badges quedan pegados a los celulares */
+      gsap.fromTo(apar, { y: amp, rotate: 4 }, { y: -amp, rotate: -5, ease: 'none', scrollTrigger: { trigger: '.appa', start: 'top bottom', end: 'bottom top', scrub: 1.2 } });
       if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
         var rx = gsap.quickTo(apar, 'rotationX', { duration: 1.4, ease: 'power3.out' }), ry = gsap.quickTo(apar, 'rotationY', { duration: 1.4, ease: 'power3.out' }), mx = gsap.quickTo(apar, 'x', { duration: 1.6, ease: 'power3.out' });
         $('.appa').addEventListener('mousemove', function (e) { var r = apar.getBoundingClientRect(), dx = (e.clientX - (r.left + r.width / 2)) / innerWidth, dy = (e.clientY - (r.top + r.height / 2)) / innerHeight; ry(dx * 16); rx(-dy * 12); mx(dx * 24); });

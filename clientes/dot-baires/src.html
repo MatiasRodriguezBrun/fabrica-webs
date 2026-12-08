@@ -515,7 +515,7 @@ footer{background:var(--char);color:#fff;padding:70px 0 34px}
 .appa{padding:clamp(80px,9vw,140px) 0;background:var(--paper)}
 .agrid{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(32px,5vw,88px);align-items:center}
 .atx .d{font-size:clamp(40px,4.4vw,68px);margin-bottom:18px}
-.atx>p{font:300 18px/1.55 var(--body);color:var(--muted);max-width:44ch;margin:0 0 30px}
+.atx>p{font:300 18px/1.55 var(--body);color:var(--muted);max-width:60ch;margin:0 0 30px}
 .alist{list-style:none;margin:0 0 34px;padding:0;border-top:1px solid var(--line)}
 .alist li{display:grid;grid-template-columns:1fr 1.3fr;gap:20px;padding:18px 0;border-bottom:1px solid var(--line)}
 .alist b{font:600 16px/1.35 var(--body)}
@@ -820,6 +820,12 @@ body{overflow-x:clip}
 /* Armá tu plan: caminito en naranja (prueba) */
 .tl-fill{background:var(--cta)}
 .stop.on::before{background:var(--cta);border-color:var(--cta)}
+/* ¡appa!: flotan solos y además se mueven con el scroll y el mouse (como los objetos 3D de Alto Palermo) */
+.aphn{perspective:1200px}
+.apar{will-change:transform;transform-style:preserve-3d}
+.afl{animation:afloat 6s ease-in-out infinite}
+.aphn img{animation:none}
+@media (prefers-reduced-motion:reduce){.afl{animation:none}}
 </style>
 </head>
 <body>
@@ -957,7 +963,7 @@ body{overflow-x:clip}
         </div>
       </div>
       <div class="aph aphn" data-r>
-        <img src="img/appa-phones.webp" srcset="img/appa-phones-m.webp 560w, img/appa-phones.webp 1100w" sizes="(max-width:700px) 70vw, 34vw" alt="La app ¡appa! en dos celulares" loading="lazy" width="1088" height="1397">
+        <div class="apar"><div class="afl"><img src="img/appa-phones.webp" srcset="img/appa-phones-m.webp 560w, img/appa-phones.webp 1100w" sizes="(max-width:700px) 70vw, 34vw" alt="La app ¡appa! en dos celulares" loading="lazy" width="1088" height="1397"></div></div>
       </div>
     </div>
   </section>

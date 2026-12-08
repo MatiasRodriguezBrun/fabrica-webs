@@ -51,20 +51,47 @@
 
   /* Marcas reales con su piso (muestra de la web actual) */
   var B = [
-    ['Lacoste','Unisex','1','lacoste-1'],["Levi's",'Unisex','1','levis-1'],['Paula Cahen D’Anvers','Mujer','2','paulacahen'],['Markova','Mujer','1','markova-1'],['Wanama','Mujer','1','wanama-2'],['Selú','Mujer','1','selu-1'],['Equus','Hombre','1','equus'],['Macowens','Hombre','2','macowens'],['Tascani','Hombre','2','tascani'],['Penguin','Hombre','2','penguin'],
-    ['Converse','Unisex','2','converse'],['Crocs','Calzado','2','crocs'],['Grimoldi','Calzado','1','grimoldi'],['Puma','Deporte','1','puma'],
-    ['Samsung','Tecnología','1','samsung'],['Motorola','Tecnología','1','motorola'],['Frávega','Tecnología','2','fravega'],['OneClick','Tecnología','1','oneclick'],
-    ['Isadora','Belleza','2','isadora-1'],['Pandora','Accesorios','1','pandora-logo'],['Prüne','Mujer','2','prune'],['Más Visión','Salud','1','mas-vision'],
-    ['Home Collection','Hogar y Deco','2','homecollection'],['La Cardeuse','Hogar y Deco','1','lacardeuse'],['Simmons','Hogar y Deco','2','simmons-1'],
-    ['Cheeky','Niños','1','cheeky-1'],['El Mundo del Juguete','Niños','2','el-mundo-del-juguete'],['Neverland','Entretenimiento','3','neverland'],
-    ['Starbucks','Gastronomía','PB','starbucks-ok'],['Havanna','Gastronomía','2','havanna'],["McDonald's",'Gastronomía','3','mcdonalds'],['Mostaza','Gastronomía','3','mostaza'],['KFC','Gastronomía','3','kfc'],
-    ['Swiss Medical','Salud','PB','swiss-medical'],['Vacunar','Salud','PB','vacunar'],['Santander','Servicios','PB','santander'],['Cinemark Hoyts','Entretenimiento','3','cinemark-logo-web']
+    ["47 Street", "Mujer", "1", "47-street"],["Adidas", "Deporte", "1", "adidas"],["Akiabara", "Mujer", "1", "akiabara"],["Alpinestars", "Deporte", "2", "alpinestars"],
+    ["Animal", "Unisex", "2", "animal"],["Atomik", "Deporte", "1", "atomik"],["Awada", "Mujer", "1", "awada"],["Ay Not Dead", "Unisex", "2", "ay-not-dead"],
+    ["B+D", "Hogar y Deco", "PB", "b-d"],["Bear Atelier", "Niños", "PB", "bear-atelier"],["Beauty 24", "Belleza", "1", "beauty-24"],["Bensimon", "Hombre", "1", "bensimon"],
+    ["Biferdil", "Belleza", "PB", "biferdil"],["Big Box", "Accesorios", "1", "big-box"],["Bizou", "Belleza", "1", "bizou"],["Blom Expend", "Gastronomía", "3", "blom-expend"],
+    ["Boardriders", "Deporte", "2", "boardriders"],["Bolivia", "Unisex", "1", "bolivia"],["Bowen", "Hombre", "1", "bowen"],["Brioche Dorée", "Gastronomía", "1", "brioche-doree"],
+    ["Burger King", "Gastronomía", "3", "burger-king"],["Caro Cuore", "Mujer", "1", "caro-cuore"],["Caseland", "Tecnología", "1", "caseland"],["Cerini", "Servicios", "2", "cerini"],
+    ["Cheeky", "Niños", "1", "cheeky-1"],["Cinemark Hoyts", "Entretenimiento", "3", "cinemark-logo-web"],["City Girl", "Belleza", "2", "city-girl"],["Claro", "Servicios", "2", "claro"],
+    ["Cofe Plus", "Gastronomía", "2", "cofe-plus"],["Como Quieres", "Mujer", "1", "como-quieres"],["Converse", "Unisex", "2", "converse"],["Cotton Candy Land", "Entretenimiento", "3", "cotton-candy"],
+    ["Creciendo", "Niños", "2", "creciend"],["Cristóbal Colón", "Unisex", "1", "cristobal-colon"],["Crocs", "Calzado", "2", "crocs"],["Cuesta Blanca", "Mujer", "1", "cuesta-blanca"],
+    ["Cuk", "Hogar y Deco", "1", "cuk"],["Definit", "Belleza", "2", "definit"],["Despegar", "Servicios", "2", "despegar"],["Devré", "Hombre", "1", "devre"],
+    ["Diggit", "Tecnología", "1", "diggit"],["Distrito Bs As", "Gastronomía", "3", "distrito-bs-as"],["Drims", "Hogar y Deco", "2", "drims"],["Educando", "Niños", "1", "educando"],
+    ["El Don", "Hombre", "2", "el-don"],["El Mundo del Juguete", "Niños", "2", "el-mundo-del-juguete"],["Equus", "Hombre", "1", "equus"],["Farmacity", "Salud", "PB", "farmacity"],
+    ["Focu", "Accesorios", "1", "focu"],["Frávega", "Tecnología", "2", "fravega"],["Galpón de Ropa", "Unisex", "2", "galpon-de-ropa"],["Game Club", "Entretenimiento", "PB", "game-club"],
+    ["Ganga Home", "Hogar y Deco", "2", "ganga-home"],["Garantía Ya", "Servicios", "1", "garantia-ya"],["Get The Look", "Belleza", "1", "get-the-look"],["Green Eat", "Gastronomía", "3", "green-eat"],
+    ["Grimoldi", "Calzado", "1", "grimoldi"],["Havanna", "Gastronomía", "2", "havanna"],["Home Collection", "Hogar y Deco", "2", "homecollection"],["IEY", "Tecnología", "1", "iey"],
+    ["Isadora", "Belleza", "2", "isadora-1"],["Jano’s", "Servicios", "PB", "jano-s"],["Key Biscayne", "Hombre", "1", "key-biscayne"],["KFC", "Gastronomía", "3", "kfc"],
+    ["King of the Kongo", "Unisex", "2", "king-of-the-kongo"],["La Cardeuse", "Hogar y Deco", "1", "lacardeuse"],["Lacoste", "Unisex", "1", "lacoste"],["Las Pepas", "Mujer", "2", "las-pepas"],
+    ["Levi's", "Unisex", "1", "levis-1"],["Lucky Brand", "Unisex", "2", "lucky-brand"],["Lázaro", "Mujer", "2", "lazaro"],["Macowens", "Hombre", "2", "macowens"],
+    ["Maldini", "Gastronomía", "3", "maldini"],["Markova", "Mujer", "1", "markova"],["McDonald's", "Gastronomía", "3", "mcdonalds"],["Milanga & Co", "Gastronomía", "3", "milanga-co"],
+    ["Mimo & Co", "Niños", "1", "mimo-co"],["Miniso", "Accesorios", "PB", "miniso"],["Mostaza", "Gastronomía", "3", "mostaza"],["Motorola", "Tecnología", "1", "motorola"],
+    ["Movistar", "Tecnología", "1", "movistar"],["Mythic", "Accesorios", "1", "mythic"],["Más Visión", "Salud", "PB", "mas-vision"],["Natura", "Belleza", "1", "natura"],
+    ["Neverland", "Entretenimiento", "3", "neverland"],["New Balance", "Deporte", "1", "new-balance"],["OneClick", "Tecnología", "1", "oneclick"],["Pandora", "Accesorios", "1", "pandora-logo"],
+    ["Patagonia Flooring", "Hogar y Deco", "2", "patagonia-flooring"],["Paula Cahen D’Anvers", "Mujer", "2", "paulacahen"],["Penguin", "Hombre", "2", "penguin"],["Pizza Alla Pala", "Gastronomía", "3", "pizza-alla-pala"],
+    ["Plaza Música", "Entretenimiento", "2", "plaza-musica"],["Plegaria", "Unisex", "2", "plegaria"],["Prototype", "Unisex", "2", "prototype"],["Prüne", "Mujer", "2", "prune"],
+    ["Puma", "Deporte", "1", "puma"],["Rip Curl", "Deporte", "2", "rip-curl"],["Rouge", "Belleza", "1", "rouge"],["Safari", "Entretenimiento", "1", "safari"],
+    ["Samsung", "Tecnología", "1", "samsung"],["Santa Bohemia", "Mujer", "1", "santa-bohemia"],["Santander", "Servicios", "PB", "santander"],["Selú", "Mujer", "1", "selu-1"],
+    ["Shibinda", "Mujer", "2", "shibinda"],["Simmons", "Hogar y Deco", "2", "simmons-1"],["Skechers", "Deporte", "1", "skechers"],["Skinko", "Belleza", "2", "skinko"],
+    ["Starbucks", "Gastronomía", "PB", "starbucks-ok"],["Sweet", "Mujer", "1", "sweet"],["Swiss Medical", "Salud", "PB", "swiss-medical"],["Tascani", "Hombre", "2", "tascani"],
+    ["Top White", "Mujer", "2", "top-white"],["Tostado", "Gastronomía", "PB", "tostado"],["Tucson", "Gastronomía", "PB", "tucson"],["Tussy", "Unisex", "2", "tussy"],
+    ["Vacunar", "Salud", "PB", "vacunar"],["Vans", "Calzado", "2", "vans"],["VDH", "Hombre", "2", "vdh"],["Victoria's Secret", "Mujer", "1", "victoria-s-secret"],
+    ["Wanama", "Mujer", "1", "wanama-2"],["Wine Up", "Gastronomía", "PB", "wine-up"],["Yenny", "Entretenimiento", "3", "yenny"],["Zara", "Unisex", "1", "zara"]
   ];
+  /* Primero las más conocidas; el resto, por orden alfabético */
+  var TOP = ['Zara', 'Adidas', "Levi's", 'Lacoste', "Victoria's Secret", 'Samsung', 'Starbucks', 'Puma', 'New Balance', 'Vans', 'Converse', 'Skechers', "McDonald's", 'Burger King', 'Havanna', 'Cinemark Hoyts', 'Farmacity', 'Natura', 'Pandora', 'Miniso', 'Motorola', 'Frávega', 'Crocs', 'Grimoldi'];
+  B.sort(function (x, y) { var a = TOP.indexOf(x[0]), b = TOP.indexOf(y[0]); a = a < 0 ? 99 : a; b = b < 0 ? 99 : b; return a - b || x[0].localeCompare(y[0], 'es'); });
   window.DOT_B = B;
 
   /* Cinta de logos (la de siempre) */
-  var LM = {"cheeky-1": [799, 133, 0.352], "cinemark-logo-web": [763, 141, 0.319], "converse": [649, 437, 0.252], "crocs": [614, 136, 0.446], "el-mundo-del-juguete": [900, 675, 0.956], "equus": [824, 209, 0.331], "fravega": [654, 509, 0.254], "grimoldi": [670, 367, 0.132], "havanna": [709, 636, 0.393], "homecollection": [817, 547, 0.12], "isadora-1": [506, 137, 0.148], "kfc": [384, 353, 0.33], "lacardeuse": [894, 146, 0.281], "lacoste-1": [646, 113, 0.247], "levis-1": [664, 285, 0.591], "macowens": [900, 109, 0.313], "markova-1": [616, 102, 0.313], "mas-vision": [864, 182, 0.21], "mcdonalds": [813, 542, 0.267], "mostaza": [766, 474, 0.312], "motorola": [881, 212, 0.28], "neverland": [838, 480, 0.18], "oneclick": [798, 159, 0.391], "pandora-logo": [878, 196, 0.281], "paulacahen": [866, 287, 0.098], "penguin": [693, 249, 0.299], "prune": [768, 212, 0.178], "puma": [515, 404, 0.214], "samsung": [597, 107, 0.425], "santander": [695, 139, 0.236], "selu-1": [900, 320, 0.223], "simmons-1": [647, 409, 0.494], "starbucks-ok": [437, 439, 0.407], "swiss-medical": [859, 141, 0.187], "tascani": [620, 125, 0.276], "vacunar": [824, 252, 0.187], "wanama-2": [868, 145, 0.228]};
-  var tiles = B.map(function (b) {
+  var LM = {"47-street": [698, 115, 0.371], "adidas": [429, 275, 0.408], "akiabara": [661, 102, 0.407], "alpinestars": [785, 166, 0.231], "animal": [569, 170, 0.54], "atomik": [1295, 551, 0.283], "awada": [595, 146, 0.168], "ay-not-dead": [662, 165, 0.499], "b-d": [593, 178, 0.507], "bear-atelier": [1457, 278, 0.106], "beauty-24": [615, 150, 0.175], "bensimon": [723, 119, 0.183], "biferdil": [650, 139, 0.326], "big-box": [1382, 440, 0.31], "bizou": [1115, 1115, 0.927], "blom-expend": [521, 278, 0.359], "boardriders": [788, 179, 0.211], "bolivia": [616, 176, 0.322], "bowen": [900, 675, 0.066], "brioche-doree": [1376, 766, 0.55], "burger-king": [1009, 1103, 0.63], "caro-cuore": [722, 121, 0.224], "caseland": [644, 155, 0.489], "cerini": [560, 137, 0.233], "cheeky-1": [799, 133, 0.352], "cinemark-logo-web": [763, 141, 0.319], "city-girl": [1370, 200, 0.123], "claro": [562, 214, 0.269], "cofe-plus": [1437, 568, 0.232], "como-quieres": [724, 135, 0.409], "converse": [649, 437, 0.252], "cotton-candy": [1405, 884, 0.293], "creciend": [673, 227, 0.213], "cristobal-colon": [442, 377, 0.372], "crocs": [614, 136, 0.446], "cuesta-blanca": [528, 251, 0.154], "cuk": [1396, 752, 0.366], "definit": [659, 182, 0.246], "despegar": [502, 612, 0.476], "devre": [614, 143, 0.226], "diggit": [1394, 618, 0.415], "distrito-bs-as": [1407, 282, 0.674], "drims": [1992, 1588, 0.139], "educando": [764, 169, 0.241], "el-don": [1390, 381, 0.28], "el-mundo-del-juguete": [900, 675, 0.956], "equus": [824, 209, 0.331], "exellssior": [900, 675, 0.951], "farmacity": [889, 203, 0.338], "focu": [1075, 1070, 0.653], "fravega": [654, 509, 0.254], "galpon-de-ropa": [1400, 239, 0.307], "game-club": [1331, 654, 0.316], "ganga-home": [762, 159, 0.148], "garantia-ya": [1409, 711, 0.164], "get-the-look": [536, 323, 0.225], "green-eat": [1462, 258, 0.231], "grimoldi": [670, 367, 0.132], "havanna": [709, 636, 0.393], "homecollection": [817, 547, 0.12], "iey": [1382, 412, 0.384], "isadora-1": [506, 137, 0.148], "jano-s": [1086, 1095, 0.162], "key-biscayne": [1565, 506, 0.15], "kfc": [384, 353, 0.33], "king-of-the-kongo": [584, 251, 0.177], "lacardeuse": [894, 146, 0.281], "lacoste-1": [646, 113, 0.247], "lacoste": [753, 147, 0.273], "las-pepas": [683, 137, 0.28], "lazaro": [616, 128, 0.292], "levis-1": [664, 285, 0.591], "lucky-brand": [1035, 677, 0.271], "macowens": [900, 109, 0.313], "maldini": [464, 407, 0.173], "markova-1": [616, 102, 0.313], "markova": [736, 119, 0.304], "mas-vision": [864, 182, 0.21], "mcdonalds": [813, 542, 0.267], "milanga-co": [724, 96, 0.268], "mimo-co": [689, 122, 0.289], "miniso": [937, 1099, 0.697], "mostaza": [766, 474, 0.312], "motorola": [881, 212, 0.28], "movistar": [761, 193, 0.256], "mythic": [1425, 296, 0.22], "natura": [1384, 1043, 0.189], "neverland": [838, 480, 0.18], "new-balance": [519, 295, 0.342], "oneclick": [798, 159, 0.391], "pandora-logo": [878, 196, 0.281], "patagonia-flooring": [884, 341, 0.175], "paulacahen": [866, 287, 0.098], "penguin": [693, 249, 0.299], "pizza-alla-pala": [1406, 623, 0.212], "plaza-musica": [1087, 1087, 0.175], "plegaria": [966, 244, 0.457], "prototype": [726, 104, 0.43], "prune": [768, 212, 0.178], "puma": [515, 404, 0.214], "rip-curl": [678, 109, 0.412], "rouge": [1407, 371, 0.209], "safari": [866, 940, 0.128], "samsung": [597, 107, 0.425], "santa-bohemia": [632, 194, 0.089], "santander": [695, 139, 0.236], "selu-1": [900, 320, 0.223], "shibinda": [656, 131, 0.311], "simmons-1": [647, 409, 0.494], "skechers": [758, 84, 0.55], "skinko": [701, 144, 0.044], "starbucks-ok": [437, 439, 0.407], "sweet": [605, 119, 0.504], "swiss-medical": [859, 141, 0.187], "tascani": [620, 125, 0.276], "top-white": [1565, 182, 0.506], "tostado": [1265, 386, 0.498], "tucson": [536, 259, 0.193], "tussy": [542, 238, 0.438], "vacunar": [824, 252, 0.187], "vans": [525, 194, 0.511], "vdh": [1530, 638, 0.289], "victoria-s-secret": [698, 239, 0.15], "wanama-2": [868, 145, 0.228], "wine-up": [413, 413, 0.636], "yenny": [644, 245, 0.299], "zara": [1492, 633, 0.297]};
+  var TB = B.slice().sort(function (x, y) { return (x[3].length * 7 + x[3].charCodeAt(0)) % 13 - (y[3].length * 7 + y[3].charCodeAt(0)) % 13; });
+  var tiles = TB.map(function (b) {
     var m = LM[b[3]]; if (!m) return '';
     var r = m[0] / m[1], area = 3700 * Math.min(1.6, Math.max(.75, Math.sqrt(.32 / m[2])));
     var h = Math.sqrt(area / r); h = Math.max(18, Math.min(56, h)); var w = h * r;
@@ -75,8 +102,9 @@
   /* 3 carriles: se reparten las marcas y cada uno va a su ritmo */
   $$('[data-row]').forEach(function (row, k) {
     var t = tiles.filter(function (_, i) { return i % 3 === k; }).join('');
-    row.innerHTML = t + t + t;
-    row.style.animationDuration = [95, 115, 105][k] + 's';
+    var cnt = tiles.filter(function (_, i) { return i % 3 === k; }).length;
+    row.innerHTML = t + t;
+    row.style.animationDuration = Math.round(cnt * [5.6, 6.4, 6][k]) + 's';
   });
 
   /* Buscador + tarjetas por marca */
@@ -131,9 +159,10 @@
   var calm = 0, hov = -1, fine = matchMedia('(hover:hover) and (pointer:fine)');
   function layout() {
     var s = sizes();
-    cards.forEach(function (c, i) { var big = i === idx || (i === hov && !mobile.matches); c.style.width = (big ? s.on : s.off) + 'px'; c.classList.toggle('on', i === idx); c.classList.toggle('past', i < idx); c.classList.toggle('hov', i === hov && i !== idx); c.setAttribute('aria-hidden', i !== idx); });
+    cards.forEach(function (c, i) { var big = i === idx || (i === hov && !mobile.matches); c.style.width = (big ? s.on : s.off) + 'px'; c.classList.toggle('on', i === idx); c.classList.toggle('past', i < idx); c.classList.toggle('prev', i === idx - 1); c.classList.toggle('hov', i === hov && i !== idx); c.setAttribute('aria-hidden', i !== idx); });
     track.style.setProperty('--on', s.on + 'px');
-    track.style.transform = 'translateX(' + (-idx * (s.off + GAP)) + 'px)';
+    var peek = idx > 0 ? (mobile.matches ? 26 : 0) : 0;
+    track.style.transform = 'translateX(' + (-idx * (s.off + GAP) + peek) + 'px)';
     $('#nBar').style.width = ((idx + 1) / n * 100) + '%';
     $('#nPrev').disabled = idx === 0; $('#nNext').disabled = idx === n - 1;
   }

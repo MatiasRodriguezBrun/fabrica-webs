@@ -214,6 +214,20 @@
   }
 
   /* Newsletter (demo) */
+  /* Cómo llegar: abierto o cerrado ahora (hora de Buenos Aires) */
+  var vnow = $('#vnow');
+  if (vnow) {
+    var paintNow = function () {
+      var p = new Intl.DateTimeFormat('en-GB', { timeZone: 'America/Argentina/Buenos_Aires', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date());
+      var hh = +p.find(function (x) { return x.type === 'hour'; }).value % 24;
+      var open = hh >= 10 && hh < 22;
+      vnow.classList.toggle('off', !open);
+      $('#vnowT').innerHTML = open ? '<b>' + T('Abierto ahora') + '</b> · ' + T('los locales cierran a las 22 h') : '<b>' + T('Cerrado ahora') + '</b> · ' + T('abrimos a las 10 h');
+      vnow.hidden = false;
+    };
+    paintNow(); setInterval(paintNow, 60000);
+  }
+
   /* Detalle de cada novedad */
   var nm = $('#nmodal'), lastF = null;
   function openDet(c) {
@@ -246,7 +260,8 @@
     window.addEventListener('scroll', onSc, { passive: true });
     setTimeout(showPop, 45000);
     $('.nlp-x', pop).onclick = hidePop;
-    $('#nlpf').addEventListener('submit', function (e) { e.preventDefault(); $('#nlpf').hidden = true; $('#nlpok').hidden = false; ss('dotnl', '1'); setTimeout(hidePop, 2200); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && pop.classList.contains('open')) hidePop(); });
+    $('#nlpf').addEventListener('submit', function (e) { e.preventDefault(); var nm1 = ($('#nlpn').value || '').trim().split(/\s+/)[0]; $('#nlpokT').textContent = nm1 ? T('¡Listo,') + ' ' + nm1 + '!' : T('¡Listo!'); $('#nlpf').hidden = true; $('#nlplegal').hidden = true; $('#nlpok').hidden = false; ss('dotnl', '1'); setTimeout(hidePop, 2200); });
   }
   var nlf = $('#nlf');
   if (nlf) nlf.addEventListener('submit', function (e) { e.preventDefault(); nlf.hidden = true; $('#nlok').hidden = false; ss('dotnl', '1'); if (pop && !pop.hidden) hidePop(); });

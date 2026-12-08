@@ -733,6 +733,45 @@ body{overflow-x:clip}
   .stop .mph{display:block;margin-top:20px;border-radius:14px;overflow:hidden;aspect-ratio:4/3}
   .stop .mph img{width:100%;height:100%;object-fit:cover}
 }
+
+/* ¡appa! más medido */
+.appalogo{height:.9em;vertical-align:-.21em;margin-left:.06em}
+/* Horarios: tres datos grandes */
+.vnow{display:flex;align-items:center;gap:10px;margin:-14px 0 28px;font:400 15px/1.4 var(--body);color:#5a524d}
+.vnow b{font-weight:600;color:var(--ink)}
+.vdot{width:8px;height:8px;border-radius:50%;background:#2f9e62;box-shadow:0 0 0 0 rgba(47,158,98,.45);animation:vpulse 2.4s ease-out infinite}
+.vnow.off .vdot{background:#b8b0a6;animation:none}
+@keyframes vpulse{70%{box-shadow:0 0 0 8px rgba(47,158,98,0)}100%{box-shadow:0 0 0 0 rgba(47,158,98,0)}}
+.vhrs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0 0 34px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.vhrs>div{padding:22px 20px 22px 0}
+.vhrs>div+div{padding-left:20px;border-left:1px solid var(--line)}
+.vhrs dt{font:500 14px/1.3 var(--body);color:var(--ink);margin:0 0 10px}
+.vhrs .hn{margin:0;font:400 clamp(40px,3.6vw,56px)/.9 var(--display);letter-spacing:.01em;color:var(--ink);white-space:nowrap}
+.vhrs .hn i{font-style:normal;color:#b8b0a6;margin:0 .06em}
+.vhrs .hn small{font:500 15px/1 var(--body);margin-left:6px;color:var(--muted)}
+.vhrs .hc{margin:10px 0 0;font:300 14px/1.45 var(--body);color:#5a524d}
+@media (max-width:560px){.vhrs{grid-template-columns:1fr}.vhrs>div{padding:18px 0}.vhrs>div+div{padding-left:0;border-left:0;border-top:1px solid var(--line)}}
+/* Pop-up: foto arriba, campos livianos */
+.nlpop{padding:0;overflow:hidden;width:min(360px,calc(100vw - 24px))}
+.nlp-ph{height:132px;overflow:hidden}
+.nlp-ph img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 1.6s cubic-bezier(.16,1,.3,1)}
+.nlpop.open .nlp-ph img{transform:none}
+.nlp-x{top:12px;right:12px;width:34px;height:34px;background:rgba(255,255,255,.92);color:var(--ink)}
+.nlp-x:hover{background:#fff}
+.nlp-in{padding:24px 26px 22px}
+.nlpop h3{font:400 34px/1 var(--display);text-transform:uppercase;letter-spacing:.01em;margin:0 0 8px}
+.nlp-p{margin:0 0 16px;max-width:32ch}
+.nlp-f{gap:0}
+.nlp-f input{border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;padding:13px 0;font-size:15px}
+.nlp-f input:focus{border-color:var(--ink)}
+.nlp-f .btn{margin-top:20px}
+.nlp-legal{margin:14px 0 0;font:400 12px/1.4 var(--body);color:var(--muted)}
+.nlp-ok{margin:4px 0 0;display:grid;gap:4px}
+.nlp-ok b{font:400 30px/1 var(--display);text-transform:uppercase;letter-spacing:.01em}
+.nlp-ok span{font:300 15px/1.5 var(--body)}
+.vhrs dt{text-transform:none!important;letter-spacing:0!important}
+@media (max-width:560px){.vhrs>div{display:grid;grid-template-columns:1fr auto;column-gap:16px;align-items:center}.vhrs dt{grid-column:1;margin:0}.vhrs .hc{grid-column:1;margin:4px 0 0}.vhrs .hn{grid-column:2;grid-row:1/span 2;font-size:44px}}
+.nlp-ok[hidden],.nlp-f[hidden],.nlp-legal[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -931,16 +970,14 @@ body{overflow-x:clip}
         <iframe src="https://www.google.com/maps?q=DOT+Baires+Shopping,+Vedia+3626,+CABA&amp;z=16&amp;output=embed" title="Mapa de Google del DOT Baires Shopping" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
       </div>
       <div class="vtx" data-r>
-        <p class="eyb">Ubicación</p>
         <h2 class="d" id="h-visita">Encontrá el DOT</h2>
         <p class="vaddr">Vedia 3626, Saavedra. Al lado de la General Paz.</p>
-        <div class="vhours">
-          <h3>Horarios</h3>
-          <dl>
-            <div><dt>Locales</dt><dd>Todos los días<span>10 a 22 h</span></dd></div>
-            <div><dt>Gastronomía</dt><dd>Lunes a jueves<span>10 a 23 h</span></dd><dd>Viernes a domingo, feriados y vísperas<span>10 a 00 h</span></dd></div>
-          </dl>
-        </div>
+        <p class="vnow" id="vnow" hidden><span class="vdot" aria-hidden="true"></span><span id="vnowT"></span></p>
+        <dl class="vhrs">
+          <div><dt>Locales</dt><dd class="hn">10<i>–</i>22<small>h</small></dd><dd class="hc">Todos los días</dd></div>
+          <div><dt>Gastronomía</dt><dd class="hn">10<i>–</i>23<small>h</small></dd><dd class="hc">Lunes a jueves</dd></div>
+          <div><dt>Gastronomía</dt><dd class="hn">10<i>–</i>00<small>h</small></dd><dd class="hc">Viernes a domingo, feriados y vísperas</dd></div>
+        </dl>
         <p class="vpark"><span class="pk" aria-hidden="true">P</span><span>Recordá: con ¡appa! tenés <b>2 horas de parking sin cargo</b>.</span></p>
         <a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=DOT+Baires+Shopping,+Vedia+3626,+CABA" target="_blank" rel="noopener">Cómo llegar<span class="ar" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span></a>
       </div>
@@ -959,12 +996,15 @@ body{overflow-x:clip}
 </div>
 
 <aside class="nlpop" id="nlpop" hidden aria-labelledby="nlp-t">
-  <button class="nlp-x" type="button" aria-label="Cerrar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-  <p class="eyb">DOT Baires Shopping</p>
-  <h3 id="nlp-t">Enterate primero</h3>
-  <p class="nlp-p">Eventos, promos y experiencias del DOT en tu mail.</p>
-  <form class="nlp-f" id="nlpf"><label class="sr" for="nlpn">Tu nombre</label><input id="nlpn" type="text" required placeholder="Tu nombre" autocomplete="given-name"><label class="sr" for="nlpm">Tu mail</label><input id="nlpm" type="email" required placeholder="Tu mail" autocomplete="email"><button class="btn" type="submit">Suscribirme<span class="ar" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span></button></form>
-  <p class="nlp-ok" id="nlpok" hidden>Listo, ya estás en la lista.</p>
+  <div class="nlp-ph"><img src="img/terraza-vista-m.webp" alt="" loading="lazy"></div>
+  <button class="nlp-x" type="button" aria-label="Cerrar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <div class="nlp-in">
+    <h3 id="nlp-t">Enterate primero</h3>
+    <p class="nlp-p">Promos, eventos y experiencias del DOT, antes que nadie.</p>
+    <form class="nlp-f" id="nlpf"><label class="sr" for="nlpn">Tu nombre</label><input id="nlpn" type="text" required placeholder="Tu nombre" autocomplete="given-name"><label class="sr" for="nlpm">Tu mail</label><input id="nlpm" type="email" required placeholder="Tu mail" autocomplete="email"><button class="btn" type="submit">Suscribirme<span class="ar" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span></button></form>
+    <p class="nlp-legal" id="nlplegal">Un mail cada tanto. Te das de baja cuando quieras.</p>
+    <p class="nlp-ok" id="nlpok" hidden><b id="nlpokT">¡Listo!</b><span>Te vamos a avisar primero.</span></p>
+  </div>
 </aside>
 
 <footer>

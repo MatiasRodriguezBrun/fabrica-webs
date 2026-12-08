@@ -4,7 +4,7 @@
   var D = {
     en: {
       'Todas': 'All', 'Moda': 'Fashion', 'Comer': 'Food', 'Servicios': 'Services', 'Deporte': 'Sports', 'Tecnología': 'Tech', 'Hogar': 'Home', 'Belleza': 'Beauty', 'Chicos': 'Kids', 'Niños': 'Kids', 'Tecnología': 'Tech', 'Belleza': 'Beauty', 'Unisex': 'Unisex', 'Entretenimiento': 'Entertainment', 'Salud': 'Health', 'Accesorios': 'Accessories', 'Bebés y Niños': 'Kids & Babies', 'Calzado': 'Footwear', 'Electro': 'Electronics', 'Estética': 'Beauty', 'Gastronomía': 'Dining', 'Hogar y Deco': 'Home & Decor', 'Hombre': 'Men', 'Hombre y Mujer': 'Men & Women', 'Mujer': 'Women', 'Varios': 'Other',
-      'Planta baja': 'Ground floor', 'Piso': 'Floor', 'Logo de': 'Logo of', 'No encontramos esa marca.': 'We couldn’t find that brand.', 'Ver todas las marcas': 'See all brands', 'Ver menos': 'Show less', 'Todos los pisos': 'All floors',
+      'Planta baja': 'Ground floor', 'Piso': 'Floor', 'Logo de': 'Logo of', 'No encontramos esa marca.': 'We couldn’t find that brand.', 'Ver todas las marcas': 'See all brands', 'Ver menos': 'Show less', 'Todos los pisos': 'All floors', 'Abierto ahora': 'Open now', 'los locales cierran a las 22 h': 'stores close at 10 pm', 'Cerrado ahora': 'Closed now', 'abrimos a las 10 h': 'we open at 10 am', '¡Listo,': 'Done,', '¡Listo!': 'Done!',
       'Plano del': 'Map of', 'planta baja': 'ground floor', 'piso': 'floor', 'con locales, servicios y gastronomía': 'with stores, services and dining',
       'dt.hi': 'Hi, I’m <b>DOTi</b>. I can help you plan your visit to DOT.',
       'dt.horarios': 'Stores are open <b>every day from 10 am to 10 pm</b>.<br>Restaurants: Monday to Thursday from 10 am to 11 pm, and Friday to Sunday, holidays and the day before holidays from 10 am to midnight.',
@@ -20,7 +20,7 @@
     },
     pt: {
       'Todas': 'Todas', 'Moda': 'Moda', 'Comer': 'Comer', 'Servicios': 'Serviços', 'Deporte': 'Esporte', 'Tecnología': 'Tecnologia', 'Hogar': 'Casa', 'Belleza': 'Beleza', 'Chicos': 'Infantil', 'Niños': 'Infantil', 'Tecnología': 'Tecnologia', 'Belleza': 'Beleza', 'Unisex': 'Unissex', 'Entretenimiento': 'Entretenimento', 'Salud': 'Saúde', 'Accesorios': 'Acessórios', 'Bebés y Niños': 'Bebês e Crianças', 'Calzado': 'Calçados', 'Electro': 'Eletrônicos', 'Estética': 'Estética', 'Gastronomía': 'Gastronomia', 'Hogar y Deco': 'Casa e Decoração', 'Hombre': 'Masculino', 'Hombre y Mujer': 'Masculino e Feminino', 'Mujer': 'Feminino', 'Varios': 'Outros',
-      'Planta baja': 'Térreo', 'Piso': 'Piso', 'Logo de': 'Logo de', 'No encontramos esa marca.': 'Não encontramos essa marca.', 'Ver todas las marcas': 'Ver todas as marcas', 'Ver menos': 'Ver menos', 'Todos los pisos': 'Todos os andares',
+      'Planta baja': 'Térreo', 'Piso': 'Piso', 'Logo de': 'Logo de', 'No encontramos esa marca.': 'Não encontramos essa marca.', 'Ver todas las marcas': 'Ver todas as marcas', 'Ver menos': 'Ver menos', 'Todos los pisos': 'Todos os andares', 'Abierto ahora': 'Aberto agora', 'los locales cierran a las 22 h': 'as lojas fecham às 22h', 'Cerrado ahora': 'Fechado agora', 'abrimos a las 10 h': 'abrimos às 10h', '¡Listo,': 'Pronto,', '¡Listo!': 'Pronto!',
       'Plano del': 'Mapa do', 'planta baja': 'térreo', 'piso': 'piso', 'con locales, servicios y gastronomía': 'com lojas, serviços e gastronomia',
       'dt.hi': 'Oi, eu sou a <b>DOTi</b>. Posso te ajudar com a sua visita ao DOT.',
       'dt.horarios': 'As lojas abrem <b>todos os dias das 10h às 22h</b>.<br>A gastronomia, de segunda a quinta das 10h às 23h, e de sexta a domingo, feriados e vésperas das 10h à meia-noite.',

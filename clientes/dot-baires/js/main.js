@@ -331,6 +331,21 @@
     });
   });
 
+  /* Armá tu plan: la línea se dibuja con el scroll y cada parada se enciende al llegar */
+  var tl = $('.tl');
+  if (tl && !reduce) {
+    document.documentElement.classList.add('js-tl');
+    var stops = $$('.stop', tl), pimg = $$('.plan-ph img');
+    gsap.to('.tl-fill', { scaleY: 1, ease: 'none', scrollTrigger: { trigger: tl, start: 'top 62%', end: 'bottom 62%', scrub: .6 } });
+    var setOn = function (k) {
+      stops.forEach(function (st, i) { st.classList.toggle('on', i <= k); });
+      pimg.forEach(function (im, i) { im.classList.toggle('on', i === Math.max(0, k)); });
+    };
+    stops.forEach(function (st, i) {
+      ScrollTrigger.create({ trigger: st, start: 'top 62%', onEnter: function () { setOn(i); }, onLeaveBack: function () { setOn(i - 1); } });
+    });
+  }
+
   /* Novedades: cada tarjeta entra de a una */
   gsap.from('#ntrack .ncard', { x: 120, opacity: 0, duration: 1.4, ease: 'expo.out', stagger: .1, scrollTrigger: { trigger: '#ntrack', start: 'top 85%' } });
   gsap.from('.nprog', { scaleX: 0, transformOrigin: 'left', duration: 1.6, ease: 'expo.out', scrollTrigger: { trigger: '.nprog', start: 'top 95%' } });

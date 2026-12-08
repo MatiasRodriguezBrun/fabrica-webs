@@ -679,6 +679,60 @@ a.soc:hover svg{opacity:1}
 .nlp-x{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;border:0;background:none;color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:background .4s var(--ease)}
 .nlp-x:hover{background:rgba(0,0,0,.06)}
 @media (max-width:700px){.nlpop{left:12px;right:12px;bottom:12px;width:auto}}
+
+/* ¡appa! vectorial: la altura de la "a" iguala la mayúscula */
+.appalogo{height:1.12em;vertical-align:-.33em;margin-left:.1em}
+/* Novedades: Ver detalle dentro del texto */
+.ncard .in .nmore{position:static;display:inline-flex;align-items:center;gap:4px;margin-top:18px;padding:0;background:none;border:0;border-bottom:1px solid rgba(255,255,255,.55);border-radius:0;backdrop-filter:none;-webkit-backdrop-filter:none;font:500 14px/1.6 var(--body);opacity:0;transform:translateY(6px)}
+.ncard.on .in .nmore,.ncard.hov .in .nmore{opacity:1;transform:none}
+/* Cómo llegar, más liviano */
+.vaddr{margin:0 0 36px;max-width:none}
+.vhours h3{font:500 11px/1 var(--body);letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin:0 0 14px}
+.vhours dl{margin:0 0 32px;display:block}
+.vhours dl>div{display:grid;grid-template-columns:130px 1fr;gap:6px 24px;padding:16px 0;border-top:1px solid var(--line)}
+.vhours dl>div:last-child{border-bottom:1px solid var(--line)}
+.vhours dt{font:500 15px/1.5 var(--body);color:var(--ink);letter-spacing:0;text-transform:none;margin:0;grid-row:span 2}
+.vhours dd{grid-column:2;margin:0;font:300 15px/1.5 var(--body);display:flex;justify-content:space-between;gap:16px}
+.vhours dd span{font-weight:500;white-space:nowrap}
+.vpark{display:flex;align-items:center;gap:14px;margin:0 0 32px;border-top:0;padding-top:0;font:300 15px/1.5 var(--body)}
+.vpark b{font-weight:600}
+.vpark .pk{flex:none;width:34px;height:34px;border-radius:9px;background:var(--ink);color:#fff;display:grid;place-items:center;font:600 17px/1 var(--body)}
+@media (max-width:560px){.vhours dl>div{grid-template-columns:1fr}.vhours dt{grid-row:auto}.vhours dd{grid-column:1}}
+/* Armá tu plan: el caminito */
+body{overflow-x:clip}
+.plan{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(40px,7vw,128px);align-items:start}
+.plan-l{position:sticky;top:clamp(90px,12vh,130px)}
+.plan-l h2{display:grid;margin:0}.plan-l h2 .d{font-size:clamp(40px,4.2vw,68px)}
+.plan-l>p{font:300 18px/1.55 var(--body);max-width:36ch;margin:18px 0 0}
+.plan-ph{position:relative;margin-top:36px;height:min(52vh,520px);border-radius:16px;overflow:hidden;background:#e9e5dd}
+.plan-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity 1.1s var(--ease),transform 1.8s cubic-bezier(.16,1,.3,1)}
+.plan-ph img.on{opacity:1;transform:none}
+.tl{position:relative;list-style:none;margin:0;padding:clamp(8px,6vh,64px) 0 clamp(40px,10vh,120px) 52px}
+.tl-track,.tl-fill{position:absolute;left:7px;top:calc(clamp(8px,6vh,64px) + 10px);bottom:calc(clamp(40px,10vh,120px) + 40px);width:1px}
+.tl-track{background:var(--line)}
+.tl-fill{background:var(--ink);transform-origin:top;transform:scaleY(0)}
+.stop{position:relative;padding-bottom:clamp(90px,16vh,170px)}
+.stop:last-child{padding-bottom:0}
+.stop::before{content:"";position:absolute;left:-52px;top:3px;width:15px;height:15px;border-radius:50%;border:1px solid #c9c2b8;background:var(--bg,#faf7f2);transition:background .6s var(--ease),border-color .6s var(--ease),transform .7s cubic-bezier(.3,1.5,.5,1)}
+.stop .t{display:block;font:500 11px/1 var(--body);letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:16px}
+.stop h3{font:400 clamp(26px,2.6vw,40px)/1.1 var(--body);letter-spacing:-.025em;margin:0 0 14px;max-width:18ch}
+.stop p{font:300 17px/1.6 var(--body);margin:0;max-width:40ch;color:#5a524d}
+.stop .link{display:inline-flex;margin-top:18px}
+.stop .mph{display:none}
+.js-tl .stop>*{opacity:.28;transition:opacity .9s var(--ease)}
+.js-tl .stop.on>*{opacity:1}
+.stop.on::before{background:var(--ink);border-color:var(--ink);transform:scale(1.1)}
+@media (max-width:860px){
+  .plan{grid-template-columns:1fr;gap:28px}
+  .plan-l{position:static}
+  .plan-ph{display:none}
+  .tl{padding:8px 0 0 40px}
+  .tl-track,.tl-fill{left:7px;top:18px;bottom:40px}
+  .stop::before{left:-40px}
+  .stop{padding-bottom:64px}
+  .stop .mph{display:block;margin-top:20px;border-radius:14px;overflow:hidden;aspect-ratio:4/3}
+  .stop .mph img{width:100%;height:100%;object-fit:cover}
+}
 </style>
 <link rel="alternate" hreflang="es" href="/">
 <link rel="alternate" hreflang="en" href="/en/">
@@ -742,13 +796,13 @@ a.soc:hover svg{opacity:1}
     </div>
     <div class="ntrack-wrap">
       <div class="ntrack" id="ntrack" aria-live="polite">
-        <article class="ncard pz on" style="--p:url(../img/promos/extra-magia-m.webp)" data-big="img/promos/extra-magia.webp"><img src="../img/promos/extra-magia-m.webp" alt="Pieza de la promo: ¡Tus compras tienen extra magia!" draggable="false" loading="lazy" decoding="async"><div class="in"><span class="when">December 9 to 11</span><h3>Your shopping gets extra magic!</h3><p>Upload a receipt of $180,000 or more in ¡appa! and get a ¡appa! GIFT of up to $50,000.</p></div><span class="nmore">See details</span><div class="ndet" hidden><p>Cargá tu factura en ¡appa! y llevate más.</p><p>Por compras desde $180.000, te regalamos $35.000 en ¡appa! GIFT. Por compras desde $250.000, te regalamos $50.000 en ¡appa! GIFT.</p><p>Usá tus ¡appa! GIFT hasta el 18/12 y participá por $250.000 adicionales para usar el 24/12.</p></div></article>
-        <article class="ncard pz" style="--p:url(../img/promos/papa-noel-m.webp)" data-big="img/promos/papa-noel.webp"><img src="../img/promos/papa-noel-m.webp" alt="Pieza de la promo: Sacate tu foto con Papá Noel" draggable="false" loading="lazy" decoding="async"><div class="in"><span class="when">December 8 to 23</span><h3>Take your photo with Santa</h3><p>Varios turnos por día. Ingresá escaneando con ¡appa!.</p></div><span class="nmore">See details</span><div class="ndet" hidden><p>Del 8 al 22 de diciembre: de 12 a 13:30 h, de 14:30 a 16:30 h, de 17 a 19 h y de 19:30 a 21 h.</p><p>23 de diciembre: de 15 a 17 h, de 17:30 a 19 h, de 19:30 a 21 h y de 22 a 00 h.</p><p>Ingresá escaneando con ¡appa!. La fila cierra 90 minutos antes del horario de finalización.</p></div></article>
-        <article class="ncard pz" style="--p:url(../img/promos/pasito-m.webp)" data-big="img/promos/pasito.webp"><img src="../img/promos/pasito-m.webp" alt="Pieza de la promo: Tus pasitos valen doble" draggable="false" loading="lazy" decoding="async"><div class="in"><span class="when">Del 19 de noviembre al 19 de enero</span><h3>Your steps count double</h3><p>Walk around DOT with Pasito in ¡appa! and your steps count double.</p></div><span class="nmore">See details</span><div class="ndet" hidden><p>Caminá el shopping y duplicá tus pasos con Pasito en ¡appa!.</p></div></article>
-        <article class="ncard pz" style="--p:url(../img/promos/macro-m.webp)" data-big="img/promos/macro.webp"><img src="../img/promos/macro-m.webp" alt="Pieza de la promo: Macro" draggable="false" loading="lazy" decoding="async"><div class="in"><span class="when">Thursdays until December 10</span><h3>Macro</h3><p>20% de ahorro y hasta 6 cuotas sin interés en locales adheridos.</p></div><span class="nmore">See details</span><div class="ndet" hidden><p>Todos los jueves del 19/11 al 10/12, con tarjetas de crédito Macro.</p><p>20% de ahorro, sin tope de reintegro. Hasta 6 cuotas sin interés.</p><h4>Participating stores</h4><p class="stores">Animal, Ben Simon, Bowen, Creciendo, Devré, El Mundo del Juguete, Key Biscayne, Lázaro, Lucky Brand, Macowens, New Balance, Portsaid, Prototype, Rochas, Santa Bohemia, Selú, Sweet, Tascani, Ver, XL</p></div></article>
-        <article class="ncard pz" style="--p:url(../img/promos/santander-m.webp)" data-big="img/promos/santander.webp"><img src="../img/promos/santander-m.webp" alt="Pieza de la promo: Santander" draggable="false" loading="lazy" decoding="async"><div class="in"><span class="when">Every Wednesday</span><h3>Santander</h3><p>Hasta 25% de ahorro y hasta 6 cuotas sin interés pagando con la app Santander.</p></div><span class="nmore">See details</span><div class="ndet" hidden><p>Todos los miércoles, pagando desde la app Santander con tarjetas Visa de débito y crédito.</p><p>15% de ahorro para todos los clientes Santander y 25% exclusivo para clientes Sorpresa, sin tope de reintegro. Hasta 6 cuotas sin interés.</p><h4>Participating stores</h4><p class="stores">47 Street, Bensimon, Bolivia, Caseland, Devré, Equus, Grid, Home Collection, Justa Osadía, Kevingston, La Cardeuse, La Martina, Lázaro, Levi’s, Lidherma, Macowens, Mimo &amp; Co, Natura, New Era, Paula Cahen D’Anvers, Penguin, Plaza Música, Portsaid, Prototype, Rever Pass, Rochas, Samsonite, Santa Bohemia, Shibinda, Sweet, Tascani, Ver, XL</p></div></article>
-        <article class="ncard pz" style="--p:url(../img/promos/amex-m.webp)" data-big="img/promos/amex.webp"><img src="../img/promos/amex-m.webp" alt="Pieza de la promo: American Express" draggable="false" loading="lazy" decoding="async"><div class="in"><span class="when">Sundays and Mondays</span><h3>American Express</h3><p>20% off en el acto y 3 o 6 cuotas sin interés en locales adheridos.</p></div><span class="nmore">See details</span><div class="ndet" hidden><p>Shopping Days: domingos y lunes, con todas las tarjetas American Express.</p><p>20% off sin tope y en el acto. 3 y 6 cuotas sin interés. CFT: 0,00%.</p><p>No válido para compras realizadas a través de plataformas de pago y/o agregadores.</p><h4>Participating stores</h4><p class="stores">Bolivia, Bowen, Devré, Enzo, Equus, Giesso, Grimoldi, Home Collection, Justa Osadía, La Martina, Lucky Brand, Macowens, Portsaid, Prototype, Rever Pass, Rochas, Samsonite, Santa Bohemia, Top White, Vans, Wanama</p></div></article>
-        <article class="ncard pz" style="--p:url(../img/promos/bna-m.webp)" data-big="img/promos/bna.webp"><img src="../img/promos/bna-m.webp" alt="Pieza de la promo: Banco Nación" draggable="false" loading="lazy" decoding="async"><div class="in"><span class="when">Thursdays until December 31</span><h3>Banco Nación</h3><p>20% de ahorro y hasta 9 cuotas sin interés pagando con BNA+.</p></div><span class="nmore">See details</span><div class="ndet" hidden><p>Jueves de Shopping: pagá desde la app BNA+ con Visa o Mastercard.</p><p>20% de ahorro con tope de $30.000 por compra, más hasta 9 cuotas sin interés.</p><p>Promoción válida del 1/10/2026 al 31/12/2026. TNA fija 0,00%. TEA fija 0,00%. CFTEA 0,00%. Más información y limitaciones en semananacion.com.ar.</p><h4>Participating stores</h4><p class="stores">47 Street, Bensimon, Bowen, Creciendo, Devré, Enzo, Equus, Justa Osadía, La Martina, Lázaro, Macowens, Penguin, Paula Cahen D’Anvers, Prototype, Rever Pass, Sweet, Ver, XL</p></div></article>
+        <article class="ncard on" data-big="img/promos/extra-magia.webp"><img src="../img/pasillo.webp" srcset="../img/pasillo-m.webp 800w, ../img/pasillo.webp 1600w" sizes="(max-width:700px) 90vw, 50vw" alt="Store corridor at DOT" draggable="false" loading="lazy" decoding="async"><div class="in"><span class="when">December 9 to 11</span><h3>Your shopping gets extra magic!</h3><p>Upload a receipt of $180,000 or more in ¡appa! and get a ¡appa! GIFT of up to $50,000.</p><span class="nmore">See details<span aria-hidden="true"> →</span></span></div><div class="ndet" hidden><p>Upload your receipt to ¡appa! and get more.</p><p>Spend $180,000 or more and get $35,000 in ¡appa! GIFT. Spend $250,000 or more and get $50,000 in ¡appa! GIFT.</p><p>Use your ¡appa! GIFT by 12/18 to enter the draw for an extra $250,000 to spend on 12/24.</p></div></article>
+        <article class="ncard" data-big="img/promos/papa-noel.webp"><img src="../img/atrio.webp" srcset="../img/atrio-m.webp 800w, ../img/atrio.webp 1600w" sizes="(max-width:700px) 90vw, 50vw" alt="DOT central atrium" draggable="false" loading="lazy" decoding="async"><div class="in"><span class="when">December 8 to 23</span><h3>Take your photo with Santa</h3><p>Several time slots a day. Get in by scanning with ¡appa!.</p><span class="nmore">See details<span aria-hidden="true"> →</span></span></div><div class="ndet" hidden><p>December 8 to 22: 12 to 1:30 pm, 2:30 to 4:30 pm, 5 to 7 pm and 7:30 to 9 pm.</p><p>December 23: 3 to 5 pm, 5:30 to 7 pm, 7:30 to 9 pm and 10 pm to midnight.</p><p>Get in by scanning with ¡appa!. The line closes 90 minutes before each slot ends.</p></div></article>
+        <article class="ncard" data-big="img/promos/pasito.webp"><img src="../img/terraza-vista.webp" srcset="../img/terraza-vista-m.webp 800w, ../img/terraza-vista.webp 1600w" sizes="(max-width:700px) 90vw, 50vw" alt="The DOT Terrace in the sun" draggable="false" loading="lazy" decoding="async"><div class="in"><span class="when">Del 19 de noviembre al 19 de enero</span><h3>Your steps count double</h3><p>Walk around DOT with Pasito in ¡appa! and your steps count double.</p><span class="nmore">See details<span aria-hidden="true"> →</span></span></div><div class="ndet" hidden><p>Walk the mall and double your steps with Pasito in ¡appa!.</p></div></article>
+        <article class="ncard" data-big="img/promos/macro.webp"><img src="../img/terraza-barra.webp" srcset="../img/terraza-barra-m.webp 800w, ../img/terraza-barra.webp 1600w" sizes="(max-width:700px) 90vw, 50vw" alt="Bar on the DOT Terrace" draggable="false" loading="lazy" decoding="async"><div class="in"><span class="when">Thursdays until December 10</span><h3>Macro</h3><p>20% savings and up to 6 interest-free installments at participating stores.</p><span class="nmore">See details<span aria-hidden="true"> →</span></span></div><div class="ndet" hidden><p>Every Thursday from 11/19 to 12/10, with Macro credit cards.</p><p>20% savings with no refund cap. Up to 6 interest-free installments.</p><h4>Participating stores</h4><p class="stores">Animal, Ben Simon, Bowen, Creciendo, Devré, El Mundo del Juguete, Key Biscayne, Lázaro, Lucky Brand, Macowens, New Balance, Portsaid, Prototype, Rochas, Santa Bohemia, Selú, Sweet, Tascani, Ver, XL</p></div></article>
+        <article class="ncard" data-big="img/promos/santander.webp"><img src="../img/terraza-mesas.webp" srcset="../img/terraza-mesas-m.webp 800w, ../img/terraza-mesas.webp 1600w" sizes="(max-width:700px) 90vw, 50vw" alt="Outdoor tables on the DOT Terrace" draggable="false" loading="lazy" decoding="async"><div class="in"><span class="when">Every Wednesday</span><h3>Santander</h3><p>Up to 25% savings and up to 6 interest-free installments paying with the Santander app.</p><span class="nmore">See details<span aria-hidden="true"> →</span></span></div><div class="ndet" hidden><p>Every Wednesday, paying with the Santander app and Visa debit or credit cards.</p><p>15% savings for all Santander customers and 25% for Sorpresa customers, with no refund cap. Up to 6 interest-free installments.</p><h4>Participating stores</h4><p class="stores">47 Street, Bensimon, Bolivia, Caseland, Devré, Equus, Grid, Home Collection, Justa Osadía, Kevingston, La Cardeuse, La Martina, Lázaro, Levi’s, Lidherma, Macowens, Mimo &amp; Co, Natura, New Era, Paula Cahen D’Anvers, Penguin, Plaza Música, Portsaid, Prototype, Rever Pass, Rochas, Samsonite, Santa Bohemia, Shibinda, Sweet, Tascani, Ver, XL</p></div></article>
+        <article class="ncard" data-big="img/promos/amex.webp"><img src="../img/terraza-palmera.webp" srcset="../img/terraza-palmera-m.webp 800w, ../img/terraza-palmera.webp 1600w" sizes="(max-width:700px) 90vw, 50vw" alt="Detail of the Terrace with palm trees" draggable="false" loading="lazy" decoding="async"><div class="in"><span class="when">Sundays and Mondays</span><h3>American Express</h3><p>20% off at checkout and 3 or 6 interest-free installments at participating stores.</p><span class="nmore">See details<span aria-hidden="true"> →</span></span></div><div class="ndet" hidden><p>Shopping Days: Sundays and Mondays, with all American Express cards.</p><p>20% off at checkout with no cap. 3 and 6 interest-free installments. Total financial cost: 0.00%.</p><p>Not valid for purchases made through payment platforms or aggregators.</p><h4>Participating stores</h4><p class="stores">Bolivia, Bowen, Devré, Enzo, Equus, Giesso, Grimoldi, Home Collection, Justa Osadía, La Martina, Lucky Brand, Macowens, Portsaid, Prototype, Rever Pass, Rochas, Samsonite, Santa Bohemia, Top White, Vans, Wanama</p></div></article>
+        <article class="ncard" data-big="img/promos/bna.webp"><img src="../img/terraza-paseo.webp" srcset="../img/terraza-paseo-m.webp 800w, ../img/terraza-paseo.webp 1600w" sizes="(max-width:700px) 90vw, 50vw" alt="Terrace walkway with planters and lights" draggable="false" loading="lazy" decoding="async"><div class="in"><span class="when">Thursdays until December 31</span><h3>Banco Nación</h3><p>20% savings and up to 9 interest-free installments paying with BNA+.</p><span class="nmore">See details<span aria-hidden="true"> →</span></span></div><div class="ndet" hidden><p>Shopping Thursdays: pay with the BNA+ app and Visa or Mastercard.</p><p>20% savings capped at $30,000 per purchase, plus up to 9 interest-free installments.</p><p>Valid from 10/1/2026 to 12/31/2026. Fixed nominal annual rate 0.00%. Fixed effective annual rate 0.00%. Total effective annual cost 0.00%. More information and restrictions at semananacion.com.ar.</p><h4>Participating stores</h4><p class="stores">47 Street, Bensimon, Bowen, Creciendo, Devré, Enzo, Equus, Justa Osadía, La Martina, Lázaro, Macowens, Penguin, Paula Cahen D’Anvers, Prototype, Rever Pass, Sweet, Ver, XL</p></div></article>
       </div>
     </div>
     <div class="wrap">
@@ -785,54 +839,27 @@ a.soc:hover svg{opacity:1}
   </section>
 
   <section class="chap" id="vivilo" aria-labelledby="h-vivilo">
-    <div class="wrap">
-      <div class="sec-head">
+    <div class="wrap plan">
+      <div class="plan-l">
         <h2 id="h-vivilo"><span class="d line"><span>Plan your day at DOT</span></span></h2>
-        <p data-r>Shop, eat, head out to the Terrace or catch a movie. From 10 in the morning to midnight, all in one place.</p>
+        <p data-r>A whole day in one place, from 10 am to midnight.</p>
+        <div class="plan-ph" aria-hidden="true"><img src="../img/terraza-mesas.webp" alt="Outdoor tables on the DOT Terrace" loading="lazy" class="on"><img src="../img/pasillo.webp" alt="Store corridor at DOT" loading="lazy"><img src="../img/terraza-paseo.webp" alt="Terrace walkway with planters, palm trees and string lights" loading="lazy"><img src="../img/fachada.webp" alt="DOT Baires Shopping façade" loading="lazy"><img src="../img/terraza-barra.webp" alt="Bar on the DOT Terrace" loading="lazy"></div>
       </div>
-      <div class="cgrid">
-        <article class="ccard wide c1" data-card>
-          <div class="txt">
-            <span class="num"><span class="dotm" aria-hidden="true"></span>Shop</span>
-            <h3>The brands you love, across four floors.</h3>
-            <div class="foot"><span class="tags">Fashion, sports, tech and home</span><a class="link" href="#marcas">See brands <span class="arr" aria-hidden="true">→</span></a></div>
-          </div>
-          <div class="ph"><div class="zm"><img src="../img/pasillo.webp" alt="Store corridor at DOT" loading="lazy" width="1600" height="1069"></div></div>
-        </article>
-        <article class="ccard tall c2" data-card>
-          <div class="ph inv"><div class="zm"><img src="../img/terraza-mesas.webp" alt="Outdoor tables on the DOT Terrace" loading="lazy" width="1600" height="1069"></div></div>
-          <div class="txt">
-            <span class="num"><span class="dotm" aria-hidden="true"></span>Eat</span>
-            <h3>From your morning coffee to Friday dinner.</h3>
-            <div class="foot"><span class="tags">Food court, cafés and restaurants</span></div>
-          </div>
-        </article>
-      </div>
-      <div class="cgrid b">
-        <article class="ccard tall c3" data-card>
-          <div class="ph"><div class="zm"><img src="../img/terraza-paseo.webp" alt="Terrace walkway with planters, palm trees and string lights" loading="lazy" width="1600" height="1069"></div></div>
-          <div class="txt">
-            <span class="num"><span class="dotm" aria-hidden="true"></span>Terrace</span>
-            <h3>Open air, with sun and shade.</h3>
-            <div class="foot"><span class="tags">Bars, tables and room for your dog</span></div>
-          </div>
-        </article>
-        <article class="ccard wide c4" data-card>
-          <div class="txt">
-            <span class="num"><span class="dotm" aria-hidden="true"></span>Ronda & cinema</span>
-            <h3>Plans to stay all afternoon.</h3>
-            <div class="foot"><span class="tags">11 bowling lanes, mini golf and 10 Cinemark Hoyts screens</span></div>
-          </div>
-          <div class="ph inv"><div class="zm"><img src="../img/fachada.webp" alt="DOT Baires Shopping façade" loading="lazy" width="1600" height="1200"></div></div>
-        </article>
-      </div>
+      <ol class="tl">
+        <span class="tl-track" aria-hidden="true"></span><span class="tl-fill" aria-hidden="true"></span>
+<li class="stop" data-i="0"><span class="t">10 am · Morning</span><h3>A coffee to start</h3><p>Starbucks, Havanna and Brioche Dorée, from the moment DOT opens.</p><div class="mph"><img src="../img/terraza-mesas-m.webp" alt="Outdoor tables on the DOT Terrace" loading="lazy"></div></li>
+<li class="stop" data-i="1"><span class="t">11 am · Shopping</span><h3>The brands you want, on four floors</h3><p>Fashion, sports, tech and home: 124 brands from the ground floor to the third.</p><a class="link" href="#marcas">See brands <span class="arr" aria-hidden="true">→</span></a><div class="mph"><img src="../img/pasillo-m.webp" alt="Store corridor at DOT" loading="lazy"></div></li>
+<li class="stop" data-i="2"><span class="t">1 pm · Lunch</span><h3>Lunch on the Terrace</h3><p>Outdoors, with sun and shade, bars, tables and room for your dog.</p><div class="mph"><img src="../img/terraza-paseo-m.webp" alt="Terrace walkway with planters, palm trees and string lights" loading="lazy"></div></li>
+<li class="stop" data-i="3"><span class="t">5 pm · Afternoon</span><h3>Ronda & cinema</h3><p>11 bowling lanes, mini golf and 10 Cinemark Hoyts screens.</p><div class="mph"><img src="../img/fachada-m.webp" alt="DOT Baires Shopping façade" loading="lazy"></div></li>
+<li class="stop" data-i="4"><span class="t">9 pm · Night</span><h3>Dinner until midnight</h3><p>On Fridays, Saturdays, holidays and their eves, restaurants stay open until midnight.</p><div class="mph"><img src="../img/terraza-barra-m.webp" alt="Bar on the DOT Terrace" loading="lazy"></div></li>
+      </ol>
     </div>
   </section>
 
   <section class="appa" id="beneficios" aria-labelledby="h-appa">
     <div class="wrap agrid">
       <div class="atx">
-        <h2 class="d" id="h-appa"><span class="line"><span>Benefits with <img class="appalogo" src="../img/appa-logo.webp" alt="¡appa!" width="697" height="204"></span></span></h2>
+        <h2 class="d" id="h-appa"><span class="line"><span>Benefits with <img class="appalogo" src="../img/appa-logo.svg" alt="¡appa!" width="697" height="204"></span></span></h2>
         <p data-r>The perks app for your shopping centers. Get discounts, exclusive perks and experiences, book events and manage your parking from your phone.</p>
         <ul class="alist" data-s>
           <li><b>2 hours of free parking</b><span>Scan your receipt in the app. If you stay longer, you only pay the difference. Once per day.</span></li>
@@ -909,17 +936,15 @@ a.soc:hover svg{opacity:1}
       <div class="vtx" data-r>
         <p class="eyb">Location</p>
         <h2 class="d" id="h-visita">Find DOT</h2>
-        <p class="vaddr">Vedia 3626, Saavedra. Next to General Paz Avenue, on the border with Vicente López.</p>
-        <dl>
-          <dt>Stores</dt><dd>Every day from 10 am to 10 pm.</dd>
-          <dt>Dining</dt><dd>Monday to Thursday, 10 am to 11 pm. Friday to Sunday, holidays and the day before holidays, 10 am to midnight.</dd>
-          <dt>Contact</dt><dd>0800-222-2299 · WhatsApp +54 9 11 3606-5221</dd>
-        </dl>
-        <div class="vpark">
-          <h3>2 hours of free parking</h3>
-          <p>With the ¡appa! app you get free parking. Scan your ticket in the app. If you stay longer than 2 hours, you only pay the difference at the current rate.</p>
-          <small>Valid only at DOT. Once per day. Cannot be combined.</small>
+        <p class="vaddr">Vedia 3626, Saavedra. Next to General Paz Avenue.</p>
+        <div class="vhours">
+          <h3>Opening hours</h3>
+          <dl>
+            <div><dt>Stores</dt><dd>Every day<span>10 am to 10 pm</span></dd></div>
+            <div><dt>Dining</dt><dd>Monday to Thursday<span>10 am to 11 pm</span></dd><dd>Friday to Sunday, holidays and their eves<span>10 am to midnight</span></dd></div>
+          </dl>
         </div>
+        <p class="vpark"><span class="pk" aria-hidden="true">P</span><span>Remember: with ¡appa! you get <b>2 hours of free parking</b>.</span></p>
         <a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=DOT+Baires+Shopping,+Vedia+3626,+CABA" target="_blank" rel="noopener">Getting here<span class="ar" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span></a>
       </div>
     </div>

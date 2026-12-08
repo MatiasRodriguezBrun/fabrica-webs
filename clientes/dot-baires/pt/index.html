@@ -9,7 +9,8 @@
 <meta name="robots" content="noindex, nofollow">
 <title>DOT Baires Shopping · Viva o shopping como uma experiência</title>
 <meta name="description" content="Cerca de 150 marcas, o Terraço, o Ronda e cinema na Vedia 3626, Saavedra, Buenos Aires. Aberto todos os dias das 10h às 22h.">
-<link rel="preload" as="image" href="../img/hero-poster.webp" fetchpriority="high">
+<link rel="preload" as="image" href="../img/hero-poster.webp" media="(min-width:861px)" fetchpriority="high">
+<link rel="preload" as="image" href="../img/hero-poster-m.webp" media="(max-width:860px)" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Quicksand:wght@300..700&family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap" rel="stylesheet">
@@ -886,6 +887,14 @@ li.open .sdet{grid-template-rows:1fr}
 .slist.sacc li{break-inside:avoid}
 @media (max-width:700px){.slist.sacc{columns:1}}
 .nhint{display:none}
+/* Marcas en mobile: la grilla scrollea adentro, con un velo abajo que avisa que hay más */
+@media (max-width:860px){
+  .bscroll{overflow-y:auto;overscroll-behavior-y:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .bscroll::-webkit-scrollbar{display:none}
+  .bscroll::after{content:"";position:sticky;bottom:0;display:block;height:72px;margin-top:-72px;background:linear-gradient(rgba(251,247,242,0),var(--bg) 92%);pointer-events:none;transition:opacity .6s cubic-bezier(.16,1,.3,1)}
+  .bscroll.end::after{opacity:0}
+  .bmore{display:none}
+}
 </style>
 <link rel="alternate" hreflang="es" href="/">
 <link rel="alternate" hreflang="en" href="/en/">
@@ -916,8 +925,8 @@ li.open .sdet{grid-template-rows:1fr}
 <main>
   <section class="hero" id="inicio" aria-labelledby="h1">
     <div class="wv wv-bot" aria-hidden="true" style="--c:#fff"><svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0,0H1440V30C1150,74 850,10 540,38C320,58 150,66 0,44Z"/></svg></div>
-    <img class="poster" src="../img/hero-poster.webp" alt="" aria-hidden="true">
-    <video id="heroVideo" muted loop playsinline preload="none" poster="../img/hero-poster.webp" aria-label="Vídeo do shopping"></video>
+    <picture><source media="(max-width:860px)" srcset="../img/hero-poster-m.webp"><img class="poster" src="../img/hero-poster.webp" alt="" aria-hidden="true"></picture>
+    <video id="heroVideo" muted loop playsinline preload="none" aria-label="Vídeo do shopping"></video>
     <div class="shade"></div>
     <div class="hero-copy wrap">
       <h1 id="h1">
@@ -978,7 +987,7 @@ li.open .sdet{grid-template-rows:1fr}
         <div class="chips" id="chips" role="group" aria-label="Categorias"></div>
         <div class="fchips" id="fchips" role="group" aria-label="Pisos"></div>
       </div>
-      <div class="bgrid" id="rail" aria-live="polite"></div>
+      <div class="bscroll" id="bscroll" data-lenis-prevent><div class="bgrid" id="rail" aria-live="polite"></div></div>
       <div class="bmore"><button class="mbtn" type="button" id="bMore" hidden></button><button class="mbtn ghost2" type="button" id="bLess" hidden>Ver menos</button></div>
       <div class="imhead" data-r>
         <h3 class="d" id="h-mapa">Percorra o DOT andar por andar</h3>

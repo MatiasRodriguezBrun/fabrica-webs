@@ -7,11 +7,19 @@
 
   /* Video del hero: versión liviana en celular */
   var video = $('#heroVideo');
+  function loadVideo() {
+    if (reduce || video.dataset.src) return; video.dataset.src = 1;
+    video.preload = 'auto'; video.src = mobile.matches ? ROOT + 'img/hero-m.mp4' : ROOT + 'img/hero.mp4'; video.load();
+  }
   function startVideo() {
-    if (reduce || video.dataset.go) return; video.dataset.go = 1;
-    video.src = mobile.matches ? ROOT + 'img/hero-m.mp4' : ROOT + 'img/hero.mp4';
-    video.addEventListener('playing', function () { video.classList.add('on'); }, { once: true });
-    var vp = video.play && video.play(); if (vp && vp.catch) vp.catch(function () {});
+    if (reduce || video.dataset.go) return; video.dataset.go = 1; loadVideo();
+    function show() { if (video.classList.contains('on')) return; video.classList.add('on'); }
+    function go() {
+      if (video.requestVideoFrameCallback) video.requestVideoFrameCallback(function () { requestAnimationFrame(show); });
+      else video.addEventListener('timeupdate', function t() { if (video.currentTime > 0.05) { video.removeEventListener('timeupdate', t); show(); } });
+      var vp = video.play && video.play(); if (vp && vp.catch) vp.catch(function () {});
+    }
+    if (video.readyState >= 3) go(); else video.addEventListener('canplaythrough', go, { once: true });
   }
 
   /* Header transparente que toma color al bajar */
@@ -131,7 +139,7 @@
     var q = norm(st.q.trim());
     var list = B.filter(function (b) { return (st.c === 'Todas' || b[1] === st.c) && (st.f === 'all' || b[2] === st.f) && (!q || FUZZY(b[0], st.q)); });
     var lim = mobile.matches ? 8 : 12; if (!st.n) st.n = lim;
-    var prevN = rail.children.length, shown = list.slice(0, st.n);
+    var prevN = rail.children.length, shown = mobile.matches ? list : list.slice(0, st.n);
     rail.innerHTML = list.length ? shown.map(function (b) {
       var m = LM[b[3]] || [300, 225, .4], r = m[0] / m[1], area = 4200 * Math.min(1.6, Math.max(.75, Math.sqrt(.32 / m[2])));
       var h = Math.max(20, Math.min(64, Math.sqrt(area / r))), w = h * r; if (w > 140) { w = 140; h = w / r; }
@@ -145,8 +153,19 @@
     
     if (hasG && !reduce) { if (anim) gsap.from($$('.bitem', rail).slice(0, 12), { y: 24, opacity: 0, duration: .8, ease: 'expo.out', stagger: .03 }); else if (st.grow) gsap.from($$('.bitem', rail).slice(prevN), { y: 24, opacity: 0, duration: .8, ease: 'expo.out', stagger: .025 }); }
     st.grow = false;
+    fitBox(true);
     if (window.ScrollTrigger) ScrollTrigger.refresh();
   }
+  /* Mobile: la caja muestra 3 filas y asoma la cuarta; se scrollea adentro */
+  var box = $('#bscroll');
+  function boxEnd() { box.classList.toggle('end', box.scrollTop + box.clientHeight >= box.scrollHeight - 4); }
+  function fitBox(top) {
+    if (!mobile.matches) { box.style.maxHeight = ''; box.classList.add('end'); return; }
+    var it = rail.querySelector('.bitem'); box.style.maxHeight = it ? Math.round(it.offsetHeight * 3.4) + 'px' : '';
+    if (top) box.scrollTop = 0; boxEnd();
+  }
+  box.addEventListener('scroll', boxEnd, { passive: true });
+  mobile.addEventListener && mobile.addEventListener('change', function () { st.n = 0; render(false); });
   $('#q').addEventListener('input', function (e) { st.q = e.target.value; st.n = 0; render(false); });
   $('#bMore').onclick = function () { st.n += mobile.matches ? 8 : 12; st.grow = true; render(false); };
   $('#bLess').onclick = function () { st.n = 0; render(false); var t = $('#marcas'); if (lenis) lenis.scrollTo(t, { offset: -40, duration: 1.2 }); else t.scrollIntoView({ behavior: 'smooth' }); };
@@ -316,12 +335,13 @@
   /* Hero: el título sube línea por línea, el video entra con zoom suave */
   function intro() {
     if (intro.done) return; intro.done = true;
+    loadVideo();
     var tl = gsap.timeline({ defaults: { ease: 'expo.out' }, onComplete: startVideo });
-    tl.fromTo('.hero .poster', { scale: 1.12 }, { scale: 1, duration: 2.2, ease: 'power3.out' }, 0)
+    tl.fromTo('.hero .poster, #heroVideo', { scale: 1.12 }, { scale: 1, duration: 2.2, ease: 'power3.out' }, 0)
       .to('.hero-copy .line > span', { y: 0, duration: 1.4, stagger: .12 }, .2)
       .fromTo('[data-h]', { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 1.1 }, .7)
       .fromTo('.top .wrap > *', { y: -16, opacity: 0 }, { y: 0, opacity: 1, duration: 1, stagger: .06 }, .5);
-    setTimeout(startVideo, 1400);
+    setTimeout(startVideo, 2000);
   }
   var poster = $('.hero .poster');
   var ready = [document.fonts ? document.fonts.ready : Promise.resolve(), poster.decode ? poster.decode().catch(function () {}) : Promise.resolve()];

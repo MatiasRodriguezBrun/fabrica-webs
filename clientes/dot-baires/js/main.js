@@ -320,7 +320,7 @@
 
   /* Scroll suave y animaciones (estilo Antara) */
   var lenis = null;
-  if (!hasG || reduce) { document.documentElement.classList.remove('js'); startVideo(); return; }
+  if (!hasG || reduce) { document.documentElement.classList.remove('js', 'ld-on'); var l0 = $('#ld'); if (l0) l0.remove(); startVideo(); return; }
   gsap.registerPlugin(ScrollTrigger);
   if (window.Lenis) {
     lenis = new Lenis({ duration: 1.15, smoothWheel: true });
@@ -348,8 +348,32 @@
   }
   var poster = $('.hero .poster');
   var F = document.fonts, ready = [F ? Promise.all([F.load('1em "Bebas Neue"'), F.load('300 1em Quicksand'), F.load('500 1em Quicksand'), F.load('300 1em Montserrat')]).catch(function () {}) : Promise.resolve(), poster.decode ? poster.decode().catch(function () {}) : Promise.resolve()];
-  Promise.all(ready).then(function () { requestAnimationFrame(intro); ScrollTrigger.refresh(); });
-  setTimeout(intro, 1800);
+  var ld = $('#ld'), H = document.documentElement;
+  if (!ld || H.classList.contains('ld-skip')) {
+    Promise.all(ready).then(function () { requestAnimationFrame(intro); ScrollTrigger.refresh(); });
+    setTimeout(intro, 1800);
+  } else {
+    /* Pantalla de carga: la línea avanza con lo que de verdad terminó de cargar (fuentes, foto y video del hero).
+       Mínimo 1,2 s para que se lea el logo; máximo 3,5 s aunque algo tarde. Después la cortina sube y entra el hero */
+    if (lenis) lenis.stop();
+    loadVideo();
+    var vid = reduce ? Promise.resolve() : new Promise(function (r) { if (video.readyState >= 3) r(); else { video.addEventListener('canplay', r, { once: true }); video.addEventListener('error', r, { once: true }); } });
+    var tasks = ready.concat([vid]), done = 0, bar = $('.ld-bar i', ld), t0 = performance.now(), finished = false;
+    var setBar = function (v) { bar.style.transform = 'scaleX(' + v + ')'; };
+    setTimeout(function () { setBar(.12); }, 300);
+    tasks.forEach(function (p) { p.then(function () { done++; setBar(Math.max(.12, done / tasks.length * .9)); }); });
+    var finish = function () {
+      if (finished) return; finished = true; setBar(1);
+      try { sessionStorage.setItem('dotld', 1); } catch (e) {}
+      setTimeout(function () {
+        ld.classList.add('out'); H.classList.remove('ld-on'); if (lenis) lenis.start();
+        setTimeout(function () { requestAnimationFrame(intro); ScrollTrigger.refresh(); }, 380);
+        setTimeout(function () { ld.remove(); }, 1300);
+      }, 650);
+    };
+    Promise.all(tasks).then(function () { setTimeout(finish, Math.max(0, 1200 - (performance.now() - t0))); });
+    setTimeout(finish, 3500);
+  }
   gsap.to('.hero-copy', { yPercent: 18, opacity: .2, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
   gsap.to('#heroVideo, .hero .poster', { yPercent: 12, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
 

@@ -4,14 +4,15 @@ Cómo pasar de un Instagram y una referencia a una web terminada, aprendido con 
 
 ```
 1. INTAKE        IG / web actual + Google Maps (+ referencia si Mati tiene una)
+1b. RELEVAMIENTO ficha.json con todo lo publicado (plantillas/relevamiento.md) + scripts/armar-bloques.py
 2. BRIEF         Claude lee el Taste base y vuelve con un brief corto + 6 a 8 decisiones con recomendación
-3. V1            kit + marca + contenido real + SEO/GEO, con las decisiones que eligió Mati
+3. V1            kit + bloques de la ficha + marca + contenido real + SEO/GEO, con las decisiones que eligió Mati. Sale casi terminada: footer, contacto, cómo llegar y textos completos
 4. CHEQUEO       scripts/slop-check.py + revisión propia en 1440 px y en iPhone
 5. RONDAS        capturas desktop y mobile → preview → "subilo"
 6. MUESTRA       link público + precio + próximos pasos para el cliente
 ```
 
-No partimos del Taste base: partimos de lo que queremos lograr para ese negocio y consultamos el Taste base para decidir. Lo aprendido con Estilo (un día) y DOT (3 semanas, ~20 h de Mati) está en el kit y en el Taste base v2.
+El Taste base son buenas prácticas por default, no reglas fijas. No partimos del Taste base: partimos de lo que queremos lograr para ese negocio y consultamos el Taste base para decidir. Lo aprendido con Estilo (un día) y DOT (3 semanas, ~20 h de Mati) está en el kit y en el Taste base v2.
 
 ## 2. Brief con decisiones (antes de construir)
 Un mensaje corto a Mati: qué es el negocio, a quién le habla, qué tiene que hacer la gente en la web, qué contenido real hay. Después, las decisiones como preguntas cerradas, cada una con la recomendación marcada, para que conteste "1A, 2 no, 3B…". Usar el "Menú de decisiones" del Taste base. Las de siempre:

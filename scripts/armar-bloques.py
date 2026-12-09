@@ -53,22 +53,23 @@ def contacto_lines(f):
     return out
 
 def footer(f):
+    # Orden (Mati, 09/12): Explorá, Contacto, Horarios, Seguinos (redes al final).
     cols = []
-    lines = contacto_lines(f)
-    if lines:
-        cols.append(f'<div><h3>{E(f["nombre"])}</h3><p class="k-contact">{"<br>".join(lines)}</p></div>')
     links = (f.get("nav") or []) + (f.get("links_extra") or [])
     if links:
         lis = "".join(f'<li><a href="{E(l["href"])}">{E(l["label"])}</a></li>' for l in links)
         cols.append(f'<div><h3>Explorá</h3><ul>{lis}</ul></div>')
+    lines = contacto_lines(f)
+    if lines:
+        cols.append(f'<div><h3>Contacto</h3><p class="k-contact">{"<br>".join(lines)}</p></div>')
+    if f.get("horarios"):
+        h = f["horarios"][0]
+        cols.append(f'<div><h3>Horarios</h3><p>{E(h["dias"])}<br>de {int(h["abre"])} a {int(h["cierra"]) % 24} hs</p></div>')
     redes = {k: v for k, v in (f.get("redes") or {}).items() if v}
     if redes:
         names = {"instagram": "Instagram", "tiktok": "TikTok", "facebook": "Facebook", "linkedin": "LinkedIn", "youtube": "YouTube"}
         lis = "".join(f'<li><a class="k-soc" href="{E(u)}" target="_blank" rel="noopener">{svg(k) if k in ICONS else ""}{names.get(k, k.title())}</a></li>' for k, u in redes.items())
         cols.append(f'<div><h3>Seguinos</h3><ul>{lis}</ul></div>')
-    if f.get("horarios"):
-        h = f["horarios"][0]
-        cols.append(f'<div><h3>Horarios</h3><p>{E(h["dias"])}<br>de {int(h["abre"])} a {int(h["cierra"]) % 24} hs</p></div>')
     logo = f'<div class="k-foot-logo"><img src="{E(f["logo_claro"])}" alt="{E(f["nombre"])}" loading="lazy"></div>' if f.get("logo_claro") else f'<div class="k-foot-logo k-foot-name">{E(f.get("nombre_corto") or f["nombre"])}</div>'
     ask = ""
     if f.get("pregunta_ia"):

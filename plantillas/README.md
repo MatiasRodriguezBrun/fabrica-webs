@@ -3,13 +3,26 @@
 Cómo pasar de un Instagram y una referencia a una web terminada, aprendido con `clientes/estilo-amoblamientos` (de cero a muestra publicada en un día).
 
 ```
-1. INTAKE        IG / web actual + Google Maps + 1 template de referencia
-2. CONTENIDO     relevar datos, reseñas, servicios y fotos; Mati marca qué se puede inventar
-3. V1            copiar la base + marca + contenido real + kit de animaciones + SEO/GEO
-4. RONDAS        capturas desktop y mobile → preview → "subilo" (2 o 3 tandas)
-5. MUESTRA       link público + precio + próximos pasos para el cliente
-6. SI CIERRA     fotos reales, ajustes de énfasis, dominio propio, sacar noindex
+1. INTAKE        IG / web actual + Google Maps (+ referencia si Mati tiene una)
+2. BRIEF         Claude lee el Taste base y vuelve con un brief corto + 6 a 8 decisiones con recomendación
+3. V1            kit + marca + contenido real + SEO/GEO, con las decisiones que eligió Mati
+4. CHEQUEO       scripts/slop-check.py + revisión propia en 1440 px y en iPhone
+5. RONDAS        capturas desktop y mobile → preview → "subilo"
+6. MUESTRA       link público + precio + próximos pasos para el cliente
 ```
+
+No partimos del Taste base: partimos de lo que queremos lograr para ese negocio y consultamos el Taste base para decidir. Lo aprendido con Estilo (un día) y DOT (3 semanas, ~20 h de Mati) está en el kit y en el Taste base v2.
+
+## 2. Brief con decisiones (antes de construir)
+Un mensaje corto a Mati: qué es el negocio, a quién le habla, qué tiene que hacer la gente en la web, qué contenido real hay. Después, las decisiones como preguntas cerradas, cada una con la recomendación marcada, para que conteste "1A, 2 no, 3B…". Usar el "Menú de decisiones" del Taste base. Las de siempre:
+1. Hero: video (lo más premium, si hay material), foto real o foto generada.
+2. Tono en el dial: juguetón, intermedio o corporativo.
+3. Fondo: claro (default) u oscuro (solo si las fotos tienen luz propia).
+4. Cuánto movimiento: quieto, medio (entradas + reveal de títulos) o alto (además parallax/GSAP + scroll suave).
+5. Preloader: no (default), o uno de menos de 1 s que tape la carga real del video/fuentes.
+6. Prueba social: reseñas de Google, cinta de logos (solo si son reales y muchos), números con fuente.
+7. Secciones en orden, cada una con su razón de ser.
+8. Contacto: WhatsApp directo, mail, formulario (casi nunca).
 
 ## 1. Intake
 - Instagram o web actual del negocio: logo, fotos, textos de los posts, servicios, tono.
@@ -19,7 +32,7 @@ Cómo pasar de un Instagram y una referencia a una web terminada, aprendido con 
 
 Los sitios externos (IG, Framer, Google) suelen estar bloqueados desde el entorno en la nube: leerlos con el navegador integrado del Mac de Mati.
 
-## 2. Contenido
+## 2b. Contenido
 - Lo real va primero: reseñas de Google textuales con nombre, dirección, teléfono, horarios, servicios del IG.
 - Lo que falta, se inventa solo si Mati lo autoriza para esa muestra (él avisa al cliente) y se anota en la memoria del cliente para confirmarlo antes de publicar. Las IAs repiten lo que dice la web: nada inventado llega a producción.
 - Fotos: es el cuello de botella. Orden de preferencia: fotos del cliente → capturas del IG → foto generada con IA (con prompt, ver abajo) → banco de imágenes. Todas a WebP, versión desktop y `-m` para mobile.
@@ -36,7 +49,8 @@ Después, en `clientes/<cliente>/index.html`:
 2. Logo, textos, secciones y orden según el rubro (tabla abajo).
 3. Reemplazar TODAS las fotos de `img/` (las de la base son de otro cliente).
 4. SEO/GEO desde la V1 con `plantillas/seo/` (ver checklist).
-5. Preview: `scripts/deploy.sh <cliente>`.
+5. `python3 scripts/slop-check.py clientes/<cliente>` sin errores.
+6. Preview: `scripts/deploy.sh <cliente>`.
 
 ### Secciones por rubro
 | Rubro | Hero | Después del about | Prueba | Cierre |
@@ -46,24 +60,26 @@ Después, en `clientes/<cliente>/index.html`:
 | Estética, spa | ambiente o resultado | tratamientos con precio "desde" | antes y después, reseñas | reservar por WhatsApp |
 | Gastronomía | plato o salón | carta destacada | fotos del lugar, reseñas | reservas / delivery |
 
-### Kit de componentes (todo en la base, CSS y JS sin librerías)
-| Qué | Clases / dónde | Nota |
+### Kit de componentes (`plantillas/kit/`, CSS y JS sin librerías)
+`scripts/nuevo-cliente.sh` copia `kit.css` y `kit.js` al cliente. Demo de todo en `plantillas/kit/index.html` (abrir con un servidor local). Se cambian solo los tokens de `:root`.
+
+| Qué | Clases | Lo que Mati aprobó |
 | --- | --- | --- |
-| Entrada al cargar | `.ld` con `--d` (retraso en ms) | fade + subida, escalonado |
-| Títulos que se escriben | `data-split` en h1/h2 | parte en palabras con máscara |
-| Aparecer al hacer scroll | `.rv`, `.split` + IntersectionObserver | una sola vez |
-| Botón con círculo que se expande | `.btn`, variantes `.light` y `.on-white` | hover solo con `@media (hover:hover)` para que no quede pegado en el celular |
-| Nav con texto que gira | `.nav a` con dos `span` | el segundo en negrita; `data-t` reserva el ancho |
-| Pill con punto que titila | `.pill.live` | "Tomando proyectos para ..." |
-| Contadores | `data-count`, `data-prefix`, `data-suffix`, `data-dec` | |
-| Acordeón | `[data-acc]`, `.acc-item`, `grid-template-rows 0fr→1fr` | se puede cerrar; en mobile más lento (.95s) y la foto no se mueve al cerrar |
-| Servicios con foto que cambia | `[data-acc="svc"]` + `.svc-media img` | en mobile la foto va adentro del acordeón |
-| Tarjetas apiladas | `.stack .card` sticky + escala al scrollear | en mobile cada tarjeta tiene que entrar entera en la pantalla |
-| Carrusel de reseñas | `.track`, `.slide`, `.dots` / `.prog` | desktop: puntos por página; mobile: línea de progreso y se asoma la siguiente |
-| Header mobile | `.mbar` fijo + `.menu` pantalla completa | mismo negro que el menú |
-| Botón flotante de WhatsApp | `.fab` | aparece después del hero |
-| Footer "Preguntale a una IA" | `.ask` | logos oficiales y prompt sobre la marca |
-| Movimiento reducido | `prefers-reduced-motion` | apaga todo |
+| Header | `.k-top` (+ `.is-scrolled`, `.is-hidden`) | transparente sobre el hero, toma color al bajar; menú en peso regular que pasa a negrita al hover, sin línea ni píldora |
+| Hero con video | `.k-hero` con `picture` + `video` | poster propio por tamaño, video que aparece con el primer cuadro, zoom puesto desde el inicio, texto que espera a las fuentes (0 saltos) |
+| Título que aparece por líneas | `.k-line > span` | se dispara con `.is-in` en el padre |
+| Aparecer al scrollear | `[data-k]`, `[data-k-group]` | lo que vive junto aparece junto |
+| Botón | `.k-btn`, `.k-dark` | un solo color (acento O negro), flecha diagonal que se acuesta |
+| Acordeón | `.k-acc`, `.k-acc-item` | .72 s, curva pesada, uno abierto a la vez, foto opcional |
+| Menú mobile | `.k-menu`, `.k-burger` | cortina que baja y sube suave, ítems escalonados |
+| Mapa | `.k-map` + `.k-map-go` | capa "Hacé clic / Tocá para usar el mapa" para no trabar el scroll |
+| Estado en vivo | `.k-now` | "Abierto/Cerrado ahora" en la hora del negocio, punto quieto |
+| Contacto | `.k-contact` | dirección a Maps, WhatsApp, tel y mail clickeables |
+| Cinta de logos | `.k-strip` | solo logos reales; 120 s, negro parejo, color y pausa al hover, fade 7% en bordes |
+| Zoom de foto | `.k-zoom` | 4% al hover |
+| Preguntale a una IA | `.k-ask` | prompt sobre la marca por idioma |
+
+Ya no usar de la base de Estilo: pill con punto que titila, contadores, nav con texto que gira (están en la lista negra o Mati los sacó en DOT).
 
 Tiempos y curvas: los del doc Taste base (entradas 600-900ms `cubic-bezier(0.22,1,0.36,1)`, paneles `(0.32,0.72,0,1)`, hover 150-250ms).
 

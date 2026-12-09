@@ -13,6 +13,7 @@ src="$root/clientes/$base"; dst="$root/clientes/$cliente"
 [ -e "$dst" ] && { echo "Ya existe $dst"; exit 1; }
 cp -R "$src" "$dst"
 rm -rf "$dst/.vercel"
+cp "$root/plantillas/kit/kit.css" "$root/plantillas/kit/kit.js" "$dst/"
 cp "$root/plantillas/seo/llms.txt" "$root/plantillas/seo/robots.txt" "$root/plantillas/seo/sitemap.xml" "$dst/"
 echo "Listo: $dst"
-echo "Siguiente: seguir plantillas/README.md (paso 3, V1)."
+echo "Siguiente: brief con decisiones (plantillas/README.md, paso 2), V1 con el kit y python3 scripts/slop-check.py clientes/$cliente."

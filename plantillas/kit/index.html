@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Kit de la fábrica · demo</title>
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Quicksand:wght@300..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit.css">
+<style>
+/* Solo para la demo */
+section.demo{padding:clamp(72px,9vw,128px) 0}
+section.demo h2{font:400 clamp(44px,5vw,80px)/.92 var(--k-display);margin-bottom:28px}
+.note{font-size:14px;color:var(--k-muted);margin-top:18px;max-width:70ch}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,80px);align-items:start}
+@media (max-width:860px){.two{grid-template-columns:1fr}}
+footer.demo{background:var(--k-dark);color:#fff;padding:72px 0}
+</style>
+</head>
+<body>
+
+<header class="k-top">
+  <div class="k-wrap">
+    <strong>Marca</strong>
+    <nav class="k-nav" aria-label="Principal"><a href="#acordeon">Servicios</a><a href="#mapa">Cómo llegar</a><a href="#marcas">Marcas</a></nav>
+    <button class="k-burger" type="button" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<nav class="k-menu" aria-label="Menú" aria-hidden="true">
+  <button class="k-close" type="button" aria-label="Cerrar menú">×</button>
+  <a href="#acordeon">Servicios</a><a href="#mapa">Cómo llegar</a><a href="#marcas">Marcas</a>
+  <a class="k-btn" href="#mapa">Cómo llegar <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+</nav>
+
+<section class="k-hero" aria-labelledby="h1">
+  <picture>
+    <source media="(max-width:860px)" srcset="demo/hero-poster-m.webp">
+    <img src="demo/hero-poster.webp" alt="" fetchpriority="high">
+  </picture>
+  <!-- Con video: <video src="img/hero.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+       Para mobile, un video propio vertical y un poster que sea su primer cuadro. -->
+  <div class="k-shade"></div>
+  <div class="k-hero-copy k-wrap">
+    <h1 id="h1"><span class="k-line"><span>Un título</span></span><span class="k-line"><span>que dice qué es</span></span></h1>
+    <p class="k-sub">Una bajada concreta: qué, para quién y dónde. Sin CTA en el hero si el header ya lo tiene.</p>
+  </div>
+</section>
+
+<section class="demo" id="acordeon">
+  <div class="k-wrap two">
+    <div data-k-group>
+      <h2 data-k>Acordeón pesado</h2>
+      <p data-k>Uno abierto a la vez, .72 s con curva pesada. El contenido entra un poco después que el panel. La foto es opcional.</p>
+      <p class="note" data-k>Todo este bloque aparece junto (data-k-group): el texto y sus botones nunca dependen de seguir bajando.</p>
+      <p data-k style="margin-top:28px"><a class="k-btn" href="#mapa">Botón naranja <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a></p>
+    </div>
+    <div class="k-acc">
+      <div class="k-acc-item"><button type="button" aria-expanded="false">Pet friendly<span class="k-plus" aria-hidden="true"></span></button>
+        <div class="k-acc-det"><div><img src="demo/verde-s.webp" alt="Circuito de agility para perros" loading="lazy"><p>Texto real del servicio, corto y concreto.</p></div></div></div>
+      <div class="k-acc-item"><button type="button" aria-expanded="false">Wifi<span class="k-plus" aria-hidden="true"></span></button>
+        <div class="k-acc-det"><div><p>Sin foto: solo texto.</p></div></div></div>
+      <div class="k-acc-item"><button type="button" aria-expanded="false">Estacionamiento<span class="k-plus" aria-hidden="true"></span></button>
+        <div class="k-acc-det"><div><p>2 horas sin cargo con la app.</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="demo" id="mapa" style="background:var(--k-paper)">
+  <div class="k-wrap two">
+    <div class="k-map" data-k>
+      <iframe src="https://www.google.com/maps?q=Obelisco,+CABA&amp;z=15&amp;output=embed" title="Mapa" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      <button class="k-map-go" type="button"><span><span class="k-d">Hacé clic para usar el mapa</span><span class="k-m">Tocá para usar el mapa</span></span></button>
+    </div>
+    <div data-k-group>
+      <h2 data-k>Cómo llegar</h2>
+      <p data-k><span class="k-now" data-open="10" data-close="22"></span></p>
+      <p class="k-contact" data-k style="margin-top:20px;line-height:2">
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=Obelisco,+CABA" target="_blank" rel="noopener">Dirección → Google Maps</a><br>
+        <a href="https://wa.me/5491100000000" target="_blank" rel="noopener">WhatsApp → chat</a><br>
+        <a href="tel:08000000000">0800 → llamada</a><br>
+        <a href="mailto:hola@ejemplo.com">Mail → correo</a>
+      </p>
+      <p class="note" data-k>Un 0800 no tiene WhatsApp: si el cliente tiene WhatsApp, va como línea aparte.</p>
+    </div>
+  </div>
+</section>
+
+<section class="demo" id="marcas">
+  <div class="k-wrap" data-k-group><h2 data-k>Cinta de logos</h2><p class="note" data-k>Solo con logos reales y muchos. 120 s por vuelta, negro y parejo; color y pausa al hover; fade en los bordes (sin fade en mobile).</p></div>
+  <div class="k-strip" style="margin-top:40px"><div class="k-strip-track">
+    <img src="demo/logo-adidas.webp" alt="Adidas"><img src="demo/logo-akiabara.webp" alt="Akiabara"><img src="demo/logo-alpinestars.webp" alt="Alpinestars"><img src="demo/logo-animal.webp" alt="Animal"><img src="demo/logo-atomik.webp" alt="Atomik"><img src="demo/logo-awada.webp" alt="Awada">
+  </div></div>
+  <div class="k-wrap" style="margin-top:72px"><div class="k-zoom" data-k><img src="demo/plan-terraza-m.webp" alt="Terraza al sol" loading="lazy" style="width:100%;aspect-ratio:16/9;object-fit:cover"></div><p class="note">Foto con zoom suave al hover.</p></div>
+</section>
+
+<footer class="demo">
+  <div class="k-wrap">
+    <p style="margin-bottom:16px">Preguntale a una IA sobre la marca</p>
+    <div class="k-ask">
+      <a href="https://chatgpt.com/?q=Contame%20sobre%20Marca" target="_blank" rel="noopener">ChatGPT</a>
+      <a href="https://claude.ai/new?q=Contame%20sobre%20Marca" target="_blank" rel="noopener">Claude</a>
+      <a href="https://www.perplexity.ai/search?q=Contame%20sobre%20Marca" target="_blank" rel="noopener">Perplexity</a>
+    </div>
+  </div>
+</footer>
+
+<script src="kit.js" defer></script>
+</body>
+</html>

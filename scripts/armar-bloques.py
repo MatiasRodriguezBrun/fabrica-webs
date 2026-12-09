@@ -78,7 +78,9 @@ def footer(f):
                ("Grok", "grok", f"https://grok.com/?q={q}")]
         a = "".join(f'<a href="{E(u)}" target="_blank" rel="noopener" aria-label="Preguntarle a {n}" title="{n}">{svg(k)}</a>' for n, k, u in ias)
         ask = f'<div class="k-ask"><span>Preguntale a una IA sobre {E(f.get("nombre_con_articulo") or f.get("nombre_corto") or f["nombre"])}</span><div class="k-ask-ic">{a}</div></div>'
-    legal = " · ".join(x for x in (f"© 2026 {f['nombre']}", f.get("razon_social")) if x)
+    rs = f.get("razon_social") or ""
+    # Si la razón social ya incluye el nombre (Poliformas Sudamericanas SRL), no repetirlo.
+    legal = f"© 2026 {rs}" if rs.startswith(f["nombre"]) else " · ".join(x for x in (f"© 2026 {f['nombre']}", rs) if x)
     return f'''<footer class="k-foot">
   <div class="k-wrap">
     <div class="k-foot-grid" data-k>

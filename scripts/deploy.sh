@@ -17,7 +17,9 @@ dir="$(cd "$(dirname "$0")/.." && pwd)/clientes/$cliente"
 prod=""; publico=1
 for a in "${@:2}"; do [ "$a" = "--prod" ] && prod="--prod"; [ "$a" = "--privado" ] && publico=""; done
 npx --yes vercel@latest link --yes --project "$cliente" --cwd "$dir" --token "$VERCEL_TOKEN" >/dev/null
-url="$(npx --yes vercel@latest deploy $prod --yes --cwd "$dir" --token "$VERCEL_TOKEN")"
+out="$(npx --yes vercel@latest deploy $prod --yes --cwd "$dir" --token "$VERCEL_TOKEN")"
+# Las versiones nuevas del CLI devuelven JSON: nos quedamos con la URL del deploy.
+url="$(printf '%s\n' "$out" | grep -oE 'https://[a-z0-9-]+\.vercel\.app' | head -1)"
 echo "$url"
 alias="$cliente-demo-web"
 if [ -f "$dir/ficha.json" ]; then

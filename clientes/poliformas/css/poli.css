@@ -56,7 +56,10 @@ html:not(.js) .intro{display:none}
   body:not(.en-giro) .k-top.is-scrolled .k-wrap{max-width:min(1160px,calc(100% - 48px));margin-top:12px;height:64px;padding-inline:22px 10px;background:rgba(255,255,255,.82);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 12px 32px rgba(20,30,70,.08),0 0 0 1px rgba(20,30,70,.06)}
   body:not(.en-giro) .k-top.is-scrolled .top-cta{padding:10px 16px}
 }
-/* Sobre la foto de la planta el header queda en sus colores (va sobre el cielo) */
+/* Mientras el header va transparente (hero y bidón), logo en azul oscuro liso para que se lea sobre el cielo y el celeste (Mati, 09/12) */
+body.en-giro:not(.k-menu-open) .k-top .logo img{content:url(../img/logo-azul.webp)}
+body.en-giro:not(.k-menu-open) .k-top .logo img{height:52px}
+@media (max-width:860px){body.en-giro:not(.k-menu-open) .k-top .logo img{height:38px}}
 .k-top .logo img{transition:height .45s var(--k-out),filter .5s var(--k-soft)}
 .k-top{transition:color .5s var(--k-soft)}
 /* Sobre el hero y el bidón el header queda transparente; se pinta recién al salir (Mati, 09/12) */

@@ -95,12 +95,13 @@ p{margin:0}
 .k-acc-item{border-bottom:1px solid var(--k-line)}
 .k-acc-item>button{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;gap:18px;padding:22px 0;cursor:pointer;font:500 19px/1.3 var(--k-body)}
 .k-acc-item>button:focus-visible{outline:2px solid var(--k-accent);outline-offset:4px}
-.k-acc-item .k-plus{margin-left:auto;width:16px;height:16px;position:relative;flex:none}
-.k-acc-item .k-plus::before,.k-acc-item .k-plus::after{content:"";position:absolute;inset:7px 0 auto;height:1.5px;background:currentColor;transition:transform var(--k-panel) var(--k-heavy)}
-/* la barra vertical se dibuja vertical (sin rotar): rotada 90° el navegador la pintaba más gruesa que la horizontal. Al abrir gira -90° y se apoya sobre la horizontal */
-.k-acc-item .k-plus::after{inset:0 auto 0 7px;width:1.5px;height:auto}
-.k-acc-item .k-plus::after{transition-property:transform,opacity}
-.k-acc-item.is-open .k-plus::after{transform:rotate(-90deg);opacity:0}
+.k-acc-item .k-plus{margin-left:auto;width:16px;height:16px;flex:none;display:grid;place-items:center}
+/* Ícono +/− (componente del kit): SVG con dos trazos idénticos, así las dos líneas tienen siempre el mismo grosor.
+   Al abrir (aria-expanded="true") la vertical gira y se desvanece; al cerrar vuelve exactamente a su estado inicial */
+.pm-ico{display:block;width:14px;height:14px;overflow:visible;fill:none;stroke:currentColor;stroke-width:1.5}
+.pm-ico path{vector-effect:non-scaling-stroke}
+.pm-ico .v{transform-box:view-box;transform-origin:50% 50%;transition:transform .7s cubic-bezier(.16,1,.3,1),opacity .5s cubic-bezier(.16,1,.3,1)}
+[aria-expanded="true"] .pm-ico .v{transform:rotate(90deg);opacity:0}
 .k-acc-det{display:grid;grid-template-rows:0fr;transition:grid-template-rows var(--k-panel) var(--k-heavy)}
 .k-acc-item.is-open .k-acc-det{grid-template-rows:1fr}
 .k-acc-det>div{overflow:hidden}

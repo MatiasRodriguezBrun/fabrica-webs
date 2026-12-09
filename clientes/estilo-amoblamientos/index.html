@@ -168,12 +168,13 @@ section{padding:clamp(88px,11vw,150px) 0}
 .acc-item.open .acc-btn .ic{color:var(--ink)}
 .acc-btn .ic svg{width:42px;height:42px}
 .acc-btn .pm{margin-left:auto;width:20px;height:20px;flex:none;display:grid;place-items:center}
-/* Ícono +/− (componente del kit): SVG con dos trazos idénticos, así las dos líneas tienen siempre el mismo grosor.
-   Al abrir (aria-expanded="true") la vertical gira y se desvanece; al cerrar vuelve exactamente a su estado inicial */
+/* Ícono + / × (componente del kit): SVG con dos trazos idénticos, así las dos líneas tienen siempre el mismo grosor.
+   Al abrir (aria-expanded="true") el "+" gira entero y queda "×"; al pasar el mouse da un cuarto de vuelta.
+   El giro va dentro del SVG (no en la caja), así al volver queda exactamente igual que al principio */
 .pm-ico{display:block;width:14px;height:14px;overflow:visible;fill:none;stroke:currentColor;stroke-width:1.5}
-.pm-ico path{vector-effect:non-scaling-stroke}
-.pm-ico .v{transform-box:view-box;transform-origin:50% 50%;transition:transform .7s cubic-bezier(.16,1,.3,1),opacity .5s cubic-bezier(.16,1,.3,1)}
-[aria-expanded="true"] .pm-ico .v{transform:rotate(90deg);opacity:0}
+.pm-ico path{vector-effect:non-scaling-stroke;transform-box:view-box;transform-origin:50% 50%;transition:transform .9s cubic-bezier(.65,0,.35,1)}
+@media (hover:hover){[aria-expanded="false"]:hover .pm-ico path{transform:rotate(90deg)}}
+[aria-expanded="true"] .pm-ico path{transform:rotate(225deg)}
 .acc-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s var(--panel)}
 .acc-item.open .acc-body{grid-template-rows:1fr}
 .acc-body>div{overflow:hidden}

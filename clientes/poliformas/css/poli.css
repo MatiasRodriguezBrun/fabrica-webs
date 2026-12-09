@@ -51,13 +51,16 @@ html:not(.js) .intro{display:none}
   .k-top .logo img{height:36px}
 }
 @media (max-width:380px){.top-cta svg{display:none}}
+/* Durante la animación del bidón el header queda transparente; se pinta recién al salir (Mati, 09/12) */
+body.en-giro .k-top.is-scrolled{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none}
+@media (max-width:860px){body.en-giro .k-top.is-scrolled .k-wrap{background:rgba(255,255,255,0);backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:0 0 0 1px rgba(20,30,70,0)}}
 /* Mobile: header flotante en píldora, siempre visible al scrollear (Mati, 09/12; refs Estilo y Pulso) */
 @media (max-width:860px){
   .k-top{padding:10px 10px 0}
   /* Arriba: transparente sobre el hero. Al bajar: vidrio esmerilado que toma el color de lo que pasa por detrás (Mati, 09/12) */
   .k-top .k-wrap{height:62px;padding-inline:16px 10px;border-radius:18px;background:rgba(255,255,255,0);box-shadow:0 0 0 1px rgba(20,30,70,0);transition:height .45s var(--k-out),background .5s var(--k-out),box-shadow .5s var(--k-out),backdrop-filter .5s}
   .k-top.is-scrolled{background:none;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none}
-  .k-top.is-scrolled .k-wrap{height:58px;background:rgba(255,255,255,.62);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 10px 28px rgba(20,30,70,.07),0 0 0 1px rgba(255,255,255,.5)}
+  .k-top.is-scrolled .k-wrap{height:58px;background:rgba(255,255,255,.8);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 10px 28px rgba(20,30,70,.07),0 0 0 1px rgba(255,255,255,.5)}
   .k-top .logo img,.k-top.is-scrolled .logo img{height:32px}
   body.k-menu-open .k-top .k-wrap{background:transparent;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
 }
@@ -112,8 +115,8 @@ html.oscuro .giro-sigue{background:rgba(255,255,255,.16)}
   .giro{height:440vh}
   .paso{top:96px;left:var(--k-pad);right:var(--k-pad);width:auto;transform:translateY(20px)}
   .paso.is-on{transform:none}
-  .paso h1{font-size:clamp(38px,10.4vw,56px)}
-  .paso h2{font-size:clamp(32px,8.6vw,46px)}
+  .paso h1{font-size:clamp(32px,8.6vw,46px)}
+  .paso h2{font-size:clamp(28px,7.4vw,40px)}
   .bajada{margin-top:14px;font-size:16px}
   .litros{margin-top:18px;font-size:24px}
   .tonos{margin-top:16px}

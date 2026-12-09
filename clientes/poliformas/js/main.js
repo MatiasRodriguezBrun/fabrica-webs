@@ -96,6 +96,7 @@ function alScrollear() {
   const { o, paso, sub } = pose(p);
   if (bidon) bidon.set(o);
   giro.classList.toggle('sigue', p < 0.82);
+  document.body.classList.toggle('en-giro', r.bottom > 90);
 
   if (paso !== pasoActual) {
     pasos[pasoActual].classList.remove('is-on');

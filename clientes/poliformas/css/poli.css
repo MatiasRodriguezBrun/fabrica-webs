@@ -22,6 +22,7 @@ html.oscuro .modelo{background:#151C4A}
 .azul{background:var(--k-bg);color:var(--k-ink)}
 .azul .k-btn{background:var(--k-accent);color:var(--k-accent-ink)}
 html.oscuro .familia img{filter:drop-shadow(0 18px 22px rgba(0,0,0,.35))}
+html.oscuro .giro{--giro-bg:var(--k-bg)}
 html.oscuro .giro[data-paso="1"]{--giro-bg:#0E1640}
 html.oscuro .giro[data-paso="2"]{--giro-bg:#0F1B4B}
 html.oscuro .giro[data-paso="3"]{--giro-bg:#0D1440}
@@ -73,9 +74,10 @@ html:not(.js) .intro{display:none}
 
 /* ---------- El recorrido del bidón ---------- */
 .giro{position:relative;height:480vh;background:var(--giro-bg,var(--k-bg));transition:background-color 1.2s var(--k-soft)}
-.giro[data-paso="1"]{--giro-bg:#EBF3FA}
-.giro[data-paso="2"]{--giro-bg:#E3EEF8}
-.giro[data-paso="3"]{--giro-bg:#EDF3F9}
+.giro{--giro-bg:#E2ECF7}
+.giro[data-paso="1"]{--giro-bg:#DCE8F6}
+.giro[data-paso="2"]{--giro-bg:#D5E4F4}
+.giro[data-paso="3"]{--giro-bg:#DEEAF6}
 .giro-stage{position:sticky;top:0;height:100svh;overflow:hidden}
 .giro-canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 1s var(--k-soft)}
 .giro-canvas.is-on{opacity:1}
@@ -92,8 +94,8 @@ html.oscuro .giro-sigue{background:rgba(255,255,255,.16)}
 .paso{position:absolute;left:var(--k-pad);top:50%;width:min(36rem,44%);transform:translateY(calc(-50% + 26px));opacity:0;filter:blur(6px);visibility:hidden;
   transition:opacity .7s ease,transform 1.1s var(--k-out),filter .8s var(--k-out),visibility 0s linear 1.1s}
 .paso.is-on{opacity:1;transform:translateY(-50%);filter:none;visibility:visible;transition:opacity .9s ease .15s,transform 1.2s var(--k-out) .15s,filter .9s var(--k-out) .15s,visibility 0s}
-.paso h1{font-size:clamp(48px,6.2vw,104px);line-height:.95}
-.paso h2{font-size:clamp(40px,4.6vw,76px);line-height:.98}
+.paso h1{font-size:clamp(44px,4.9vw,84px);line-height:.96}
+.paso h2{font-size:clamp(38px,4vw,66px);line-height:.98}
 .bajada{font-size:clamp(17px,1.35vw,20px);color:var(--k-muted);max-width:34ch;margin-top:26px}
 .js .paso[data-paso="0"] .bajada{opacity:0;transform:translateY(14px);transition:opacity .9s ease .45s,transform 1.1s var(--k-out) .45s}
 .js .is-in .paso[data-paso="0"] .bajada{opacity:1;transform:none}

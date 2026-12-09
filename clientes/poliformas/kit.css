@@ -49,7 +49,7 @@ p{margin:0}
 .k-nav a{text-decoration:none;font-weight:400;font-size:15px;transition:font-weight .5s var(--k-soft)} /* hover: solo negrita, sin línea ni píldora */
 .k-nav a:hover{font-weight:600}
 .k-burger{display:none;width:44px;height:44px;border:0;background:none;color:inherit;padding:10px;margin-left:auto;cursor:pointer}
-.k-burger span{display:block;height:1.5px;background:currentColor;margin:6px 0}
+.k-burger span{display:block;width:22px;height:2px;border-radius:2px;background:currentColor;margin:5px auto} /* 2px enteros: con 1,5px la del medio se ve rara */
 @media (max-width:860px){.k-nav{display:none}.k-burger{display:block}}
 
 /* ---------- Menú mobile: cortina que baja, ítems escalonados ---------- */

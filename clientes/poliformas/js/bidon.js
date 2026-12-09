@@ -90,7 +90,7 @@ export function montar(canvas, { color = 'celeste', agua = 0, fondo: fondoIni = 
   const scene = new THREE.Scene();
   // Fondo opaco del mismo color que la página: el policarbonato refracta ese fondo (con alfa se ve gris).
   const fondo = new THREE.Color(fondoIni), fondoMeta = fondo.clone();
-  // Profundidad (Mati, 09/12): el fondo no es plano. Luz detrás del bidón, bordes y piso apenas más oscuros.
+  // Profundidad (Mati, 09/12): el fondo no es plano. Luz detrás del bidón, bordes apenas más oscuros (sin piso: Mati, 09/12).
   const fc = document.createElement('canvas'), fx = fc.getContext('2d');
   const fondoTex = new THREE.CanvasTexture(fc); fondoTex.colorSpace = THREE.SRGBColorSpace;
   scene.background = fondoTex;
@@ -103,14 +103,11 @@ export function montar(canvas, { color = 'celeste', agua = 0, fondo: fondoIni = 
     if (hex === pintado.c && Math.abs(cxp - pintado.x) < 0.004 && Math.abs(cyp - pintado.y) < 0.004) return;
     pintado.c = hex; pintado.x = cxp; pintado.y = cyp;
     const W = fc.width, H = fc.height, R = Math.hypot(W, H) * 0.62;
-    claro.copy(fondo).lerp(BLANCO, oscuro ? 0.06 : 0.75); oscu.copy(fondo).lerp(BORDE, oscuro ? 0.5 : 0.42);
+    claro.copy(fondo).lerp(BLANCO, oscuro ? 0.06 : 0.4); oscu.copy(fondo).lerp(BORDE, oscuro ? 0.5 : 0.5);
     fx.fillStyle = '#' + hex; fx.fillRect(0, 0, W, H);
     const g = fx.createRadialGradient(cxp * W, cyp * H, 0, cxp * W, cyp * H, R);
     g.addColorStop(0, '#' + claro.getHexString()); g.addColorStop(0.32, '#' + fondo.getHexString()); g.addColorStop(1, '#' + oscu.getHexString());
     fx.fillStyle = g; fx.fillRect(0, 0, W, H);
-    const p = fx.createLinearGradient(0, H * 0.62, 0, H);   // el piso: abajo apenas más denso
-    p.addColorStop(0, 'rgba(20,40,90,0)'); p.addColorStop(1, oscuro ? 'rgba(0,0,0,.25)' : 'rgba(20,40,90,.07)');
-    fx.fillStyle = p; fx.fillRect(0, 0, W, H);
     fondoTex.needsUpdate = true;
   }
   const pmrem = new THREE.PMREMGenerator(renderer);

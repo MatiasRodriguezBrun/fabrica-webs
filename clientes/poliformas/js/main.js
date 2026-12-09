@@ -15,7 +15,7 @@ const tonos = $$('.tonos li', giro);
 const intro = $('.intro');
 // Mismo color que .giro[data-paso] en poli.css: el agua cambia de tono con cada paso.
 const OSCURO = document.documentElement.classList.contains('oscuro');
-const FONDOS = OSCURO ? ['#0C1033', '#0E1640', '#0F1B4B', '#0D1440'] : ['#F1F5F9', '#EAF3FB', '#E3EEF8', '#EDF3F9'];
+const FONDOS = OSCURO ? ['#0C1033', '#0E1640', '#0F1B4B', '#0D1440'] : ['#E2ECF7', '#DCE8F6', '#D5E4F4', '#DEEAF6'];
 
 // ---------- Scroll suave (Lenis), solo con puntero fino ----------
 let lenis = null;

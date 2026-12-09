@@ -51,6 +51,15 @@ html:not(.js) .intro{display:none}
   .k-top .logo img{height:36px}
 }
 @media (max-width:380px){.top-cta svg{display:none}}
+/* Formalidad (Mati, 09/12): cards, mapa y header con redondeo chico; los botones siguen en píldora */
+.k-map{border-radius:10px}
+/* Desktop: al salir de la animación el header pasa a barra flotante, como en Pulso */
+@media (min-width:861px){
+  .k-top .k-wrap{border-radius:10px;transition:height .45s var(--k-out),max-width .6s var(--k-out),margin .6s var(--k-out),padding .6s var(--k-out),background .5s var(--k-out),box-shadow .5s var(--k-out)}
+  .k-top.is-scrolled{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none}
+  body:not(.en-giro) .k-top.is-scrolled .k-wrap{max-width:min(1160px,calc(100% - 48px));margin-top:12px;height:64px;padding-inline:22px 10px;background:rgba(255,255,255,.82);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 12px 32px rgba(20,30,70,.08),0 0 0 1px rgba(20,30,70,.06)}
+  body:not(.en-giro) .k-top.is-scrolled .top-cta{padding:10px 16px}
+}
 /* Durante la animación del bidón el header queda transparente; se pinta recién al salir (Mati, 09/12) */
 body.en-giro .k-top.is-scrolled{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none}
 @media (max-width:860px){body.en-giro .k-top.is-scrolled .k-wrap{background:rgba(255,255,255,0);backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:0 0 0 1px rgba(20,30,70,0)}}
@@ -58,7 +67,7 @@ body.en-giro .k-top.is-scrolled{background:transparent;backdrop-filter:none;-web
 @media (max-width:860px){
   .k-top{padding:10px 10px 0}
   /* Arriba: transparente sobre el hero. Al bajar: vidrio esmerilado que toma el color de lo que pasa por detrás (Mati, 09/12) */
-  .k-top .k-wrap{height:62px;padding-inline:16px 10px;border-radius:18px;background:rgba(255,255,255,0);box-shadow:0 0 0 1px rgba(20,30,70,0);transition:height .45s var(--k-out),background .5s var(--k-out),box-shadow .5s var(--k-out),backdrop-filter .5s}
+  .k-top .k-wrap{height:62px;padding-inline:16px 10px;border-radius:10px;background:rgba(255,255,255,0);box-shadow:0 0 0 1px rgba(20,30,70,0);transition:height .45s var(--k-out),background .5s var(--k-out),box-shadow .5s var(--k-out),backdrop-filter .5s}
   .k-top.is-scrolled{background:none;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none}
   .k-top.is-scrolled .k-wrap{height:58px;background:rgba(255,255,255,.8);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 10px 28px rgba(20,30,70,.07),0 0 0 1px rgba(255,255,255,.5)}
   .k-top .logo img,.k-top.is-scrolled .logo img{height:32px}
@@ -129,7 +138,7 @@ html.oscuro .giro-sigue{background:rgba(255,255,255,.16)}
 .linea-head h2{font-size:clamp(36px,3.6vw,60px);line-height:.98;max-width:12ch}
 .linea-head p{color:var(--k-muted);max-width:42ch;font-size:18px}
 .modelos{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.modelo{background:var(--k-bg);border-radius:20px;padding:clamp(24px,2.6vw,40px);display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:end;overflow:hidden}
+.modelo{background:var(--k-bg);border-radius:10px;padding:clamp(24px,2.6vw,40px);display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:end;overflow:hidden}
 .modelo-foto{height:clamp(240px,22vw,330px);display:flex;align-items:flex-end;justify-content:center;gap:4%}
 .modelo-foto img{height:100%;width:auto;object-fit:contain;transition:transform 1.2s var(--k-soft);transform-origin:bottom}
 .modelo-foto.par img{max-width:52%}

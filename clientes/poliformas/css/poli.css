@@ -10,8 +10,8 @@
   --k-accent-ink:#FFFFFF;
   --celeste:#1D9BD7;        /* celeste del logo, para detalles */
   --agua:#DCEEFA;
-  --k-display:"Host Grotesk",system-ui,sans-serif;
-  --k-body:"Host Grotesk",system-ui,sans-serif;
+  --k-display:"Geist",system-ui,sans-serif;
+  --k-body:"Geist",system-ui,sans-serif;
 }
 /* Tema oscuro para probar (?tema=oscuro): azul profundo, el bidón con luz propia */
 html.oscuro,.azul{

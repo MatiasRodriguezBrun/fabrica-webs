@@ -73,6 +73,13 @@ html:not(.js) .intro{display:none}
 .giro-fallback{position:absolute;right:12%;top:50%;height:70%;width:auto;transform:translateY(-50%);display:none}
 .no-3d .giro-fallback{display:block}
 .giro-tx{position:relative;height:100%}
+/* Guía de scroll: una línea con una gota que baja, mientras quede recorrido por delante */
+.giro-sigue{position:absolute;left:50%;bottom:clamp(18px,3vh,32px);z-index:2;width:1.5px;height:54px;margin-left:-.75px;background:rgba(20,22,58,.14);overflow:hidden;border-radius:2px;opacity:0;transition:opacity .8s var(--k-soft)}
+.giro-sigue span{position:absolute;left:0;top:0;width:100%;height:40%;background:var(--k-accent);border-radius:2px;animation:sigue 1.9s cubic-bezier(.6,0,.3,1) infinite}
+@keyframes sigue{0%{transform:translateY(-100%)}100%{transform:translateY(260%)}}
+.is-listo .giro.sigue .giro-sigue{opacity:1}
+html.oscuro .giro-sigue{background:rgba(255,255,255,.16)}
+@media (max-width:860px){.giro-sigue{left:var(--k-pad);margin-left:0;bottom:22px;height:46px}}
 .paso{position:absolute;left:var(--k-pad);top:50%;width:min(36rem,44%);transform:translateY(calc(-50% + 26px));opacity:0;filter:blur(6px);visibility:hidden;
   transition:opacity .7s ease,transform 1.1s var(--k-out),filter .8s var(--k-out),visibility 0s linear 1.1s}
 .paso.is-on{opacity:1;transform:translateY(-50%);filter:none;visibility:visible;transition:opacity .9s ease .15s,transform 1.2s var(--k-out) .15s,filter .9s var(--k-out) .15s,visibility 0s}
@@ -191,6 +198,7 @@ html:not(.js) .intro{display:none}
 body.k-menu-open .wa-flota{opacity:0;pointer-events:none}
 @media (max-width:860px){.wa-flota{width:54px;height:54px}}
 @media (prefers-reduced-motion:reduce){
+  .giro-sigue span{animation:none;top:30%}
   .paso{filter:none}
   .js .escribe .w{opacity:1}
   .intro{display:none}

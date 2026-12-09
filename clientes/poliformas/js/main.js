@@ -95,6 +95,7 @@ function alScrollear() {
   const p = clamp(-r.top / largo);
   const { o, paso, sub } = pose(p);
   if (bidon) bidon.set(o);
+  giro.classList.toggle('sigue', p < 0.82);
 
   if (paso !== pasoActual) {
     pasos[pasoActual].classList.remove('is-on');

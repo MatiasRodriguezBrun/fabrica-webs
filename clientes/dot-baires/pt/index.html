@@ -945,17 +945,17 @@ li.open .sph img{transform:none}
 }
 /* Pantalla de carga: solo en la primera visita de la sesión. Logo + línea que se llena con la carga real
    (fuentes, foto y video del hero); después sube como una cortina y arranca la entrada del hero */
-.ld{position:fixed;inset:0;z-index:500;background:#1E1A18;display:grid;place-items:center;clip-path:inset(0 0 0 0);transition:clip-path 1.15s cubic-bezier(.76,0,.24,1)}
-.ld-skip .ld{display:none}
-.ld-in{display:grid;justify-items:center;gap:30px;transition:opacity .6s cubic-bezier(.65,0,.35,1),transform .9s cubic-bezier(.65,0,.35,1)}
-.ld img{width:clamp(120px,13vw,170px);height:auto;opacity:0;transform:translateY(14px);animation:ldIn .8s cubic-bezier(.16,1,.3,1) .05s forwards}
-.ld-bar{display:block;width:clamp(120px,13vw,170px);height:1px;background:rgba(255,255,255,.16);overflow:hidden}
-.ld-bar i{display:block;height:100%;background:#fff;transform:scaleX(0);transform-origin:0 50%}
-.ld-on .ld-bar i{animation:ldFill 2.4s cubic-bezier(.3,.6,.4,1) .05s forwards}
+.pre{position:fixed;inset:0;z-index:500;background:#1E1A18;display:grid;place-items:center;clip-path:inset(0 0 0 0);transition:clip-path 1.15s cubic-bezier(.76,0,.24,1)}
+.pre-skip .pre{display:none}
+.pre-in{display:grid;justify-items:center;gap:30px;transition:opacity .6s cubic-bezier(.65,0,.35,1),transform .9s cubic-bezier(.65,0,.35,1)}
+.pre img{width:clamp(120px,13vw,170px);height:auto;opacity:0;transform:translateY(14px);animation:ldIn .8s cubic-bezier(.16,1,.3,1) .05s forwards}
+.pre-bar{display:block;width:clamp(120px,13vw,170px);height:1px;background:rgba(255,255,255,.16);overflow:hidden}
+.pre-bar i{display:block;height:100%;background:#fff;transform:scaleX(0);transform-origin:0 50%}
+.pre-on .pre-bar i{animation:ldFill 2.4s cubic-bezier(.3,.6,.4,1) .05s forwards}
 @keyframes ldFill{from{transform:scaleX(0)}to{transform:scaleX(.85)}}
-.ld.out{clip-path:inset(0 0 100% 0)}
-.ld.out .ld-in{opacity:0;transform:translateY(-28px)}
-.ld-on,.ld-on body{overflow:hidden}
+.pre.out{clip-path:inset(0 0 100% 0)}
+.pre.out .pre-in{opacity:0;transform:translateY(-28px)}
+.pre-on,.pre-on body{overflow:hidden}
 @keyframes ldIn{to{opacity:1;transform:none}}
 /* Hero: el texto no se muestra hasta que las fuentes están listas (sin saltos) */
 .js .hero-copy{visibility:hidden}
@@ -979,8 +979,8 @@ li.open .sic{transform:none}
 <link rel="alternate" hreflang="pt" href="/pt/">
 </head>
 <body>
-<script>(function(){var h=document.documentElement;h.classList.add('js');var skip=matchMedia('(prefers-reduced-motion: reduce)').matches;try{skip=skip||sessionStorage.getItem('dotld')}catch(e){}h.classList.add(skip?'ld-skip':'ld-on');if(!skip)setTimeout(function(){var l=document.getElementById('ld');if(l&&!l.classList.contains('out')){l.classList.add('out');h.classList.remove('ld-on')}},7000)})()</script>
-<div class="ld" id="ld" aria-hidden="true"><div class="ld-in"><img src="../img/dot-logo-w.webp" alt="" width="345" height="151"><span class="ld-bar"><i></i></span></div></div>
+<script>(function(){var h=document.documentElement;h.classList.add('js');var skip=matchMedia('(prefers-reduced-motion: reduce)').matches;try{skip=skip||sessionStorage.getItem('dotpre')}catch(e){}h.classList.add(skip?'pre-skip':'pre-on');if(!skip)setTimeout(function(){var l=document.getElementById('pre');if(l&&!l.classList.contains('out')){l.classList.add('out');h.classList.remove('pre-on')}},7000)})()</script>
+<div class="pre" id="pre" aria-hidden="true"><div class="pre-in"><img src="../img/dot-logo-w.webp" alt="" width="345" height="151"><span class="pre-bar"><i></i></span></div></div>
 
 <header class="top" id="top">
   <div class="wrap">

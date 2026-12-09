@@ -320,7 +320,7 @@
 
   /* Scroll suave y animaciones (estilo Antara) */
   var lenis = null;
-  if (!hasG || reduce) { document.documentElement.classList.remove('js', 'ld-on'); var l0 = $('#ld'); if (l0) l0.remove(); startVideo(); return; }
+  if (!hasG || reduce) { document.documentElement.classList.remove('js', 'pre-on'); var l0 = $('#pre'); if (l0) l0.remove(); startVideo(); return; }
   gsap.registerPlugin(ScrollTrigger);
   if (window.Lenis) {
     lenis = new Lenis({ duration: 1.15, smoothWheel: true });
@@ -348,8 +348,8 @@
   }
   var poster = $('.hero .poster');
   var F = document.fonts, ready = [F ? Promise.all([F.load('1em "Bebas Neue"'), F.load('300 1em Quicksand'), F.load('500 1em Quicksand'), F.load('300 1em Montserrat')]).catch(function () {}) : Promise.resolve(), poster.decode ? poster.decode().catch(function () {}) : Promise.resolve()];
-  var ld = $('#ld'), H = document.documentElement;
-  if (!ld || H.classList.contains('ld-skip')) {
+  var ld = $('#pre'), H = document.documentElement;
+  if (!ld || H.classList.contains('pre-skip')) {
     Promise.all(ready).then(function () { requestAnimationFrame(intro); ScrollTrigger.refresh(); });
     setTimeout(intro, 1800);
   } else {
@@ -360,14 +360,14 @@
     loadVideo();
     var vid = reduce ? Promise.resolve() : new Promise(function (r) { if (video.readyState >= 3) r(); else { video.addEventListener('canplay', r, { once: true }); video.addEventListener('error', r, { once: true }); } });
     /* el llenado arranca por CSS apenas se pinta la pantalla (no espera a este script); los tiempos se cuentan desde que abrió la página */
-    var bar = $('.ld-bar i', ld), finished = false;
+    var bar = $('.pre-bar i', ld), finished = false;
     var finish = function () {
       if (finished) return; finished = true;
-      try { sessionStorage.setItem('dotld', 1); } catch (e) {}
+      try { sessionStorage.setItem('dotpre', 1); } catch (e) {}
       var now = getComputedStyle(bar).transform; bar.style.animation = 'none'; bar.style.transform = now; bar.offsetWidth;
       bar.style.transition = 'transform .35s cubic-bezier(.4,0,.2,1)'; bar.style.transform = 'scaleX(1)';
       setTimeout(function () {
-        ld.classList.add('out'); H.classList.remove('ld-on'); if (lenis) lenis.start();
+        ld.classList.add('out'); H.classList.remove('pre-on'); if (lenis) lenis.start();
         setTimeout(function () { requestAnimationFrame(intro); ScrollTrigger.refresh(); }, 380);
         setTimeout(function () { ld.remove(); }, 1300);
       }, 450);

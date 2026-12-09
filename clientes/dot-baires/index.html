@@ -948,9 +948,11 @@ li.open .sph img{transform:none}
 .ld{position:fixed;inset:0;z-index:500;background:#1E1A18;display:grid;place-items:center;clip-path:inset(0 0 0 0);transition:clip-path 1.15s cubic-bezier(.76,0,.24,1)}
 .ld-skip .ld{display:none}
 .ld-in{display:grid;justify-items:center;gap:30px;transition:opacity .6s cubic-bezier(.65,0,.35,1),transform .9s cubic-bezier(.65,0,.35,1)}
-.ld img{width:clamp(120px,13vw,170px);height:auto;opacity:0;transform:translateY(14px);animation:ldIn 1.1s cubic-bezier(.16,1,.3,1) .15s forwards}
-.ld-bar{display:block;width:clamp(120px,13vw,170px);height:1px;background:rgba(255,255,255,.16);overflow:hidden;opacity:0;animation:ldIn .9s cubic-bezier(.16,1,.3,1) .35s forwards}
-.ld-bar i{display:block;height:100%;background:#fff;transform:scaleX(0);transform-origin:0 50%;transition:transform .7s cubic-bezier(.22,1,.36,1)}
+.ld img{width:clamp(120px,13vw,170px);height:auto;opacity:0;transform:translateY(14px);animation:ldIn .8s cubic-bezier(.16,1,.3,1) .05s forwards}
+.ld-bar{display:block;width:clamp(120px,13vw,170px);height:1px;background:rgba(255,255,255,.16);overflow:hidden}
+.ld-bar i{display:block;height:100%;background:#fff;transform:scaleX(0);transform-origin:0 50%}
+.ld-on .ld-bar i{animation:ldFill 2.4s cubic-bezier(.3,.6,.4,1) .05s forwards}
+@keyframes ldFill{from{transform:scaleX(0)}to{transform:scaleX(.85)}}
 .ld.out{clip-path:inset(0 0 100% 0)}
 .ld.out .ld-in{opacity:0;transform:translateY(-28px)}
 .ld-on,.ld-on body{overflow:hidden}
@@ -958,7 +960,6 @@ li.open .sph img{transform:none}
 /* Hero: el texto no se muestra hasta que las fuentes están listas (sin saltos) */
 .js .hero-copy{visibility:hidden}
 .js.intro .hero-copy{visibility:visible}
-.js .hero .poster,.js #heroVideo{transform:scale(1.12)}
 /* Servicios: apertura pesada y suave, como Estilo */
 .sdet{transition:grid-template-rows .72s cubic-bezier(.65,0,.35,1)}
 .sdet span,.sph{opacity:0;transition:opacity .35s ease .2s,transform .55s cubic-bezier(.65,0,.35,1)}

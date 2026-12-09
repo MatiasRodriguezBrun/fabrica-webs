@@ -335,13 +335,13 @@
     });
   }
 
-  /* Hero: el título sube línea por línea, el video entra con zoom suave */
+  /* Hero: el título sube línea por línea; el video queda quieto */
   function intro() {
     if (intro.done) return; intro.done = true; document.documentElement.classList.add('intro');
     loadVideo();
     var tl = gsap.timeline({ defaults: { ease: 'expo.out' }, onComplete: startVideo });
-    tl.fromTo('.hero .poster, #heroVideo', { scale: 1.12 }, { scale: 1, duration: 2.2, ease: 'power3.out' }, 0)
-      .to('.hero-copy .line > span', { y: 0, duration: 1.4, stagger: .12 }, .2)
+    /* el video no tiene animación de entrada (Mati): solo entran el texto y el header */
+    tl.to('.hero-copy .line > span', { y: 0, duration: 1.4, stagger: .12 }, .2)
       .fromTo('[data-h]', { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 1.1 }, .7)
       .fromTo('.top .wrap > *', { y: -16, opacity: 0 }, { y: 0, opacity: 1, duration: 1, stagger: .06 }, .5);
     setTimeout(startVideo, 2000);
@@ -353,26 +353,27 @@
     Promise.all(ready).then(function () { requestAnimationFrame(intro); ScrollTrigger.refresh(); });
     setTimeout(intro, 1800);
   } else {
-    /* Pantalla de carga: la línea avanza con lo que de verdad terminó de cargar (fuentes, foto y video del hero).
-       Mínimo 1,2 s para que se lea el logo; máximo 3,5 s aunque algo tarde. Después la cortina sube y entra el hero */
+    /* Pantalla de carga: la línea arranca vacía y se llena de corrido. Avanza sola hasta el 85% mientras carga
+       lo del hero (fuentes, foto y video); cuando está listo (mínimo .6 s) termina de llenarse y sube la cortina.
+       Máximo 2,5 s aunque algo tarde */
     if (lenis) lenis.stop();
     loadVideo();
     var vid = reduce ? Promise.resolve() : new Promise(function (r) { if (video.readyState >= 3) r(); else { video.addEventListener('canplay', r, { once: true }); video.addEventListener('error', r, { once: true }); } });
-    var tasks = ready.concat([vid]), done = 0, bar = $('.ld-bar i', ld), t0 = performance.now(), finished = false;
-    var setBar = function (v) { bar.style.transform = 'scaleX(' + v + ')'; };
-    setTimeout(function () { setBar(.12); }, 300);
-    tasks.forEach(function (p) { p.then(function () { done++; setBar(Math.max(.12, done / tasks.length * .9)); }); });
+    /* el llenado arranca por CSS apenas se pinta la pantalla (no espera a este script); los tiempos se cuentan desde que abrió la página */
+    var bar = $('.ld-bar i', ld), finished = false;
     var finish = function () {
-      if (finished) return; finished = true; setBar(1);
+      if (finished) return; finished = true;
       try { sessionStorage.setItem('dotld', 1); } catch (e) {}
+      var now = getComputedStyle(bar).transform; bar.style.animation = 'none'; bar.style.transform = now; bar.offsetWidth;
+      bar.style.transition = 'transform .35s cubic-bezier(.4,0,.2,1)'; bar.style.transform = 'scaleX(1)';
       setTimeout(function () {
         ld.classList.add('out'); H.classList.remove('ld-on'); if (lenis) lenis.start();
         setTimeout(function () { requestAnimationFrame(intro); ScrollTrigger.refresh(); }, 380);
         setTimeout(function () { ld.remove(); }, 1300);
-      }, 650);
+      }, 450);
     };
-    Promise.all(tasks).then(function () { setTimeout(finish, Math.max(0, 1200 - (performance.now() - t0))); });
-    setTimeout(finish, 3500);
+    Promise.all(ready.concat([vid])).then(function () { setTimeout(finish, Math.max(0, 600 - performance.now())); });
+    setTimeout(finish, Math.max(0, 2500 - performance.now()));
   }
   gsap.to('.hero-copy', { yPercent: 18, opacity: .2, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
   gsap.to('#heroVideo, .hero .poster', { yPercent: 12, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });

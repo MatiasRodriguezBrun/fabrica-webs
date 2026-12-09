@@ -26,6 +26,23 @@ def svg(name):
 def hhmm(h):
     return "00" if int(h) % 24 == 0 else f"{int(h):02d}" if h < 10 else str(int(h))
 
+def h_txt(x):
+    """9 -> '9', 12.5 -> '12.30'"""
+    x = float(x); m = round((x % 1) * 60)
+    return f"{int(x)}" if not m else f"{int(x)}.{m:02d}"
+
+def h_iso(x):
+    x = float(x); return f"{int(x) % 24:02d}:{round((x % 1) * 60):02d}"
+
+def rango_txt(h):
+    """'de 9 a 18 hs' o, con corte al mediodía, 'de 9 a 12.30 hs y de 13.30 a 18 hs'"""
+    c = h.get("corte")
+    if c:
+        return f"de {h_txt(h['abre'])} a {h_txt(c[0])} hs y de {h_txt(c[1])} a {h_txt(h['cierra'])} hs"
+    return f"de {h_txt(h['abre'])} a {h_txt(h['cierra'])} hs"
+
+DIAS_NUM = {"Lunes a viernes": "1-5", "Lunes a sábado": "1-6", "Todos los días": "0-6"}
+
 def fmt_wa(n):
     d = "".join(c for c in n if c.isdigit())
     if d.startswith("549") and len(d) == 13:  # celular AR: 54 9 11 xxxx-xxxx
@@ -64,7 +81,7 @@ def footer(f):
         cols.append(f'<div><h3>Contacto</h3><p class="k-contact">{"<br>".join(lines)}</p></div>')
     if f.get("horarios"):
         h = f["horarios"][0]
-        cols.append(f'<div><h3>Horarios</h3><p>{E(h["dias"])} de {int(h["abre"])} a {int(h["cierra"]) % 24} hs</p></div>')
+        cols.append(f'<div><h3>Horarios</h3><p>{E(h["dias"])} {rango_txt(h)}</p></div>')
     redes = {k: v for k, v in (f.get("redes") or {}).items() if v}
     if redes:
         names = {"instagram": "Instagram", "tiktok": "TikTok", "facebook": "Facebook", "linkedin": "LinkedIn", "youtube": "YouTube"}
@@ -75,8 +92,7 @@ def footer(f):
     if f.get("pregunta_ia"):
         q = Q(f["pregunta_ia"])
         ias = [("ChatGPT", "chatgpt", f"https://chatgpt.com/?q={q}"), ("Claude", "claude", f"https://claude.ai/new?q={q}"),
-               ("Perplexity", "perplexity", f"https://www.perplexity.ai/search?q={q}"), ("Gemini", "gemini", f"https://www.google.com/search?udm=50&q={q}"),
-               ("Grok", "grok", f"https://grok.com/?q={q}")]
+               ("Gemini", "gemini", f"https://www.google.com/search?udm=50&q={q}")]   # solo las conocidas (cliente Poliformas, 09/12)
         a = "".join(f'<a href="{E(u)}" target="_blank" rel="noopener" aria-label="Preguntarle a {n}" title="{n}">{svg(k)}</a>' for n, k, u in ias)
         ask = f'<div class="k-ask"><span>Preguntale a una IA sobre {E(f.get("nombre_con_articulo") or f.get("nombre_corto") or f["nombre"])}</span><div class="k-ask-ic">{a}</div></div>'
     rs = f.get("razon_social") or ""
@@ -104,8 +120,8 @@ def visita(f):
     now = ""
     if hs:
         h0 = hs[0]
-        now = f'<p><span class="k-now" data-tz="{E(f.get("zona_tz", "America/Argentina/Buenos_Aires"))}" data-open="{h0["abre"]}" data-close="{h0["cierra"]}"></span></p>'
-    rows = "".join(f'<div><dt>{E(h["que"])}</dt><dd class="k-hn">{hhmm(h["abre"])}–{hhmm(h["cierra"])}<small>hs</small></dd><dd class="k-hc">{E(h["dias"])}</dd></div>' for h in hs)
+        now = f'<p><span class="k-now" data-tz="{E(f.get("zona_tz", "America/Argentina/Buenos_Aires"))}" data-open="{h0["abre"]}" data-close="{h0["cierra"]}"{f' data-corte="{h0["corte"][0]}-{h0["corte"][1]}"' if h0.get("corte") else ""}{f' data-dias="{DIAS_NUM[h0["dias"]]}"' if h0["dias"] in DIAS_NUM else ""}></span></p>'
+    rows = "".join(f'<div><dt>{E(h["que"])}</dt><dd class="k-hn">{rango_txt(h) if h.get("corte") else f'{hhmm(h["abre"])}–{hhmm(h["cierra"])}<small>hs</small>'}</dd><dd class="k-hc">{E(h["dias"])}</dd></div>' for h in hs)
     dl = f'<dl class="k-hrs">{rows}</dl>' if rows else ""
     return f'''<section class="k-visit" id="visita" aria-labelledby="h-visita">
   <div class="k-wrap k-visit-grid">
@@ -122,7 +138,9 @@ def visita(f):
 </section>
 '''
 
-DAYS = {"Todos los días": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]}
+DAYS = {"Todos los días": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+        "Lunes a viernes": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        "Lunes a sábado": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]}
 
 def schema(f):
     d, c = f.get("direccion") or {}, f.get("contacto") or {}
@@ -139,14 +157,15 @@ def schema(f):
     if f.get("redes"): s["sameAs"] = [u for u in f["redes"].values() if u]
     hs = [h for h in f.get("horarios") or [] if h["dias"] in DAYS]
     if hs:
-        s["openingHoursSpecification"] = [{"@type": "OpeningHoursSpecification", "dayOfWeek": DAYS[h["dias"]], "opens": f"{int(h['abre']):02d}:00", "closes": f"{int(h['cierra']) % 24:02d}:00"} for h in hs]
+        s["openingHoursSpecification"] = [{"@type": "OpeningHoursSpecification", "dayOfWeek": DAYS[h["dias"]], "opens": h_iso(a), "closes": h_iso(b)}
+                                          for h in hs for a, b in ([(h["abre"], h["corte"][0]), (h["corte"][1], h["cierra"])] if h.get("corte") else [(h["abre"], h["cierra"])])]
     return json.dumps(s, ensure_ascii=False, indent=2)
 
 def llms(f):
     d, c = f.get("direccion") or {}, f.get("contacto") or {}
     out = [f"# {f['nombre']}", "", f"> {f.get('propuesta_valor', '')}", "", f"- Rubro: {f.get('rubro', '')}", f"- Ciudad: {f.get('ciudad', '')}"]
     if d.get("calle"): out.append(f"- Dirección: {d['calle']}, {d.get('barrio', '')}, {d.get('ciudad', '')}")
-    for h in f.get("horarios") or []: out.append(f"- Horario {h['que']}: {h['dias']}, {hhmm(h['abre'])} a {hhmm(h['cierra'])} h")
+    for h in f.get("horarios") or []: out.append(f"- Horario {h['que']}: {h['dias']}, {rango_txt(h)}")
     if c.get("whatsapp"): out.append(f"- WhatsApp: https://wa.me/{c['whatsapp']}")
     if c.get("telefono"): out.append(f"- Teléfono: {c['telefono']}")
     if c.get("email"): out.append(f"- Mail: {c['email']}")

@@ -44,7 +44,8 @@
       "que": "Atención",
       "dias": "Lunes a viernes",
       "abre": 9,
-      "cierra": 18
+      "cierra": 18,
+      "corte": [12.5, 13.5]
     }
   ],
   "contacto": {

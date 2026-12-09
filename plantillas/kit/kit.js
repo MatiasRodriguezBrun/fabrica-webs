@@ -83,12 +83,18 @@
   /* Mapa: se usa directo, sin capa de "tocá para usar" (Mati, 09/12) */
 
   /* Estado "Abierto ahora / Cerrado" en la hora del negocio.
-     <span class="k-now" data-tz="America/Argentina/Buenos_Aires" data-open="10" data-close="22"></span> */
+     <span class="k-now" data-tz="America/Argentina/Buenos_Aires" data-open="10" data-close="22"></span>
+     Opcionales: data-corte="12.5-13.5" (corte al mediodía) y data-dias="1-5" (0 = domingo). */
   $$('.k-now').forEach(function (el) {
     var tz = el.dataset.tz || 'America/Argentina/Buenos_Aires';
-    var h = Number(new Intl.DateTimeFormat('es-AR', { hour: 'numeric', hour12: false, timeZone: tz }).format(new Date()));
+    var parts = new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: 'numeric', weekday: 'short', hour12: false, timeZone: tz }).formatToParts(new Date());
+    var get = function (t) { var x = parts.filter(function (p) { return p.type === t; })[0]; return x ? x.value : ''; };
+    var h = (Number(get('hour')) % 24) + Number(get('minute')) / 60;
+    var dia = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(get('weekday'));
     var o = Number(el.dataset.open), c = Number(el.dataset.close || 24);
     var isOpen = c > o ? h >= o && h < c : h >= o || h < c;
+    if (el.dataset.corte) { var cc = el.dataset.corte.split('-').map(Number); if (h >= cc[0] && h < cc[1]) isOpen = false; }   /* corte al mediodía */
+    if (el.dataset.dias) { var dd = el.dataset.dias.split('-').map(Number); if (dia < dd[0] || dia > dd[1]) isOpen = false; } /* 1-5 = lunes a viernes */
     el.classList.toggle('is-closed', !isOpen);
     el.textContent = isOpen ? (el.dataset.openText || 'Abierto ahora') : (el.dataset.closedText || 'Cerrado ahora');
   });

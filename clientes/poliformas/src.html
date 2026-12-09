@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--BLOQUE:head-->
+<script src="js/head.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&display=swap" rel="stylesheet">
+<link rel="modulepreload" href="js/vendor/three.module.min.js">
+<link rel="stylesheet" href="kit.css">
+<link rel="stylesheet" href="css/poli.css">
+</head>
+<body>
+
+<div class="intro" aria-hidden="true"><div class="intro-agua"></div></div>
+
+<header class="k-top">
+  <div class="k-wrap">
+    <a class="logo" href="#top" aria-label="Poliformas Sudamericanas, inicio"><img src="img/logo.webp" alt="Poliformas Sudamericanas" width="318" height="141"></a>
+    <nav class="k-nav" aria-label="Principal"><a href="#botellones">Botellones</a><a href="#empresa">Empresa</a><a href="#visita">Dónde estamos</a></nav>
+    <a class="k-btn top-cta" href="https://wa.me/5491167917271?text=Hola%2C%20%C2%BFc%C3%B3mo%20est%C3%A1n%3F%20Me%20comunico%20desde%20la%20web%20para%20solicitar%20una%20cotizaci%C3%B3n." target="_blank" rel="noopener">Solicitá tu cotización <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+    <button class="k-burger" type="button" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<nav class="k-menu" aria-label="Menú" aria-hidden="true">
+  <button class="k-close" type="button" aria-label="Cerrar menú">×</button>
+  <a href="#botellones">Botellones</a><a href="#empresa">Empresa</a><a href="#visita">Dónde estamos</a>
+  <a class="k-btn" href="https://wa.me/5491167917271?text=Hola%2C%20%C2%BFc%C3%B3mo%20est%C3%A1n%3F%20Me%20comunico%20desde%20la%20web%20para%20solicitar%20una%20cotizaci%C3%B3n." target="_blank" rel="noopener">Solicitá tu cotización <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+</nav>
+
+<main id="top">
+
+<!-- El recorrido: el bidón queda fijo y gira mientras bajás; cambian las frases -->
+<section class="giro" aria-label="El botellón de Poliformas">
+  <div class="giro-stage">
+    <div class="giro-sigue" aria-hidden="true"><span></span></div>
+    <canvas class="giro-canvas" aria-hidden="true"></canvas>
+    <img class="giro-fallback" src="img/hq-20.webp" alt="" aria-hidden="true">
+    <div class="k-wrap giro-tx">
+      <div class="paso is-on" data-paso="0">
+        <h1><span class="k-line"><span>Botellones de</span></span><span class="k-line"><span>policarbonato</span></span><span class="k-line"><span>para agua.</span></span></h1>
+        <p class="bajada">Desde el año 2000 fabricamos botellones para empresas de agua envasada de todo el país, en nuestra planta de Burzaco.</p>
+      </div>
+      <div class="paso" data-paso="1">
+        <h2>Una sola pieza, sin costura en la base.</h2>
+        <p class="bajada">El HQ de 20 litros se fabrica por inyectosoplado, sin puntos débiles que puedan generar filtraciones o roturas.</p>
+      </div>
+      <div class="paso" data-paso="2">
+        <h2>20, 12 y 10 litros.</h2>
+        <p class="bajada">Con manija ergonómica, con manija recta o sin manija.</p>
+        <p class="litros" aria-hidden="true"><span class="is-on">20 L</span><span>12 L</span><span>10 L</span></p>
+      </div>
+      <div class="paso" data-paso="3">
+        <h2>En el color de tu marca.</h2>
+        <p class="bajada">Naranja, azul, celeste o verde, para que tus clientes reconozcan tu marca en cada entrega.</p>
+        <ul class="tonos" aria-label="Colores disponibles">
+          <li data-c="naranja" style="--c:#f28a3c">Naranja</li><li data-c="azul" style="--c:#2f4fc4">Azul</li><li data-c="celeste" style="--c:#5fb4ea">Celeste</li><li data-c="verde" style="--c:#6cc25a">Verde</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="linea" id="botellones" aria-labelledby="h-linea">
+  <div class="k-wrap">
+    <div class="linea-head" data-k-group>
+      <h2 id="h-linea" data-k>Cuatro modelos, tres capacidades.</h2>
+      <p data-k>Todos de policarbonato y en los cuatro colores. Elegí el que utilizan tus clientes y te compartimos precio y plazo de entrega.</p>
+    </div>
+    <div class="modelos">
+      <article class="modelo" data-k-group>
+        <div class="modelo-foto" data-k><img src="img/hq-20.webp" alt="Botellones HQ de 20 litros, uno azul y uno verde, con manija" loading="lazy" width="342" height="473"></div>
+        <div class="modelo-tx" data-k>
+          <h3>HQ inyectosoplado</h3>
+          <p class="cap">20 L · con manija</p>
+          <p>Moldeado en una sola pieza, sin costura en la base. El más resistente de la línea.</p>
+          <a class="cotizar" href="https://wa.me/5491167917271?text=Hola%2C%20%C2%BFc%C3%B3mo%20est%C3%A1n%3F%20Me%20comunico%20desde%20la%20web%20para%20solicitar%20una%20cotizaci%C3%B3n%20del%20botell%C3%B3n%20HQ%20inyectosoplado%20de%2020%20litros." target="_blank" rel="noopener">Cotizar el HQ</a>
+        </div>
+      </article>
+      <article class="modelo" data-k-group>
+        <div class="modelo-foto par" data-k><img src="img/ergo-20.webp" alt="Botellón tradicional de 20 litros con manija ergonómica" loading="lazy" width="271" height="498"><img src="img/ergo-12.webp" alt="Botellón tradicional de 12 litros con manija ergonómica" loading="lazy" width="237" height="310"></div>
+        <div class="modelo-tx" data-k>
+          <h3>Tradicional, manija ergonómica</h3>
+          <p class="cap">20 L y 12 L</p>
+          <p>Extrusión-soplado, con manija ERGO, pensada para una carga más cómoda.</p>
+          <a class="cotizar" href="https://wa.me/5491167917271?text=Hola%2C%20%C2%BFc%C3%B3mo%20est%C3%A1n%3F%20Me%20comunico%20desde%20la%20web%20para%20solicitar%20una%20cotizaci%C3%B3n%20del%20botell%C3%B3n%20tradicional%20con%20manija%20ergon%C3%B3mica." target="_blank" rel="noopener">Cotizar el ergonómico</a>
+        </div>
+      </article>
+      <article class="modelo" data-k-group>
+        <div class="modelo-foto par" data-k><img src="img/recta-20.webp" alt="Botellón tradicional de 20 litros con manija recta" loading="lazy" width="249" height="465"><img src="img/recta-12.webp" alt="Botellón tradicional de 12 litros con manija recta, color celeste" loading="lazy" width="284" height="391"></div>
+        <div class="modelo-tx" data-k>
+          <h3>Tradicional, manija recta</h3>
+          <p class="cap">20 L y 12 L</p>
+          <p>Extrusión-soplado, con manija recta tradicional.</p>
+          <a class="cotizar" href="https://wa.me/5491167917271?text=Hola%2C%20%C2%BFc%C3%B3mo%20est%C3%A1n%3F%20Me%20comunico%20desde%20la%20web%20para%20solicitar%20una%20cotizaci%C3%B3n%20del%20botell%C3%B3n%20tradicional%20con%20manija%20recta." target="_blank" rel="noopener">Cotizar el de manija recta</a>
+        </div>
+      </article>
+      <article class="modelo" data-k-group>
+        <div class="modelo-foto par" data-k><img src="img/sin-20.webp" alt="Botellón tradicional de 20 litros sin manija" loading="lazy" width="254" height="470"><img src="img/sin-10.webp" alt="Botellón tradicional de 10 litros sin manija" loading="lazy" width="172" height="256"></div>
+        <div class="modelo-tx" data-k>
+          <h3>Tradicional, sin manija</h3>
+          <p class="cap">20 L y 10 L</p>
+          <p>Extrusión-soplado, cuerpo liso con anillos de refuerzo.</p>
+          <a class="cotizar" href="https://wa.me/5491167917271?text=Hola%2C%20%C2%BFc%C3%B3mo%20est%C3%A1n%3F%20Me%20comunico%20desde%20la%20web%20para%20solicitar%20una%20cotizaci%C3%B3n%20del%20botell%C3%B3n%20tradicional%20sin%20manija." target="_blank" rel="noopener">Cotizar el sin manija</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="empresa azul" id="empresa" aria-labelledby="h-empresa">
+  <picture class="empresa-fondo"><source media="(max-width:860px)" srcset="img/fabrica-fondo-m.webp"><img src="img/fabrica-fondo.webp" alt="La planta de Poliformas Sudamericanas en Burzaco, con racks de botellones azules en la entrada" loading="lazy" width="1536" height="1024"></picture>
+  <div class="k-wrap empresa-grid">
+    <div data-k-group>
+      <h2 id="h-empresa" data-k>Más de 25 años fabricando botellones.</h2>
+      <div class="escribe" data-escribe>
+        <p>Somos <b>industriales plásticos</b> y trabajamos para el <b>gremio del agua envasada</b>.</p>
+        <p>En Burzaco fabricamos con <b>materias primas de primera calidad</b>, cuidando el ambiente, y construimos con cada cliente una relación <b>seria, transparente y duradera</b>.</p>
+      </div>
+      <p class="hermana" data-k>Trabajamos junto a <a href="https://www.spplasticos.com" target="_blank" rel="noopener">SP Plásticos</a>, que fabrica dispensers, tapas y accesorios para el mismo circuito.</p>
+    </div>
+  </div>
+</section>
+
+<section class="cotiza" aria-labelledby="h-cotiza">
+  <div class="k-wrap cotiza-grid">
+   <div data-k-group>
+    <h2 id="h-cotiza" data-k>¿Cuántos botellones necesitás?</h2>
+    <p data-k>Contanos qué modelo, capacidad, color y cantidad necesitás, y te enviamos la cotización con precio y plazo de entrega.</p>
+    <p data-k><a class="k-btn" href="https://wa.me/5491167917271?text=Hola%2C%20%C2%BFc%C3%B3mo%20est%C3%A1n%3F%20Me%20comunico%20desde%20la%20web%20para%20solicitar%20una%20cotizaci%C3%B3n." target="_blank" rel="noopener">Solicitá tu cotización por WhatsApp <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a></p>
+    <p class="k-contact otros" data-k>También por <a href="tel:01142384887">teléfono, 011 4238-4887</a> o a <a href="mailto:ventas@poliformassud.com.ar">ventas@poliformassud.com.ar</a></p>
+   </div>
+   <div class="familia" data-k aria-hidden="true">
+    <img src="img/sin-20.webp" alt="" loading="lazy" style="--h:100%;--i:0"><img src="img/ergo-12.webp" alt="" loading="lazy" style="--h:66%;--i:2"><img src="img/recta-20.webp" alt="" loading="lazy" style="--h:100%;--i:1"><img src="img/recta-12.webp" alt="" loading="lazy" style="--h:70%;--i:3">
+   </div>
+  </div>
+</section>
+
+<!--BLOQUE:visita-->
+
+</main>
+
+<!--BLOQUE:footer-->
+
+<a class="wa-flota" href="https://wa.me/5491167917271?text=Hola%2C%20%C2%BFc%C3%B3mo%20est%C3%A1n%3F%20Me%20comunico%20desde%20la%20web%20para%20solicitar%20una%20cotizaci%C3%B3n." target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+<script src="js/vendor/lenis.min.js" defer></script>
+<script src="kit.js" defer></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

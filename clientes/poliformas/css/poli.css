@@ -1,0 +1,229 @@
+/* Poliformas Sudamericanas — sobre kit.css. Agua, azul y celeste sobre gris frío claro. */
+:root{
+  --k-bg:#F1F5F9;
+  --k-paper:#FFFFFF;
+  --k-ink:#14163A;          /* azul tinta, sale del azul del catálogo */
+  --k-muted:#566079;
+  --k-line:#DAE2EC;
+  --k-dark:#0C1033;         /* azul oscuro: footer y la sección Empresa */
+  --k-accent:#26216A;       /* CTA: un solo color, azul de marca con texto blanco */
+  --k-accent-ink:#FFFFFF;
+  --celeste:#1D9BD7;        /* celeste del logo, para detalles */
+  --agua:#DCEEFA;
+  --k-display:"Geist",system-ui,sans-serif;
+  --k-body:"Geist",system-ui,sans-serif;
+}
+/* Tema oscuro para probar (?tema=oscuro): azul profundo, el bidón con luz propia */
+html.oscuro,.azul{
+  --k-bg:#0C1033; --k-paper:#10153D; --k-ink:#EAF2FB; --k-muted:#A3B1CF; --k-line:rgba(255,255,255,.12);
+  --k-dark:#070A22; --k-accent:#3AAEEA; --k-accent-ink:#0C1033; --celeste:#5CC3F2; --agua:#122A63;
+}
+html.oscuro .modelo{background:#151C4A}
+.azul{background:var(--k-bg);color:var(--k-ink)}
+.azul .k-btn{background:var(--k-accent);color:var(--k-accent-ink)}
+html.oscuro .familia img{filter:drop-shadow(0 18px 22px rgba(0,0,0,.35))}
+html.oscuro .giro{--giro-bg:var(--k-bg)}
+html.oscuro .giro[data-paso="1"]{--giro-bg:#0E1640}
+html.oscuro .giro[data-paso="2"]{--giro-bg:#0F1B4B}
+html.oscuro .giro[data-paso="3"]{--giro-bg:#0D1440}
+html.oscuro .k-map{background:#1A2150}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{font-size:17px}
+h1,h2,h3{font-family:var(--k-display);font-weight:600;letter-spacing:-.035em}
+
+/* ---------- Intro: la pantalla se llena de agua y deja ver el bidón (menos de 1 s) ---------- */
+.intro{position:fixed;inset:0;z-index:80;background:var(--k-bg);pointer-events:none;transition:opacity .7s var(--k-out),visibility 0s linear .7s}
+.intro-agua{position:absolute;inset:auto 0 0 0;height:100%;background:var(--agua);transform:scaleY(0);transform-origin:bottom;transition:transform .85s var(--k-heavy)}
+.intro.is-llena .intro-agua{transform:scaleY(1)}
+.intro.is-fuera{opacity:0;visibility:hidden}
+html:not(.js) .intro{display:none}
+
+/* ---------- Header sobre fondo claro ---------- */
+.k-top{color:var(--k-ink)}
+.k-top .logo img{height:44px;width:auto;transition:height .45s var(--k-out)}
+.k-top.is-scrolled .logo img{height:36px}
+.k-nav{margin-left:auto}
+.top-cta{padding:12px 18px;font-size:14px}
+@media (max-width:860px){
+  .top-cta{margin-left:auto;padding:11px 14px;font-size:13px;gap:8px}
+  .k-burger{margin-left:4px}
+  .k-top .logo img{height:36px}
+}
+@media (max-width:380px){.top-cta svg{display:none}}
+/* Formalidad (Mati, 09/12): cards, mapa y header con redondeo chico; los botones siguen en píldora */
+.k-map{border-radius:10px}
+/* Desktop: al salir de la animación el header pasa a barra flotante, como en Pulso */
+@media (min-width:861px){
+  .k-top .k-wrap{border-radius:10px;transition:height .45s var(--k-out),max-width .6s var(--k-out),margin .6s var(--k-out),padding .6s var(--k-out),background .5s var(--k-out),box-shadow .5s var(--k-out)}
+  .k-top.is-scrolled{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none}
+  body:not(.en-giro) .k-top.is-scrolled .k-wrap{max-width:min(1160px,calc(100% - 48px));margin-top:12px;height:64px;padding-inline:22px 10px;background:rgba(255,255,255,.82);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 12px 32px rgba(20,30,70,.08),0 0 0 1px rgba(20,30,70,.06)}
+  body:not(.en-giro) .k-top.is-scrolled .top-cta{padding:10px 16px}
+}
+/* Durante la animación del bidón el header queda transparente; se pinta recién al salir (Mati, 09/12) */
+body.en-giro .k-top.is-scrolled{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none}
+@media (max-width:860px){body.en-giro .k-top.is-scrolled .k-wrap{background:rgba(255,255,255,0);backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:0 0 0 1px rgba(20,30,70,0)}}
+/* Mobile: header flotante en píldora, siempre visible al scrollear (Mati, 09/12; refs Estilo y Pulso) */
+@media (max-width:860px){
+  .k-top{padding:10px 10px 0}
+  /* Arriba: transparente sobre el hero. Al bajar: vidrio esmerilado que toma el color de lo que pasa por detrás (Mati, 09/12) */
+  .k-top .k-wrap{height:62px;padding-inline:16px 10px;border-radius:10px;background:rgba(255,255,255,0);box-shadow:0 0 0 1px rgba(20,30,70,0);transition:height .45s var(--k-out),background .5s var(--k-out),box-shadow .5s var(--k-out),backdrop-filter .5s}
+  .k-top.is-scrolled{background:none;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none}
+  .k-top.is-scrolled .k-wrap{height:58px;background:rgba(255,255,255,.8);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 10px 28px rgba(20,30,70,.07),0 0 0 1px rgba(255,255,255,.5)}
+  .k-top .logo img,.k-top.is-scrolled .logo img{height:32px}
+  body.k-menu-open .k-top .k-wrap{background:transparent;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+}
+/* Mobile: sin botón en el header (está en el menú y en el WhatsApp flotante) y cotizá + dónde estamos centrados (Mati, 09/12) */
+@media (max-width:860px){
+  .top-cta{display:none}
+  .k-burger{margin-left:auto}
+  .cotiza-grid>div:first-child{text-align:center}
+  .cotiza h2,.cotiza p{margin-inline:auto}
+  .k-visit-tx>*{text-align:center}
+  .k-visit .k-hrs,.k-visit .k-hrs>div{justify-content:center}
+  .k-visit .k-addr{margin-inline:auto}
+}
+.k-menu a:not(.k-btn){font-weight:600;letter-spacing:-.03em}
+
+/* ---------- El recorrido del bidón ---------- */
+.giro{position:relative;height:480vh;background:var(--giro-bg,var(--k-bg));transition:background-color 1.2s var(--k-soft)}
+.giro{--giro-bg:#E2ECF7}
+.giro[data-paso="1"]{--giro-bg:#DCE8F6}
+.giro[data-paso="2"]{--giro-bg:#D5E4F4}
+.giro[data-paso="3"]{--giro-bg:#DEEAF6}
+.giro-stage{position:sticky;top:0;height:100svh;overflow:hidden}
+.giro-canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 1s var(--k-soft)}
+.giro-canvas.is-on{opacity:1}
+.giro-fallback{position:absolute;right:12%;top:50%;height:70%;width:auto;transform:translateY(-50%);display:none}
+.no-3d .giro-fallback{display:block}
+.giro-tx{position:relative;height:100%}
+/* Guía de scroll: una línea con una gota que baja, mientras quede recorrido por delante */
+.giro-sigue{position:absolute;left:50%;bottom:clamp(18px,3vh,32px);z-index:2;width:1.5px;height:54px;margin-left:-.75px;background:rgba(20,22,58,.14);overflow:hidden;border-radius:2px;opacity:0;transition:opacity .8s var(--k-soft)}
+.giro-sigue span{position:absolute;left:0;top:0;width:100%;height:40%;background:var(--k-accent);border-radius:2px;animation:sigue 1.9s cubic-bezier(.6,0,.3,1) infinite}
+@keyframes sigue{0%{transform:translateY(-100%)}100%{transform:translateY(260%)}}
+.is-listo .giro.sigue .giro-sigue{opacity:1}
+html.oscuro .giro-sigue{background:rgba(255,255,255,.16)}
+@media (max-width:860px){.giro-sigue{left:var(--k-pad);margin-left:0;bottom:22px;height:46px}}
+.paso{position:absolute;left:var(--k-pad);top:50%;width:min(36rem,44%);transform:translateY(calc(-50% + 26px));opacity:0;filter:blur(6px);visibility:hidden;
+  transition:opacity .7s ease,transform 1.1s var(--k-out),filter .8s var(--k-out),visibility 0s linear 1.1s}
+.paso.is-on{opacity:1;transform:translateY(-50%);filter:none;visibility:visible;transition:opacity .9s ease .15s,transform 1.2s var(--k-out) .15s,filter .9s var(--k-out) .15s,visibility 0s}
+.paso h1{font-size:clamp(44px,4.9vw,84px);line-height:.96}
+.paso h2{font-size:clamp(38px,4vw,66px);line-height:.98}
+.bajada{font-size:clamp(17px,1.35vw,20px);color:var(--k-muted);max-width:34ch;margin-top:26px}
+.js .paso[data-paso="0"] .bajada{opacity:0;transform:translateY(14px);transition:opacity .9s ease .45s,transform 1.1s var(--k-out) .45s}
+.js .is-in .paso[data-paso="0"] .bajada{opacity:1;transform:none}
+.litros{display:flex;gap:28px;margin-top:34px;font:600 clamp(26px,2.2vw,34px)/1 var(--k-display);letter-spacing:-.03em}
+.litros span{color:var(--k-ink);opacity:.22;transition:opacity .6s var(--k-soft)}
+.litros span.is-on{opacity:1}
+.tonos{list-style:none;padding:0;margin:30px 0 0;display:flex;flex-wrap:wrap;gap:10px 22px}
+.tonos li{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--k-muted);transition:color .5s}
+.tonos li::before{content:"";width:14px;height:14px;border-radius:50%;background:var(--c);transform:scale(.8);transition:transform .6s var(--k-soft)}
+.tonos li.is-on{color:var(--k-ink);font-weight:600}
+.tonos li.is-on::before{transform:scale(1.15)}
+@media (max-width:860px){
+  .giro{height:440vh}
+  .paso{top:96px;left:var(--k-pad);right:var(--k-pad);width:auto;transform:translateY(20px)}
+  .paso.is-on{transform:none}
+  .paso h1{font-size:clamp(32px,8.6vw,46px)}
+  .paso h2{font-size:clamp(28px,7.4vw,40px)}
+  .bajada{margin-top:14px;font-size:16px}
+  .litros{margin-top:18px;font-size:24px}
+  .tonos{margin-top:16px}
+  .giro-fallback{right:50%;top:auto;bottom:6%;height:46%;transform:translateX(50%)}
+}
+
+/* ---------- Línea de botellones ---------- */
+.linea{background:var(--k-paper);padding:clamp(88px,10vw,150px) 0}
+.linea-head{display:grid;grid-template-columns:1fr 1fr;gap:24px 64px;align-items:end;margin-bottom:clamp(40px,5vw,72px)}
+.linea-head h2{font-size:clamp(36px,3.6vw,60px);line-height:.98;max-width:12ch}
+.linea-head p{color:var(--k-muted);max-width:42ch;font-size:18px}
+.modelos{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.modelo{background:var(--k-bg);border-radius:10px;padding:clamp(24px,2.6vw,40px);display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:end;overflow:hidden}
+.modelo-foto{height:clamp(240px,22vw,330px);display:flex;align-items:flex-end;justify-content:center;gap:4%}
+.modelo-foto img{height:100%;width:auto;object-fit:contain;transition:transform 1.2s var(--k-soft);transform-origin:bottom}
+.modelo-foto.par img{max-width:52%}
+.modelo-foto.par img+img{height:66%;max-width:44%}
+.modelo:hover .modelo-foto img{transform:scale(1.04)}
+.modelo h3{font-size:clamp(22px,1.8vw,28px);line-height:1.08;letter-spacing:-.025em}
+.cap{font-size:14px;font-weight:600;color:var(--celeste);margin:10px 0 14px}
+.modelo-tx p:not(.cap){color:var(--k-muted);font-size:16px}
+.cotizar{display:inline-flex;align-items:center;gap:8px;margin-top:20px;font-weight:600;font-size:15px;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;padding-bottom:2px;transition:background-size .6s var(--k-soft)}
+.cotizar::after{content:"→";transition:transform .6s var(--k-soft)}
+.cotizar:hover{background-size:100% 1px}
+.cotizar:hover::after{transform:translateX(4px)}
+@media (max-width:1280px){.modelo{grid-template-columns:1fr}.modelo-foto{height:280px}}
+@media (max-width:860px){
+  .linea-head{grid-template-columns:1fr}
+  .modelos{grid-template-columns:1fr}
+  .modelo{grid-template-columns:1fr 1fr;align-items:center}
+  .modelo-foto{height:200px}
+}
+@media (max-width:520px){.modelo{grid-template-columns:1fr}.modelo-foto{height:230px}}
+
+/* ---------- Empresa + reseñas ---------- */
+.empresa{padding:clamp(88px,10vw,150px) 0}
+.empresa-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(40px,6vw,104px);align-items:center}
+.empresa h2{font-size:clamp(36px,3.6vw,60px);line-height:.98;max-width:12ch;margin-bottom:28px}
+.empresa-grid>div:first-child>p{font-size:clamp(19px,1.55vw,24px);max-width:40ch}
+.hermana{font-size:15px!important;color:var(--k-muted);margin-top:28px}
+/* Texto que se va escribiendo al entrar: palabra por palabra, las clave en semibold */
+.escribe{font-weight:300;line-height:1.5;font-size:clamp(19px,1.55vw,24px);max-width:40ch}
+.escribe p+p{margin-top:.9em}
+.escribe b{font-weight:600}
+.js .escribe .w{opacity:.12;transition:opacity .55s ease}
+.js .escribe .w.on{opacity:1}
+.hermana a,.ver{text-decoration:none;font-weight:600;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;transition:background-size .6s var(--k-soft)}
+.hermana a:hover,.ver:hover{background-size:0 1px}
+/* Foto de la planta de fondo: el azul cubre el lado del texto y deja ver los racks */
+.empresa{position:relative;overflow:hidden;isolation:isolate;min-height:min(92vh,860px);display:flex;align-items:center}
+.empresa-fondo{position:absolute;inset:0;z-index:-1}
+.empresa-fondo img{width:100%;height:100%;object-fit:cover;object-position:62% 50%}
+.empresa-fondo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0C1033 0%,rgba(12,16,51,.94) 32%,rgba(12,16,51,.6) 58%,rgba(12,16,51,.12) 100%)}
+.empresa-grid{grid-template-columns:minmax(0,1fr) minmax(0,.8fr);width:100%}
+@media (max-width:860px){
+  .empresa{display:block;min-height:0;padding-top:0}
+  .empresa-fondo{position:relative;inset:auto;display:block;height:62vw;min-height:250px}
+  .empresa-fondo::after{background:linear-gradient(180deg,rgba(12,16,51,0) 45%,#0C1033 100%)}
+  .empresa-grid{grid-template-columns:1fr;margin-top:-6px}
+}
+
+/* ---------- Cotizá ---------- */
+.cotiza{background:#F1F5F9;padding:clamp(96px,11vw,170px) 0}
+.cotiza h2{font-size:clamp(34px,3.6vw,60px);line-height:.98;max-width:15ch}
+.cotiza p{font-size:clamp(18px,1.4vw,21px);max-width:44ch;margin-top:24px}
+.cotiza .k-btn{margin-top:12px}
+.cotiza .otros{font-size:15px;color:var(--k-muted)}
+.cotiza .otros a{color:var(--k-ink);font-weight:600}
+.cotiza-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,80px);align-items:end}
+.familia{height:clamp(240px,21vw,320px);display:flex;align-items:flex-end;justify-content:center;min-width:0}
+.familia img{height:var(--h);width:auto;margin-inline:-1.2%;filter:drop-shadow(0 18px 18px rgba(20,40,90,.10))}
+.cotiza.azul{background:var(--k-bg)}
+.azul .familia img{filter:drop-shadow(0 20px 24px rgba(0,0,0,.35))}
+.cotiza.azul .otros a{color:var(--k-ink)}
+@media (max-width:860px){.cotiza-grid{grid-template-columns:1fr}.familia{height:190px;margin-top:28px}}
+
+/* ---------- Cómo llegar y footer (bloques de la ficha) ---------- */
+.k-visit h2{font-weight:600;letter-spacing:-.035em;font-size:clamp(32px,3.2vw,52px)}
+.k-hrs{border-block:0;margin:6px 0 28px}
+.k-hrs>div{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 6px;padding:0!important;border:0!important}
+.k-hrs dt{display:none}
+.k-hn{font:600 20px/1.3 var(--k-body);letter-spacing:-.01em;order:2}
+.k-hn small{font:inherit;margin:0;color:inherit}
+.k-hc{margin:0!important;font-size:20px;font-weight:400;color:var(--k-ink);order:1}
+.k-hc::after{content:","}
+@media (max-width:860px){.k-hrs>div{display:flex}.k-hn{font-size:18px}.k-hc{font-size:18px}}
+.k-foot-logo img{width:clamp(170px,16vw,230px)}
+
+/* WhatsApp flotante: aparece después de la intro, chico y quieto */
+.wa-flota{position:fixed;right:clamp(16px,2.4vw,32px);bottom:clamp(16px,2.4vw,32px);z-index:55;width:58px;height:58px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;box-shadow:0 8px 24px rgba(10,30,60,.18);transition:transform .7s var(--k-soft),opacity .6s ease;opacity:0;transform:translateY(16px) scale(.9)}
+.wa-flota svg{width:28px;height:28px}
+.is-listo .wa-flota{opacity:1;transform:none}
+.wa-flota:hover{transform:scale(1.06)}
+body.k-menu-open .wa-flota{opacity:0;pointer-events:none}
+@media (max-width:860px){.wa-flota{width:54px;height:54px}}
+@media (prefers-reduced-motion:reduce){
+  .giro-sigue span{animation:none;top:30%}
+  .paso{filter:none}
+  .js .escribe .w{opacity:1}
+  .intro{display:none}
+}

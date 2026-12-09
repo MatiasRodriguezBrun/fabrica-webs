@@ -1,0 +1,132 @@
+{
+  "nombre": "Poliformas Sudamericanas",
+  "nombre_corto": "Poliformas",
+  "nombre_con_articulo": "Poliformas Sudamericanas",
+  "alias": "poliformas-demo-web",
+  "titulo_seo": "Botellones de policarbonato para agua en Burzaco",
+  "rubro": "Fábrica de botellones de policarbonato para agua envasada",
+  "schema_tipo": "Organization",
+  "ciudad": "Burzaco, Provincia de Buenos Aires",
+  "url": "https://www.poliformassud.com.ar",
+  "propuesta_valor": "Desde el año 2000 fabricamos solo botellones de policarbonato para empresas de agua envasada: 20, 12 y 10 litros, con o sin manija, en 8 colores.",
+  "descripcion_corta": "Fábrica de botellones de policarbonato de 20, 12 y 10 litros para empresas de agua envasada, desde el año 2000 en Burzaco.",
+  "publico": "Empresas embotelladoras y distribuidoras de agua (sodas, aguas de bidón) de Argentina y la región.",
+  "servicios": [
+    {
+      "nombre": "Botellón de PC inyectosoplado HQ 20 L",
+      "descripcion": "Una sola pieza, sin costura en la base: más resistencia y vida útil. Con manija."
+    },
+    {
+      "nombre": "Botellón tradicional 20 L / 12 L con manija ergonómica",
+      "descripcion": "Extrusión-soplado, manija ERGO."
+    },
+    {
+      "nombre": "Botellón tradicional 20 L / 12 L con manija recta",
+      "descripcion": "Extrusión-soplado, manija recta."
+    },
+    {
+      "nombre": "Botellón tradicional 20 L / 10 L sin manija",
+      "descripcion": "Extrusión-soplado, sin manija."
+    }
+  ],
+  "local_a_la_calle": true,
+  "direccion": {
+    "calle": "José Melián 3352",
+    "barrio": "Burzaco",
+    "ciudad": "Provincia de Buenos Aires",
+    "cp": "B1852",
+    "referencia": "Parque Industrial de Burzaco.",
+    "maps_query": "Poliformas Sudamericanas SRL, José Melián 3352, Burzaco"
+  },
+  "zona_tz": "America/Argentina/Buenos_Aires",
+  "horarios": [
+    {
+      "que": "Atención",
+      "dias": "Lunes a viernes",
+      "abre": 9,
+      "cierra": 18
+    }
+  ],
+  "contacto": {
+    "whatsapp": "5491167917271",
+    "whatsapp_mensaje": "Hola, ¿cómo están? Me comunico desde la web para solicitar una cotización.",
+    "telefono": "011 4238-4887",
+    "email": "ventas@poliformassud.com.ar"
+  },
+  "redes": {
+    "instagram": "https://www.instagram.com/spplasticosar/"
+  },
+  "nav": [
+    {
+      "label": "Botellones",
+      "href": "#botellones"
+    },
+    {
+      "label": "Empresa",
+      "href": "#empresa"
+    },
+    {
+      "label": "Dónde estamos",
+      "href": "#visita"
+    }
+  ],
+  "links_extra": [
+    {
+      "label": "SP Plásticos",
+      "href": "https://www.spplasticos.com"
+    }
+  ],
+  "pregunta_ia": "Busco un fabricante de botellones de policarbonato para agua en Argentina. Contame qué fabrica Poliformas Sudamericanas (José Melián 3352, Burzaco), en qué capacidades y colores, y qué opinan sus clientes.",
+  "logo_claro": "img/logo.png",
+  "razon_social": "Poliformas Sudamericanas SRL",
+  "resenas": [
+    {
+      "autor": "Agua Cimes Los Hermanos",
+      "nota": 5,
+      "texto": "Realmente muy agradecido a Marcelo, la atención de todos desde los chicos de depósito las chicas de administración, todo de primera."
+    },
+    {
+      "autor": "Fernando Salvador",
+      "nota": 5,
+      "texto": "Excelente atención y productos!"
+    }
+  ],
+  "fotos": [
+    {
+      "archivo": "img/catalogo/i-002.png",
+      "muestra": "HQ 20 L azul y verde",
+      "uso": "producto"
+    },
+    {
+      "archivo": "img/catalogo/i-006.png",
+      "muestra": "Tradicional 20 L manija ERGO",
+      "uso": "producto"
+    },
+    {
+      "archivo": "img/catalogo/i-010.png",
+      "muestra": "Tradicional 20 L manija recta",
+      "uso": "producto"
+    },
+    {
+      "archivo": "img/catalogo/i-014.png",
+      "muestra": "Tradicional 20 L sin manija",
+      "uso": "producto"
+    }
+  ],
+  "fuente": {
+    "propuesta_valor": "poliformassud.com.ar/empresa.htm (año 2000, exclusividad en botellones de PC)",
+    "productos": "Catálogo 2026 (PDF de Mati) + spplasticos.com/Botellones (procesos, garantía 6 meses)",
+    "direccion": "Google Maps",
+    "telefono": "Google Maps + IG",
+    "email": "IG @spplasticosar (canales oficiales)",
+    "resenas": "Google Maps, 5,0 con 6 reseñas",
+    "horarios": "IG @spplasticosar (posteo fijado de Poliformas): L a V 9 a 12.30 y 12.30 a 18, sáb y dom cerrado",
+    "whatsapp": "IG @spplasticosar (canales oficiales)",
+    "logo": "Mati"
+  },
+  "inventado": [
+    "Razón social: SRL en empresa.htm y S.A. en contacto.htm",
+    "Colores: el catálogo muestra 4 (naranja, azul, celeste, verde); SP Plásticos vende 8"
+  ],
+  "titulo_visita": "Dónde estamos"
+}

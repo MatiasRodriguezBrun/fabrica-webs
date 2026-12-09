@@ -1,0 +1,36 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": ["LocalBusiness", "{{tipo: FurnitureStore | Dentist | BeautySalon | ...}}"],
+      "@id": "https://{{dominio}}/#negocio",
+      "name": "{{Marca}}",
+      "description": "{{Qué hacen, para quién y dónde, en 1-2 frases}}",
+      "url": "https://{{dominio}}/",
+      "image": "https://{{dominio}}/img/og.jpg",
+      "logo": "https://{{dominio}}/img/logo.png",
+      "telephone": "+54 {{teléfono}}",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "{{calle y número}}",
+        "addressLocality": "{{Ciudad}}",
+        "addressRegion": "{{Provincia}}",
+        "postalCode": "{{CP}}",
+        "addressCountry": "AR"
+      },
+      "geo": { "@type": "GeoCoordinates", "latitude": {{lat}}, "longitude": {{lng}} },
+      "areaServed": ["{{Ciudad}}", "{{zona}}"],
+      "openingHoursSpecification": [
+        { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "{{09:00}}", "closes": "{{18:00}}" }
+      ],
+      "hasMap": "{{link de Google Maps del perfil}}",
+      "sameAs": ["https://www.instagram.com/{{usuario}}/", "{{link de Google Maps}}"]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "{{pregunta 1, igual que en la web}}", "acceptedAnswer": { "@type": "Answer", "text": "{{respuesta 1, igual que en la web}}" } }
+      ]
+    }
+  ]
+}

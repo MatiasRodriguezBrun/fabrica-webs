@@ -1,0 +1,186 @@
+/* =========================================================================
+   Kit de la fábrica — componentes que funcionaron en DOT y Estilo
+   Copiar a clientes/<cliente>/kit.css y cambiar SOLO los tokens de :root.
+   Prefijo k- para no chocar con el CSS propio de cada web.
+   ========================================================================= */
+:root{
+  /* Marca (cambiar por proyecto) */
+  --k-bg:#F6F7F8;        /* gris frío claro. Nunca beige ni crema */
+  --k-paper:#FFFFFF;
+  --k-ink:#1E1F21;       /* casi negro */
+  --k-muted:#66686C;     /* gris que pasa AA sobre --k-bg */
+  --k-line:#E3E5E8;
+  --k-dark:#1E1A18;      /* footer, menú, bloques oscuros */
+  --k-accent:#F28C28;    /* UN acento, solo en CTAs y un dato clave */
+  --k-accent-ink:#FFFFFF;
+  --k-display:"Bebas Neue",Impact,sans-serif;  /* títulos (la letra de la marca) */
+  --k-body:"Quicksand",system-ui,sans-serif;   /* textos */
+  --k-pad:clamp(16px,4vw,56px);
+  --k-max:1440px;
+
+  /* Movimiento (Taste base + lo que Mati aprobó en DOT) */
+  --k-out:cubic-bezier(.22,1,.36,1);      /* entradas */
+  --k-soft:cubic-bezier(.16,1,.3,1);      /* crossfades, flechas, zoom de fotos */
+  --k-heavy:cubic-bezier(.65,0,.35,1);    /* acordeones, cortinas: "pesado y smooth" */
+  --k-curtain:cubic-bezier(.76,0,.24,1);  /* menú mobile */
+  --k-fast:200ms;   /* hover */
+  --k-in:850ms;     /* entradas */
+  --k-panel:720ms;  /* acordeón (.95 s le pareció demasiado a Mati) */
+}
+
+/* ---------- Base ---------- */
+*{box-sizing:border-box}
+html{overflow-x:clip;-webkit-text-size-adjust:100%;background:var(--k-dark)} /* sin blanco al final en mobile */
+body{margin:0;background:var(--k-bg);color:var(--k-ink);font:400 17px/1.6 var(--k-body);overflow-x:clip} /* clip, no hidden: hidden rompe sticky */
+img,video{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{margin:0;font-weight:400}
+p{margin:0}
+.k-wrap{max-width:var(--k-max);margin:0 auto;padding-inline:var(--k-pad)}
+.k-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ---------- Header: transparente sobre el hero, toma color al bajar ---------- */
+.k-top{position:fixed;inset:0 0 auto 0;z-index:50;color:#fff;transition:background .45s var(--k-out),color .45s,box-shadow .45s,transform .6s var(--k-out)}
+.k-top .k-wrap{display:flex;align-items:center;gap:28px;height:84px;transition:height .45s var(--k-out)}
+.k-top.is-scrolled{background:color-mix(in srgb,var(--k-bg) 94%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:var(--k-ink);box-shadow:0 1px 0 var(--k-line)} /* slop-ok: header que toma color */
+.k-top.is-scrolled .k-wrap{height:68px}
+.k-nav{display:flex;gap:30px;margin-left:auto}
+.k-nav a{text-decoration:none;font-weight:400;font-size:15px;transition:font-weight .5s var(--k-soft)} /* hover: solo negrita, sin línea ni píldora */
+.k-nav a:hover{font-weight:600}
+.k-burger{display:none;width:44px;height:44px;border:0;background:none;color:inherit;padding:10px;margin-left:auto;cursor:pointer}
+.k-burger span{display:block;width:22px;height:2px;border-radius:2px;background:currentColor;margin:5px auto} /* 2px enteros: con 1,5px la del medio se ve rara */
+@media (max-width:860px){.k-nav{display:none}.k-burger{display:block}}
+
+/* ---------- Menú mobile: cortina que baja, ítems escalonados ---------- */
+.k-menu{position:fixed;inset:0;z-index:60;background:var(--k-bg);display:flex;flex-direction:column;gap:4px;padding:96px var(--k-pad) 40px;visibility:hidden;clip-path:inset(0 0 100% 0);transition:clip-path .85s var(--k-curtain),visibility 0s linear .85s}
+.k-menu.is-open{visibility:visible;clip-path:inset(0);transition:clip-path .85s var(--k-curtain),visibility 0s}
+.k-menu a:not(.k-btn){font:400 40px/1.12 var(--k-display);text-decoration:none}
+.k-menu .k-btn{align-self:flex-start;margin-top:20px}
+.k-menu .k-close{position:absolute;top:22px;right:var(--k-pad);width:44px;height:44px;border:0;background:none;font-size:34px;color:var(--k-ink);cursor:pointer}
+.k-menu>*{opacity:0;transform:translateY(18px);transition:opacity .3s ease,transform .45s ease}
+.k-menu.is-open>*{opacity:1;transform:none;transition:opacity .7s ease,transform .9s var(--k-soft);transition-delay:calc(.25s + var(--i,0)*.05s)}
+
+/* ---------- Hero con video: poster primero, video cuando pinta, sin saltos ---------- */
+.k-hero{position:relative;height:100svh;min-height:560px;color:#fff;overflow:hidden;background:var(--k-dark)}
+.k-hero picture,.k-hero video{position:absolute;inset:0}
+.k-hero img,.k-hero video{width:100%;height:100%;object-fit:cover;transform:scale(1.12);transition:transform 2.4s var(--k-soft)} /* arranca con zoom puesto: sin salto */
+.k-hero.is-in img,.k-hero.is-in video{transform:scale(1)}
+.k-hero video{opacity:0;transition:opacity .5s linear,transform 2.4s var(--k-soft)}
+.k-hero video.is-on{opacity:1}
+.k-hero .k-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.6),rgba(0,0,0,.15) 70%),linear-gradient(0deg,rgba(0,0,0,.5),transparent 45%)} /* oscuro a la izquierda y abajo, donde va el texto */
+.k-hero-copy{position:absolute;left:0;right:0;bottom:clamp(56px,10vh,120px)}
+.k-hero h1{font:400 clamp(54px,7.4vw,124px)/.92 var(--k-display);max-width:14ch}
+.k-hero .k-sub{font-size:clamp(17px,1.3vw,20px);max-width:40ch;margin-top:22px;opacity:.9}
+.js .k-hero-copy{visibility:hidden}            /* espera a las fuentes: cero layout shift */
+.js .k-hero.is-in .k-hero-copy{visibility:visible}
+
+/* ---------- Texto que aparece línea por línea (máscara) ---------- */
+.k-line{display:block;overflow:hidden;padding-block:.14em .06em;margin-block:-.14em -.06em}
+.k-line>span{display:block;transition:transform 1.1s var(--k-out);transition-delay:calc(var(--i,0)*90ms)}
+.js .k-line>span{transform:translateY(105%)}
+.js .is-in .k-line>span{transform:none}
+
+/* ---------- Aparecer al scrollear: lo que vive junto aparece junto ---------- */
+.js [data-k]{opacity:0;transform:translateY(28px);transition:opacity .9s var(--k-out),transform 1s var(--k-out);transition-delay:calc(var(--i,0)*80ms)}
+.js [data-k].is-in{opacity:1;transform:none}
+
+/* ---------- Botón: un solo color, flecha diagonal que se acuesta ---------- */
+.k-btn{display:inline-flex;align-items:center;gap:12px;background:var(--k-accent);color:var(--k-accent-ink);text-decoration:none;font:600 15px/1 var(--k-body);padding:16px 24px;border-radius:999px;border:0;cursor:pointer;transition:background var(--k-fast)}
+.k-btn.k-dark{background:var(--k-ink);color:#fff}  /* naranja O negro, nunca los dos juntos */
+.k-btn svg{transition:transform .7s var(--k-soft)}
+.k-btn:hover svg,.k-btn:focus-visible svg{transform:rotate(45deg)}
+
+/* ---------- Acordeón pesado, uno abierto a la vez, foto opcional ---------- */
+.k-acc{border-top:1px solid var(--k-line)}
+.k-acc-item{border-bottom:1px solid var(--k-line)}
+.k-acc-item>button{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;gap:18px;padding:22px 0;cursor:pointer;font:500 19px/1.3 var(--k-body)}
+.k-acc-item>button:focus-visible{outline:2px solid var(--k-accent);outline-offset:4px}
+.k-acc-item .k-plus{margin-left:auto;width:16px;height:16px;position:relative;flex:none}
+.k-acc-item .k-plus::before,.k-acc-item .k-plus::after{content:"";position:absolute;inset:7px 0 auto;height:1.5px;background:currentColor;transition:transform var(--k-panel) var(--k-heavy)}
+.k-acc-item .k-plus::after{transform:rotate(90deg)}
+.k-acc-item.is-open .k-plus::after{transform:rotate(0)}
+.k-acc-det{display:grid;grid-template-rows:0fr;transition:grid-template-rows var(--k-panel) var(--k-heavy)}
+.k-acc-item.is-open .k-acc-det{grid-template-rows:1fr}
+.k-acc-det>div{overflow:hidden}
+.k-acc-det>div>*{opacity:0;transform:translateY(10px);transition:opacity .5s ease,transform .7s var(--k-soft)}
+.k-acc-item.is-open .k-acc-det>div>*{opacity:1;transform:none;transition-delay:.1s}
+.k-acc-item.is-open .k-acc-det>div>*+*{transition-delay:.18s}
+.k-acc-det p{padding:0 0 24px;color:var(--k-muted);max-width:60ch}
+.k-acc-det img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;margin-bottom:24px}
+
+/* ---------- Foto con zoom al hover (le da look pro) ---------- */
+.k-zoom{overflow:hidden;border-radius:12px}
+.k-zoom img{transition:transform 1.2s var(--k-soft)}
+.k-zoom:hover img{transform:scale(1.04)}
+
+/* ---------- Mapa embebido que no traba el scroll ---------- */
+.k-map{position:relative;border-radius:20px;overflow:hidden;min-height:clamp(360px,40vw,560px);background:#E9EBEE}
+.k-map iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+/* ---------- Horarios con estado en vivo (punto quieto, nunca latiendo) ---------- */
+.k-now{display:inline-flex;align-items:center;gap:10px;font-size:15px}
+.k-now::before{content:"";width:8px;height:8px;border-radius:50%;background:#2F9E62}
+.k-now.is-closed::before{background:#B3B6BB}
+
+/* ---------- Contacto clickeable ---------- */
+.k-contact a{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .6s var(--k-soft)}
+.k-contact a:hover{background-size:100% 1px}
+
+/* ---------- Cinta de logos: lenta, se pausa al hover, color al hover ---------- */
+.k-strip{overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.k-strip-track{display:flex;gap:64px;width:max-content;animation:k-strip 120s linear infinite}
+.k-strip:hover .k-strip-track{animation-play-state:paused}
+.k-strip img{height:40px;width:auto;filter:grayscale(1) brightness(0);opacity:.75;transition:filter .5s,opacity .5s}
+.k-strip img:hover{filter:none;opacity:1}
+@keyframes k-strip{to{transform:translateX(-50%)}}
+@media (max-width:860px){.k-strip{-webkit-mask:none;mask:none}}
+
+/* ---------- Cómo llegar: mapa + dirección + horarios (scripts/armar-bloques.py) ---------- */
+.k-visit{padding:clamp(72px,9vw,128px) 0;background:var(--k-paper)}
+.k-visit-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(32px,5vw,88px);align-items:center}
+.k-visit h2{font:400 clamp(44px,4.6vw,76px)/.92 var(--k-display);margin-bottom:18px}
+.k-addr{font-size:18px;font-weight:300;margin-bottom:24px}
+.k-hrs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:16px 0 30px;border-block:1px solid var(--k-line)}
+.k-hrs>div{padding:20px 20px 20px 0}
+.k-hrs>div+div{padding-left:20px;border-left:1px solid var(--k-line)}
+.k-hrs dt{font-weight:500;font-size:14px;margin-bottom:8px}
+.k-hrs dd{margin:0}
+.k-hn{font:400 clamp(40px,3.6vw,56px)/.9 var(--k-display);white-space:nowrap}
+.k-hn small{font:500 15px/1 var(--k-body);margin-left:6px;color:var(--k-muted)}
+.k-hc{margin-top:8px!important;font-size:14px;font-weight:300;color:var(--k-muted)}
+@media (max-width:860px){ /* en celular: título y dirección, después el mapa, después horarios */
+  .k-visit-grid{grid-template-columns:1fr;row-gap:0}
+  .k-visit-tx{display:contents}
+  .k-visit-tx>*{order:3}.k-visit-tx>h2,.k-visit-tx>.k-addr{order:1}
+  .k-map{order:2;margin-bottom:32px}
+  .k-hrs{grid-template-columns:1fr}.k-hrs>div{display:grid;grid-template-columns:1fr auto;column-gap:16px;align-items:center;padding:16px 0}
+  .k-hrs>div+div{padding-left:0;border-left:0;border-top:1px solid var(--k-line)}
+  .k-hn{grid-column:2;grid-row:1/span 2;font-size:44px}
+}
+
+/* ---------- Footer (scripts/armar-bloques.py) ---------- */
+.k-foot{background:var(--k-dark);color:#fff;padding:clamp(80px,9vw,130px) 0 34px}
+.k-foot-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:40px}
+.k-foot h3{font:500 13px/1 var(--k-body);opacity:.6;margin-bottom:18px}
+.k-foot p,.k-foot li{font:300 15px/1.8 var(--k-body)}
+.k-foot ul{list-style:none;margin:0;padding:0}
+.k-foot a{text-decoration:none}
+.k-soc{display:inline-flex;align-items:center;gap:10px}
+.k-soc svg{width:17px;height:17px;opacity:.8}
+.k-foot-logo{margin-top:clamp(48px,6vw,80px)}
+.k-foot-logo img{width:clamp(150px,16vw,240px);height:auto}
+.k-foot-name{font:400 clamp(56px,10vw,160px)/.85 var(--k-display)}
+.k-ask{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:clamp(40px,5vw,64px)}
+.k-ask>span{font-size:15px;opacity:.75}
+.k-ask-ic{display:flex;gap:4px}
+.k-ask-ic a{width:40px;height:40px;display:grid;place-items:center;color:rgba(255,255,255,.6);transition:color .6s var(--k-soft),transform .7s var(--k-soft)}
+.k-ask-ic a:hover{color:#fff;transform:scale(1.12)}
+.k-ask-ic svg{width:19px;height:19px}
+.k-legal{border-top:1px solid rgba(255,255,255,.15);margin-top:40px;padding-top:22px;font-size:12px;opacity:.6}
+
+/* ---------- Movimiento reducido: todo quieto y visible ---------- */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important}
+  .js [data-k],.js .k-line>span{opacity:1;transform:none}
+  .k-hero img,.k-hero video{transform:none}
+}

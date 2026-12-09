@@ -1,0 +1,52 @@
+{
+  "_como_usar": "Copiar a clientes/<cliente>/ficha.json y completar con lo relevado (plantillas/relevamiento.md). Lo que no existe se deja vacío o se borra: el bloque no se arma. 'fuente' dice de dónde salió cada dato; 'inventado' lista lo que hay que confirmar con el cliente.",
+  "nombre": "DOT Baires Shopping",
+  "nombre_corto": "DOT",
+  "nombre_con_articulo": "el DOT",
+  "alias": "dot-website-demo",
+  "titulo_seo": "Viví el shopping como una experiencia",
+  "rubro": "Shopping center",
+  "schema_tipo": "ShoppingCenter",
+  "ciudad": "Ciudad de Buenos Aires",
+  "url": "https://dotbairesshopping.com",
+  "propuesta_valor": "El shopping como una experiencia: unas 150 marcas, la Terraza, Ronda y cine, al lado de la General Paz.",
+  "descripcion_corta": "Unas 150 marcas, la Terraza, Ronda y cine en Vedia 3626, Saavedra. Abierto todos los días de 10 a 22 h.",
+  "publico": "Familias y jóvenes del norte de CABA y GBA norte que van a pasar el día, no solo a comprar.",
+  "servicios": [
+    {"nombre": "Pet friendly", "descripcion": "Circuito de agility en la Terraza.", "foto": "img/verde-s.webp"},
+    {"nombre": "Estacionamiento", "descripcion": "2 horas sin cargo con la app ¡appa!."},
+    {"nombre": "Wifi", "descripcion": "Gratis en todo el shopping."}
+  ],
+  "local_a_la_calle": true,
+  "direccion": {"calle": "Vedia 3626", "barrio": "Saavedra", "ciudad": "CABA", "cp": "C1430", "referencia": "Al lado de la General Paz.", "maps_query": "DOT Baires Shopping, Vedia 3626, CABA"},
+  "zona_tz": "America/Argentina/Buenos_Aires",
+  "horarios": [
+    {"que": "Locales", "dias": "Todos los días", "abre": 10, "cierra": 22},
+    {"que": "Gastronomía", "dias": "Lunes a jueves", "abre": 10, "cierra": 23},
+    {"que": "Gastronomía", "dias": "Viernes a domingo, feriados y vísperas", "abre": 10, "cierra": 24}
+  ],
+  "contacto": {
+    "whatsapp": "5491136065221",
+    "whatsapp_mensaje": "Hola, tengo una consulta sobre el DOT.",
+    "telefono": "0800-222-2299",
+    "email": "marketingdot@irsa.com.ar"
+  },
+  "redes": {"instagram": "https://www.instagram.com/dotbaires/", "tiktok": "https://www.tiktok.com/@dotbairesok", "facebook": "https://www.facebook.com/DotBaires/"},
+  "nav": [
+    {"label": "Novedades", "href": "#novedades"},
+    {"label": "Marcas", "href": "#marcas"},
+    {"label": "Qué hacer", "href": "#vivilo"},
+    {"label": "Cómo llegar", "href": "#visita"}
+  ],
+  "links_extra": [{"label": "Comercializá tu local", "href": "mailto:marketingdot@irsa.com.ar?subject=Comercializar%20un%20local%20en%20el%20DOT"}],
+  "pregunta_ia": "Estoy pensando en visitar el DOT Baires Shopping, en Vedia 3626, Saavedra (Buenos Aires). Contame qué marcas, gastronomía y entretenimiento tiene, qué servicios ofrece, cómo llegar y qué opinan quienes lo visitan.",
+  "logo_claro": "img/dot-logo-w.webp",
+  "razon_social": "Panamerican Mall S.A.",
+  "resenas": [],
+  "fotos": [
+    {"archivo": "img/hero-poster.webp", "muestra": "Atrio con gente, de noche", "uso": "hero"},
+    {"archivo": "img/plan-terraza.webp", "muestra": "Terraza al sol", "uso": "qué hacer"}
+  ],
+  "fuente": {"direccion": "web actual + Google Maps", "horarios": "web actual", "whatsapp": "web actual (botón de consultas)", "redes": "web actual"},
+  "inventado": []
+}

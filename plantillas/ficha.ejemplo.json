@@ -3,6 +3,8 @@
   "nombre": "DOT Baires Shopping",
   "nombre_corto": "DOT",
   "nombre_con_articulo": "el DOT",
+  "alias": "dot-website-demo",
+  "titulo_seo": "Viví el shopping como una experiencia",
   "rubro": "Shopping center",
   "schema_tipo": "ShoppingCenter",
   "ciudad": "Ciudad de Buenos Aires",

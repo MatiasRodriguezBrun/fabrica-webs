@@ -8,6 +8,7 @@ Escribe en clientes/<cliente>/bloques/:
   visita.html   "Cómo llegar": mapa + dirección + horarios con estado en vivo (solo si hay dirección y es local a la calle)
   schema.json   LocalBusiness (o el tipo de la ficha) con los mismos datos que se ven
   llms.txt      resumen para buscadores con IA
+  head.html     title, description, canonical, favicon, og:image y schema, listo para pegar en <head>
 Regla: si el dato existe, va y es clickeable. Si no existe, el bloque o la línea no se arma.
 Usa las clases de plantillas/kit/kit.css (k-foot, k-visit, k-map, k-now, k-contact, k-ask).
 """
@@ -151,6 +152,35 @@ def llms(f):
         out += ["", "## Servicios"] + [f"- {s['nombre']}: {s.get('descripcion', '')}" for s in f["servicios"]]
     return "\n".join(out) + "\n"
 
+def demo_host(f, cliente):
+    return (f.get("alias") or f"{cliente}-demo-web") + ".vercel.app"
+
+def head(f, cliente):
+    host = demo_host(f, cliente)
+    title = f'{f["nombre"]} · {f.get("titulo_seo") or (f.get("rubro", "") + (" en " + f["ciudad"] if f.get("ciudad") else ""))}'
+    desc = f.get("descripcion_corta") or f.get("propuesta_valor", "")
+    sch = json.dumps(json.loads(schema(f)), ensure_ascii=False, separators=(",", ":"))
+    return f'''<!-- Generado por scripts/armar-bloques.py. Muestra: robots noindex. Al pasar a producción: sacar noindex y cambiar {host} por el dominio real. -->
+<meta name="robots" content="noindex, nofollow">
+<title>{E(title)}</title>
+<meta name="description" content="{E(desc)}">
+<link rel="canonical" href="https://{host}/">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="{E(f.get("color_tema", "#F6F7F8"))}">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_AR">
+<meta property="og:site_name" content="{E(f["nombre"])}">
+<meta property="og:title" content="{E(title)}">
+<meta property="og:description" content="{E(desc)}">
+<meta property="og:image" content="https://{host}/img/og.jpg">
+<meta property="og:url" content="https://{host}/">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{sch}</script>
+'''
+
 def main():
     if len(sys.argv) != 2:
         print(__doc__); sys.exit(2)
@@ -160,8 +190,12 @@ def main():
     v = visita(f)
     if v: (out / "visita.html").write_text(v); made.append("visita.html")
     (out / "schema.json").write_text(schema(f)); (out / "llms.txt").write_text(llms(f)); made += ["schema.json", "llms.txt"]
+    cliente = fp.resolve().parent.name
+    (out / "head.html").write_text(head(f, cliente)); made.append("head.html")
+    print("Link de la demo:", "https://" + demo_host(f, cliente))
     print("Armados en", out, ":", ", ".join(made))
-    falta = [k for k in ("direccion", "horarios", "contacto", "redes", "pregunta_ia", "logo_claro") if not f.get(k)]
+    falta = [k for k in ("direccion", "horarios", "contacto", "redes", "pregunta_ia", "logo_claro", "descripcion_corta") if not f.get(k)]
+    if not (fp.parent / "favicon.ico").exists(): print("Falta el favicon: python3 scripts/favicon.py", fp.parent, "<logo> [foto-og]")
     if falta: print("Sin dato (no se armó esa parte):", ", ".join(falta))
     if f.get("inventado"): print("OJO, inventado para confirmar con el cliente:", ", ".join(f["inventado"]))
 

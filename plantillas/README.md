@@ -84,6 +84,21 @@ Ya no usar de la base de Estilo: pill con punto que titila, contadores, nav con 
 
 Tiempos y curvas: los del doc Taste base (entradas 600-900ms `cubic-bezier(0.22,1,0.36,1)`, paneles `(0.32,0.72,0,1)`, hover 150-250ms).
 
+## 3b. V1 completa: lo que sale siempre en la primera entrega
+La idea es que Mati ajuste 2 o 3 cosas, no que complete. Antes de mandar el link, todo esto tiene que estar (si el dato existe):
+- [ ] `ficha.json` completa y `python3 scripts/armar-bloques.py clientes/<cliente>/ficha.json` corrido.
+- [ ] `bloques/head.html` pegado en `<head>`: title, description, canonical, og, schema.
+- [ ] Favicon, ícono de Apple y og.jpg: `python3 scripts/favicon.py clientes/<cliente> <isotipo> <foto>`.
+- [ ] Footer de `bloques/footer.html`: secciones, contacto clickeable, redes, horario, logo, "Preguntale a una IA", legal.
+- [ ] "Cómo llegar" de `bloques/visita.html` si es local a la calle.
+- [ ] Botón de WhatsApp con mensaje armado si tiene WhatsApp.
+- [ ] Textos reales en todas las secciones (nada de lorem ni "texto acá"); lo inventado, anotado en `inventado`.
+- [ ] Fotos reales asignadas por sección (WebP desktop + `-m`), alt en todas.
+- [ ] Hero con video, foto o texto + imagen, según el brief; texto que espera a las fuentes.
+- [ ] `llms.txt`, `robots.txt`, `sitemap.xml` y `vercel.json` con headers de seguridad.
+- [ ] `python3 scripts/slop-check.py clientes/<cliente>` sin errores y revisión en 1440 px y en iPhone.
+- [ ] Deploy: `scripts/deploy.sh <cliente>` deja la demo en un link limpio, `https://<cliente>-demo-web.vercel.app` (o el `alias` de la ficha). Para que se abra sin login de Vercel: `scripts/deploy.sh <cliente> --publico`, solo con OK de Mati para ese cliente.
+
 ## 4. Rondas de feedback
 - Mati manda una tanda junta: capturas de desktop y mobile marcando qué cambiar, más notas. Las capturas sirven cuando el problema es visual.
 - Claude aplica todo en la preview, revisa con capturas propias en 1440 px y en iPhone, y responde una sola vez con la lista y el link.

@@ -3,7 +3,7 @@
 - Cada cliente vive en `clientes/<cliente>/` como sitio estático (HTML, CSS, JS e imágenes en `img/`).
 - Antes de construir o cambiar algo grande, mandarle a Mati un plan corto y esperar su OK.
 - Diseño: LEER el doc "Taste base" (https://claude.ai/artifact/4HaFCKbGShuutMwfray8dv) al arrancar cada web, no de memoria. Se parte de lo que queremos lograr para ese negocio y se consulta el Taste base para decidir.
-- Web nueva: primero el relevamiento (`plantillas/relevamiento.md` → `ficha.json` → `scripts/armar-bloques.py`), así la V1 sale casi terminada. Después, brief corto + 6 a 8 decisiones cerradas con recomendación (ver `plantillas/README.md`, paso 2). Construir sobre `plantillas/kit/`.
+- Web nueva: primero el relevamiento (`plantillas/relevamiento.md` → `ficha.json` → `scripts/armar-bloques.py`), así la V1 sale casi terminada (checklist "V1 completa" en `plantillas/README.md`: favicon, og, head, footer, cómo llegar, link limpio de Vercel). Después, brief corto + 6 a 8 decisiones cerradas con recomendación (ver `plantillas/README.md`, paso 2). Construir sobre `plantillas/kit/`.
 - Antes de mostrar cualquier preview: `python3 scripts/slop-check.py clientes/<cliente>` sin errores, y revisar desktop (1440 px) y mobile (iPhone).
 - Preferencias de Mati por default (buenas prácticas, no reglas fijas; se apartan si hay razón): nada de frases chicas arriba de los títulos, nada en cursiva, nunca beige ni crema, lo que vive junto aparece junto, animaciones smooth y pesadas (nada de golpe), premium aunque no lo pida, un CTA de un solo color.
 - Contenido real con fuente. Si falta una foto o un dato, marcarlo como pendiente; no inventarlo.

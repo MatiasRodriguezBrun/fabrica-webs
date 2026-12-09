@@ -32,13 +32,19 @@
 </head>
 <body>
 
-<div class="intro" aria-hidden="true"><div class="intro-agua"></div></div>
+<div class="intro" aria-hidden="true">
+  <svg class="intro-bidon" viewBox="0 0 64 104" fill="none">
+    <defs><clipPath id="intro-forma"><path d="M25 3h14v9c0 3 3 5 7 7l8 4c4 2 6 5 6 9v62c0 5-3 8-8 8H11c-5 0-8-3-8-8V32c0-4 2-7 6-9l8-4c4-2 8-4 8-7z"/></clipPath></defs>
+    <g clip-path="url(#intro-forma)"><g class="intro-nivel"><path class="intro-ola" d="M-64 8c8 0 8-5 16-5s8 5 16 5 8-5 16-5 8 5 16 5 8-5 16-5 8 5 16 5 8-5 16-5 8 5 16 5V120H-64z"/></g></g>
+    <path class="intro-borde" d="M25 3h14v9c0 3 3 5 7 7l8 4c4 2 6 5 6 9v62c0 5-3 8-8 8H11c-5 0-8-3-8-8V32c0-4 2-7 6-9l8-4c4-2 8-4 8-7z M3 50h58 M3 74h58"/>
+  </svg>
+</div>
 
 <header class="k-top">
   <div class="k-wrap">
     <a class="logo" href="#top" aria-label="Poliformas Sudamericanas, inicio"><img src="img/logo.webp" alt="Poliformas Sudamericanas" width="318" height="141"></a>
     <nav class="k-nav" aria-label="Principal"><a href="#botellones">Botellones</a><a href="#empresa">Empresa</a><a href="#visita">Dónde estamos</a></nav>
-    <a class="k-btn top-cta" href="https://wa.me/5491167917271?text=Hola%2C%20%C2%BFc%C3%B3mo%20est%C3%A1n%3F%20Me%20comunico%20desde%20la%20web%20para%20solicitar%20una%20cotizaci%C3%B3n." target="_blank" rel="noopener">Pedí cotización <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+    <a class="k-btn top-cta" href="https://wa.me/5491167917271?text=Hola%2C%20%C2%BFc%C3%B3mo%20est%C3%A1n%3F%20Me%20comunico%20desde%20la%20web%20para%20solicitar%20una%20cotizaci%C3%B3n." target="_blank" rel="noopener">Solicitá tu cotización <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
     <button class="k-burger" type="button" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span><span></span></button>
   </div>
 </header>
@@ -46,7 +52,7 @@
 <nav class="k-menu" aria-label="Menú" aria-hidden="true">
   <button class="k-close" type="button" aria-label="Cerrar menú">×</button>
   <a href="#botellones">Botellones</a><a href="#empresa">Empresa</a><a href="#visita">Dónde estamos</a>
-  <a class="k-btn" href="https://wa.me/5491167917271?text=Hola%2C%20%C2%BFc%C3%B3mo%20est%C3%A1n%3F%20Me%20comunico%20desde%20la%20web%20para%20solicitar%20una%20cotizaci%C3%B3n." target="_blank" rel="noopener">Pedí cotización <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+  <a class="k-btn" href="https://wa.me/5491167917271?text=Hola%2C%20%C2%BFc%C3%B3mo%20est%C3%A1n%3F%20Me%20comunico%20desde%20la%20web%20para%20solicitar%20una%20cotizaci%C3%B3n." target="_blank" rel="noopener">Solicitá tu cotización <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
 </nav>
 
 <main id="top">
@@ -129,6 +135,7 @@
 </section>
 
 <section class="empresa azul" id="empresa" aria-labelledby="h-empresa">
+  <picture class="empresa-fondo"><source media="(max-width:860px)" srcset="img/fabrica-fondo-m.webp"><img src="img/fabrica-fondo.webp" alt="La planta de Poliformas Sudamericanas en Burzaco, con racks de botellones azules en la entrada" loading="lazy" width="1536" height="1024"></picture>
   <div class="k-wrap empresa-grid">
     <div data-k-group>
       <h2 id="h-empresa" data-k>Más de 25 años fabricando botellones.</h2>
@@ -138,9 +145,6 @@
       </div>
       <p class="hermana" data-k>Trabajamos junto a <a href="https://www.spplasticos.com" target="_blank" rel="noopener">SP Plásticos</a>, que fabrica dispensers, tapas y accesorios para el mismo circuito.</p>
     </div>
-    <figure class="fabrica k-zoom" data-k>
-      <picture><source media="(max-width:860px)" srcset="img/fabrica-m.webp"><img src="img/fabrica.webp" alt="La planta de Poliformas Sudamericanas en Burzaco, con racks de botellones azules en la entrada" loading="lazy" width="800" height="530"></picture>
-    </figure>
   </div>
 </section>
 
@@ -149,7 +153,7 @@
    <div data-k-group>
     <h2 id="h-cotiza" data-k>¿Cuántos botellones necesitás?</h2>
     <p data-k>Contanos qué modelo, capacidad, color y cantidad necesitás, y te enviamos la cotización con precio y plazo de entrega.</p>
-    <p data-k><a class="k-btn" href="https://wa.me/5491167917271?text=Hola%2C%20%C2%BFc%C3%B3mo%20est%C3%A1n%3F%20Me%20comunico%20desde%20la%20web%20para%20solicitar%20una%20cotizaci%C3%B3n." target="_blank" rel="noopener">Pedí cotización por WhatsApp <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a></p>
+    <p data-k><a class="k-btn" href="https://wa.me/5491167917271?text=Hola%2C%20%C2%BFc%C3%B3mo%20est%C3%A1n%3F%20Me%20comunico%20desde%20la%20web%20para%20solicitar%20una%20cotizaci%C3%B3n." target="_blank" rel="noopener">Solicitá tu cotización por WhatsApp <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a></p>
     <p class="k-contact otros" data-k>También por <a href="tel:01142384887">teléfono, 011 4238-4887</a> o a <a href="mailto:ventas@poliformassud.com.ar">ventas@poliformassud.com.ar</a></p>
    </div>
    <div class="familia" data-k aria-hidden="true">

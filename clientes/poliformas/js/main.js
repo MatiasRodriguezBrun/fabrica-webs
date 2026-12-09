@@ -126,10 +126,10 @@ if (bidon && !reduce && matchMedia('(pointer: fine)').matches) {
 
 // ---------- Arranque: fuentes + primer cuadro, la pantalla se llena de agua y aparece todo ----------
 const fuentes = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
-const tope = new Promise(r => setTimeout(r, 1300));
 if (bidon) { const { o } = pose(0); bidon.ya({ ...o, y: o.y - 8, agua: 0 }); }
-intro && requestAnimationFrame(() => intro.classList.add('is-llena'));
-await Promise.race([Promise.all([fuentes, new Promise(r => setTimeout(r, reduce ? 0 : 850))]), tope]);
+await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(() => { intro && intro.classList.add('is-llena'); r(); })));
+const tope = new Promise(r => setTimeout(r, reduce ? 0 : 1700));
+await Promise.race([Promise.all([fuentes, new Promise(r => setTimeout(r, reduce ? 0 : 1200))]), tope]);
 intro && intro.classList.add('is-fuera');
 canvas.classList.add('is-on');
 stage.classList.add('is-in');

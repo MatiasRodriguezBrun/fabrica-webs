@@ -904,6 +904,20 @@ body{overflow-x:clip}
   .amob{display:flex;grid-column:2;grid-row:2;align-self:start;justify-content:center;gap:12px;margin-top:-18px;position:relative;z-index:1}
   .atx .abtns .store{display:none}
 }
+/* Lo nuevo en desktop = la misma animación que Antara (medida en antara.com.mx, 09/12):
+   la activa se alinea con el título y las anteriores quedan en el margen, enteras y sin fundido;
+   ancho .5s cubic-bezier(.22,1,.36,1), carril .66s cubic-bezier(.4,0,0,1) (su scroll suave),
+   al hover la card sube 4px y la foto hace zoom 1.05 en 1.2s */
+@media (min-width:701px){
+  .ntrack{transition:transform .66s cubic-bezier(.4,0,0,1)}
+  .ncard{transition:width .5s cubic-bezier(.22,1,.36,1),height .5s cubic-bezier(.22,1,.36,1),transform .5s cubic-bezier(.22,1,.36,1)}
+  .ncard:hover{transform:translateY(-4px)}
+  .ncard>img{transition:transform 1.2s cubic-bezier(.22,1,.36,1),opacity .5s cubic-bezier(.22,1,.36,1)}
+  .ncard.on:hover>img,.ncard.hov>img{transform:translateX(-50%) scale(1.05)}
+  .ncard.pz.on:hover>img,.ncard.pz.hov>img{transform:scale(1.05)}
+  .ncard.past,.ncard.past.prev{pointer-events:auto;cursor:pointer;background:#3a2e2a}
+  .ncard.past>*,.ncard.past::after,.ncard.past.prev>*,.ncard.past.prev>img,.ncard.past.prev>:not(img){opacity:1}
+}
 /* Servicios desplegables */
 .sacc li{display:block;padding:0}
 .sbtn{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:28px 1fr 24px;align-items:center;column-gap:14px;padding:24px 20px 24px 0;cursor:pointer}

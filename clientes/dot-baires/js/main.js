@@ -186,7 +186,7 @@
   function layout() {
     var s = sizes();
     /* la anterior queda asomando (también en desktop) para que se entienda que se puede volver */
-    var peek = idx > 0 ? (mobile.matches ? 26 : 84) : 0, step = s.off + GAP;
+    var peek = idx > 0 && mobile.matches ? 26 : 0, step = s.off + GAP;
     /* Al llegar al final, el carril se frena contra el borde derecho: no queda hueco y las anteriores vuelven a verse */
     var L = parseFloat(getComputedStyle(track.parentNode).paddingLeft) || 0, vis = track.parentNode.clientWidth - 2 * L;
     var S = Math.max(0, Math.min(idx * step - peek, (n - 1) * step + s.on - vis));
@@ -472,7 +472,7 @@
   }
 
   /* Novedades: cada tarjeta entra de a una */
-  gsap.from('#ntrack .ncard', { x: 120, opacity: 0, duration: 1.4, ease: 'expo.out', stagger: .1, scrollTrigger: { trigger: '#ntrack', start: 'top 95%' } });
+  gsap.from('#ntrack .ncard', { x: 120, opacity: 0, duration: 1.4, ease: 'expo.out', stagger: .1, clearProps: 'transform', scrollTrigger: { trigger: '#ntrack', start: 'top 95%' } });
 
   /* Cinta de logos: aparece suave */
   /* toda la cinta entra junta apenas asoma el bloque (antes cada carril esperaba a estar bien adentro) */

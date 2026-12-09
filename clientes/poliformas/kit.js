@@ -24,14 +24,13 @@
     Promise.race([fonts, new Promise(function (r) { setTimeout(r, 1200); })]).then(function () { requestAnimationFrame(go); });
   }
 
-  /* Header: toma color al pasar el hero. En desktop se esconde al bajar; en mobile queda siempre (Mati, 09/12) */
+  /* Header: toma color al pasar el hero. Nunca se esconde, ni en desktop ni en mobile (Mati, 09/12) */
   var top = $('.k-top');
   if (top) {
-    var lastY = 0, movil = matchMedia('(max-width: 860px)');
+    var lastY = 0;
     var onScroll = function () {
       var y = scrollY;
       top.classList.toggle('is-scrolled', y > 40);
-      top.classList.toggle('is-hidden', !movil.matches && y > lastY && y > innerHeight * 1.2 && !document.body.classList.contains('k-menu-open'));
       lastY = y;
     };
     addEventListener('scroll', onScroll, { passive: true }); onScroll();

@@ -44,7 +44,6 @@ p{margin:0}
 .k-top .k-wrap{display:flex;align-items:center;gap:28px;height:84px;transition:height .45s var(--k-out)}
 .k-top.is-scrolled{background:color-mix(in srgb,var(--k-bg) 94%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:var(--k-ink);box-shadow:0 1px 0 var(--k-line)} /* slop-ok: header que toma color */
 .k-top.is-scrolled .k-wrap{height:68px}
-.k-top.is-hidden{transform:translateY(-100%)}
 .k-nav{display:flex;gap:30px;margin-left:auto}
 .k-nav a{text-decoration:none;font-weight:400;font-size:15px;transition:font-weight .5s var(--k-soft)} /* hover: solo negrita, sin línea ni píldora */
 .k-nav a:hover{font-weight:600}

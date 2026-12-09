@@ -133,5 +133,6 @@ await Promise.race([Promise.all([fuentes, new Promise(r => setTimeout(r, reduce 
 intro && intro.classList.add('is-fuera');
 canvas.classList.add('is-on');
 stage.classList.add('is-in');
+document.body.classList.add('is-listo');
 alScrollear();
 if (bidon) setTimeout(() => bidon.set({ agua: 0.92 }), reduce ? 0 : 350);

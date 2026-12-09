@@ -166,6 +166,13 @@ html:not(.js) .intro{display:none}
 @media (max-width:860px){.k-hrs>div{display:flex}.k-hn{font-size:18px}.k-hc{font-size:18px}}
 .k-foot-logo img{width:clamp(170px,16vw,230px)}
 
+/* WhatsApp flotante: aparece después de la intro, chico y quieto */
+.wa-flota{position:fixed;right:clamp(16px,2.4vw,32px);bottom:clamp(16px,2.4vw,32px);z-index:55;width:58px;height:58px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;box-shadow:0 8px 24px rgba(10,30,60,.18);transition:transform .7s var(--k-soft),opacity .6s ease;opacity:0;transform:translateY(16px) scale(.9)}
+.wa-flota svg{width:28px;height:28px}
+.is-listo .wa-flota{opacity:1;transform:none}
+.wa-flota:hover{transform:scale(1.06)}
+body.k-menu-open .wa-flota{opacity:0;pointer-events:none}
+@media (max-width:860px){.wa-flota{width:54px;height:54px}}
 @media (prefers-reduced-motion:reduce){
   .paso{filter:none}
   .js .escribe .w,.js .familia img{opacity:1;transform:none}

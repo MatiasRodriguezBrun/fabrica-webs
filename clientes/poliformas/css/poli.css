@@ -14,11 +14,13 @@
   --k-body:"Host Grotesk",system-ui,sans-serif;
 }
 /* Tema oscuro para probar (?tema=oscuro): azul profundo, el bidón con luz propia */
-html.oscuro{
+html.oscuro,.azul{
   --k-bg:#0C1033; --k-paper:#10153D; --k-ink:#EAF2FB; --k-muted:#A3B1CF; --k-line:rgba(255,255,255,.12);
   --k-dark:#070A22; --k-accent:#3AAEEA; --k-accent-ink:#0C1033; --celeste:#5CC3F2; --agua:#122A63;
 }
 html.oscuro .modelo{background:#151C4A}
+.azul{background:var(--k-bg);color:var(--k-ink)}
+.azul .k-btn{background:var(--k-accent);color:var(--k-accent-ink)}
 html.oscuro .familia img{filter:drop-shadow(0 18px 22px rgba(0,0,0,.35))}
 html.oscuro .giro[data-paso="1"]{--giro-bg:#0E1640}
 html.oscuro .giro[data-paso="2"]{--giro-bg:#0F1B4B}
@@ -121,8 +123,13 @@ html:not(.js) .intro{display:none}
 .empresa{padding:clamp(88px,10vw,150px) 0}
 .empresa-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(40px,6vw,104px);align-items:center}
 .empresa h2{font-size:clamp(40px,4.4vw,72px);line-height:.98;max-width:11ch;margin-bottom:28px}
-.empresa-grid>div:first-child>p{font-size:clamp(18px,1.4vw,21px);max-width:44ch}
-.hermana{font-size:15px!important;color:var(--k-muted);margin-top:24px}
+.empresa-grid>div:first-child>p{font-size:clamp(19px,1.55vw,24px);max-width:40ch}
+.hermana{font-size:15px!important;color:var(--k-muted);margin-top:28px}
+/* Texto que se va escribiendo al entrar: palabra por palabra, las clave en semibold */
+.escribe{font-weight:300;line-height:1.5}
+.escribe b{font-weight:600}
+.js .escribe .w{opacity:.12;transition:opacity .55s ease}
+.js .escribe .w.on{opacity:1}
 .hermana a,.ver{text-decoration:none;font-weight:600;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;transition:background-size .6s var(--k-soft)}
 .hermana a:hover,.ver:hover{background-size:0 1px}
 .fabrica{margin:0;border-radius:20px;aspect-ratio:4/3}
@@ -139,12 +146,18 @@ html:not(.js) .intro{display:none}
 .cotiza-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,80px);align-items:end}
 .familia{height:clamp(240px,21vw,320px);display:flex;align-items:flex-end;justify-content:center;min-width:0}
 .familia img{height:var(--h);width:auto;margin-inline:-1.2%;filter:drop-shadow(0 18px 18px rgba(20,40,90,.10))}
-@media (max-width:860px){.cotiza-grid{grid-template-columns:1fr}.familia{height:240px;margin-top:24px}}
+/* Los bidones caen uno por uno cuando asoma el bloque */
+.cotiza{overflow:hidden}
+.js .familia[data-k]{opacity:1;transform:none}
+.familia{overflow:clip;overflow-clip-margin:40px}
+.js .familia img{opacity:0;transform:translateY(-115%);transition:transform 1.15s cubic-bezier(.55,0,.25,1),opacity .35s ease;transition-delay:calc(var(--i,0)*170ms)}
+.js .familia.is-in img{opacity:1;transform:none}
+@media (max-width:860px){.cotiza-grid{grid-template-columns:1fr}.familia{height:190px;margin-top:28px}}
 
 /* ---------- Cómo llegar y footer (bloques de la ficha) ---------- */
 .k-visit h2{font-weight:600;letter-spacing:-.035em;font-size:clamp(40px,4.4vw,72px)}
 .k-hrs{border-block:0;margin:6px 0 28px}
-.k-hrs>div{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;padding:0!important;border:0!important}
+.k-hrs>div{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 6px;padding:0!important;border:0!important}
 .k-hrs dt{display:none}
 .k-hn{font:600 20px/1.3 var(--k-body);letter-spacing:-.01em;order:2}
 .k-hn small{font:inherit;margin:0;color:inherit}
@@ -155,5 +168,6 @@ html:not(.js) .intro{display:none}
 
 @media (prefers-reduced-motion:reduce){
   .paso{filter:none}
+  .js .escribe .w,.js .familia img{opacity:1;transform:none}
   .intro{display:none}
 }

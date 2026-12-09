@@ -68,7 +68,7 @@ def footer(f):
         cols.append(f'<div><h3>Seguinos</h3><ul>{lis}</ul></div>')
     if f.get("horarios"):
         h = f["horarios"][0]
-        cols.append(f'<div><h3>Horarios</h3><p>{E(h["dias"])}<br>{hhmm(h["abre"])} a {hhmm(h["cierra"])} h</p></div>')
+        cols.append(f'<div><h3>Horarios</h3><p>{E(h["dias"])}<br>de {int(h["abre"])} a {int(h["cierra"]) % 24} hs</p></div>')
     logo = f'<div class="k-foot-logo"><img src="{E(f["logo_claro"])}" alt="{E(f["nombre"])}" loading="lazy"></div>' if f.get("logo_claro") else f'<div class="k-foot-logo k-foot-name">{E(f.get("nombre_corto") or f["nombre"])}</div>'
     ask = ""
     if f.get("pregunta_ia"):
@@ -104,7 +104,7 @@ def visita(f):
     if hs:
         h0 = hs[0]
         now = f'<p><span class="k-now" data-tz="{E(f.get("zona_tz", "America/Argentina/Buenos_Aires"))}" data-open="{h0["abre"]}" data-close="{h0["cierra"]}"></span></p>'
-    rows = "".join(f'<div><dt>{E(h["que"])}</dt><dd class="k-hn">{hhmm(h["abre"])}–{hhmm(h["cierra"])}<small>h</small></dd><dd class="k-hc">{E(h["dias"])}</dd></div>' for h in hs)
+    rows = "".join(f'<div><dt>{E(h["que"])}</dt><dd class="k-hn">{hhmm(h["abre"])}–{hhmm(h["cierra"])}<small>hs</small></dd><dd class="k-hc">{E(h["dias"])}</dd></div>' for h in hs)
     dl = f'<dl class="k-hrs">{rows}</dl>' if rows else ""
     return f'''<section class="k-visit" id="visita" aria-labelledby="h-visita">
   <div class="k-wrap k-visit-grid">
@@ -113,7 +113,7 @@ def visita(f):
       <button class="k-map-go" type="button"><span><span class="k-d">Hacé clic para usar el mapa</span><span class="k-m">Tocá para usar el mapa</span></span></button>
     </div>
     <div class="k-visit-tx" data-k-group>
-      <h2 id="h-visita" data-k>Cómo llegar</h2>
+      <h2 id="h-visita" data-k>{E(f.get("titulo_visita") or "Cómo llegar")}</h2>
       <p class="k-addr" data-k>{E(addr)}</p>
       <div data-k>{now}{dl}</div>
       <p data-k><a class="k-btn" href="https://www.google.com/maps/dir/?api=1&amp;destination={mq}" target="_blank" rel="noopener">Cómo llegar {ARROW}</a></p>

@@ -66,7 +66,7 @@
       "href": "#empresa"
     },
     {
-      "label": "Cómo llegar",
+      "label": "Dónde estamos",
       "href": "#visita"
     }
   ],
@@ -127,5 +127,6 @@
   "inventado": [
     "Razón social: SRL en empresa.htm y S.A. en contacto.htm",
     "Colores: el catálogo muestra 4 (naranja, azul, celeste, verde); SP Plásticos vende 8"
-  ]
+  ],
+  "titulo_visita": "Dónde estamos"
 }

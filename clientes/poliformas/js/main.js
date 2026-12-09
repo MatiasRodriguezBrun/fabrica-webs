@@ -30,6 +30,27 @@ if (!reduce && window.Lenis && matchMedia('(pointer: fine)').matches) {
   }));
 }
 
+// ---------- Texto que se va escribiendo (empresa) ----------
+$$('[data-escribe]').forEach(el => {
+  const partes = [];
+  const envolver = nodo => {
+    [...nodo.childNodes].forEach(n => {
+      if (n.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach(t => {
+          if (!t) return;
+          if (/^\s+$/.test(t)) { frag.append(t); return; }
+          const w = document.createElement('span'); w.className = 'w'; w.textContent = t; frag.append(w); partes.push(w);
+        });
+        n.replaceWith(frag);
+      } else envolver(n);
+    });
+  };
+  envolver(el);
+  const escribir = () => partes.forEach((w, i) => setTimeout(() => w.classList.add('on'), reduce ? 0 : 120 + i * 55));
+  new IntersectionObserver(([e], o) => { if (e.isIntersecting) { escribir(); o.disconnect(); } }, { rootMargin: '0px 0px -12% 0px' }).observe(el);
+});
+
 // ---------- Bidón 3D ----------
 let bidon = null;
 try {

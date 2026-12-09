@@ -7,7 +7,7 @@
   var WA = 'https://wa.me/5491136065221';
   var MAPS = 'https://www.google.com/maps/dir/?api=1&destination=DOT+Baires+Shopping,+Vedia+3626,+CABA';
   var A = {
-    horarios: T('dt.horarios', 'Los locales abren <b>todos los días de 10 a 22 h</b>.<br>La gastronomía, de lunes a jueves de 10 a 23 h, y de viernes a domingo, feriados y vísperas de 10 a 00 h.'),
+    horarios: T('dt.horarios', 'Los locales abren <b>todos los días de 10 a 22 hs</b>.<br>La gastronomía, de lunes a jueves de 10 a 23 hs, y de viernes a domingo, feriados y vísperas de 10 a 00 hs.'),
     llegar: T('dt.llegar', 'Estamos en <b>Vedia 3626, Saavedra</b>, al lado de la General Paz y en el límite con Vicente López.') + '<br><a href="' + MAPS + '" target="_blank" rel="noopener">' + T('dt.maps', 'Abrir en Google Maps →') + '</a>',
     parking: T('dt.parking', 'Escaneá tu ticket en la app <b>¡appa!</b> y estacionás <b>2 horas sin cargo</b>. Si te pasás, pagás solo la diferencia. Vale una vez por día.'),
     ronda: T('dt.ronda', '<b>Ronda</b> tiene 11 pistas de bowling, minigolf y gastronomía. El cine es <b>Cinemark Hoyts</b>, con 10 salas en el piso 3.'),

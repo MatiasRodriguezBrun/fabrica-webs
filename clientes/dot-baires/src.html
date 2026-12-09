@@ -8,7 +8,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>DOT Baires Shopping · Viví el shopping como una experiencia</title>
-<meta name="description" content="Unas 150 marcas, la Terraza, Ronda y cine en Vedia 3626, Saavedra. Abierto todos los días de 10 a 22 h.">
+<meta name="description" content="Unas 150 marcas, la Terraza, Ronda y cine en Vedia 3626, Saavedra. Abierto todos los días de 10 a 22 hs.">
 <link rel="preload" as="image" href="img/hero-poster.webp" media="(min-width:861px)" fetchpriority="high">
 <link rel="preload" as="image" href="img/hero-poster-m.webp" media="(max-width:860px)" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -76,8 +76,6 @@ p{margin:0}
 .lang-btn .lbl{display:inline-grid}
 .lang-btn .lbl::before{content:"ES";font-weight:600;visibility:hidden;height:0;overflow:hidden;grid-area:1/1}
 .lang-btn:hover,.lang.open .lang-btn{font-weight:600}
-.lang-btn svg{transition:transform .8s var(--ease)}
-.lang-btn:hover svg:first-child{transform:rotate(25deg)}
 .lang-btn .chev{transition:transform .6s var(--ease)}
 .lang.open .lang-btn .chev{transform:rotate(180deg)}
 .lang-menu{position:absolute;right:-8px;top:calc(100% + 8px);min-width:150px;background:#fff;color:var(--ink);border-radius:14px;box-shadow:0 18px 40px rgba(35,29,26,.16);padding:8px;list-style:none;margin:0;opacity:0;transform:translateY(-8px);pointer-events:none;transition:opacity .5s var(--ease),transform .6s var(--ease)}
@@ -667,11 +665,17 @@ a.soc:hover svg{opacity:1}
 .nmodal.open .nm-box{opacity:1;transform:none}
 .nm-img{background:#ECEEF0;display:grid;place-items:center;padding:28px;max-height:calc(100vh - 48px)}
 .nm-img img{max-width:100%;max-height:calc(100vh - 104px);width:auto;height:auto;border-radius:8px;box-shadow:0 10px 30px rgba(0,0,0,.12)}
+/* desktop: a la izquierda solo la pieza, de borde a borde, sin fondo gris ni sombra */
+@media (min-width:761px){
+  .nm-box{grid-template-columns:auto minmax(0,1fr);width:min(1080px,100%)}
+  .nm-img{padding:0;background:none;display:block;max-height:none}
+  .nm-img img{display:block;height:min(calc(100vh - 48px),720px);width:auto;max-width:48vw;object-fit:cover;border-radius:0;box-shadow:none}
+}
 .nm-tx{padding:clamp(28px,4vw,56px);overflow:auto;max-height:calc(100vh - 48px)}
-.nm-tx .when{font:500 11px/1.4 var(--body);letter-spacing:.18em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:14px}
+.nm-tx .when{font:500 15px/1.4 var(--body);color:var(--muted);display:block;margin-bottom:12px}
 .nm-tx h3{font:400 clamp(28px,2.8vw,42px)/1.08 var(--body);letter-spacing:-.025em;margin:0 0 22px}
 .nm-body p{font:300 16px/1.6 var(--body);margin:0 0 12px}
-.nm-body h4{font:500 11px/1 var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin:28px 0 10px}
+.nm-body h4{font:600 15px/1.3 var(--body);color:var(--ink);margin:28px 0 8px}
 .nm-body .stores{font:400 15px/1.7 var(--body)}
 .nm-x{position:absolute;top:14px;right:14px;z-index:2;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--paper);color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:background .5s var(--ease),color .5s var(--ease)}
 .nm-x:hover{background:var(--ink);color:#fff}
@@ -729,7 +733,7 @@ body{overflow-x:clip}
 .stop{position:relative;padding-bottom:clamp(90px,16vh,170px)}
 .stop:last-child{padding-bottom:0}
 .stop::before{content:"";position:absolute;left:-52px;top:3px;width:15px;height:15px;border-radius:50%;border:1px solid #C4C7CC;background:var(--bg,#F6F7F8);transition:background .6s var(--ease),border-color .6s var(--ease),transform .7s cubic-bezier(.3,1.5,.5,1)}
-.stop .t{display:block;font:500 11px/1 var(--body);letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:16px}
+.stop .t{display:block;font:500 15px/1 var(--body);color:var(--muted);margin-bottom:14px}
 .stop h3{font:400 clamp(26px,2.6vw,40px)/1.1 var(--body);letter-spacing:-.025em;margin:0 0 14px;max-width:18ch}
 .stop p{font:300 17px/1.6 var(--body);margin:0;max-width:40ch;color:#55585C}
 .stop .link{display:inline-flex;margin-top:18px}
@@ -879,11 +883,23 @@ body{overflow-x:clip}
   .mapx .imgo{background:rgba(20,14,12,.16)}
   .mapx .imgo span{top:50%;bottom:auto;transform:translate(-50%,-50%)!important}
 }
+/* Todo para tu visita sobre el negro del DOT (el mismo de Lo nuevo) */
+.svc{background:var(--dark);color:#fff}
+.svc .svc-head p{color:rgba(255,255,255,.72)}
+.svc .slist{border-top-color:rgba(255,255,255,.14)}
+.svc .slist li{border-bottom-color:rgba(255,255,255,.14)}
+.svc .sic{color:var(--l2)}
+.svc .spl{color:rgba(255,255,255,.85)}
+.svc .sdet span{color:rgba(255,255,255,.68)}
+.svc .sbtn:focus-visible{outline-color:#fff}
+.svc .shelp{color:rgba(255,255,255,.86)}
+.svc .shelp a{color:var(--l2)}
+@media (min-width:701px){.shelp{text-align:center;margin-top:48px}}
 /* Servicios desplegables */
 .sacc li{display:block;padding:0}
 .sbtn{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:28px 1fr 24px;align-items:center;column-gap:14px;padding:24px 20px 24px 0;cursor:pointer}
 .sbtn:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
-.sbtn b{font:700 16px/1.3 var(--body)}
+.sbtn b{font:500 17px/1.3 var(--body);letter-spacing:-.01em}
 .sic{display:grid;color:var(--acc);transition:transform .8s cubic-bezier(.3,1.5,.5,1)}
 .sic svg{grid-row:auto;margin:0}
 .sbtn:hover .sic{transform:translateY(-3px) rotate(-8deg) scale(1.08)}
@@ -1036,7 +1052,7 @@ li.open .sic{transform:none}
     <div class="ntrack-wrap">
       <div class="ntrack" id="ntrack" aria-live="polite">
         <article class="ncard on hz" data-big="img/promos/extra-magia.webp"><img src="img/promos/extra-magia-h.webp" srcset="img/promos/extra-magia-h-m.webp 800w, img/promos/extra-magia-h.webp 1600w" sizes="(max-width:700px) 90vw, 50vw" alt="Pieza de la promo ¡Tus compras tienen extra magia!" draggable="false" loading="lazy" decoding="async"><div class="in"><span class="when">Del 9 al 11 de diciembre</span><h3>¡Tus compras tienen extra magia!</h3><p>Cargá en ¡appa! una factura desde $180.000 y te llevás un ¡appa! GIFT de hasta $50.000.</p><span class="nmore">Ver detalle<span aria-hidden="true"> →</span></span></div><div class="ndet" hidden><p>Cargá tu factura en ¡appa! y llevate más.</p><p>Por compras desde $180.000, te regalamos $35.000 en ¡appa! GIFT. Por compras desde $250.000, te regalamos $50.000 en ¡appa! GIFT.</p><p>Usá tus ¡appa! GIFT hasta el 18/12 y participá por $250.000 adicionales para usar el 24/12.</p></div></article>
-        <article class="ncard hz" data-big="img/promos/papa-noel.webp"><img src="img/promos/papa-noel-h.webp" srcset="img/promos/papa-noel-h-m.webp 800w, img/promos/papa-noel-h.webp 1600w" sizes="(max-width:700px) 90vw, 50vw" alt="Pieza de Papá Noel en el DOT" draggable="false" loading="lazy" decoding="async"><div class="in"><span class="when">Del 8 al 23 de diciembre</span><h3>Sacate tu foto con Papá Noel</h3><p>Varios turnos por día. Ingresá escaneando con ¡appa!.</p><span class="nmore">Ver detalle<span aria-hidden="true"> →</span></span></div><div class="ndet" hidden><p>Del 8 al 22 de diciembre: de 12 a 13:30 h, de 14:30 a 16:30 h, de 17 a 19 h y de 19:30 a 21 h.</p><p>23 de diciembre: de 15 a 17 h, de 17:30 a 19 h, de 19:30 a 21 h y de 22 a 00 h.</p><p>Ingresá escaneando con ¡appa!. La fila cierra 90 minutos antes del horario de finalización.</p></div></article>
+        <article class="ncard hz" data-big="img/promos/papa-noel.webp"><img src="img/promos/papa-noel-h.webp" srcset="img/promos/papa-noel-h-m.webp 800w, img/promos/papa-noel-h.webp 1600w" sizes="(max-width:700px) 90vw, 50vw" alt="Pieza de Papá Noel en el DOT" draggable="false" loading="lazy" decoding="async"><div class="in"><span class="when">Del 8 al 23 de diciembre</span><h3>Sacate tu foto con Papá Noel</h3><p>Varios turnos por día. Ingresá escaneando con ¡appa!.</p><span class="nmore">Ver detalle<span aria-hidden="true"> →</span></span></div><div class="ndet" hidden><p>Del 8 al 22 de diciembre: de 12 a 13:30 hs, de 14:30 a 16:30 hs, de 17 a 19 hs y de 19:30 a 21 hs.</p><p>23 de diciembre: de 15 a 17 hs, de 17:30 a 19 hs, de 19:30 a 21 hs y de 22 a 00 hs.</p><p>Ingresá escaneando con ¡appa!. La fila cierra 90 minutos antes del horario de finalización.</p></div></article>
         <article class="ncard hz" data-big="img/promos/pasito.webp"><img src="img/promos/pasito-h.webp" srcset="img/promos/pasito-h-m.webp 800w, img/promos/pasito-h.webp 1600w" sizes="(max-width:700px) 90vw, 50vw" alt="Pieza de Pasito: tus pasitos valen doble" draggable="false" loading="lazy" decoding="async"><div class="in"><span class="when">Del 19 de noviembre al 19 de enero</span><h3>Tus pasitos valen doble</h3><p>Caminá el DOT con Pasito en ¡appa! y tus pasos suman el doble.</p><span class="nmore">Ver detalle<span aria-hidden="true"> →</span></span></div><div class="ndet" hidden><p>Caminá el shopping y duplicá tus pasos con Pasito en ¡appa!.</p></div></article>
         <article class="ncard hz" data-big="img/promos/macro.webp"><img src="img/promos/macro-h.webp" srcset="img/promos/macro-h-m.webp 800w, img/promos/macro-h.webp 1600w" sizes="(max-width:700px) 90vw, 50vw" alt="Pieza de la promo Macro" draggable="false" loading="lazy" decoding="async"><div class="in"><span class="when">Jueves hasta el 10 de diciembre</span><h3>Macro</h3><p>20% de ahorro y hasta 6 cuotas sin interés en locales adheridos.</p><span class="nmore">Ver detalle<span aria-hidden="true"> →</span></span></div><div class="ndet" hidden><p>Todos los jueves del 19/11 al 10/12, con tarjetas de crédito Macro.</p><p>20% de ahorro, sin tope de reintegro. Hasta 6 cuotas sin interés.</p><h4>Locales adheridos</h4><p class="stores">Animal, Ben Simon, Bowen, Creciendo, Devré, El Mundo del Juguete, Key Biscayne, Lázaro, Lucky Brand, Macowens, New Balance, Portsaid, Prototype, Rochas, Santa Bohemia, Selú, Sweet, Tascani, Ver, XL</p></div></article>
         <article class="ncard hz" data-big="img/promos/santander.webp"><img src="img/promos/santander-h.webp" srcset="img/promos/santander-h-m.webp 800w, img/promos/santander-h.webp 1600w" sizes="(max-width:700px) 90vw, 50vw" alt="Pieza de la promo Santander" draggable="false" loading="lazy" decoding="async"><div class="in"><span class="when">Todos los miércoles</span><h3>Santander</h3><p>Hasta 25% de ahorro y hasta 6 cuotas sin interés pagando con la app Santander.</p><span class="nmore">Ver detalle<span aria-hidden="true"> →</span></span></div><div class="ndet" hidden><p>Todos los miércoles, pagando desde la app Santander con tarjetas Visa de débito y crédito.</p><p>15% de ahorro para todos los clientes Santander y 25% exclusivo para clientes Sorpresa, sin tope de reintegro. Hasta 6 cuotas sin interés.</p><h4>Locales adheridos</h4><p class="stores">47 Street, Bensimon, Bolivia, Caseland, Devré, Equus, Grid, Home Collection, Justa Osadía, Kevingston, La Cardeuse, La Martina, Lázaro, Levi’s, Lidherma, Macowens, Mimo &amp; Co, Natura, New Era, Paula Cahen D’Anvers, Penguin, Plaza Música, Portsaid, Prototype, Rever Pass, Rochas, Samsonite, Santa Bohemia, Shibinda, Sweet, Tascani, Ver, XL</p></div></article>
@@ -1086,11 +1102,11 @@ li.open .sic{transform:none}
       </div>
       <ol class="tl">
         <span class="tl-track" aria-hidden="true"></span><span class="tl-fill" aria-hidden="true"></span>
-<li class="stop" data-i="0"><span class="t">10 h · Mañana</span><h3>Un café para arrancar</h3><p>Starbucks, Havanna y Brioche Dorée, desde que abre el DOT.</p><div class="mph"><img src="img/plan-cafe-m.webp" alt="Cafetería del DOT con barra de madera" loading="lazy"></div></li>
-<li class="stop" data-i="1"><span class="t">11 h · Paseo y compras</span><h3>Un paseo por cuatro pisos de marcas</h3><p>Recorré sin apuro, vidriera por vidriera: moda, deporte, tecnología y hogar, 124 marcas entre planta baja y tercer piso.</p><a class="link" href="#marcas">Ver marcas <span class="arr" aria-hidden="true">→</span></a><div class="mph"><img src="img/plan-compras-m.webp" alt="Gente recorriendo los pisos y locales del DOT" loading="lazy"></div></li>
-<li class="stop" data-i="2"><span class="t">13 h · Mediodía</span><h3>Almuerzo en la Terraza</h3><p>Al aire libre, con sol y sombra, barras, mesas y lugar para tu perro.</p><div class="mph"><img src="img/plan-terraza-m.webp" alt="Mesas al sol en la Terraza del DOT" loading="lazy"></div></li>
-<li class="stop" data-i="3"><span class="t">17 h · Tarde</span><h3>Ronda y cine</h3><p>11 pistas de bowling, minigolf y 10 salas de Cinemark Hoyts.</p><div class="mph"><img src="img/plan-ronda-m.webp" alt="Ronda, el espacio de experiencias del DOT" loading="lazy"></div></li>
-<li class="stop" data-i="4"><span class="t">21 h · Noche</span><h3>Cena hasta la medianoche</h3><p>Viernes, sábados, feriados y vísperas, la gastronomía está abierta hasta las 00 h.</p><div class="mph"><img src="img/plan-cena-m.webp" alt="Patio de comidas del DOT" loading="lazy"></div></li>
+<li class="stop" data-i="0"><span class="t">10 hs</span><h3>Un café para arrancar</h3><p>Starbucks, Havanna y Brioche Dorée, desde que abre el DOT.</p><div class="mph"><img src="img/plan-cafe-m.webp" alt="Cafetería del DOT con barra de madera" loading="lazy"></div></li>
+<li class="stop" data-i="1"><span class="t">11 hs</span><h3>Un paseo por cuatro pisos de marcas</h3><p>Recorré sin apuro, vidriera por vidriera: moda, deporte, tecnología y hogar, 124 marcas entre planta baja y tercer piso.</p><a class="link" href="#marcas">Ver marcas <span class="arr" aria-hidden="true">→</span></a><div class="mph"><img src="img/plan-compras-m.webp" alt="Gente recorriendo los pisos y locales del DOT" loading="lazy"></div></li>
+<li class="stop" data-i="2"><span class="t">13 hs</span><h3>Almuerzo en la Terraza</h3><p>Al aire libre, con sol y sombra, barras, mesas y lugar para tu perro.</p><div class="mph"><img src="img/plan-terraza-m.webp" alt="Mesas al sol en la Terraza del DOT" loading="lazy"></div></li>
+<li class="stop" data-i="3"><span class="t">17 hs</span><h3>Ronda y cine</h3><p>11 pistas de bowling, minigolf y 10 salas de Cinemark Hoyts.</p><div class="mph"><img src="img/plan-ronda-m.webp" alt="Ronda, el espacio de experiencias del DOT" loading="lazy"></div></li>
+<li class="stop" data-i="4"><span class="t">21 hs</span><h3>Cena hasta la medianoche</h3><p>Viernes, sábados, feriados y vísperas, la gastronomía está abierta hasta las 00 hs.</p><div class="mph"><img src="img/plan-cena-m.webp" alt="Patio de comidas del DOT" loading="lazy"></div></li>
       </ol>
     </div>
   </section>
@@ -1171,9 +1187,9 @@ li.open .sic{transform:none}
         <p class="vaddr">Vedia 3626, Saavedra. Al lado de la General Paz.</p>
         <p class="vnow" id="vnow" hidden><span class="vdot" aria-hidden="true"></span><span id="vnowT"></span></p>
         <dl class="vhrs">
-          <div><dt>Locales</dt><dd class="hn">10<i>–</i>22<small>h</small></dd><dd class="hc">Todos los días</dd></div>
-          <div><dt>Gastronomía</dt><dd class="hn">10<i>–</i>23<small>h</small></dd><dd class="hc">Lunes a jueves</dd></div>
-          <div><dt>Gastronomía</dt><dd class="hn">10<i>–</i>00<small>h</small></dd><dd class="hc">Viernes a domingo, feriados y vísperas</dd></div>
+          <div><dt>Locales</dt><dd class="hn">10<i>–</i>22<small>hs</small></dd><dd class="hc">Todos los días</dd></div>
+          <div><dt>Gastronomía</dt><dd class="hn">10<i>–</i>23<small>hs</small></dd><dd class="hc">Lunes a jueves</dd></div>
+          <div><dt>Gastronomía</dt><dd class="hn">10<i>–</i>00<small>hs</small></dd><dd class="hc">Viernes a domingo, feriados y vísperas</dd></div>
         </dl>
         <p class="vpark"><span class="pk" aria-hidden="true">P</span><span>Recordá: con ¡appa! tenés <b>2 horas de parking sin cargo</b>.</span></p>
         <a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=DOT+Baires+Shopping,+Vedia+3626,+CABA" target="_blank" rel="noopener">Cómo llegar<span class="ar" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span></a>

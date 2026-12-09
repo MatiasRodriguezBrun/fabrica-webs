@@ -185,7 +185,8 @@
   var calm = 0, hov = -1, fine = matchMedia('(hover:hover) and (pointer:fine)');
   function layout() {
     var s = sizes();
-    var peek = idx > 0 ? (mobile.matches ? 26 : 0) : 0, step = s.off + GAP;
+    /* la anterior queda asomando (también en desktop) para que se entienda que se puede volver */
+    var peek = idx > 0 ? (mobile.matches ? 26 : 84) : 0, step = s.off + GAP;
     /* Al llegar al final, el carril se frena contra el borde derecho: no queda hueco y las anteriores vuelven a verse */
     var L = parseFloat(getComputedStyle(track.parentNode).paddingLeft) || 0, vis = track.parentNode.clientWidth - 2 * L;
     var S = Math.max(0, Math.min(idx * step - peek, (n - 1) * step + s.on - vis));
@@ -223,12 +224,11 @@
     var ax = Math.abs(e.deltaX);
     if (ax < 2 || ax <= Math.abs(e.deltaY) * 0.8) return;
     e.preventDefault(); e.stopImmediatePropagation();
-    clearTimeout(wend); wend = setTimeout(function () { wlock = false; wx = 0; wlast = 0; }, 140);
-    if (wlock && ax > wlast * 1.8 && ax > 12) { wlock = false; wx = 0; }
-    wlast = ax;
-    if (wlock) return;
+    /* un gesto = una novedad: se traba hasta que el trackpad deja de mandar inercia (220 ms quieto) y nunca más de una cada 700 ms */
+    clearTimeout(wend); wend = setTimeout(function () { wlock = false; wx = 0; }, 220);
+    if (wlock || Date.now() - wlast < 700) return;
     wx += e.deltaX;
-    if (Math.abs(wx) > 24) { go(idx + (wx > 0 ? 1 : -1)); wx = 0; wlock = true; }
+    if (Math.abs(wx) > 30) { go(idx + (wx > 0 ? 1 : -1)); wx = 0; wlock = true; wlast = Date.now(); }
   }, { passive: false, capture: true });
   addEventListener('resize', layout);
   layout();
@@ -257,7 +257,7 @@
       var hh = +p.find(function (x) { return x.type === 'hour'; }).value % 24;
       var open = hh >= 10 && hh < 22;
       vnow.classList.toggle('off', !open);
-      $('#vnowT').innerHTML = open ? '<b>' + T('Abierto ahora') + '</b> · ' + T('los locales cierran a las 22 h') : '<b>' + T('Cerrado ahora') + '</b> · ' + T('abrimos a las 10 h');
+      $('#vnowT').innerHTML = open ? '<b>' + T('Abierto ahora') + '</b> · ' + T('los locales cierran a las 22 hs') : '<b>' + T('Cerrado ahora') + '</b> · ' + T('abrimos a las 10 hs');
       vnow.hidden = false;
     };
     paintNow(); setInterval(paintNow, 60000);

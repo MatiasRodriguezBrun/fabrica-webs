@@ -74,10 +74,13 @@ function pose(p) {
   if (paso === 1) { o.escala = base.escala * 1.08; o.inclina = (m ? 0 : -0.06) * Math.sin(sub * Math.PI); }
   if (paso === 2) {                                    // 20 → 12 → 10 litros
     const k = sub < 0.34 ? 1 : sub < 0.67 ? 0.84 : 0.76;
-    o.escala = base.escala * k; o.y = base.y - (1 - k) * 22 * base.escala;
+    o.escala = base.escala * k;
+    // desktop: apoyado en el piso; mobile: queda pegado al texto (Mati, 09/12)
+    o.y = base.y + (m ? 1 : -1) * (1 - k) * 22 * base.escala;
   }
   // Al terminar, el bidón baja y se va: la animación se corta y sigue la web.
-  const salida = ease(clamp((p - 0.93) / 0.07));
+  // En mobile no baja: se va con el scroll, así no queda un hueco bajo el texto.
+  const salida = m ? 0 : ease(clamp((p - 0.93) / 0.07));
   o.y -= salida * 26;
   return { o, paso, sub };
 }

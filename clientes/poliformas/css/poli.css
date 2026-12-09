@@ -50,6 +50,16 @@ html:not(.js) .intro{display:none}
   .k-top .logo img{height:36px}
 }
 @media (max-width:380px){.top-cta svg{display:none}}
+/* Mobile: sin botón en el header (está en el menú y en el WhatsApp flotante) y cotizá + dónde estamos centrados (Mati, 09/12) */
+@media (max-width:860px){
+  .top-cta{display:none}
+  .k-burger{margin-left:auto}
+  .cotiza-grid>div:first-child{text-align:center}
+  .cotiza h2,.cotiza p{margin-inline:auto}
+  .k-visit-tx>*{text-align:center}
+  .k-visit .k-hrs,.k-visit .k-hrs>div{justify-content:center}
+  .k-visit .k-addr{margin-inline:auto}
+}
 .k-menu a:not(.k-btn){font-weight:600;letter-spacing:-.03em}
 
 /* ---------- El recorrido del bidón ---------- */

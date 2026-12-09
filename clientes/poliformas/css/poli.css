@@ -56,11 +56,9 @@ html:not(.js) .intro{display:none}
   body:not(.en-giro) .k-top.is-scrolled .k-wrap{max-width:min(1160px,calc(100% - 48px));margin-top:12px;height:64px;padding-inline:22px 10px;background:rgba(255,255,255,.82);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 12px 32px rgba(20,30,70,.08),0 0 0 1px rgba(20,30,70,.06)}
   body:not(.en-giro) .k-top.is-scrolled .top-cta{padding:10px 16px}
 }
-/* Sobre la foto de la planta: header en blanco (logo incluido) */
+/* Sobre la foto de la planta el header queda en sus colores (va sobre el cielo) */
 .k-top .logo img{transition:height .45s var(--k-out),filter .5s var(--k-soft)}
 .k-top{transition:color .5s var(--k-soft)}
-body.en-hero:not(.k-menu-open) .k-top{color:#fff}
-body.en-hero:not(.k-menu-open) .k-top .logo img{filter:brightness(0) invert(1)}
 /* Sobre el hero y el bidón el header queda transparente; se pinta recién al salir (Mati, 09/12) */
 body.en-giro .k-top.is-scrolled{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none}
 @media (max-width:860px){body.en-giro .k-top.is-scrolled .k-wrap{background:rgba(255,255,255,0);backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:0 0 0 1px rgba(20,30,70,0)}}
@@ -191,13 +189,26 @@ html.oscuro .giro-sigue{background:rgba(255,255,255,.16)}
 .empresa-fondo{position:absolute;inset:0;z-index:-1}
 .empresa-fondo img{width:100%;height:100%;object-fit:cover;object-position:62% 50%}
 .empresa-fondo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0C1033 0%,rgba(12,16,51,.94) 32%,rgba(12,16,51,.6) 58%,rgba(12,16,51,.12) 100%)}
-.empresa-grid{grid-template-columns:minmax(0,1fr) minmax(0,.8fr);width:100%}
+.empresa-grid{grid-template-columns:1fr;width:100%}
+/* Hero (Mati, 09/12 tarde): texto chico y abajo a la izquierda, para que se vea el cartel de Poliformas en la planta */
+.empresa{align-items:flex-end;padding:0 0 clamp(40px,5vw,72px)}
+.empresa-fondo img{object-position:50% 40%}
+.empresa-fondo::after{background:linear-gradient(0deg,rgba(12,16,51,.92) 0%,rgba(12,16,51,.72) 22%,rgba(12,16,51,.22) 42%,rgba(12,16,51,0) 58%),linear-gradient(90deg,rgba(12,16,51,.35) 0%,rgba(12,16,51,0) 45%)}
+.empresa h1{font-size:clamp(30px,2.7vw,46px);line-height:1.02;max-width:none;margin-bottom:14px}
+.empresa .escribe p{font-size:clamp(15px,1.1vw,17px)!important;max-width:52ch;margin:0 0 4px}
+.empresa .hermana{margin-top:22px}
+.hermana .sp-logo{width:84px;background:none;padding:0;border-radius:0}
+.hermana .sp-logo img{filter:brightness(0) invert(1);opacity:.92;transition:opacity .5s var(--k-soft)}
+.hermana .sp-logo:hover{transform:none;box-shadow:none}
+.hermana .sp-logo:hover img{opacity:1}
+.hermana p{font-size:14px!important}
 @media (max-width:860px){
   .empresa{display:block;min-height:0;padding-top:0}
   .empresa-fondo{position:relative;inset:auto;display:block;height:62vw;min-height:250px}
   .empresa-fondo::after{background:linear-gradient(180deg,rgba(12,16,51,0) 45%,#0C1033 100%)}
   .empresa-grid{grid-template-columns:1fr;margin-top:-6px}
-  .empresa h1{font-size:clamp(32px,8.6vw,46px)}
+  .empresa h1{font-size:clamp(26px,7vw,34px)}
+  .empresa{padding-bottom:48px}
 }
 
 /* ---------- Preguntas frecuentes (sirven sobre todo para Google y las IA) ---------- */

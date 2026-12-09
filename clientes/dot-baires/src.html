@@ -715,6 +715,9 @@ body{overflow-x:clip}
 .plan-ph{position:relative;margin-top:36px;height:min(52vh,520px);border-radius:16px;overflow:hidden;background:#E9EBEE}
 .plan-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity 1.1s var(--ease),transform 1.8s cubic-bezier(.16,1,.3,1)}
 .plan-ph img.on{opacity:1;transform:none}
+/* con JS: cortina vertical (la foto nueva entra desde abajo al bajar y desde arriba al subir) */
+.plan-ph.cur img{opacity:1;transform:none;transition:none;visibility:hidden;will-change:clip-path,transform}
+.plan-ph.cur img.on,.plan-ph.cur img.out{visibility:visible}
 .tl{position:relative;list-style:none;margin:0;padding:clamp(8px,6vh,64px) 0 clamp(40px,10vh,120px) 52px}
 .tl-track,.tl-fill{position:absolute;left:7px;top:calc(clamp(8px,6vh,64px) + 10px);bottom:calc(clamp(40px,10vh,120px) + 40px);width:1px}
 .tl-track{background:var(--line)}
@@ -882,9 +885,11 @@ body{overflow-x:clip}
 .sbtn:hover .sic{transform:translateY(-3px) rotate(-8deg) scale(1.08)}
 li.open .sic{transform:scale(1.18) rotate(6deg)}
 .spl{position:relative;width:14px;height:14px}
-.spl::before,.spl::after{content:"";position:absolute;left:0;right:0;top:50%;height:1.5px;margin-top:-.75px;background:currentColor;transition:transform .6s cubic-bezier(.16,1,.3,1)}
-.spl::after{transform:rotate(90deg)}
-li.open .spl::after{transform:rotate(0)}
+/* el "+" se dibuja con dos barras sin rotar (rotada, la vertical se veía más gruesa); al abrir, la vertical se recoge hacia el centro */
+.spl::before,.spl::after{content:"";position:absolute;background:currentColor;transition:transform .6s cubic-bezier(.16,1,.3,1)}
+.spl::before{left:0;right:0;top:calc(50% - .75px);height:1.5px}
+.spl::after{top:0;bottom:0;left:calc(50% - .75px);width:1.5px}
+li.open .spl::after{transform:scaleY(0)}
 .sdet{display:grid;grid-template-rows:0fr;transition:grid-template-rows .7s cubic-bezier(.16,1,.3,1)}
 .sdet>div{overflow:hidden}
 .sdet span{display:block;padding:0 24px 22px 42px;font:400 15px/1.55 var(--body);color:var(--muted)}
@@ -1063,7 +1068,7 @@ li.open .sic{transform:none}
       <ol class="tl">
         <span class="tl-track" aria-hidden="true"></span><span class="tl-fill" aria-hidden="true"></span>
 <li class="stop" data-i="0"><span class="t">10 h · Mañana</span><h3>Un café para arrancar</h3><p>Starbucks, Havanna y Brioche Dorée, desde que abre el DOT.</p><div class="mph"><img src="img/plan-cafe-m.webp" alt="Cafetería del DOT con barra de madera" loading="lazy"></div></li>
-<li class="stop" data-i="1"><span class="t">11 h · Compras</span><h3>Las marcas que buscás, en cuatro pisos</h3><p>Moda, deporte, tecnología y hogar: 124 marcas entre planta baja y tercer piso.</p><a class="link" href="#marcas">Ver marcas <span class="arr" aria-hidden="true">→</span></a><div class="mph"><img src="img/plan-compras-m.webp" alt="Gente recorriendo los pisos y locales del DOT" loading="lazy"></div></li>
+<li class="stop" data-i="1"><span class="t">11 h · Paseo y compras</span><h3>Un paseo por cuatro pisos de marcas</h3><p>Recorré sin apuro, vidriera por vidriera: moda, deporte, tecnología y hogar, 124 marcas entre planta baja y tercer piso.</p><a class="link" href="#marcas">Ver marcas <span class="arr" aria-hidden="true">→</span></a><div class="mph"><img src="img/plan-compras-m.webp" alt="Gente recorriendo los pisos y locales del DOT" loading="lazy"></div></li>
 <li class="stop" data-i="2"><span class="t">13 h · Mediodía</span><h3>Almuerzo en la Terraza</h3><p>Al aire libre, con sol y sombra, barras, mesas y lugar para tu perro.</p><div class="mph"><img src="img/plan-terraza-m.webp" alt="Mesas al sol en la Terraza del DOT" loading="lazy"></div></li>
 <li class="stop" data-i="3"><span class="t">17 h · Tarde</span><h3>Ronda y cine</h3><p>11 pistas de bowling, minigolf y 10 salas de Cinemark Hoyts.</p><div class="mph"><img src="img/plan-ronda-m.webp" alt="Ronda, el espacio de experiencias del DOT" loading="lazy"></div></li>
 <li class="stop" data-i="4"><span class="t">21 h · Noche</span><h3>Cena hasta la medianoche</h3><p>Viernes, sábados, feriados y vísperas, la gastronomía está abierta hasta las 00 h.</p><div class="mph"><img src="img/plan-cena-m.webp" alt="Patio de comidas del DOT" loading="lazy"></div></li>

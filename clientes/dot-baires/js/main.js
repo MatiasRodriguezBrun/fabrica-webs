@@ -402,9 +402,29 @@
       }
     }
     gsap.to('.tl-fill', { scaleY: 1, ease: 'none', scrollTrigger: { trigger: tl, start: 'top 62%', end: 'bottom 62%', scrub: .6 } });
+    /* foto de la izquierda: cortina vertical en lugar del fundido. La nueva se descubre de abajo hacia arriba
+       (de arriba hacia abajo al volver) y se asienta desde un zoom leve; la anterior se corre apenas, con parallax */
+    var pbox = $('.plan-ph'), cur = 0, zi = 1;
+    if (pbox) pbox.classList.add('cur');
+    /* las fotos están ocultas hasta su turno: se cargan todas cuando la sección se acerca, así la cortina nunca descubre un hueco */
+    if (pbox) ScrollTrigger.create({ trigger: pbox, start: 'top 200%', once: true, onEnter: function () { pimg.forEach(function (im) { im.loading = 'eager'; }); } });
+    var showPh = function (n) {
+      if (n === cur || !pimg[n]) return;
+      var dir = n > cur ? 1 : -1, nu = pimg[n], old = pimg[cur];
+      pimg.forEach(function (im) { if (im !== nu && im !== old) { gsap.killTweensOf(im); im.classList.remove('on', 'out'); } });
+      gsap.killTweensOf([nu, old]);
+      old.classList.remove('on'); old.classList.add('out');
+      nu.classList.remove('out'); nu.classList.add('on');
+      nu.style.zIndex = ++zi;
+      gsap.fromTo(nu, { clipPath: dir > 0 ? 'inset(100% 0% 0% 0%)' : 'inset(0% 0% 100% 0%)', scale: 1.14, yPercent: 8 * dir },
+        { clipPath: 'inset(0% 0% 0% 0%)', scale: 1, yPercent: 0, duration: 1.35, ease: 'power4.inOut' });
+      gsap.fromTo(old, { yPercent: 0, scale: 1 }, { yPercent: -10 * dir, scale: 1.04, duration: 1.35, ease: 'power4.inOut',
+        onComplete: function () { old.classList.remove('out'); gsap.set(old, { yPercent: 0, scale: 1 }); } });
+      cur = n;
+    };
     var setOn = function (k) {
       stops.forEach(function (st, i) { st.classList.toggle('on', i <= k); });
-      pimg.forEach(function (im, i) { im.classList.toggle('on', i === Math.max(0, k)); });
+      showPh(Math.max(0, k));
     };
     stops.forEach(function (st, i) {
       ScrollTrigger.create({ trigger: st, start: 'top 62%', onEnter: function () { setOn(i); }, onLeaveBack: function () { setOn(i - 1); } });

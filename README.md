@@ -23,3 +23,4 @@ Paso a paso detallado, kit de componentes y checklists: `plantillas/README.md`. 
 | --- | --- | --- |
 | `dot-baires` | DOT Baires Shopping (vía FeedGuru) | Prototipo v2 de la home. La web final va en Framer. |
 | `estilo-amoblamientos` | Estilo Amoblamientos (La Plata, muebles a medida) | Muestra para cerrar la venta, estructura del template Refit de Framer. |
+| `estilo-antislop` | Prueba: Estilo con los 11 cambios del Slop Score de antiwebslop.com | Comparación, no es para el cliente. |

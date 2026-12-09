@@ -1,0 +1,6 @@
+# Buscadores y asistentes de IA son bienvenidos.
+# Mientras la web esté en desarrollo, el noindex del <head> y de vercel.json evita que se indexe.
+User-agent: *
+Allow: /
+
+Sitemap: https://estilo-antislop.vercel.app/sitemap.xml

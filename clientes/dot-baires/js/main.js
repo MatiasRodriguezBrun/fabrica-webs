@@ -408,18 +408,33 @@
     if (pbox) pbox.classList.add('cur');
     /* las fotos están ocultas hasta su turno: se cargan todas cuando la sección se acerca, así la cortina nunca descubre un hueco */
     if (pbox) ScrollTrigger.create({ trigger: pbox, start: 'top 200%', once: true, onEnter: function () { pimg.forEach(function (im) { im.loading = 'eager'; }); } });
+    /* Cada foto nueva se apila arriba y se descubre sobre la que ya está, así nunca queda un hueco gris aunque se
+       scrollee rápido. Las de abajo se ocultan recién cuando la de arriba terminó de cubrir todo. */
+    var tween = { duration: 1.2, ease: 'power3.inOut' };
+    pimg.forEach(function (im, i) { im.classList.remove('on'); if (i === 0) im.classList.add('vis'); im.style.zIndex = i === 0 ? 1 : 0; });
+    var settle = function (top) {
+      pimg.forEach(function (im) { if (im !== top) { gsap.killTweensOf(im); im.classList.remove('vis'); gsap.set(im, { clearProps: 'clipPath,transform' }); } });
+    };
     var showPh = function (n) {
       if (n === cur || !pimg[n]) return;
-      var dir = n > cur ? 1 : -1, nu = pimg[n], old = pimg[cur];
-      pimg.forEach(function (im) { if (im !== nu && im !== old) { gsap.killTweensOf(im); im.classList.remove('on', 'out'); } });
-      gsap.killTweensOf([nu, old]);
-      old.classList.remove('on'); old.classList.add('out');
-      nu.classList.remove('out'); nu.classList.add('on');
-      nu.style.zIndex = ++zi;
-      gsap.fromTo(nu, { clipPath: dir > 0 ? 'inset(100% 0% 0% 0%)' : 'inset(0% 0% 100% 0%)', scale: 1.14, yPercent: 8 * dir },
-        { clipPath: 'inset(0% 0% 0% 0%)', scale: 1, yPercent: 0, duration: 1.35, ease: 'power4.inOut' });
-      gsap.fromTo(old, { yPercent: 0, scale: 1 }, { yPercent: -10 * dir, scale: 1.04, duration: 1.35, ease: 'power4.inOut',
-        onComplete: function () { old.classList.remove('out'); gsap.set(old, { yPercent: 0, scale: 1 }); } });
+      var dir = n > cur ? 1 : -1, nu = pimg[n], below = pimg[cur];
+      if (nu.classList.contains('vis')) {
+        /* volver a una foto que todavía está debajo: las de encima se recogen hacia donde vinieron */
+        var z = +nu.style.zIndex;
+        pimg.forEach(function (im) {
+          if (im.classList.contains('vis') && +im.style.zIndex > z) {
+            gsap.killTweensOf(im);
+            gsap.to(im, Object.assign({ clipPath: dir > 0 ? 'inset(0% 0% 100% 0%)' : 'inset(100% 0% 0% 0%)' }, tween));
+          }
+        });
+        gsap.killTweensOf(nu);
+        gsap.to(nu, Object.assign({ clipPath: 'inset(0% 0% 0% 0%)', scale: 1, onComplete: function () { settle(nu); } }, tween));
+      } else {
+        nu.style.zIndex = ++zi; nu.classList.add('vis');
+        gsap.fromTo(nu, { clipPath: dir > 0 ? 'inset(100% 0% 0% 0%)' : 'inset(0% 0% 100% 0%)', scale: 1.12 },
+          Object.assign({ clipPath: 'inset(0% 0% 0% 0%)', scale: 1, onComplete: function () { settle(nu); } }, tween));
+        gsap.to(below, Object.assign({ scale: 1.05 }, tween));
+      }
       cur = n;
     };
     var setOn = function (k) {

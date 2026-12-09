@@ -580,6 +580,10 @@ footer{background:var(--char);color:#fff;padding:70px 0 34px}
 .wv path{fill:var(--c)}
 .wv path.b{opacity:.45}
 .wv-top{top:-1px}
+/* con zoom del navegador el borde de la sección cae en medio píxel y se mezclaban el oscuro y el color de la ola: se veía una línea.
+   El fondo oscuro arranca unos píxeles adentro, debajo de la ola, y el borde queda del mismo color que la sección vecina */
+.news{background:linear-gradient(#fff 0 10px,var(--dark) 10px calc(100% - 10px),var(--bg) calc(100% - 10px))}
+footer{background:linear-gradient(var(--paper) 0 10px,var(--char) 10px)}
 .wv-bot{bottom:-1px;transform:scaleY(-1) scaleX(-1)}
 .news{padding-top:clamp(120px,12vw,190px);padding-bottom:clamp(110px,11vw,170px)}
 footer{padding-top:clamp(110px,10vw,150px)}
@@ -717,7 +721,7 @@ body{overflow-x:clip}
 .plan-ph img.on{opacity:1;transform:none}
 /* con JS: cortina vertical (la foto nueva entra desde abajo al bajar y desde arriba al subir) */
 .plan-ph.cur img{opacity:1;transform:none;transition:none;visibility:hidden;will-change:clip-path,transform}
-.plan-ph.cur img.on,.plan-ph.cur img.out{visibility:visible}
+.plan-ph.cur img.vis{visibility:visible}
 .tl{position:relative;list-style:none;margin:0;padding:clamp(8px,6vh,64px) 0 clamp(40px,10vh,120px) 52px}
 .tl-track,.tl-fill{position:absolute;left:7px;top:calc(clamp(8px,6vh,64px) + 10px);bottom:calc(clamp(40px,10vh,120px) + 40px);width:1px}
 .tl-track{background:var(--line)}

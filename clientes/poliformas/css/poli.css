@@ -50,6 +50,15 @@ html:not(.js) .intro{display:none}
   .k-top .logo img{height:36px}
 }
 @media (max-width:380px){.top-cta svg{display:none}}
+/* Mobile: header flotante en píldora, siempre visible al scrollear (Mati, 09/12; refs Estilo y Pulso) */
+@media (max-width:860px){
+  .k-top{padding:10px 10px 0}
+  .k-top .k-wrap{height:62px;padding-inline:16px 10px;border-radius:18px;background:rgba(255,255,255,.93);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 10px 28px rgba(20,30,70,.08),0 0 0 1px rgba(20,30,70,.06)}
+  .k-top.is-scrolled{background:none;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none}
+  .k-top.is-scrolled .k-wrap{height:58px}
+  .k-top .logo img,.k-top.is-scrolled .logo img{height:32px}
+  body.k-menu-open .k-top .k-wrap{background:transparent;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+}
 /* Mobile: sin botón en el header (está en el menú y en el WhatsApp flotante) y cotizá + dónde estamos centrados (Mati, 09/12) */
 @media (max-width:860px){
   .top-cta{display:none}

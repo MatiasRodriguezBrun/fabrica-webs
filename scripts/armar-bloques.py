@@ -64,7 +64,7 @@ def footer(f):
         cols.append(f'<div><h3>Contacto</h3><p class="k-contact">{"<br>".join(lines)}</p></div>')
     if f.get("horarios"):
         h = f["horarios"][0]
-        cols.append(f'<div><h3>Horarios</h3><p>{E(h["dias"])}<br>de {int(h["abre"])} a {int(h["cierra"]) % 24} hs</p></div>')
+        cols.append(f'<div><h3>Horarios</h3><p>{E(h["dias"])} de {int(h["abre"])} a {int(h["cierra"]) % 24} hs</p></div>')
     redes = {k: v for k, v in (f.get("redes") or {}).items() if v}
     if redes:
         names = {"instagram": "Instagram", "tiktok": "TikTok", "facebook": "Facebook", "linkedin": "LinkedIn", "youtube": "YouTube"}

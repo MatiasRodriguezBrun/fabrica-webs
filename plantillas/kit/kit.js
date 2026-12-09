@@ -63,7 +63,7 @@
         var g = e.target.closest('[data-k-group]');
         (g ? [g].concat($$('[data-k]', g)) : [e.target]).forEach(function (el) { el.classList.add('is-in'); io.unobserve(el); });
       });
-    }, { rootMargin: '0px 0px -12% 0px' });
+    }, { rootMargin: '0px 0px -2% 0px' } /* aparece apenas asoma: si ya bajaste hasta ahí, tiene que estar */);
     targets.forEach(function (el) { io.observe(el); });
   } else {
     targets.forEach(function (el) { el.classList.add('is-in'); });

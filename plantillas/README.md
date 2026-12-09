@@ -69,7 +69,7 @@ Después, en `clientes/<cliente>/index.html`:
 | Header | `.k-top` (+ `.is-scrolled`, `.is-hidden`) | transparente sobre el hero, toma color al bajar; menú en peso regular que pasa a negrita al hover, sin línea ni píldora |
 | Hero con video | `.k-hero` con `picture` + `video` | poster propio por tamaño, video que aparece con el primer cuadro, zoom puesto desde el inicio, texto que espera a las fuentes (0 saltos) |
 | Título que aparece por líneas | `.k-line > span` | se dispara con `.is-in` en el padre |
-| Aparecer al scrollear | `[data-k]`, `[data-k-group]` | lo que vive junto aparece junto |
+| Aparecer al scrollear | `[data-k]`, `[data-k-group]` | lo que vive junto aparece junto, y aparece apenas asoma (si ya bajaste hasta ahí, tiene que estar) |
 | Botón | `.k-btn`, `.k-dark` | un solo color (acento O negro), flecha diagonal que se acuesta |
 | Acordeón | `.k-acc`, `.k-acc-item` | .72 s, curva pesada, uno abierto a la vez, foto opcional |
 | Menú mobile | `.k-menu`, `.k-burger` | cortina que baja y sube suave, ítems escalonados |

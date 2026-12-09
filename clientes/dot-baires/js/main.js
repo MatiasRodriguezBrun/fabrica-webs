@@ -357,7 +357,7 @@
   $$('main section:not(.hero)').forEach(function (sec) {
     var lines = $$('.line > span', sec);
     if (!lines.length) return;
-    gsap.to(lines, { y: 0, duration: 1.3, ease: 'expo.out', stagger: .12, scrollTrigger: { trigger: lines[0].closest('h2') || sec, start: 'top 85%' } });
+    gsap.to(lines, { y: 0, duration: 1.3, ease: 'expo.out', stagger: .12, scrollTrigger: { trigger: lines[0].closest('h2') || sec, start: 'top 95%' } });
   });
 
   /* Bloques que aparecen */
@@ -368,13 +368,13 @@
   groups.forEach(function (els, p) {
     var items = [];
     els.forEach(function (el) { if (el.hasAttribute('data-s')) items = items.concat([].slice.call(el.children)); else items.push(el); });
-    gsap.fromTo(items, { y: 36, opacity: 0 }, { y: 0, opacity: 1, duration: 1.2, ease: 'expo.out', stagger: .06, scrollTrigger: { trigger: p, start: 'top 85%' } });
+    gsap.fromTo(items, { y: 36, opacity: 0 }, { y: 0, opacity: 1, duration: 1.2, ease: 'expo.out', stagger: .06, scrollTrigger: { trigger: p, start: 'top 95%' } });
   });
 
   /* Armá tu plan: cada fila aparece junta; la foto se abre desde el centro como una ventana */
   $$('.cgrid').forEach(function (row) {
     var cs = $$('[data-card]', row);
-    var t = gsap.timeline({ scrollTrigger: { trigger: row, start: 'top 80%' } });
+    var t = gsap.timeline({ scrollTrigger: { trigger: row, start: 'top 90%' } });
     t.from(cs, { opacity: 0, duration: 1.2, ease: 'power2.out', stagger: .08 })
      .fromTo($$('.ph', row), { clipPath: 'inset(18% 22% 18% 22% round 200px)' }, { clipPath: 'inset(0% 0% 0% 0% round 0px)', duration: 1.6, ease: 'expo.inOut', stagger: .08, clearProps: 'clipPath' }, 0)
      .from($$('.ph .zm', row), { scale: 1.35, duration: 2, ease: 'expo.out', stagger: .08 }, .2)
@@ -412,16 +412,17 @@
   }
 
   /* Novedades: cada tarjeta entra de a una */
-  gsap.from('#ntrack .ncard', { x: 120, opacity: 0, duration: 1.4, ease: 'expo.out', stagger: .1, scrollTrigger: { trigger: '#ntrack', start: 'top 85%' } });
+  gsap.from('#ntrack .ncard', { x: 120, opacity: 0, duration: 1.4, ease: 'expo.out', stagger: .1, scrollTrigger: { trigger: '#ntrack', start: 'top 95%' } });
 
   /* Cinta de logos: aparece suave */
-  gsap.from('.mwrap', { opacity: 0, y: 30, duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: '.mwrap', start: 'top 90%' } });
+  /* toda la cinta entra junta apenas asoma el bloque (antes cada carril esperaba a estar bien adentro) */
+  gsap.from('.mwrap', { opacity: 0, y: 30, duration: 1.4, ease: 'expo.out', stagger: .12, scrollTrigger: { trigger: '.mrows', start: 'top bottom' } });
 
   /* Grupos que nacen de a uno (servicios, historia, footer) */
 
 
   /* Marcas: tarjetas en cascada */
-  gsap.from('#rail .bitem', { y: 50, opacity: 0, duration: 1.1, ease: 'expo.out', stagger: .06, scrollTrigger: { trigger: '#rail', start: 'top 88%' } });
+  gsap.from('#rail .bitem', { y: 50, opacity: 0, duration: 1.1, ease: 'expo.out', stagger: .06, scrollTrigger: { trigger: '#rail', start: 'top 96%' } });
 
   /* Servicios: la foto se revela */
   $$('.scard .ph img').forEach(function (img) {
@@ -440,7 +441,7 @@
 
   /* Historia: la foto se mueve lento y el título sube */
   gsap.fromTo('.hill img', { scale: 1.08, yPercent: 4 }, { scale: 1, yPercent: -4, ease: 'none', scrollTrigger: { trigger: '.hill', start: 'top bottom', end: 'bottom top', scrub: true } });
-  gsap.from('.hill', { opacity: 0, y: 40, duration: 1.6, ease: 'expo.out', scrollTrigger: { trigger: '.hill', start: 'top 85%' } });
+  gsap.from('.hill', { opacity: 0, y: 40, duration: 1.6, ease: 'expo.out', scrollTrigger: { trigger: '.hill', start: 'top 95%' } });
 
   /* Footer: la marca grande sube */
   gsap.from('.fbig', { yPercent: 40, opacity: 0, duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: '.fbig', start: 'top 95%' } });

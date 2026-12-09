@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&display=swap" rel="stylesheet">
+<link rel="modulepreload" href="js/vendor/three.module.min.js">
 <link rel="stylesheet" href="kit.css">
 <link rel="stylesheet" href="css/poli.css">
 </head>
@@ -18,7 +19,7 @@
 <header class="k-top">
   <div class="k-wrap">
     <a class="logo" href="#top" aria-label="Poliformas Sudamericanas, inicio"><img src="img/logo.webp" alt="Poliformas Sudamericanas" width="318" height="141"></a>
-    <nav class="k-nav" aria-label="Principal"><a href="#botellones">Botellones</a><a href="#empresa">Empresa</a><a href="#visita">Dónde estamos</a></nav>
+    <nav class="k-nav" aria-label="Principal"><a href="#botellones">Botellones</a><a href="#visita">Dónde estamos</a><a href="#preguntas">Preguntas frecuentes</a></nav>
     <a class="k-btn top-cta" href="https://wa.me/5491167917271?text=Hola%2C%20%C2%BFc%C3%B3mo%20est%C3%A1n%3F%20Me%20comunico%20desde%20la%20web%20para%20solicitar%20una%20cotizaci%C3%B3n." target="_blank" rel="noopener">Solicitá tu cotización <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
     <button class="k-burger" type="button" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span><span></span></button>
   </div>
@@ -26,23 +27,50 @@
 
 <nav class="k-menu" aria-label="Menú" aria-hidden="true">
   <button class="k-close" type="button" aria-label="Cerrar menú">×</button>
-  <a href="#botellones">Botellones</a><a href="#empresa">Empresa</a><a href="#visita">Dónde estamos</a>
+  <a href="#botellones">Botellones</a><a href="#visita">Dónde estamos</a><a href="#preguntas">Preguntas frecuentes</a>
   <a class="k-btn" href="https://wa.me/5491167917271?text=Hola%2C%20%C2%BFc%C3%B3mo%20est%C3%A1n%3F%20Me%20comunico%20desde%20la%20web%20para%20solicitar%20una%20cotizaci%C3%B3n." target="_blank" rel="noopener">Solicitá tu cotización <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
 </nav>
 
 <main id="top">
 
-<section class="hero sigue" aria-labelledby="h-hero">
-  <div class="giro-sigue" aria-hidden="true"><span></span></div>
-  <div class="k-wrap hero-grid">
-    <div class="hero-tx">
+<section class="empresa azul" id="empresa" aria-labelledby="h-hero">
+  <picture class="empresa-fondo"><source media="(max-width:860px)" srcset="img/fabrica-fondo-m.webp"><img src="img/fabrica-fondo.webp" alt="La planta de Poliformas Sudamericanas en Burzaco, con racks de botellones azules en la entrada" width="1536" height="1024" fetchpriority="high"></picture>
+  <div class="k-wrap empresa-grid">
+    <div>
       <h1 id="h-hero"><span class="k-line"><span>Botellones de</span></span><span class="k-line" style="--i:1"><span>policarbonato</span></span><span class="k-line" style="--i:2"><span>para agua.</span></span></h1>
-      <p class="bajada">Desde el año 2000 fabricamos botellones para empresas de agua envasada de todo el país, en nuestra planta de Burzaco.</p>
-      <div class="hero-cta"><a class="k-btn" href="https://wa.me/5491167917271?text=Hola%2C%20%C2%BFc%C3%B3mo%20est%C3%A1n%3F%20Me%20comunico%20desde%20la%20web%20para%20solicitar%20una%20cotizaci%C3%B3n." target="_blank" rel="noopener">Solicitá tu cotización <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a><a class="ver" href="#botellones">Ver los modelos</a></div>
+      <div class="escribe" data-escribe data-escribe-ya>
+        <p>Somos <b>fabricantes de productos plásticos</b> para la <b>industria del agua</b>.</p>
+        <p>Desde el año 2000 fabricamos en <b>Burzaco</b> para empresas de agua envasada de <b>todo el país</b>.</p>
+      </div>
+      <div class="empresa-cta"><a class="k-btn" href="https://wa.me/5491167917271?text=Hola%2C%20%C2%BFc%C3%B3mo%20est%C3%A1n%3F%20Me%20comunico%20desde%20la%20web%20para%20solicitar%20una%20cotizaci%C3%B3n." target="_blank" rel="noopener">Solicitá tu cotización <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a><a class="ver" href="#botellones">Ver los modelos</a></div>
+      <div class="hermana"><a class="sp-logo" href="https://www.spplasticos.com" target="_blank" rel="noopener" aria-label="SP Plásticos (abre su web)"><img src="img/sp-plasticos.webp" alt="SP Plásticos" width="300" height="122" loading="lazy"></a><p>Trabajamos junto a SP Plásticos, que fabrica dispensers, tapas y accesorios para la industria del agua.</p></div>
     </div>
-    <div class="hero-foto">
-      <img src="img/hq-20.webp" alt="Botellones HQ de 20 litros de Poliformas, uno azul y uno verde" width="342" height="473" fetchpriority="high">
-      <img src="img/recta-12.webp" alt="Botellón de 12 litros con manija recta, en celeste" width="284" height="391">
+  </div>
+</section>
+
+<!-- El recorrido: el bidón queda fijo y gira mientras bajás (3 pasos) -->
+<section class="giro sigue" aria-label="El botellón de Poliformas">
+  <div class="giro-stage">
+    <div class="giro-sigue" aria-hidden="true"><span></span></div>
+    <canvas class="giro-canvas" aria-hidden="true"></canvas>
+    <img class="giro-fallback" src="img/hq-20.webp" alt="" aria-hidden="true">
+    <div class="k-wrap giro-tx">
+      <div class="paso is-on" data-paso="0">
+        <h2>Más de 25 años fabricando botellones.</h2>
+        <p class="bajada">Con materias primas de primera calidad, cuidando el ambiente, y con una relación seria, transparente y duradera con cada cliente.</p>
+      </div>
+      <div class="paso" data-paso="1">
+        <h2>20, 12 y 10 litros.</h2>
+        <p class="bajada">Con manija ergonómica, con manija recta o sin manija.</p>
+        <p class="litros" aria-hidden="true"><span class="is-on">20 L</span><span>12 L</span><span>10 L</span></p>
+      </div>
+      <div class="paso" data-paso="2">
+        <h2>En el color de tu marca.</h2>
+        <p class="bajada">Naranja, azul, celeste o verde, para que tus clientes reconozcan tu marca en cada entrega.</p>
+        <ul class="tonos" aria-label="Colores disponibles">
+          <li data-c="naranja" style="--c:#f28a3c">Naranja</li><li data-c="azul" style="--c:#2f4fc4">Azul</li><li data-c="celeste" style="--c:#5fb4ea">Celeste</li><li data-c="verde" style="--c:#6cc25a">Verde</li>
+        </ul>
+      </div>
     </div>
   </div>
 </section>
@@ -94,19 +122,6 @@
   </div>
 </section>
 
-<section class="empresa azul" id="empresa" aria-labelledby="h-empresa">
-  <picture class="empresa-fondo"><source media="(max-width:860px)" srcset="img/fabrica-fondo-m.webp"><img src="img/fabrica-fondo.webp" alt="La planta de Poliformas Sudamericanas en Burzaco, con racks de botellones azules en la entrada" loading="lazy" width="1536" height="1024"></picture>
-  <div class="k-wrap empresa-grid">
-    <div data-k-group>
-      <h2 id="h-empresa" data-k>Más de 25 años fabricando botellones.</h2>
-      <div class="escribe" data-escribe>
-        <p>Somos <b>fabricantes de productos plásticos</b> para la <b>industria del agua</b>.</p>
-        <p>En Burzaco fabricamos con <b>materias primas de primera calidad</b>, cuidando el ambiente, y construimos con cada cliente una relación <b>seria, transparente y duradera</b>.</p>
-      </div>
-      <div class="hermana" data-k><a class="sp-logo" href="https://www.spplasticos.com" target="_blank" rel="noopener" aria-label="SP Plásticos (abre su web)"><img src="img/sp-plasticos.webp" alt="SP Plásticos" width="300" height="122" loading="lazy"></a><p>Trabajamos junto a SP Plásticos, que fabrica dispensers, tapas y accesorios para la industria del agua.</p></div>
-    </div>
-  </div>
-</section>
 
 <section class="cotiza" aria-labelledby="h-cotiza">
   <div class="k-wrap cotiza-grid">
@@ -123,6 +138,27 @@
 </section>
 
 <!--BLOQUE:visita-->
+
+<section class="faq" id="preguntas" aria-labelledby="h-faq">
+  <div class="k-wrap faq-grid">
+    <h2 id="h-faq" data-k>Preguntas frecuentes</h2>
+    <div class="k-acc" data-k>
+      <div class="k-acc-item"><button type="button" aria-expanded="false">¿Qué fabrica Poliformas Sudamericanas?<span class="k-plus" aria-hidden="true"></span></button>
+        <div class="k-acc-det"><div><p>Fabricamos botellones de policarbonato para agua envasada desde el año 2000, en nuestra planta de Burzaco. Hacemos cuatro modelos en 20, 12 y 10 litros, en naranja, azul, celeste y verde.</p></div></div></div>
+      <div class="k-acc-item"><button type="button" aria-expanded="false">¿Qué diferencia hay entre los modelos?<span class="k-plus" aria-hidden="true"></span></button>
+        <div class="k-acc-det"><div><p>El HQ de 20 litros se fabrica por inyectosoplado, en una sola pieza y sin costura en la base. Los tradicionales se hacen por extrusión-soplado y vienen con manija ergonómica, con manija recta o sin manija.</p></div></div></div>
+      <div class="k-acc-item"><button type="button" aria-expanded="false">¿Con qué clientes trabajan?<span class="k-plus" aria-hidden="true"></span></button>
+        <div class="k-acc-det"><div><p>Trabajamos con empresas de agua envasada de todo el país, que utilizan nuestros botellones para el reparto a hogares y oficinas.</p></div></div></div>
+      <div class="k-acc-item"><button type="button" aria-expanded="false">¿Qué relación tienen con SP Plásticos?<span class="k-plus" aria-hidden="true"></span></button>
+        <div class="k-acc-det"><div><p>Poliformas y <a href="https://www.spplasticos.com" target="_blank" rel="noopener">SP Plásticos</a> son dos marcas que trabajan juntas, en la misma cuadra de Burzaco. Poliformas fabrica los botellones y SP Plásticos fabrica dispensers, tapas y accesorios para la industria del agua.</p></div></div></div>
+      <div class="k-acc-item"><button type="button" aria-expanded="false">¿Cómo pido una cotización?<span class="k-plus" aria-hidden="true"></span></button>
+        <div class="k-acc-det"><div><p>Escribinos por <a href="https://wa.me/5491167917271?text=Hola%2C%20%C2%BFc%C3%B3mo%20est%C3%A1n%3F%20Me%20comunico%20desde%20la%20web%20para%20solicitar%20una%20cotizaci%C3%B3n." target="_blank" rel="noopener">WhatsApp al +54 9 11 6791-7271</a> contándonos qué modelo, capacidad, color y cantidad necesitás. También podés llamar al <a href="tel:+541142384887">011 4238-4887</a> o escribir a <a href="mailto:ventas@poliformassud.com.ar">ventas@poliformassud.com.ar</a>.</p></div></div></div>
+      <div class="k-acc-item"><button type="button" aria-expanded="false">¿Dónde están y en qué horario atienden?<span class="k-plus" aria-hidden="true"></span></button>
+        <div class="k-acc-det"><div><p>Estamos en José Melián 3352, Parque Industrial de Burzaco, provincia de Buenos Aires (<a href="#visita">ver el mapa</a>). Atendemos de lunes a viernes, de 9 a 12.30 hs y de 13.30 a 18 hs.</p></div></div></div>
+    </div>
+  </div>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué fabrica Poliformas Sudamericanas?", "acceptedAnswer": {"@type": "Answer", "text": "Fabricamos botellones de policarbonato para agua envasada desde el año 2000, en nuestra planta de Burzaco. Hacemos cuatro modelos en 20, 12 y 10 litros, en naranja, azul, celeste y verde."}}, {"@type": "Question", "name": "¿Qué diferencia hay entre los modelos?", "acceptedAnswer": {"@type": "Answer", "text": "El HQ de 20 litros se fabrica por inyectosoplado, en una sola pieza y sin costura en la base. Los tradicionales se hacen por extrusión-soplado y vienen con manija ergonómica, con manija recta o sin manija."}}, {"@type": "Question", "name": "¿Con qué clientes trabajan?", "acceptedAnswer": {"@type": "Answer", "text": "Trabajamos con empresas de agua envasada de todo el país, que utilizan nuestros botellones para el reparto a hogares y oficinas."}}, {"@type": "Question", "name": "¿Qué relación tienen con SP Plásticos?", "acceptedAnswer": {"@type": "Answer", "text": "Poliformas y SP Plásticos son dos marcas que trabajan juntas, en la misma cuadra de Burzaco. Poliformas fabrica los botellones y SP Plásticos fabrica dispensers, tapas y accesorios para la industria del agua."}}, {"@type": "Question", "name": "¿Cómo pido una cotización?", "acceptedAnswer": {"@type": "Answer", "text": "Escribinos por WhatsApp al +54 9 11 6791-7271 contándonos qué modelo, capacidad, color y cantidad necesitás. También podés llamar al 011 4238-4887 o escribir a ventas@poliformassud.com.ar."}}, {"@type": "Question", "name": "¿Dónde están y en qué horario atienden?", "acceptedAnswer": {"@type": "Answer", "text": "Estamos en José Melián 3352, Parque Industrial de Burzaco, provincia de Buenos Aires. Atendemos de lunes a viernes, de 9 a 12.30 hs y de 13.30 a 18 hs."}}]}</script>
+</section>
 
 </main>
 

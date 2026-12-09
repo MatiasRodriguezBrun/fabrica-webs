@@ -45,7 +45,10 @@
       "dias": "Lunes a viernes",
       "abre": 9,
       "cierra": 18,
-      "corte": [12.5, 13.5]
+      "corte": [
+        12.5,
+        13.5
+      ]
     }
   ],
   "contacto": {
@@ -63,12 +66,12 @@
       "href": "#botellones"
     },
     {
-      "label": "Empresa",
-      "href": "#empresa"
-    },
-    {
       "label": "Dónde estamos",
       "href": "#visita"
+    },
+    {
+      "label": "Preguntas frecuentes",
+      "href": "#preguntas"
     }
   ],
   "links_extra": [

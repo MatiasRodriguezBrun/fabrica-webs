@@ -31,17 +31,11 @@ html.lenis,html.lenis body{height:auto}
 body{font-size:17px}
 h1,h2,h3{font-family:var(--k-display);font-weight:600;letter-spacing:-.035em}
 
-/* ---------- Intro: un bidón que se llena de agua mientras carga ---------- */
-.intro{position:fixed;inset:0;z-index:80;background:var(--k-bg);display:grid;place-items:center;pointer-events:none;transition:opacity .7s var(--k-out),visibility 0s linear .7s}
-.intro-bidon{width:clamp(64px,7vw,92px);height:auto;overflow:visible;transition:transform .7s var(--k-out)}
-.intro-borde{stroke:var(--k-accent);stroke-width:2.2;stroke-linejoin:round}
-.intro-ola{fill:var(--celeste)}
-.intro-nivel{transform:translateY(104px);transition:transform 1.1s cubic-bezier(.45,0,.2,1)}
-.intro.is-llena .intro-nivel{transform:translateY(14px)}
-.intro-ola{animation:ola 1.1s linear infinite}
-@keyframes ola{to{transform:translateX(32px)}}
+/* ---------- Intro: la pantalla se llena de agua y deja ver el bidón (menos de 1 s) ---------- */
+.intro{position:fixed;inset:0;z-index:80;background:var(--k-bg);pointer-events:none;transition:opacity .7s var(--k-out),visibility 0s linear .7s}
+.intro-agua{position:absolute;inset:auto 0 0 0;height:100%;background:var(--agua);transform:scaleY(0);transform-origin:bottom;transition:transform .85s var(--k-heavy)}
+.intro.is-llena .intro-agua{transform:scaleY(1)}
 .intro.is-fuera{opacity:0;visibility:hidden}
-.intro.is-fuera .intro-bidon{transform:translateY(-14px) scale(.96)}
 html:not(.js) .intro{display:none}
 
 /* ---------- Header sobre fondo claro ---------- */

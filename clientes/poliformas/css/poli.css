@@ -147,12 +147,9 @@ html:not(.js) .intro{display:none}
 .cotiza-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,80px);align-items:end}
 .familia{height:clamp(240px,21vw,320px);display:flex;align-items:flex-end;justify-content:center;min-width:0}
 .familia img{height:var(--h);width:auto;margin-inline:-1.2%;filter:drop-shadow(0 18px 18px rgba(20,40,90,.10))}
-/* Los bidones caen uno por uno cuando asoma el bloque */
-.cotiza{overflow:hidden}
-.js .familia[data-k]{opacity:1;transform:none}
-.familia{overflow:clip;overflow-clip-margin:40px}
-.js .familia img{opacity:0;transform:translateY(-115%);transition:transform 1.15s cubic-bezier(.55,0,.25,1),opacity .35s ease;transition-delay:calc(var(--i,0)*170ms)}
-.js .familia.is-in img{opacity:1;transform:none}
+.cotiza.azul{background:var(--k-bg)}
+.azul .familia img{filter:drop-shadow(0 20px 24px rgba(0,0,0,.35))}
+.cotiza.azul .otros a{color:var(--k-ink)}
 @media (max-width:860px){.cotiza-grid{grid-template-columns:1fr}.familia{height:190px;margin-top:28px}}
 
 /* ---------- Cómo llegar y footer (bloques de la ficha) ---------- */
@@ -176,6 +173,6 @@ body.k-menu-open .wa-flota{opacity:0;pointer-events:none}
 @media (max-width:860px){.wa-flota{width:54px;height:54px}}
 @media (prefers-reduced-motion:reduce){
   .paso{filter:none}
-  .js .escribe .w,.js .familia img{opacity:1;transform:none}
+  .js .escribe .w{opacity:1}
   .intro{display:none}
 }

@@ -4,5 +4,7 @@ import pathlib, re
 d = pathlib.Path(__file__).parent
 s = (d / 'src.html').read_text()
 s = re.sub(r'<!--BLOQUE:(\w+)-->', lambda m: (d / 'bloques' / f'{m.group(1)}.html').read_text().strip(), s)
+# Horario en texto simple ("de 9 a 18 h"), sin números gigantes (Mati, 09/12).
+s = re.sub(r'<dd class="k-hn">0?(\d+)–0?(\d+)<small>h</small></dd>', r'<dd class="k-hn">de \1 a \2 h</dd>', s)
 (d / 'index.html').write_text(s)
 print('index.html listo')

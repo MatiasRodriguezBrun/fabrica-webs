@@ -13,21 +13,73 @@ export const COLORES = {
 };
 
 // Perfil del bidón 20 L en cm: [radio, altura], de la base al pico.
+// Sale de las fotos del catálogo (tradicional manija recta / HQ): base con anillo,
+// dos anillos que encierran la manija, hombro plano y pico con rosca.
 const PERFIL = [
-  [0, 0.3], [10.8, 0.3], [12.2, 0.8], [13.0, 2.0], [13.3, 3.6],
-  [13.3, 10.2], [13.7, 10.8], [13.7, 13.2], [13.3, 13.8],
-  [13.3, 26.2], [13.7, 26.8], [13.7, 29.2], [13.3, 29.8],
-  [13.3, 33.4], [13.1, 35.2], [12.3, 37.2], [10.6, 39.2],
-  [8.2, 41.0], [5.6, 42.4], [3.6, 43.4], [2.9, 44.2],
-  [2.9, 47.0], [3.3, 47.2], [3.3, 48.6], [2.7, 48.8]
+  [0, 0.3], [11.6, 0.3], [12.6, 0.9], [13.2, 2.2], [13.4, 4.0], [13.4, 7.4], [13.1, 8.2],
+  [13.1, 16.8], [13.5, 17.4], [13.5, 19.2], [13.1, 19.8],
+  [13.1, 32.0], [13.5, 32.6], [13.5, 34.4], [13.2, 35.2],
+  [12.6, 36.6], [11.2, 38.2], [9.2, 39.8], [6.8, 41.2], [4.6, 42.4], [3.4, 43.3], [3.0, 44.2],
+  [3.0, 46.6], [3.4, 46.8], [3.4, 48.4], [2.8, 48.8]
 ];
 const ALTO = 48.8;
 
-const perfil = (encoger = 0) => PERFIL.map(([r, y]) => new THREE.Vector2(Math.max(0, r - encoger), y));
+// La manija: un hueco hundido en el costado (+x) entre los dos anillos,
+// y adentro una "aleta" con ventana redondeada cuyo borde de afuera es la manija.
+const MANIJA = { y0: 20.4, y1: 31.4, ancho: 0.46, fondo: 8.3 };
+
+// Más puntos en altura para poder hundir el costado.
+function densificar(pts, paso = 0.35) {
+  const out = [];
+  for (let i = 0; i < pts.length - 1; i++) {
+    const [r0, y0] = pts[i], [r1, y1] = pts[i + 1];
+    const n = Math.max(1, Math.ceil(Math.hypot(r1 - r0, y1 - y0) / paso));
+    for (let k = 0; k < n; k++) out.push([r0 + (r1 - r0) * k / n, y0 + (y1 - y0) * k / n]);
+  }
+  out.push(pts[pts.length - 1]);
+  return out;
+}
+const perfil = (encoger = 0) => densificar(PERFIL).map(([r, y]) => new THREE.Vector2(Math.max(0, r - encoger), y));
+const suave = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+
+// Hunde el costado de una malla torneada donde va la manija.
+function hundir(geo, encoger = 0) {
+  const pos = geo.attributes.position, v = new THREE.Vector3();
+  const { y0, y1, ancho, fondo } = MANIJA;
+  for (let i = 0; i < pos.count; i++) {
+    v.fromBufferAttribute(pos, i);
+    const r = Math.hypot(v.x, v.z); if (r < 1) continue;
+    const ang = Math.abs(Math.atan2(v.z, v.x));           // 0 = costado +x
+    const fa = 1 - suave(ancho * 0.55, ancho, ang);
+    const fy = suave(y0 - 1.4, y0 + 0.6, v.y) * (1 - suave(y1 - 0.6, y1 + 1.4, v.y));
+    const f = fa * fy; if (f <= 0) continue;
+    const nr = r + (Math.min(r, fondo - encoger) - r) * f;
+    v.x *= nr / r; v.z *= nr / r;
+    pos.setXYZ(i, v.x, v.y, v.z);
+  }
+  geo.computeVertexNormals();
+  return geo;
+}
+
+function aleta() {
+  const { y0, y1, fondo } = MANIJA, r0 = fondo - 0.4, r1 = 13.3;
+  const rr = (sh, x0, ya, x1, yb, rad) => {
+    sh.moveTo(x0 + rad, ya); sh.lineTo(x1 - rad, ya); sh.quadraticCurveTo(x1, ya, x1, ya + rad);
+    sh.lineTo(x1, yb - rad); sh.quadraticCurveTo(x1, yb, x1 - rad, yb); sh.lineTo(x0 + rad, yb);
+    sh.quadraticCurveTo(x0, yb, x0, yb - rad); sh.lineTo(x0, ya + rad); sh.quadraticCurveTo(x0, ya, x0 + rad, ya);
+    return sh;
+  };
+  const forma = rr(new THREE.Shape(), r0, y0 - 0.2, r1, y1 + 0.2, 2.2);
+  forma.holes.push(rr(new THREE.Path(), r0 + 1.5, y0 + 1.5, r1 - 2.1, y1 - 1.5, 1.3));
+  const g = new THREE.ExtrudeGeometry(forma, { depth: 1.6, bevelEnabled: true, bevelThickness: 0.5, bevelSize: 0.45, bevelSegments: 4, curveSegments: 24 });
+  g.translate(0, 0, -0.8);
+  return g;
+}
+
 const lerp = (a, b, t) => a + (b - a) * t;
 const tinte = c => new THREE.Color(COLORES[c] || c);
 
-export function montar(canvas, { color = 'celeste', agua = 0, fondo: fondoIni = '#F1F5F9' } = {}) {
+export function montar(canvas, { color = 'celeste', agua = 0, fondo: fondoIni = '#F1F5F9', oscuro = false } = {}) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -62,7 +114,7 @@ export function montar(canvas, { color = 'celeste', agua = 0, fondo: fondoIni = 
     attenuationColor: tinte(color), attenuationDistance: 55,
     side: THREE.DoubleSide, transparent: true
   });
-  grupo.add(new THREE.Mesh(new THREE.LatheGeometry(perfil(), 128), pc));
+  grupo.add(new THREE.Mesh(hundir(new THREE.LatheGeometry(perfil(), 192)), pc));
 
   // Agua: una sola malla hasta el hombro, cortada por un plano que sube.
   const corte = new THREE.Plane(new THREE.Vector3(0, -1, 0), 0);
@@ -73,7 +125,7 @@ export function montar(canvas, { color = 'celeste', agua = 0, fondo: fondoIni = 
   });
   const ptsAgua = perfil(0.5).filter(v => v.y <= 37.2);
   ptsAgua.push(new THREE.Vector2(0, 37.2));
-  const aguaMesh = new THREE.Mesh(new THREE.LatheGeometry(ptsAgua, 96), aguaMat);
+  const aguaMesh = new THREE.Mesh(hundir(new THREE.LatheGeometry(ptsAgua, 128), 0.5), aguaMat);
   grupo.add(aguaMesh);
   // La superficie del agua: un disco que acompaña al corte.
   const tapa = new THREE.Mesh(new THREE.CircleGeometry(12.8, 64), new THREE.MeshPhysicalMaterial({
@@ -85,19 +137,15 @@ export function montar(canvas, { color = 'celeste', agua = 0, fondo: fondoIni = 
   // Sombra de apoyo: un disco con degradé radial bajo la base.
   const cs = document.createElement('canvas'); cs.width = cs.height = 128;
   const cx = cs.getContext('2d'), gr = cx.createRadialGradient(64, 64, 0, 64, 64, 64);
-  gr.addColorStop(0, 'rgba(20,40,90,.32)'); gr.addColorStop(.55, 'rgba(20,40,90,.12)'); gr.addColorStop(1, 'rgba(20,40,90,0)');
+  const sc = oscuro ? '0,0,0' : '20,40,90', sa = oscuro ? 0.55 : 0.32;
+  gr.addColorStop(0, `rgba(${sc},${sa})`); gr.addColorStop(.55, `rgba(${sc},${sa * 0.38})`); gr.addColorStop(1, `rgba(${sc},0)`);
   cx.fillStyle = gr; cx.fillRect(0, 0, 128, 128);
   const sombra = new THREE.Mesh(new THREE.PlaneGeometry(44, 44), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(cs), transparent: true, depthWrite: false }));
   sombra.rotation.x = -Math.PI / 2; sombra.position.y = -0.2;
   grupo.add(sombra);
 
-  // Manija: un asa pegada al costado, entre los dos anillos.
-  const curva = new THREE.CatmullRomCurve3([
-    new THREE.Vector3(12.6, 25.0, 0), new THREE.Vector3(16.6, 23.6, 0),
-    new THREE.Vector3(17.6, 19.5, 0), new THREE.Vector3(16.6, 15.4, 0),
-    new THREE.Vector3(12.6, 14.4, 0)
-  ]);
-  const asa = new THREE.Mesh(new THREE.TubeGeometry(curva, 64, 1.6, 24, false), pc);
+  // Manija: aleta con ventana, dentro del hueco del costado.
+  const asa = new THREE.Mesh(aleta(), pc);
   grupo.add(asa);
 
   function medir() {

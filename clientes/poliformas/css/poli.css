@@ -13,6 +13,17 @@
   --k-display:"Host Grotesk",system-ui,sans-serif;
   --k-body:"Host Grotesk",system-ui,sans-serif;
 }
+/* Tema oscuro para probar (?tema=oscuro): azul profundo, el bidón con luz propia */
+html.oscuro{
+  --k-bg:#0C1033; --k-paper:#10153D; --k-ink:#EAF2FB; --k-muted:#A3B1CF; --k-line:rgba(255,255,255,.12);
+  --k-dark:#070A22; --k-accent:#3AAEEA; --k-accent-ink:#0C1033; --celeste:#5CC3F2; --agua:#122A63;
+}
+html.oscuro .modelo{background:#151C4A}
+html.oscuro .familia img{filter:drop-shadow(0 18px 22px rgba(0,0,0,.35))}
+html.oscuro .giro[data-paso="1"]{--giro-bg:#0E1640}
+html.oscuro .giro[data-paso="2"]{--giro-bg:#0F1B4B}
+html.oscuro .giro[data-paso="3"]{--giro-bg:#0D1440}
+html.oscuro .k-map{background:#1A2150}
 html.lenis,html.lenis body{height:auto}
 .lenis.lenis-smooth{scroll-behavior:auto!important}
 body{font-size:17px}
@@ -108,18 +119,14 @@ html:not(.js) .intro{display:none}
 
 /* ---------- Empresa + reseñas ---------- */
 .empresa{padding:clamp(88px,10vw,150px) 0}
-.empresa-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(40px,7vw,120px);align-items:start}
+.empresa-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(40px,6vw,104px);align-items:center}
 .empresa h2{font-size:clamp(40px,4.4vw,72px);line-height:.98;max-width:11ch;margin-bottom:28px}
 .empresa-grid>div:first-child>p{font-size:clamp(18px,1.4vw,21px);max-width:44ch}
 .hermana{font-size:15px!important;color:var(--k-muted);margin-top:24px}
 .hermana a,.ver{text-decoration:none;font-weight:600;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;transition:background-size .6s var(--k-soft)}
 .hermana a:hover,.ver:hover{background-size:0 1px}
-.nota{font-size:16px;color:var(--k-muted);margin-bottom:10px}
-.nota strong{display:block;font:600 clamp(56px,5vw,80px)/1 var(--k-display);letter-spacing:-.04em;color:var(--k-ink)}
-.resenas blockquote{margin:0;padding:22px 0;border-top:1px solid var(--k-line)}
-.resenas blockquote p{font-size:18px;line-height:1.5}
-.resenas cite{display:block;margin-top:10px;font-size:14px;font-style:normal;color:var(--k-muted)}
-.ver{font-size:15px}
+.fabrica{margin:0;border-radius:20px;aspect-ratio:4/3}
+.fabrica img{width:100%;height:100%;object-fit:cover}
 @media (max-width:860px){.empresa-grid{grid-template-columns:1fr}}
 
 /* ---------- Cotizá ---------- */
@@ -129,10 +136,21 @@ html:not(.js) .intro{display:none}
 .cotiza .k-btn{margin-top:12px}
 .cotiza .otros{font-size:15px;color:var(--k-muted)}
 .cotiza .otros a{color:var(--k-ink);font-weight:600}
+.cotiza-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,80px);align-items:end}
+.familia{height:clamp(240px,21vw,320px);display:flex;align-items:flex-end;justify-content:center;min-width:0}
+.familia img{height:var(--h);width:auto;margin-inline:-1.2%;filter:drop-shadow(0 18px 18px rgba(20,40,90,.10))}
+@media (max-width:860px){.cotiza-grid{grid-template-columns:1fr}.familia{height:240px;margin-top:24px}}
 
 /* ---------- Cómo llegar y footer (bloques de la ficha) ---------- */
 .k-visit h2{font-weight:600;letter-spacing:-.035em;font-size:clamp(40px,4.4vw,72px)}
-.k-hn{font-weight:600;letter-spacing:-.04em}
+.k-hrs{border-block:0;margin:6px 0 28px}
+.k-hrs>div{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;padding:0!important;border:0!important}
+.k-hrs dt{display:none}
+.k-hn{font:600 20px/1.3 var(--k-body);letter-spacing:-.01em;order:2}
+.k-hn small{font:inherit;margin:0;color:inherit}
+.k-hc{margin:0!important;font-size:20px;font-weight:400;color:var(--k-ink);order:1}
+.k-hc::after{content:","}
+@media (max-width:860px){.k-hrs>div{display:flex}.k-hn{font-size:18px}.k-hc{font-size:18px}}
 .k-foot-logo img{width:clamp(170px,16vw,230px)}
 
 @media (prefers-reduced-motion:reduce){

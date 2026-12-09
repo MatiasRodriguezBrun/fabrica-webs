@@ -14,7 +14,8 @@ const litros = $$('.litros span', giro);
 const tonos = $$('.tonos li', giro);
 const intro = $('.intro');
 // Mismo color que .giro[data-paso] en poli.css: el agua cambia de tono con cada paso.
-const FONDOS = ['#F1F5F9', '#EAF3FB', '#E3EEF8', '#EDF3F9'];
+const OSCURO = document.documentElement.classList.contains('oscuro');
+const FONDOS = OSCURO ? ['#0C1033', '#0E1640', '#0F1B4B', '#0D1440'] : ['#F1F5F9', '#EAF3FB', '#E3EEF8', '#EDF3F9'];
 
 // ---------- Scroll suave (Lenis), solo con puntero fino ----------
 let lenis = null;
@@ -33,7 +34,7 @@ if (!reduce && window.Lenis && matchMedia('(pointer: fine)').matches) {
 let bidon = null;
 try {
   const { montar } = await import('./bidon.js');
-  bidon = montar(canvas, { color: 'celeste', agua: 0, fondo: FONDOS[0] });
+  bidon = montar(canvas, { color: 'celeste', agua: 0, fondo: FONDOS[0], oscuro: OSCURO });
 } catch (e) {
   document.documentElement.classList.add('no-3d');
 }
@@ -112,4 +113,4 @@ intro && intro.classList.add('is-fuera');
 canvas.classList.add('is-on');
 stage.classList.add('is-in');
 alScrollear();
-if (bidon) setTimeout(() => bidon.set({ agua: 0.8 }), reduce ? 0 : 350);
+if (bidon) setTimeout(() => bidon.set({ agua: 0.92 }), reduce ? 0 : 350);

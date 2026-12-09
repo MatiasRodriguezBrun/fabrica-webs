@@ -186,7 +186,7 @@
   function layout() {
     var s = sizes();
     /* la anterior queda asomando (también en desktop) para que se entienda que se puede volver */
-    var peek = idx > 0 ? (mobile.matches ? 26 : 72) : 0, step = s.off + GAP;
+    var peek = idx > 0 ? (mobile.matches ? 26 : 84) : 0, step = s.off + GAP;
     /* Al llegar al final, el carril se frena contra el borde derecho: no queda hueco y las anteriores vuelven a verse */
     var L = parseFloat(getComputedStyle(track.parentNode).paddingLeft) || 0, vis = track.parentNode.clientWidth - 2 * L;
     var S = Math.max(0, Math.min(idx * step - peek, (n - 1) * step + s.on - vis));
@@ -427,32 +427,6 @@
       }
     }
     gsap.to('.tl-fill', { scaleY: 1, ease: 'none', scrollTrigger: { trigger: tl, start: 'top 62%', end: 'bottom 62%', scrub: .6 } });
-    /* Desktop: caminito sinuoso. Une los puntos de las paradas (que se alternan izquierda/derecha) con curvas en S
-       y el tramo naranja se dibuja con el scroll, igual que la línea recta */
-    var tsvg = $('.tl-path', tl);
-    if (tsvg) {
-      var pbg = $('.bg', tsvg), pfg = $('.fg', tsvg), plen = 0, prog = { v: 0 };
-      var drawPath = function () {
-        if (mobile.matches) return;
-        var tr = tl.getBoundingClientRect();
-        /* cada tramo baja derecho junto al texto de la parada y cruza en curva por el espacio libre hasta la siguiente */
-        var pts = stops.map(function (st) {
-          var r = st.getBoundingClientRect(), bot = r.top;
-          Array.prototype.forEach.call(st.children, function (c) { var cr = c.getBoundingClientRect(); if (cr.height) bot = Math.max(bot, cr.bottom); });
-          return [r.left - tr.left + 7.5, r.top - tr.top + 10.5, bot - tr.top + 24];
-        });
-        var d = 'M' + pts[0][0] + ',' + pts[0][1];
-        for (var i = 1; i < pts.length; i++) {
-          var a = pts[i - 1], b = pts[i], y0 = Math.min(a[2], b[1] - 40), my = (b[1] - y0) * .5;
-          d += ' L' + a[0] + ',' + y0 + ' C' + a[0] + ',' + (y0 + my) + ' ' + b[0] + ',' + (b[1] - my) + ' ' + b[0] + ',' + b[1];
-        }
-        pbg.setAttribute('d', d); pfg.setAttribute('d', d);
-        plen = pfg.getTotalLength(); pfg.style.strokeDasharray = plen; pfg.style.strokeDashoffset = plen * (1 - prog.v);
-      };
-      drawPath();
-      ScrollTrigger.addEventListener('refresh', drawPath);
-      gsap.to(prog, { v: 1, ease: 'none', onUpdate: function () { if (plen) pfg.style.strokeDashoffset = plen * (1 - prog.v); }, scrollTrigger: { trigger: tl, start: 'top 62%', end: 'bottom 62%', scrub: .6 } });
-    }
     /* foto de la izquierda: cortina vertical en lugar del fundido. La nueva se descubre de abajo hacia arriba
        (de arriba hacia abajo al volver) y se asienta desde un zoom leve; la anterior se corre apenas, con parallax */
     var pbox = $('.plan-ph'), cur = 0, zi = 1;

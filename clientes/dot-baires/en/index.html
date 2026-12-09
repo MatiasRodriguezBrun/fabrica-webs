@@ -172,7 +172,6 @@ p{margin:0}
 .circ:hover{background:rgba(255,255,255,.1);border-color:#fff}
 .circ:disabled{opacity:.3;cursor:default;background:none}
 .ntrack-wrap{padding-left:var(--pad);max-width:1440px;margin:0 auto}
-/* la card anterior asoma solo dentro del margen: nada pasa a la izquierda de la línea del título */
 .ntrack{display:flex;gap:20px;transition:transform 1s var(--ease);touch-action:pan-y;cursor:grab}
 .ntrack.drag{cursor:grabbing}
 .ncard{position:relative;flex:none;height:clamp(320px,24vw,420px);overflow:hidden;border-radius:4px;transition:width 1s var(--ease),height 1s var(--ease);background:#3a2e2a}
@@ -885,49 +884,25 @@ body{overflow-x:clip}
   .mapx .imgo span{top:50%;bottom:auto;transform:translate(-50%,-50%)!important}
 }
 /* Todo para tu visita sobre el negro del DOT (el mismo de Lo nuevo) */
-.svc{position:relative;overflow:hidden;color:#fff;padding:clamp(110px,11vw,170px) 0 clamp(100px,10vw,160px);
-  /* olas como Lo nuevo; el oscuro arranca unos px adentro para que con zoom no aparezca una línea en el borde */
-  background:linear-gradient(var(--paper) 0 10px,var(--dark) 10px calc(100% - 10px),var(--paper) calc(100% - 10px))}
+.svc{background:var(--dark);color:#fff}
 .svc .svc-head p{color:rgba(255,255,255,.72)}
 .svc .slist{border-top-color:rgba(255,255,255,.14)}
 .svc .slist li{border-bottom-color:rgba(255,255,255,.14)}
-.svc .sic,.svc .slist .sic svg{color:#fff}
-.svc .slist .pm-ico{color:rgba(255,255,255,.85)}
+.svc .sic{color:var(--l2)}
 .svc .spl{color:rgba(255,255,255,.85)}
 .svc .sdet span{color:rgba(255,255,255,.68)}
 .svc .sbtn:focus-visible{outline-color:#fff}
 .svc .shelp{color:rgba(255,255,255,.86)}
-.svc .shelp a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.svc .shelp a{color:var(--l2)}
 @media (min-width:701px){.shelp{text-align:center;margin-top:48px}}
-
-/* ¡appa! en desktop: celulares más chicos y los botones de las tiendas al lado (Mati, 09/12) */
+/* ¡appa! en desktop: celulares más chicos y las tiendas justo debajo (Mati, 09/12) */
 @media (min-width:861px){
-  .aph.aphn{grid-template-columns:auto auto;justify-content:center;align-items:center;column-gap:4px}
-  .aphn img{width:clamp(240px,24vw,340px)}
-  .aph .amob{display:flex;flex-direction:column;align-items:stretch;gap:12px;margin:0}
-  .aph.aphn .apar{width:fit-content}
+  .agrid{grid-template-rows:auto auto;row-gap:0}
+  .appa .atx{grid-column:1;grid-row:1 / 3}
+  .aph.aphn{grid-column:2;grid-row:1;align-self:end}
+  .aphn img{width:clamp(250px,25vw,360px)}
+  .amob{display:flex;grid-column:2;grid-row:2;align-self:start;justify-content:center;gap:12px;margin-top:-18px;position:relative;z-index:1}
   .atx .abtns .store{display:none}
-}
-
-/* Footer: foto del edificio del DOT a todo el ancho, fundida desde el negro (prueba, ref Beroki) */
-footer{padding-bottom:0}
-.ffoto{position:relative;margin-top:clamp(36px,5vw,72px);height:clamp(240px,34vw,520px);overflow:hidden}
-.ffoto img{width:100%;height:100%;object-fit:cover;object-position:50% 58%;display:block}
-.ffoto::after{content:"";position:absolute;inset:0;background:linear-gradient(var(--char) 0%,rgba(30,26,24,.55) 30%,rgba(30,26,24,0) 62%)}
-
-/* Armá tu plan en desktop: caminito sinuoso (ref Beroki). Las paradas se alternan y una curva las une;
-   el tramo naranja se dibuja con el scroll. En celular queda la línea recta */
-.tl-path{display:none}
-@media (min-width:861px){
-  .js-tl .tl{padding-left:0}
-  .js-tl .tl .stop{width:min(100%,400px);padding-left:44px}
-  .js-tl .tl .stop:nth-of-type(even){margin-left:auto}
-  .js-tl .tl .stop::before{left:0}
-  .js-tl .tl-track,.js-tl .tl-fill{display:none}
-  .js-tl .tl-path{display:block;position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
-  .tl-path path{fill:none;stroke-width:1.5;stroke-linecap:round}
-  .tl-path .bg{stroke:var(--line)}
-  .tl-path .fg{stroke:var(--cta)}
 }
 /* Servicios desplegables */
 .sacc li{display:block;padding:0}
@@ -1138,7 +1113,7 @@ li.open .sic{transform:none}
         <div class="plan-ph" aria-hidden="true"><img src="../img/plan-cafe.webp" alt="DOT café with a wooden bar" loading="lazy" class="on"><img src="../img/plan-compras.webp" alt="People walking through DOT's floors and stores" loading="lazy"><img src="../img/plan-terraza.webp" alt="Tables in the sun on the DOT Terrace" loading="lazy"><img src="../img/plan-ronda.webp" alt="Ronda, DOT's experience space" loading="lazy"><img src="../img/plan-cena.webp" alt="DOT food court" loading="lazy"></div>
       </div>
       <ol class="tl">
-        <span class="tl-track" aria-hidden="true"></span><span class="tl-fill" aria-hidden="true"></span><svg class="tl-path" aria-hidden="true"><path class="bg"/><path class="fg"/></svg>
+        <span class="tl-track" aria-hidden="true"></span><span class="tl-fill" aria-hidden="true"></span>
 <li class="stop" data-i="0"><span class="t">10 am</span><h3>A coffee to start</h3><p>Starbucks, Havanna and Brioche Dorée, from the moment DOT opens.</p><div class="mph"><img src="../img/plan-cafe-m.webp" alt="DOT café with a wooden bar" loading="lazy"></div></li>
 <li class="stop" data-i="1"><span class="t">11 am</span><h3>A stroll through four floors of brands</h3><p>Take your time, window by window: fashion, sports, tech and home, 124 brands from the ground floor to the third.</p><a class="link" href="#marcas">See brands <span class="arr" aria-hidden="true">→</span></a><div class="mph"><img src="../img/plan-compras-m.webp" alt="People walking through DOT's floors and stores" loading="lazy"></div></li>
 <li class="stop" data-i="2"><span class="t">1 pm</span><h3>Lunch on the Terrace</h3><p>Outdoors, with sun and shade, bars, tables and room for your dog.</p><div class="mph"><img src="../img/plan-terraza-m.webp" alt="Tables in the sun on the DOT Terrace" loading="lazy"></div></li>
@@ -1166,14 +1141,12 @@ li.open .sic{transform:none}
       </div>
       <div class="aph aphn" data-r>
         <div class="apar"><div class="afl"><img src="../img/appa-phones.webp" srcset="../img/appa-phones-m.webp 560w, ../img/appa-phones.webp 1100w" sizes="(max-width:700px) 70vw, 34vw" alt="The ¡appa! app on two phones" loading="lazy" width="1088" height="1397"></div></div>
-        <div class="abtns amob"><a class="store" href="https://apps.apple.com/ar/app/appa/id1297337354" target="_blank" rel="noopener" aria-label="Download ¡appa! on the App Store"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span><small>Download on the</small>App Store</span></a><a class="store" href="https://play.google.com/store/apps/details?id=ar.com.paretopago" target="_blank" rel="noopener" aria-label="Get ¡appa! on Google Play"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zm12.207 10.065l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973zm0 2.067l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z"/></svg><span><small>Get it on</small>Google Play</span></a></div>
       </div>
+      <div class="abtns amob" data-r><a class="store" href="https://apps.apple.com/ar/app/appa/id1297337354" target="_blank" rel="noopener" aria-label="Download ¡appa! on the App Store"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span><small>Download on the</small>App Store</span></a><a class="store" href="https://play.google.com/store/apps/details?id=ar.com.paretopago" target="_blank" rel="noopener" aria-label="Get ¡appa! on Google Play"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zm12.207 10.065l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973zm0 2.067l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z"/></svg><span><small>Get it on</small>Google Play</span></a></div>
     </div>
   </section>
 
   <section class="svc" id="servicios" aria-labelledby="h-svc">
-    <div class="wv wv-top" aria-hidden="true" style="--c:var(--paper)"><svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0,0H1440V30C1150,74 850,10 540,38C320,58 150,66 0,44Z"/></svg></div>
-    <div class="wv wv-bot" aria-hidden="true" style="--c:var(--paper)"><svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0,0H1440V30C1150,74 850,10 540,38C320,58 150,66 0,44Z"/></svg></div>
     <div class="wrap">
       <div class="svc-head">
         <h2 class="d" id="h-svc"><span class="line"><span>Everything for your visit</span></span></h2>
@@ -1277,7 +1250,6 @@ li.open .sic{transform:none}
     </div></div>
     <div class="legal"><span>© 2026 DOT Baires Shopping · Panamerican Mall S.A.</span></div>
   </div>
-  <div class="ffoto" aria-hidden="true"><img src="../img/fachada.webp" srcset="../img/fachada-m.webp 800w, ../img/fachada.webp 1600w" sizes="100vw" alt="" loading="lazy" width="1600" height="1200"></div>
 </footer>
 
 <nav class="menu" id="menu" aria-label="Menu" aria-hidden="true">

@@ -8,7 +8,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&display=swap" rel="stylesheet">
-<link rel="modulepreload" href="js/vendor/three.module.min.js">
 <link rel="stylesheet" href="kit.css">
 <link rel="stylesheet" href="css/poli.css">
 </head>
@@ -33,33 +32,17 @@
 
 <main id="top">
 
-<!-- El recorrido: el bidón queda fijo y gira mientras bajás; cambian las frases -->
-<section class="giro" aria-label="El botellón de Poliformas">
-  <div class="giro-stage">
-    <div class="giro-sigue" aria-hidden="true"><span></span></div>
-    <canvas class="giro-canvas" aria-hidden="true"></canvas>
-    <img class="giro-fallback" src="img/hq-20.webp" alt="" aria-hidden="true">
-    <div class="k-wrap giro-tx">
-      <div class="paso is-on" data-paso="0">
-        <h1><span class="k-line"><span>Botellones de</span></span><span class="k-line"><span>policarbonato</span></span><span class="k-line"><span>para agua.</span></span></h1>
-        <p class="bajada">Desde el año 2000 fabricamos botellones para empresas de agua envasada de todo el país, en nuestra planta de Burzaco.</p>
-      </div>
-      <div class="paso" data-paso="1">
-        <h2>Una sola pieza, sin costura en la base.</h2>
-        <p class="bajada">El HQ de 20 litros se fabrica por inyectosoplado, sin puntos débiles que puedan generar filtraciones o roturas.</p>
-      </div>
-      <div class="paso" data-paso="2">
-        <h2>20, 12 y 10 litros.</h2>
-        <p class="bajada">Con manija ergonómica, con manija recta o sin manija.</p>
-        <p class="litros" aria-hidden="true"><span class="is-on">20 L</span><span>12 L</span><span>10 L</span></p>
-      </div>
-      <div class="paso" data-paso="3">
-        <h2>En el color de tu marca.</h2>
-        <p class="bajada">Naranja, azul, celeste o verde, para que tus clientes reconozcan tu marca en cada entrega.</p>
-        <ul class="tonos" aria-label="Colores disponibles">
-          <li data-c="naranja" style="--c:#f28a3c">Naranja</li><li data-c="azul" style="--c:#2f4fc4">Azul</li><li data-c="celeste" style="--c:#5fb4ea">Celeste</li><li data-c="verde" style="--c:#6cc25a">Verde</li>
-        </ul>
-      </div>
+<section class="hero sigue" aria-labelledby="h-hero">
+  <div class="giro-sigue" aria-hidden="true"><span></span></div>
+  <div class="k-wrap hero-grid">
+    <div class="hero-tx">
+      <h1 id="h-hero"><span class="k-line"><span>Botellones de</span></span><span class="k-line" style="--i:1"><span>policarbonato</span></span><span class="k-line" style="--i:2"><span>para agua.</span></span></h1>
+      <p class="bajada">Desde el año 2000 fabricamos botellones para empresas de agua envasada de todo el país, en nuestra planta de Burzaco.</p>
+      <div class="hero-cta"><a class="k-btn" href="https://wa.me/5491167917271?text=Hola%2C%20%C2%BFc%C3%B3mo%20est%C3%A1n%3F%20Me%20comunico%20desde%20la%20web%20para%20solicitar%20una%20cotizaci%C3%B3n." target="_blank" rel="noopener">Solicitá tu cotización <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a><a class="ver" href="#botellones">Ver los modelos</a></div>
+    </div>
+    <div class="hero-foto">
+      <img src="img/hq-20.webp" alt="Botellones HQ de 20 litros de Poliformas, uno azul y uno verde" width="342" height="473" fetchpriority="high">
+      <img src="img/recta-12.webp" alt="Botellón de 12 litros con manija recta, en celeste" width="284" height="391">
     </div>
   </div>
 </section>
@@ -120,7 +103,7 @@
         <p>Somos <b>fabricantes de productos plásticos</b> para la <b>industria del agua</b>.</p>
         <p>En Burzaco fabricamos con <b>materias primas de primera calidad</b>, cuidando el ambiente, y construimos con cada cliente una relación <b>seria, transparente y duradera</b>.</p>
       </div>
-      <p class="hermana" data-k>Trabajamos junto a <a href="https://www.spplasticos.com" target="_blank" rel="noopener">SP Plásticos</a>, que fabrica dispensers, tapas y accesorios para la industria del agua.</p>
+      <div class="hermana" data-k><a class="sp-logo" href="https://www.spplasticos.com" target="_blank" rel="noopener" aria-label="SP Plásticos (abre su web)"><img src="img/sp-plasticos.webp" alt="SP Plásticos" width="300" height="122" loading="lazy"></a><p>Trabajamos junto a SP Plásticos, que fabrica dispensers, tapas y accesorios para la industria del agua.</p></div>
     </div>
   </div>
 </section>

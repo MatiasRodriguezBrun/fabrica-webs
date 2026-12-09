@@ -110,7 +110,6 @@ def visita(f):
   <div class="k-wrap k-visit-grid">
     <div class="k-map" data-k>
       <iframe src="https://www.google.com/maps?q={mq}&amp;z=16&amp;output=embed" title="Mapa de {E(f["nombre"])}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
-      <button class="k-map-go" type="button"><span><span class="k-d">Hacé clic para usar el mapa</span><span class="k-m">Tocá para usar el mapa</span></span></button>
     </div>
     <div class="k-visit-tx" data-k-group>
       <h2 id="h-visita" data-k>{E(f.get("titulo_visita") or "Cómo llegar")}</h2>

@@ -81,12 +81,7 @@
     });
   });
 
-  /* Mapa: se activa con un clic/toque para no trabar el scroll; se desactiva al salir */
-  $$('.k-map').forEach(function (m) {
-    var b = $('.k-map-go', m);
-    if (b) b.addEventListener('click', function () { m.classList.add('is-on'); });
-    m.addEventListener('mouseleave', function () { m.classList.remove('is-on'); });
-  });
+  /* Mapa: se usa directo, sin capa de "tocá para usar" (Mati, 09/12) */
 
   /* Estado "Abierto ahora / Cerrado" en la hora del negocio.
      <span class="k-now" data-tz="America/Argentina/Buenos_Aires" data-open="10" data-close="22"></span> */

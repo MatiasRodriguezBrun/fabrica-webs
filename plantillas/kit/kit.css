@@ -97,8 +97,10 @@ p{margin:0}
 .k-acc-item>button:focus-visible{outline:2px solid var(--k-accent);outline-offset:4px}
 .k-acc-item .k-plus{margin-left:auto;width:16px;height:16px;position:relative;flex:none}
 .k-acc-item .k-plus::before,.k-acc-item .k-plus::after{content:"";position:absolute;inset:7px 0 auto;height:1.5px;background:currentColor;transition:transform var(--k-panel) var(--k-heavy)}
-.k-acc-item .k-plus::after{transform:rotate(90deg)}
-.k-acc-item.is-open .k-plus::after{transform:rotate(0)}
+/* la barra vertical se dibuja vertical (sin rotar): rotada 90° el navegador la pintaba más gruesa que la horizontal. Al abrir gira -90° y se apoya sobre la horizontal */
+.k-acc-item .k-plus::after{inset:0 auto 0 7px;width:1.5px;height:auto}
+.k-acc-item .k-plus::after{transition-property:transform,opacity}
+.k-acc-item.is-open .k-plus::after{transform:rotate(-90deg);opacity:0}
 .k-acc-det{display:grid;grid-template-rows:0fr;transition:grid-template-rows var(--k-panel) var(--k-heavy)}
 .k-acc-item.is-open .k-acc-det{grid-template-rows:1fr}
 .k-acc-det>div{overflow:hidden}

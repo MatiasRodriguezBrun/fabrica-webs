@@ -169,8 +169,9 @@ section{padding:clamp(88px,11vw,150px) 0}
 .acc-btn .ic svg{width:42px;height:42px}
 .acc-btn .pm{margin-left:auto;width:20px;height:20px;position:relative;flex:none}
 .acc-btn .pm::before,.acc-btn .pm::after{content:"";position:absolute;left:3px;right:3px;top:9.5px;height:1.5px;background:currentColor;transition:transform .5s var(--panel)}
-.acc-btn .pm::after{transform:rotate(90deg)}
-.acc-item.open .pm::after{transform:rotate(0)}
+/* la barra vertical se dibuja vertical (sin rotar): rotada 90° el navegador la pintaba más gruesa que la horizontal. Al abrir gira -90° y se apoya sobre la horizontal */
+.acc-btn .pm::after{left:9.5px;right:auto;top:3.25px;bottom:2.75px;width:1.5px;height:auto;transition-property:transform,opacity}
+.acc-item.open .pm::after{transform:rotate(-90deg);opacity:0}
 .acc-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s var(--panel)}
 .acc-item.open .acc-body{grid-template-rows:1fr}
 .acc-body>div{overflow:hidden}

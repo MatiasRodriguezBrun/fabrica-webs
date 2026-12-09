@@ -890,8 +890,10 @@ body{overflow-x:clip}
 li.open .sic{transform:scale(1.18) rotate(6deg)}
 .spl{position:relative;width:14px;height:14px}
 .spl::before,.spl::after{content:"";position:absolute;left:0;right:0;top:50%;height:1.5px;margin-top:-.75px;background:currentColor;transition:transform .6s cubic-bezier(.16,1,.3,1)}
-.spl::after{transform:rotate(90deg)}
-li.open .spl::after{transform:rotate(0)}
+/* la barra vertical se dibuja vertical (sin rotar): rotada 90° el navegador la pintaba más gruesa que la horizontal. Al abrir gira -90° y se apoya sobre la horizontal */
+.spl::after{left:calc(50% - .75px);right:auto;top:0;bottom:0;width:1.5px;height:auto;margin-top:0}
+.spl::after{transition-property:transform,opacity}
+li.open .spl::after{transform:rotate(-90deg);opacity:0}
 .sdet{display:grid;grid-template-rows:0fr;transition:grid-template-rows .7s cubic-bezier(.16,1,.3,1)}
 .sdet>div{overflow:hidden}
 .sdet span{display:block;padding:0 24px 22px 42px;font:400 15px/1.55 var(--body);color:var(--muted)}

@@ -122,11 +122,12 @@ html:not(.js) .intro{display:none}
 /* ---------- Empresa + reseñas ---------- */
 .empresa{padding:clamp(88px,10vw,150px) 0}
 .empresa-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(40px,6vw,104px);align-items:center}
-.empresa h2{font-size:clamp(40px,4.4vw,72px);line-height:.98;max-width:11ch;margin-bottom:28px}
+.empresa h2{font-size:clamp(40px,4.4vw,72px);line-height:.98;max-width:12ch;margin-bottom:28px}
 .empresa-grid>div:first-child>p{font-size:clamp(19px,1.55vw,24px);max-width:40ch}
 .hermana{font-size:15px!important;color:var(--k-muted);margin-top:28px}
 /* Texto que se va escribiendo al entrar: palabra por palabra, las clave en semibold */
-.escribe{font-weight:300;line-height:1.5}
+.escribe{font-weight:300;line-height:1.5;font-size:clamp(19px,1.55vw,24px);max-width:40ch}
+.escribe p+p{margin-top:.9em}
 .escribe b{font-weight:600}
 .js .escribe .w{opacity:.12;transition:opacity .55s ease}
 .js .escribe .w.on{opacity:1}

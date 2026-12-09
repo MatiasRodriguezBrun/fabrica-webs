@@ -3,8 +3,9 @@
 # Uso: scripts/deploy.sh <cliente> [--prod]
 #   scripts/deploy.sh dot-baires          -> link de preview
 #   scripts/deploy.sh dot-baires --prod   -> link de producción del proyecto
-#   scripts/deploy.sh dot-baires --publico -> además apaga la protección de Vercel del proyecto
-#                                            (la demo se abre sin login; las previews llevan noindex)
+#   scripts/deploy.sh dot-baires --privado -> deja la protección de Vercel (la demo pide login)
+# Por default (OK de Mati 09/12/2026) apaga la protección de Vercel del proyecto: la demo se abre
+# sin login. Las previews llevan noindex.
 # Cada preview queda también en un link limpio: <cliente>-demo-web.vercel.app,
 # o el "alias" de clientes/<cliente>/ficha.json. Siempre el mismo link para mandarle al cliente.
 # Necesita la variable VERCEL_TOKEN en el entorno.
@@ -13,8 +14,8 @@ cliente="${1:?Falta el nombre de la carpeta del cliente}"
 dir="$(cd "$(dirname "$0")/.." && pwd)/clientes/$cliente"
 [ -d "$dir" ] || { echo "No existe $dir"; exit 1; }
 : "${VERCEL_TOKEN:?Falta VERCEL_TOKEN en el entorno}"
-prod=""; publico=""
-for a in "${@:2}"; do [ "$a" = "--prod" ] && prod="--prod"; [ "$a" = "--publico" ] && publico=1; done
+prod=""; publico=1
+for a in "${@:2}"; do [ "$a" = "--prod" ] && prod="--prod"; [ "$a" = "--privado" ] && publico=""; done
 npx --yes vercel@latest link --yes --project "$cliente" --cwd "$dir" --token "$VERCEL_TOKEN" >/dev/null
 url="$(npx --yes vercel@latest deploy $prod --yes --cwd "$dir" --token "$VERCEL_TOKEN")"
 echo "$url"

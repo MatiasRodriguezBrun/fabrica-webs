@@ -97,7 +97,7 @@ La idea es que Mati ajuste 2 o 3 cosas, no que complete. Antes de mandar el link
 - [ ] Hero con video, foto o texto + imagen, según el brief; texto que espera a las fuentes.
 - [ ] `llms.txt`, `robots.txt`, `sitemap.xml` y `vercel.json` con headers de seguridad.
 - [ ] `python3 scripts/slop-check.py clientes/<cliente>` sin errores y revisión en 1440 px y en iPhone.
-- [ ] Deploy: `scripts/deploy.sh <cliente>` deja la demo en un link limpio, `https://<cliente>-demo-web.vercel.app` (o el `alias` de la ficha). Para que se abra sin login de Vercel: `scripts/deploy.sh <cliente> --publico`, solo con OK de Mati para ese cliente.
+- [ ] Deploy: `scripts/deploy.sh <cliente>` deja la demo en un link limpio, `https://<cliente>-demo-web.vercel.app` (o el `alias` de la ficha). Por default la demo se abre sin login de Vercel (OK de Mati); `--privado` la deja protegida.
 
 ## 4. Rondas de feedback
 - Mati manda una tanda junta: capturas de desktop y mobile marcando qué cambiar, más notas. Las capturas sirven cuando el problema es visual.

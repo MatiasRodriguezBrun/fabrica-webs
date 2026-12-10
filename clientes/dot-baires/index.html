@@ -406,7 +406,7 @@ footer{background:var(--char);color:#fff;padding:70px 0 34px}
 .doti.show .dt-btn{opacity:1;transform:none;pointer-events:auto}
 .dt-mascot{position:absolute;left:4px;top:10px;width:84px;height:auto;animation:dtfloat 3.4s ease-in-out infinite;filter:drop-shadow(0 8px 14px rgba(35,29,26,.14));transition:opacity .35s ease,transform .6s cubic-bezier(.32,.72,0,1)}
 .dt-btn:hover .dt-mascot{animation-play-state:paused;transform:translateY(-6px) rotate(-5deg) scale(1.05)}
-.dt-c{position:absolute;right:16px;bottom:8px;width:56px;height:56px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;box-shadow:0 14px 34px rgba(35,29,26,.28),0 0 0 1px rgba(255,255,255,.16);opacity:0;transform:rotate(-90deg) scale(.5);transition:opacity .35s ease,transform .6s cubic-bezier(.32,.72,0,1)}
+.dt-c{position:absolute;right:20px;bottom:14px;width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;box-shadow:0 14px 34px rgba(35,29,26,.28),0 0 0 1px rgba(255,255,255,.16);opacity:0;transform:rotate(-90deg) scale(.5);transition:opacity .35s ease,transform .6s cubic-bezier(.32,.72,0,1)}
 .dt-o{position:absolute;inset:0}
 .doti.open .dt-mascot{opacity:0;transform:translateY(10px) scale(.6);animation:none}
 .doti.open .dt-c{opacity:1;transform:none}
@@ -898,15 +898,16 @@ body{overflow-x:clip}
 .svc .shelp{color:rgba(255,255,255,.86)}
 .svc .shelp a{color:#fff;text-decoration:underline;text-underline-offset:3px}
 @media (min-width:701px){.shelp{text-align:center;margin-top:48px}}
-/* ¡appa! en desktop: celulares más chicos y las tiendas justo debajo (Mati, 09/12) */
+/* ¡appa! en desktop: celulares más chicos; las tiendas debajo de "Conocé ¡appa!" (Mati, 10/12) */
 @media (min-width:861px){
-  .agrid{grid-template-rows:auto auto;row-gap:0}
-  .appa .atx{grid-column:1;grid-row:1 / 3}
-  .aph.aphn{grid-column:2;grid-row:1;align-self:end}
   .aphn img{width:clamp(250px,25vw,360px)}
-  .amob{display:flex;grid-column:2;grid-row:2;align-self:start;justify-content:center;gap:12px;margin-top:28px;position:relative;z-index:1}
-  .atx .abtns .store{display:none}
+  .atx .abtns{display:grid;grid-template-columns:auto auto;justify-content:start;gap:12px}
+  .atx .abtns .btn{grid-column:1/-1;justify-self:start;margin:0 0 4px}
 }
+html,body{overscroll-behavior-x:none}
+/* el gris de Marcas → Armá tu plan termina con una ola suave hacia el blanco de ¡appa! */
+.chap{position:relative;padding-bottom:clamp(70px,7vw,110px)}
+.wv-soft{height:clamp(18px,2.6vw,42px)}
 /* Lo nuevo en desktop = la misma animación que Antara (medida en antara.com.mx, 09/12):
    la activa se alinea con el título y las anteriores quedan en el margen, enteras y sin fundido;
    ancho .5s cubic-bezier(.22,1,.36,1), carril .66s cubic-bezier(.4,0,0,1) (su scroll suave),
@@ -921,8 +922,7 @@ body{overflow-x:clip}
   .ncard.past,.ncard.past.prev{pointer-events:auto;cursor:pointer;background:#3a2e2a}
   .ncard.past>*,.ncard.past::after,.ncard.past.prev>*,.ncard.past.prev>img,.ncard.past.prev>:not(img){opacity:1}
 }
-/* Cómo llegar (Mati, 10/12): mapa propio desaturado (Leaflet + CARTO Positron, sin API key) con marcador naranja del DOT,
-   más chico; horarios en filas (día a la izquierda, hora a la derecha) con una sola línea entre Locales y Gastronomía */
+/* Cómo llegar: horarios en filas (día a la izquierda, hora a la derecha), una sola línea entre Locales y Gastronomía */
 /* el mapa de Google ocupa desde el título hasta el botón */
 .vmap{grid-template-columns:1fr 1fr;align-items:stretch}
 .gmap{min-height:360px;height:auto}
@@ -934,10 +934,10 @@ body{overflow-x:clip}
 .vhrs2 .hr+.hr{margin-top:8px}
 .vhrs2 .hr span{font:300 16px/1.4 var(--body);color:#55585C}
 .vhrs2 .hr b{font:400 16px/1.4 var(--body);color:var(--ink);white-space:nowrap}
-.vpark2{display:flex;align-items:center;gap:16px;margin:0 0 34px;padding-top:26px}
-.vpark2 .pk{flex:none;width:46px;height:46px;border-radius:11px;background:var(--ink);color:#fff;display:grid;place-items:center;font:700 22px/1 var(--body)}
-.vpark2 b{display:block;font:600 17px/1.3 var(--body);color:var(--ink)}
-.vpark2 small{display:block;font:300 15px/1.4 var(--body);color:#55585C;margin-top:3px}
+.vpark2{display:flex;align-items:center;gap:12px;margin:0 0 34px;padding-top:26px}
+.vpark2 .pk{flex:none;width:32px;height:32px;border-radius:8px;background:var(--ink);color:#fff;display:grid;place-items:center;font:700 16px/1 var(--body)}
+.vpark2 b{display:block;font:600 15px/1.3 var(--body);color:var(--ink)}
+.vpark2 small{display:block;font:300 14px/1.4 var(--body);color:#55585C;margin-top:2px}
 @media (max-width:860px){.gmap{min-height:340px}}
 
 /* Todo para tu visita: título centrado y la bajada debajo */
@@ -1142,6 +1142,7 @@ li.open .sic{transform:none}
   </section>
 
   <section class="chap" id="vivilo" aria-labelledby="h-vivilo">
+    <div class="wv wv-bot wv-soft" aria-hidden="true" style="--c:var(--paper)"><svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0,0H1440V30C1150,74 850,10 540,38C320,58 150,66 0,44Z"/></svg></div>
     <div class="wrap plan">
       <div class="plan-l">
         <h2 id="h-vivilo"><span class="d line"><span>Armá tu plan en el DOT</span></span></h2>
@@ -1313,7 +1314,7 @@ li.open .sic{transform:none}
   </section>
   <button class="dt-btn" type="button" aria-expanded="false" aria-label="Abrir DOTi">
     <span class="dt-o"><img class="dt-mascot" src="img/doti-256.webp" alt="" width="256" height="152"></span>
-    <span class="dt-c"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 6l12 12M18 6L6 18"/></svg></span>
+    <span class="dt-c"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 6l12 12M18 6L6 18"/></svg></span>
   </button>
 </div>
 

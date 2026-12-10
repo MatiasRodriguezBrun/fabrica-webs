@@ -34,10 +34,14 @@
     requestAnimationFrame(function () { node.classList.add('in'); log.scrollTo({ top: log.scrollHeight, behavior: 'smooth' }); });
     return m;
   }
+  /* los temas que ya se respondieron no vuelven a aparecer como chip */
+  var used = {};
   function chips() {
     log.querySelectorAll('.dt-chips').forEach(function (o) { o.remove(); });
+    var left = CHIPS.filter(function (c) { return !used[c[0]]; });
+    if (!left.length) return;
     var w = document.createElement('div'); w.className = 'dt-chips';
-    CHIPS.forEach(function (c) {
+    left.forEach(function (c) {
       var b = document.createElement('button'); b.type = 'button'; b.textContent = T(c[1]);
       b.onclick = function () { ask(c[1], c[0]); };
       w.appendChild(b);
@@ -70,6 +74,7 @@
     return null;
   }
   function ask(label, key) {
+    used[key] = 1;
     add(label, 'me');
     reply(A[key], key !== 'marca');
   }
@@ -80,6 +85,7 @@
     input.value = ''; form.classList.remove('has');
     add(q.replace(/[<>&]/g, ''), 'me');
     var r = answer(q);
+    CHIPS.forEach(function (c) { if (r && r === A[c[0]]) used[c[0]] = 1; });
     if (r) reply(r, false);
     else reply(T('dt.nope', 'No tengo esa respuesta todavía. Probá con una de estas opciones o escribile al equipo por <a href="{WA}" target="_blank" rel="noopener">WhatsApp</a>.').replace('{WA}', WA), true);
   });

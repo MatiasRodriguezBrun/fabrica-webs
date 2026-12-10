@@ -374,8 +374,10 @@
         setTimeout(function () { ld.remove(); }, 1300);
       }, 450);
     };
-    Promise.all(ready.concat([vid])).then(function () { setTimeout(finish, Math.max(0, 600 - performance.now())); });
-    setTimeout(finish, Math.max(0, 2500 - performance.now()));
+    /* en celular más corta (Mati, 10/12): no espera al video (alcanza con el póster) y como mucho 1,6 s */
+    var mob = mobile.matches, minT = mob ? 400 : 600, maxT = mob ? 1600 : 2500;
+    Promise.all(mob ? ready : ready.concat([vid])).then(function () { setTimeout(finish, Math.max(0, minT - performance.now())); });
+    setTimeout(finish, Math.max(0, maxT - performance.now()));
   }
   gsap.to('.hero-copy', { yPercent: 18, opacity: .2, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
   gsap.to('#heroVideo, .hero .poster', { yPercent: 12, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
@@ -430,7 +432,7 @@
         $('.appa').addEventListener('mouseleave', function () { rx(0); ry(0); mx(0); });
       }
     }
-    gsap.to('.tl-fill', { scaleY: 1, ease: 'none', scrollTrigger: { trigger: tl, start: 'top 62%', end: 'bottom 62%', scrub: .6 } });
+    gsap.to('.tl-fill', { scaleY: 1, ease: 'none', scrollTrigger: { trigger: tl, start: 'top 62%', end: 'bottom 62%', scrub: 1.8 } });
     /* foto de la izquierda: cortina vertical en lugar del fundido. La nueva se descubre de abajo hacia arriba
        (de arriba hacia abajo al volver) y se asienta desde un zoom leve; la anterior se corre apenas, con parallax */
     var pbox = $('.plan-ph'), cur = 0, zi = 1;

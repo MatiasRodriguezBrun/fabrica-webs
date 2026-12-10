@@ -943,6 +943,29 @@ html,body{overscroll-behavior-x:none}
 /* Todo para tu visita: título centrado y la bajada debajo */
 .svc-head{flex-direction:column;align-items:center;text-align:center;gap:14px}
 .svc-head p{max-width:none}
+/* Armá tu plan: apertura tipo Melian (Mati, 10/12). Título centrado y los 5 íconos 3D como stickers alrededor:
+   borde blanco, sombra suave en capas, flotan, se mueven con el scroll, se pueden arrastrar (desktop) y llevan a su parada */
+.popen{position:relative;max-width:1440px;margin:0 auto clamp(40px,5vw,80px);height:clamp(480px,44vw,640px)}
+.popen-tx{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(620px,84%);text-align:center;z-index:1;pointer-events:none}
+.popen-tx h2{display:grid;margin:0}.popen-tx h2 .d{font-size:clamp(44px,5vw,84px)}
+.popen-tx p{font:300 18px/1.55 var(--body);margin:16px auto 0;max-width:36ch;color:#55585C}
+.pst{all:unset;box-sizing:border-box;position:absolute;z-index:2;width:var(--w);left:calc(var(--x) - var(--w)/2);top:calc(var(--y) - var(--w)/2);rotate:var(--r);cursor:grab;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
+.pst.grab{cursor:grabbing;z-index:4}
+.pst:focus-visible{outline:2px solid var(--cta);outline-offset:6px;border-radius:24px}
+.ppx{display:block}
+.pst img{display:block;width:100%;height:auto;pointer-events:none;user-select:none;
+  filter:drop-shadow(0 3px 6px rgba(35,29,26,.08)) drop-shadow(0 10px 10px rgba(35,29,26,.07)) drop-shadow(0 24px 14px rgba(35,29,26,.04));
+  animation:pfloat var(--fd,7s) ease-in-out infinite;animation-delay:var(--fdl,0s);transition:scale .5s cubic-bezier(.22,1,.36,1)}
+.pst:nth-of-type(2) img{--fd:8s;--fdl:-2s}.pst:nth-of-type(3) img{--fd:6.5s;--fdl:-4s}.pst:nth-of-type(4) img{--fd:7.5s;--fdl:-1s}.pst:nth-of-type(5) img{--fd:9s;--fdl:-3s}
+.pst:hover img{scale:1.06}
+.pst.grab img{scale:1.1}
+@keyframes pfloat{0%,100%{translate:0 0}50%{translate:0 -10px}}
+@media (prefers-reduced-motion:reduce){.pst img{animation:none}}
+@media (max-width:860px){
+  .popen{height:auto;padding:130px 0 165px;margin-bottom:24px}
+  .popen-tx{position:relative;left:auto;top:auto;transform:none;width:auto;margin:0 var(--pad)}
+  .pst{width:var(--mw);left:calc(var(--mx) - var(--mw)/2);top:calc(var(--my) - var(--mw)/2);cursor:pointer}
+}
 /* Servicios desplegables */
 .sacc li{display:block;padding:0}
 .sbtn{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:28px 1fr 24px;align-items:center;column-gap:14px;padding:24px 20px 24px 0;cursor:pointer}
@@ -1143,10 +1166,19 @@ li.open .sic{transform:none}
 
   <section class="chap" id="vivilo" aria-labelledby="h-vivilo">
     <div class="wv wv-bot wv-soft" aria-hidden="true" style="--c:var(--paper)"><svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0,0H1440V30C1150,74 850,10 540,38C320,58 150,66 0,44Z"/></svg></div>
-    <div class="wrap plan">
-      <div class="plan-l">
+    <div class="popen">
+      <button class="pst" type="button" data-go="0" aria-label="Ir a: Café con medialunas" style="--x:13%;--y:30%;--w:200px;--r:-7deg;--mx:15%;--my:14%;--mw:98px"><span class="ppx"><img src="img/plan-ic/cafe.webp" alt="" width="520" height="520" loading="lazy" draggable="false"></span></button>
+      <button class="pst" type="button" data-go="1" aria-label="Ir a: Bolsas de compras" style="--x:86%;--y:24%;--w:170px;--r:6deg;--mx:84%;--my:10%;--mw:86px"><span class="ppx"><img src="img/plan-ic/compras.webp" alt="" width="520" height="520" loading="lazy" draggable="false"></span></button>
+      <button class="pst" type="button" data-go="2" aria-label="Ir a: Mesa de la Terraza con sombrilla" style="--x:17%;--y:84%;--w:215px;--r:4deg;--mx:18%;--my:88%;--mw:104px"><span class="ppx"><img src="img/plan-ic/terraza.webp" alt="" width="520" height="520" loading="lazy" draggable="false"></span></button>
+      <button class="pst" type="button" data-go="3" aria-label="Ir a: Pochoclos, claqueta y bowling" style="--x:83%;--y:82%;--w:190px;--r:-5deg;--mx:52%;--my:95%;--mw:92px"><span class="ppx"><img src="img/plan-ic/cine.webp" alt="" width="520" height="520" loading="lazy" draggable="false"></span></button>
+      <button class="pst" type="button" data-go="4" aria-label="Ir a: Hamburguesa con papas" style="--x:58%;--y:2%;--w:150px;--r:8deg;--mx:85%;--my:86%;--mw:88px"><span class="ppx"><img src="img/plan-ic/cena.webp" alt="" width="520" height="520" loading="lazy" draggable="false"></span></button>
+      <div class="popen-tx">
         <h2 id="h-vivilo"><span class="d line"><span>Armá tu plan en el DOT</span></span></h2>
         <p data-r>Un día entero en el mismo lugar, de las 10 de la mañana a la medianoche.</p>
+      </div>
+    </div>
+    <div class="wrap plan">
+      <div class="plan-l">
         <div class="plan-ph" aria-hidden="true"><img src="img/plan-cafe.webp" alt="Cafetería del DOT con barra de madera" loading="lazy" class="on"><img src="img/plan-compras.webp" alt="Gente recorriendo los pisos y locales del DOT" loading="lazy"><img src="img/plan-terraza.webp" alt="Mesas al sol en la Terraza del DOT" loading="lazy"><img src="img/plan-ronda.webp" alt="Ronda, el espacio de experiencias del DOT" loading="lazy"><img src="img/plan-cena.webp" alt="Patio de comidas del DOT" loading="lazy"></div>
       </div>
       <ol class="tl">

@@ -324,6 +324,29 @@
   var lenis = null;
   if (!hasG || reduce) { document.documentElement.classList.remove('js', 'pre-on'); var l0 = $('#pre'); if (l0) l0.remove(); startVideo(); return; }
   gsap.registerPlugin(ScrollTrigger);
+  /* Stickers de Armá tu plan: entran junto al título, flotan, parallax con el scroll, se arrastran en desktop
+     y un clic (sin arrastre) lleva a su parada */
+  var psts = $$('.pst');
+  if (psts.length) {
+    var pfine = matchMedia('(hover:hover) and (pointer:fine)');
+    var goStop = function (i) { var st = $('.tl .stop[data-i="' + i + '"]'); if (!st) return; if (lenis) lenis.scrollTo(st, { offset: -innerHeight * 0.3, duration: 1.4 }); else st.scrollIntoView({ behavior: 'smooth', block: 'center' }); };
+    psts.forEach(function (b, n) {
+      var px = $('.ppx', b), dx = 0, dy = 0, sx = 0, sy = 0, ox = 0, oy = 0, drag = false, down = false;
+      if (window.gsap && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        gsap.from(px, { opacity: 0, scale: .6, duration: 1.1, delay: .08 * n, ease: 'back.out(1.6)', scrollTrigger: { trigger: '.popen', start: 'top 95%' } });
+        gsap.fromTo(b, { y: 30 + n * 12 }, { y: -(30 + n * 12), ease: 'none', scrollTrigger: { trigger: '.popen', start: 'top bottom', end: 'bottom top', scrub: 1.4 } });
+      }
+      b.addEventListener('pointerdown', function (e) { if (!pfine.matches) return; down = true; drag = false; sx = e.clientX; sy = e.clientY; ox = dx; oy = dy; b.setPointerCapture(e.pointerId); });
+      b.addEventListener('pointermove', function (e) {
+        if (!down) return; var mx = e.clientX - sx, my = e.clientY - sy;
+        if (!drag && Math.hypot(mx, my) > 5) { drag = true; b.classList.add('grab'); }
+        if (drag) { dx = ox + mx; dy = oy + my; b.style.translate = dx + 'px ' + dy + 'px'; }
+      });
+      var up = function () { if (!down) return; down = false; b.classList.remove('grab'); };
+      b.addEventListener('pointerup', up); b.addEventListener('pointercancel', up);
+      b.addEventListener('click', function (e) { if (drag) { e.preventDefault(); drag = false; return; } goStop(b.dataset.go); });
+    });
+  }
   if (window.Lenis) {
     lenis = new Lenis({ duration: 1.15, smoothWheel: true });
     lenis.on('scroll', ScrollTrigger.update);

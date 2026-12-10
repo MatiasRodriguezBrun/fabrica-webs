@@ -1,0 +1,1522 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>DOT Baires Shopping · Viví el shopping como una experiencia</title>
+<meta name="description" content="Unas 150 marcas, la Terraza, Ronda y cine en Vedia 3626, Saavedra. Abierto todos los días de 10 a 22 hs.">
+<link rel="preload" as="image" href="img/hero-poster.webp" media="(min-width:861px)" fetchpriority="high">
+<link rel="preload" as="image" href="img/hero-poster-m.webp" media="(max-width:860px)" fetchpriority="high">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Quicksand:wght@300..700&family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F6F7F8; --paper:#ffffff; --ink:#231D1A; --muted:#66686C; --line:#E3E5E8;
+  --cta:#F28C28; --cta-ink:#fff;
+  --l1:#ECB940; --l2:#E19636; --l3:#DA7C38; --acc:#C8682C;
+  --green:#22382C; --wine:#4A2A24; --dark:#2A211E; --char:#1E1A18;
+  --display:"Bebas Neue",Impact,"Arial Narrow",sans-serif;
+  --body:"Quicksand",system-ui,sans-serif;
+  --ital:"Montserrat",system-ui,sans-serif;
+  --pad:clamp(16px,4vw,56px);
+  --ease:cubic-bezier(.2,.7,.1,1);
+}
+*{box-sizing:border-box}
+html{overflow-x:clip;-webkit-text-size-adjust:100%;background:var(--char)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--body);overflow-x:hidden}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{margin:0;font-weight:400}
+p{margin:0}
+.wrap{max-width:1440px;margin:0 auto;padding-inline:var(--pad)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.d{font-family:var(--display);letter-spacing:.01em;line-height:.9;text-transform:uppercase}
+.it{font-family:var(--ital);font-style:normal;font-weight:300;text-transform:none;letter-spacing:-.02em;color:var(--acc)}
+.eyebrow{font:500 12px/1 var(--body);letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.eyebrow .dotm{display:inline-block;width:6px;height:6px;border-radius:50%;background:currentColor;margin-right:10px;vertical-align:2px}
+.btn,.hcta{--d:42px;position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;gap:16px;background:var(--cta);color:var(--cta-ink);text-decoration:none;font:600 15px/1 var(--body);letter-spacing:.01em;padding:6px 6px 6px 26px;border-radius:999px;border:0;cursor:pointer;white-space:nowrap}
+.btn::before,.hcta::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--ink);clip-path:circle(calc(var(--d)/2) at calc(100% - 6px - var(--d)/2) 50%);transition:clip-path .8s cubic-bezier(.16,1,.3,1)}
+.btn:hover::before,.hcta:hover::before,.btn:focus-visible::before,.hcta:focus-visible::before{clip-path:circle(150% at calc(100% - 6px - var(--d)/2) 50%)}
+.btn .ar,.hcta .ar{width:var(--d);height:var(--d);border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;flex:none;transition:transform .8s cubic-bezier(.16,1,.3,1)}
+.btn .ar svg,.hcta .ar svg{transition:transform .8s cubic-bezier(.16,1,.3,1)}
+.btn:hover .ar svg,.hcta:hover .ar svg{transform:rotate(45deg)}
+.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 1px currentColor}
+.btn.ghost:hover{background:rgba(255,255,255,.12)}
+.link{font:500 12px/1 var(--body);letter-spacing:.2em;text-transform:uppercase;text-decoration:none;display:inline-flex;gap:12px;align-items:center}
+.link .arr{transition:transform .3s var(--ease)}
+.link:hover .arr{transform:translateX(5px)}
+.line{display:block;overflow:hidden;padding-top:.16em;margin-top:-.16em;padding-bottom:.08em;margin-bottom:-.08em}
+.line>span{display:block}
+
+/* Header */
+.top{position:fixed;inset:0 0 auto 0;z-index:50;color:#fff;transition:background .45s var(--ease),color .45s,box-shadow .45s,transform .45s var(--ease)}
+.top .wrap{display:flex;align-items:center;gap:28px;height:84px;transition:height .45s var(--ease)}
+.top.scrolled{background:rgba(246,247,248,.97);color:var(--ink);box-shadow:0 1px 0 var(--line)}
+.top.scrolled .wrap{height:68px}
+.top.hide{transform:translateY(-100%)}
+.logo{position:relative;width:104px;height:46px;flex:none}
+.logo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .4s}
+.logo .lc{opacity:0}
+.top.scrolled .logo .lc{opacity:1}.top.scrolled .logo .lw{opacity:0}
+.nav{display:flex;gap:36px;margin-left:auto}
+.nav a{text-decoration:none;font:400 15px/1 var(--body);letter-spacing:.02em;position:relative;padding:8px 0;display:inline-grid;transition:font-weight .6s var(--ease),opacity .6s var(--ease)}
+.nav a::before{content:attr(data-t);font-weight:600;visibility:hidden;height:0;overflow:hidden}
+.nav a:hover{font-weight:600}
+.hours{display:inline-flex;align-items:center;gap:8px;font:500 13px/1 var(--body);white-space:nowrap}
+.hours .pulse{width:8px;height:8px;border-radius:50%;background:#3fbf6a;box-shadow:0 0 0 0 rgba(63,191,106,.6);animation:pulse 2.2s infinite}
+.hours.closed .pulse{background:#B3B6BB;animation:none}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(63,191,106,0)}100%{box-shadow:0 0 0 0 rgba(63,191,106,0)}}
+.lang{position:relative}
+.lang-btn{display:flex;align-items:center;gap:8px;border:0;background:none;color:inherit;font:400 15px/1 var(--body);letter-spacing:.04em;cursor:pointer;padding:10px 4px;transition:font-weight .6s var(--ease)}
+.lang-btn .lbl{display:inline-grid}
+.lang-btn .lbl::before{content:"ES";font-weight:600;visibility:hidden;height:0;overflow:hidden;grid-area:1/1}
+.lang-btn:hover,.lang.open .lang-btn{font-weight:600}
+.lang-btn .chev{transition:transform .6s var(--ease)}
+.lang.open .lang-btn .chev{transform:rotate(180deg)}
+.lang-menu{position:absolute;right:-8px;top:calc(100% + 8px);min-width:150px;background:#fff;color:var(--ink);border-radius:14px;box-shadow:0 18px 40px rgba(35,29,26,.16);padding:8px;list-style:none;margin:0;opacity:0;transform:translateY(-8px);pointer-events:none;transition:opacity .5s var(--ease),transform .6s var(--ease)}
+.lang.open .lang-menu{opacity:1;transform:none;pointer-events:auto}
+.lang-menu a{text-decoration:none;display:flex;justify-content:space-between;width:100%;border:0;background:none;font:400 15px/1 var(--body);color:inherit;padding:12px 12px;border-radius:9px;cursor:pointer;transition:background .4s var(--ease),font-weight .4s}
+.lang-menu a:hover{background:var(--bg)}
+.lang-menu a[aria-current="true"]{font-weight:600}
+.lang-menu button small{color:var(--muted);font-weight:500;letter-spacing:.06em}
+.hcta{--d:34px;font-size:14px;padding:5px 5px 5px 20px;gap:12px}
+.burger{display:none;width:44px;height:44px;border:0;background:none;color:inherit;cursor:pointer;padding:10px}
+.burger span{display:block;height:1.5px;background:currentColor;margin:6px 0}
+
+/* Hero */
+.hero{position:relative;height:100svh;min-height:600px;color:#fff;overflow:hidden;background:#1a1512}
+.hero video,.hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,14,10,.5) 0%,rgba(20,14,10,0) 22%),linear-gradient(90deg,rgba(20,14,10,.68) 0%,rgba(20,14,10,.42) 45%,rgba(20,14,10,.12) 80%),linear-gradient(0deg,rgba(20,14,10,.55) 0%,rgba(20,14,10,0) 45%)}
+.hero-copy{position:absolute;left:0;right:0;bottom:clamp(56px,9vh,110px);margin:0 auto}
+.hero .sub{font:500 clamp(17px,1.35vw,21px)/1.55 var(--body);max-width:40ch;margin-top:26px;color:rgba(255,255,255,.9)}
+.hero-copy .eyebrow{color:rgba(255,255,255,.85);margin-bottom:26px;display:block}
+.hero h1{display:grid;justify-items:start}
+.hero h1 .d{font-size:clamp(60px,8.2vw,136px);color:#fff}
+.hero h1 .it{font-size:clamp(32px,3.9vw,66px);color:#fff;margin-top:.08em;line-height:1.05}
+.hero-row{position:absolute;left:0;right:0;bottom:0;padding-bottom:34px}
+.hero-row .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;border-top:1px solid rgba(255,255,255,.3);padding-top:22px}
+.hero-row b{display:block;font:500 11px/1 var(--body);letter-spacing:.24em;text-transform:uppercase;opacity:.75;margin-bottom:10px}
+.hero-row span{font:300 16px/1.4 var(--body)}
+.hero-cap{position:absolute;right:var(--pad);top:104px;font:400 11px/1 var(--body);letter-spacing:.1em;opacity:.6}
+
+/* Franja horario (Westfield) */
+.strip{background:var(--paper);border-bottom:1px solid var(--line)}
+.strip .wrap{display:flex;align-items:center;gap:28px;min-height:88px;flex-wrap:wrap;padding-block:16px}
+.strip .now{display:flex;align-items:center;gap:10px;font:500 17px/1.2 var(--body)}
+.strip .now .pulse{width:10px;height:10px;border-radius:50%;background:#3fbf6a}
+.strip .now.closed .pulse{background:#B3B6BB}
+.strip .now span{color:var(--muted);font-weight:400}
+.strip .more{margin-left:auto;font:400 15px/1.3 var(--body);color:var(--muted)}
+.strip .btn.ghost{color:var(--ink);padding:15px 26px}
+
+/* Cinta de logos */
+.tape{padding:clamp(64px,7vw,104px) 0 clamp(56px,6vw,88px);overflow:hidden;background:#fff}
+.tape-title{text-align:center;font-size:clamp(32px,3.2vw,46px);margin-bottom:clamp(30px,4vw,52px)}
+.tape-more{text-align:center;margin-top:clamp(24px,3vw,40px)}
+.tape-more .link{color:var(--muted);font-size:11px}
+.tape-head{display:flex;justify-content:space-between;align-items:baseline;gap:20px;margin-bottom:30px}
+.tape-head .d{font-size:clamp(34px,4vw,52px)}
+.mwrap{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 16%,#000 84%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 16%,#000 84%,transparent 100%)}
+.marquee{display:flex;align-items:center;width:max-content;animation:mq 120s linear infinite}
+.mwrap:hover .marquee{animation-play-state:paused}
+.lg{position:relative;flex:none;display:grid;place-items:center;height:96px;padding:0 clamp(26px,3vw,46px);cursor:default}
+.lg img{grid-area:1/1;display:block;transition:opacity .7s var(--ease),transform .8s var(--ease)}
+.lg .c{opacity:0}
+.lg:hover .c{opacity:1;transform:scale(1.04)}
+.lg:hover .k{opacity:0;transform:scale(1.04)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* Capítulos (Antara: Mil formas de vivirlo) */
+.chap{padding:clamp(72px,9vw,140px) 0 40px}
+.sec-head{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:end;margin-bottom:clamp(36px,5vw,64px)}
+.sec-head h2{display:grid}
+.sec-head h2 .d{font-size:clamp(40px,4.2vw,68px)}
+.sec-head h2 .it{font-size:clamp(40px,5.6vw,92px);line-height:1}
+.sec-head p{font:300 clamp(17px,1.4vw,21px)/1.6 var(--body);max-width:44ch}
+.cgrid{display:grid;grid-template-columns:1.45fr 1fr;gap:20px}
+.cgrid.b{grid-template-columns:1fr 1.45fr;margin-top:20px}
+.ccard{position:relative;border-radius:4px;overflow:hidden;min-height:clamp(520px,48vw,720px);display:grid;color:#fff}
+.ccard.wide{grid-template-columns:1fr 1.05fr;gap:28px;padding:30px}
+.ccard.tall{grid-template-rows:1fr auto;padding:22px}
+.ccard .txt{display:flex;flex-direction:column;justify-content:space-between;padding:30px 10px 10px 30px;gap:30px}
+.ccard.tall .txt{padding:36px 30px 22px}
+.ccard .num{font:600 13px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;opacity:.9}
+.ccard h3{font:500 clamp(26px,2.5vw,40px)/1.12 var(--body);letter-spacing:-.015em}
+.ccard h3 em{font-family:var(--ital);font-style:italic;font-weight:300}
+.ccard .foot{display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
+.ccard .tags{font:500 11px/1.9 var(--body);letter-spacing:.24em;text-transform:uppercase;opacity:.8;max-width:26ch}
+.ccard .ph{position:relative;overflow:hidden;border-radius:0 120px 0 120px;min-height:280px}
+.ccard .ph.inv{border-radius:120px 0 120px 0}
+.ccard .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ccard .pend{position:absolute;inset:0;display:grid;place-items:center;text-align:center;background:repeating-linear-gradient(135deg,rgba(255,255,255,.06) 0 14px,transparent 14px 28px),rgba(255,255,255,.08);font:500 12px/1.6 var(--body);letter-spacing:.18em;text-transform:uppercase;padding:20px}
+.c1{background:var(--green)}
+.c2{background:var(--wine)}
+.c3{background:var(--l1);color:var(--ink)}
+.c4{background:var(--char)}
+.c3 .num,.c3 .tags{opacity:1}
+
+/* Novedades (Antara: Lo nuevo en Antara) */
+.news{background:var(--dark);color:#fff;padding:clamp(80px,9vw,140px) 0 clamp(70px,8vw,120px);margin-top:clamp(60px,8vw,120px);overflow:hidden}
+.news-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:clamp(40px,5vw,70px)}
+.news-head h2{font-size:clamp(40px,4.2vw,68px)}
+.news-head h2 em{color:#EE9A6E;font-family:var(--ital);font-style:italic;font-weight:300}
+.news-head p{font:300 18px/1.6 var(--body);color:rgba(255,255,255,.72);margin-top:18px;max-width:40ch}
+.ctrl{display:flex;align-items:center;gap:14px;flex:none}
+.ctrl .count-x{font:500 13px/1 var(--body);letter-spacing:.24em;color:rgba(255,255,255,.7);margin-right:16px;font-variant-numeric:tabular-nums}
+.circ{width:56px;height:56px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:none;color:#fff;cursor:pointer;display:grid;place-items:center;transition:background .3s,border-color .3s,opacity .3s}
+.circ:hover{background:rgba(255,255,255,.1);border-color:#fff}
+.circ:disabled{opacity:.3;cursor:default;background:none}
+.ntrack-wrap{padding-left:var(--pad);max-width:1440px;margin:0 auto}
+.ntrack{display:flex;gap:20px;transition:transform 1s var(--ease);touch-action:pan-y;cursor:grab}
+.ntrack.drag{cursor:grabbing}
+.ncard{position:relative;flex:none;height:clamp(320px,24vw,420px);overflow:hidden;border-radius:4px;transition:width 1s var(--ease),height 1s var(--ease);background:#3a2e2a}
+.ncard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:30% 50%}
+.ncard img{object-position:center}
+.ncard::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,14,12,0) 34%,rgba(20,14,12,.45) 60%,rgba(20,14,12,.88) 100%);transition:opacity 1s var(--ease)}
+.ncard .in{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:clamp(22px,2.4vw,40px)}
+.ncard .when{font:500 11px/1.4 var(--body);letter-spacing:.14em;text-transform:uppercase;opacity:.8;display:block;margin-bottom:10px}
+.ncard h3{font:400 clamp(26px,2.4vw,40px)/1.08 var(--body);letter-spacing:-.025em;transition:font-size .8s var(--ease)}
+.ncard p{font:300 16px/1.5 var(--body);opacity:.9;margin-top:12px;max-width:42ch;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ncard:not(.on):not(.hov) h3{font-size:clamp(20px,1.6vw,24px)}
+.ncard:not(.on):not(.hov) p{-webkit-line-clamp:2;font-size:14px}
+.ncard .when{transition:opacity .6s var(--ease)}
+.ncard:not(.on):not(.hov) .when{opacity:0;height:0;margin:0;overflow:hidden}
+.ncard.past{pointer-events:none;background:transparent}
+.ncard>*,.ncard::after{transition:opacity .8s var(--ease)}
+.ncard>img{transition:transform 1s var(--ease),opacity .8s var(--ease)}
+.ncard.past>*,.ncard.past::after{opacity:0}
+.ncard.on:hover img,.ncard.hov img{transform:scale(1.07)}
+.nprog{height:1px;background:rgba(255,255,255,.2);margin-top:56px;position:relative}
+.nprog i{position:absolute;left:0;top:-.5px;height:2px;background:#fff;transition:width 1s var(--ease)}
+.news .note{font:400 12px/1.5 var(--body);color:rgba(255,255,255,.5);margin-top:18px}
+
+/* Marcas: buscador + tarjetas (Antara + Westfield) */
+.brands{padding:clamp(80px,9vw,140px) 0 60px}
+.bbar{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;margin-bottom:28px}
+.find{display:flex;align-items:center;gap:12px;flex:1 1 320px;max-width:520px;border-bottom:1px solid var(--ink);padding:10px 2px}
+.find input{border:0;background:none;font:300 20px/1.2 var(--body);color:var(--ink);width:100%;outline:none}
+.find input::placeholder{color:#94979C}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--paper);color:var(--ink);font:500 11px/1 var(--body);letter-spacing:.18em;text-transform:uppercase;padding:12px 16px;border-radius:999px;cursor:pointer;transition:background .3s,color .3s,border-color .3s}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:6px;cursor:grab}
+.rail::-webkit-scrollbar{display:none}
+.rail.drag{cursor:grabbing;scroll-snap-type:none}
+.bcard{flex:0 0 clamp(220px,19vw,280px);aspect-ratio:3/4.2;border-radius:4px;position:relative;overflow:hidden;scroll-snap-align:start;color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:22px;user-select:none}
+.bcard .plate{align-self:flex-start;background:#fff;border-radius:10px;width:96px;height:64px;display:grid;place-items:center;padding:8px}
+.bcard .plate img{width:100%;height:100%;min-height:0;object-fit:contain;pointer-events:none}
+.bcard .nm{font-family:var(--display);font-size:clamp(40px,3.4vw,54px);line-height:.9;text-transform:uppercase;text-align:center;margin:auto 0;transition:transform .6s var(--ease)}
+.bcard:hover .nm{transform:scale(1.05)}
+.bcard .meta{display:flex;justify-content:space-between;font:500 11px/1 var(--body);letter-spacing:.16em;text-transform:uppercase}
+.bcard .meta .fl{background:rgba(255,255,255,.2);padding:7px 10px;border-radius:999px}
+.bcard.k1{background:var(--l1);color:var(--ink)}.bcard.k1 .meta .fl{background:rgba(0,0,0,.08)}
+.bcard.k2{background:var(--l3)}
+.bcard.k3{background:var(--green)}
+.bcard.k4{background:var(--wine)}
+.bcard.k5{background:var(--char)}
+.rfoot{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-top:22px}
+.rfoot p{font:400 13px/1.5 var(--body);color:var(--muted)}
+.rfoot .ctrl .circ{border-color:var(--line);color:var(--ink)}
+.rfoot .ctrl .circ:hover{border-color:var(--ink);background:var(--paper)}
+.empty{font:300 18px/1.5 var(--body);color:var(--muted);padding:40px 0}
+
+/* Servicios (Westfield) */
+.svc{padding:clamp(60px,8vw,120px) 0}
+.svc-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:40px}
+.svc-head .d{font-size:clamp(40px,4.2vw,68px)}
+.svc-head p{font:300 18px/1.6 var(--body);max-width:40ch}
+.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.scard{display:grid;grid-template-columns:1fr 1fr;min-height:clamp(420px,36vw,560px);border-radius:4px;overflow:hidden}
+.scard .ph{position:relative;overflow:hidden}
+.scard .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.scard .tx{padding:clamp(24px,2.6vw,40px);display:flex;flex-direction:column;justify-content:flex-end;gap:14px}
+.scard .tx .d{font-size:clamp(40px,3.6vw,60px)}
+.scard .tx p{font:300 16px/1.55 var(--body)}
+.scard .tx .btn{align-self:flex-start;margin-top:8px}
+.s1 .tx{background:var(--l1);color:var(--ink)}
+.slist{list-style:none;margin:clamp(40px,5vw,72px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
+.slist li{display:grid;grid-template-columns:28px 1fr;column-gap:16px;padding:26px 24px 26px 0;border-bottom:1px solid var(--line)}
+.slist svg{grid-row:span 2;color:var(--acc)}
+.slist b{font:700 17px/1.3 var(--body)}
+.slist span{font:500 15px/1.5 var(--body);color:var(--muted)}
+.shelp{margin-top:32px;font:500 17px/1.6 var(--body)}
+.shelp a{color:var(--acc);font-weight:700}
+@media (max-width:1024px){.slist{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.slist{grid-template-columns:1fr}}
+.s2 .tx{background:var(--green);color:#fff}
+
+/* Historia */
+.hist{padding:clamp(70px,8vw,120px) 0;border-top:1px solid var(--line)}
+.years{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:10px}
+.yr{border-top:1px solid var(--ink);padding-top:22px}
+.yr .y{font-family:var(--display);font-size:clamp(64px,6.4vw,110px);line-height:.9;font-variant-numeric:tabular-nums}
+.yr p{font:300 16px/1.55 var(--body);margin-top:14px}
+.yr .src{display:block;font-size:12px;color:var(--muted);margin-top:8px}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:clamp(50px,6vw,90px);background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:34px}
+.facts b{display:block;font-family:var(--display);font-weight:400;font-size:clamp(48px,4.6vw,76px);line-height:.95;color:var(--acc)}
+.facts span{font:400 14px/1.4 var(--body);color:var(--muted)}
+
+/* Visita */
+.visit{padding:clamp(70px,8vw,120px) 0;background:var(--paper);border-top:1px solid var(--line)}
+.vgrid{display:grid;grid-template-columns:1.5fr 1fr;gap:clamp(28px,4vw,64px);align-items:start}
+.ftabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.map{border:1px solid var(--line);border-radius:4px;overflow:hidden;background:#fff}
+.map img{width:100%;height:auto;transition:opacity .35s}
+.map img.out{opacity:0}
+.info dl{margin:0 0 28px;display:grid;gap:18px}
+.info dt{font:500 11px/1 var(--body);letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.info dd{margin:0;font:300 17px/1.55 var(--body)}
+.info .d{font-size:clamp(40px,4vw,64px);margin-bottom:22px}
+
+/* Footer */
+footer{background:var(--char);color:#fff;padding:70px 0 34px}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
+.fgrid h3{font:500 11px/1 var(--body);letter-spacing:.22em;text-transform:uppercase;opacity:.6;margin-bottom:18px}
+.fgrid p,.fgrid li{font:300 15px/1.8 var(--body)}
+.fgrid ul{list-style:none;margin:0;padding:0}
+.fgrid a{text-decoration:none}
+.fgrid a:hover{text-decoration:underline}
+.fbig{font-family:var(--display);font-size:clamp(56px,11vw,180px);line-height:.85;margin-top:60px;opacity:.95}
+.fbig em{font-family:var(--ital);font-style:italic;font-weight:300;text-transform:none;font-size:.42em;color:var(--l1);letter-spacing:-.03em}
+.legal{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.15);margin-top:40px;padding-top:22px;font:400 12px/1.5 var(--body);opacity:.6}
+
+/* Menú celular */
+.menu{position:fixed;inset:0;z-index:60;background:var(--bg);display:flex;flex-direction:column;padding:96px var(--pad) 40px;gap:4px;transform:translateY(-100%);transition:transform .7s var(--ease);visibility:hidden}
+.menu.open{transform:none;visibility:visible}
+/* menú mobile smooth: cortina que baja + items que entran escalonados; al cerrar sube sin cortes */
+.menu{transform:none;clip-path:inset(0 0 100% 0);transition:clip-path .85s cubic-bezier(.76,0,.24,1),visibility 0s linear .85s}
+.menu.open{clip-path:inset(0 0 0 0);transition:clip-path .85s cubic-bezier(.76,0,.24,1),visibility 0s}
+.menu>*{opacity:0;transform:translateY(18px);transition:opacity .3s ease,transform .45s ease}
+.menu.open>*{opacity:1;transform:none;transition:opacity .7s ease,transform .9s cubic-bezier(.16,1,.3,1)}
+.menu.open>:nth-child(2){transition-delay:.28s}.menu.open>:nth-child(3){transition-delay:.33s}.menu.open>:nth-child(4){transition-delay:.38s}.menu.open>:nth-child(5){transition-delay:.43s}.menu.open>:nth-child(6){transition-delay:.48s}.menu.open>:nth-child(7){transition-delay:.53s}.menu.open>:nth-child(8){transition-delay:.58s}.menu.open>:nth-child(1){transition-delay:.4s}
+@media (prefers-reduced-motion:reduce){.menu,.menu.open,.menu>*,.menu.open>*{transition:none}}
+.menu a:not(.btn){font-family:var(--display);font-size:40px;line-height:1.12;letter-spacing:.01em;text-decoration:none}
+.menu .btn{margin-top:20px;align-self:flex-start}
+.mlang{display:flex;gap:8px;margin-top:auto}
+.menu .mlang a{font:600 13px/1 var(--body);letter-spacing:.08em;padding:10px 14px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--ink)}
+.menu .mlang a[aria-current="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.menu .close{position:absolute;top:22px;right:var(--pad);width:44px;height:44px;border:0;background:none;font-size:34px;cursor:pointer;color:var(--ink)}
+
+/* Reveal base (sin JS todo queda visible) */
+.js [data-r]{opacity:0;transform:translateY(40px)}
+.js .top .wrap>*,.js [data-h]{opacity:0}
+.js [data-s]>*{opacity:0}
+.hero video{opacity:0;transition:opacity .5s linear}
+.hero video.on{opacity:1}
+.js .line>span{transform:translateY(105%)}
+
+@media (max-width:1024px){
+  .nav{gap:24px}
+  .ccard.wide{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+  .ccard.wide .ph{min-height:300px;order:-1}
+  .ccard.wide .txt{padding:10px 8px 6px}
+  .scard{grid-template-columns:1fr;grid-template-rows:240px auto}
+}
+@media (max-width:860px){
+  .nav{display:none}
+  .lang{margin-left:auto}
+  .lang-btn .lbl{display:none}
+  .hcta{padding:11px 16px;font-size:13px;gap:0}
+  .hcta .ar,.hcta::before{display:none}
+  .hcta:active{background:#e07d1c}
+  .top .lang{display:none}
+  .hcta{margin-left:auto}
+  .top .wrap{gap:10px}
+  .burger{flex:none;margin-right:-10px}
+  .burger{display:block}
+  .top .wrap{height:70px}
+  .hero-copy{bottom:48px}
+  .hero-cap{top:86px;right:16px}
+  .strip .wrap{gap:12px 20px}
+  .strip .more{margin-left:0;width:100%;order:3;font-size:14px}
+  .strip .btn.ghost{margin-left:auto;padding:13px 18px}
+  .sec-head{grid-template-columns:1fr;gap:18px}
+  .cgrid,.cgrid.b{grid-template-columns:1fr}
+  .ccard{min-height:0}
+  .ccard.wide,.ccard.tall{padding:14px;grid-template-rows:auto auto;grid-template-columns:1fr;gap:10px}
+  .ccard.tall{display:flex;flex-direction:column}
+  .ccard .ph{min-height:0;aspect-ratio:4/3.2;order:-1;border-radius:0 80px 0 80px}
+  .ccard .ph.inv{border-radius:80px 0 80px 0}
+  .ccard .txt,.ccard.tall .txt{padding:18px 10px 12px;gap:22px}
+  .news-head{flex-direction:column;align-items:flex-start}
+  .ncard{height:400px}
+  .sgrid{grid-template-columns:1fr}
+  .svc-head{flex-direction:column;align-items:flex-start}
+  .years{grid-template-columns:1fr 1fr}
+  .facts{grid-template-columns:1fr 1fr;padding:24px}
+  .vgrid{grid-template-columns:1fr}
+  .fgrid{grid-template-columns:1fr}
+  .lg{height:70px;padding:0 20px}.lg img{zoom:.72}
+  .rfoot{flex-direction:column;align-items:flex-start}
+}
+@media (max-width:520px){
+  .years{grid-template-columns:1fr}
+  .tape-head{flex-direction:column;gap:8px}
+}
+@media (prefers-reduced-motion:reduce){
+  .marquee{animation:none}
+  .js [data-r]{opacity:1;transform:none}
+  .js .line>span{transform:none}
+  .js .top .wrap>*,.js [data-h],.js [data-s]>*{opacity:1}
+  .hero video{opacity:1}
+}
+
+.zm{position:absolute;inset:0;transition:transform 1.6s cubic-bezier(.16,1,.3,1)}
+.ccard:hover .zm,.scard:hover .zm{transform:scale(1.07)}
+@media (hover:none){.ccard:hover .zm,.scard:hover .zm{transform:none}}
+
+/* Historia: foto grande + tres datos sueltos */
+.hist{padding:0 0 clamp(70px,8vw,120px);border-top:0}
+.hband{position:relative;margin:0;height:clamp(460px,78vh,820px);overflow:hidden;color:#fff}
+.hband img{position:absolute;inset:0;width:100%;height:118%;object-fit:cover;object-position:62% 50%;top:-9%}
+.hband::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,14,12,.72) 0%,rgba(20,14,12,.25) 55%,rgba(20,14,12,0) 75%),linear-gradient(0deg,rgba(20,14,12,.55) 0%,rgba(20,14,12,0) 50%)}
+.hband figcaption{position:absolute;left:0;right:0;bottom:clamp(36px,6vw,80px);z-index:1}
+.hband h2{font-size:clamp(52px,7vw,112px);line-height:.92}
+.hband p{font:400 clamp(16px,1.3vw,19px)/1.6 var(--body);max-width:44ch;margin-top:22px;color:rgba(255,255,255,.9)}
+.hfacts{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,4vw,64px);margin:clamp(56px,6vw,96px) 0 0}
+.hfacts dt{font:500 18px/1 var(--body);color:var(--muted)}
+.hfacts b{font-family:var(--display);font-weight:400;font-size:clamp(64px,7vw,120px);line-height:.9;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.005em}
+.hfacts dd{margin:12px 0 0;font:400 16px/1.5 var(--body);color:var(--muted)}
+@media (max-width:700px){.hband{height:82vh}.hband::after{background:linear-gradient(0deg,rgba(20,14,12,.8) 0%,rgba(20,14,12,.2) 60%,rgba(20,14,12,0) 100%)}.hfacts{grid-template-columns:1fr;gap:34px}}
+.ask{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:clamp(40px,5vw,64px)}
+.ask>span{font:400 15px/1.4 var(--body);opacity:.75}
+.ask-ic{display:flex;gap:4px}
+.ask a{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:rgba(255,255,255,.6);transition:background .5s var(--ease),color .5s var(--ease),transform .6s cubic-bezier(.3,1.45,.55,1)}
+.ask a:hover{background:rgba(255,255,255,.1);color:#fff;transform:translateY(-2px)}
+.ask svg{width:19px;height:19px}
+
+/* Historia con ilustración */
+.hist{padding:clamp(80px,9vw,140px) 0 clamp(70px,8vw,120px)}
+.hhead{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end}
+.hhead h2{font-size:clamp(48px,6vw,96px);line-height:.92}
+.hhead p{font:300 clamp(16px,1.3vw,19px)/1.65 var(--body);max-width:44ch;color:var(--muted)}
+.hill{margin:clamp(30px,4vw,56px) 0 0;position:relative;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%),linear-gradient(180deg,transparent 0,#000 14%,#000 86%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%),linear-gradient(180deg,transparent 0,#000 14%,#000 86%,transparent 100%);mask-composite:intersect}
+.hill img{display:block;width:100%;height:auto;mix-blend-mode:multiply}
+@media (max-width:700px){.hhead{grid-template-columns:1fr;gap:18px}.hill img{width:180%;max-width:none;margin-left:-40%}}
+
+/* DOTi */
+.doti{position:fixed;right:clamp(14px,2.2vw,30px);bottom:clamp(14px,2.2vw,30px);z-index:80;font-family:var(--body)}
+.dt-btn{position:relative;display:block;margin-left:auto;width:92px;height:84px;border:0;padding:0;background:none;cursor:pointer;opacity:0;transform:translateY(16px) scale(.8);pointer-events:none;transition:opacity .6s var(--ease),transform .8s cubic-bezier(.3,1.45,.55,1)}
+.doti.show .dt-btn{opacity:1;transform:none;pointer-events:auto}
+.dt-mascot{position:absolute;left:4px;top:10px;width:84px;height:auto;animation:dtfloat 3.4s ease-in-out infinite;filter:drop-shadow(0 8px 14px rgba(35,29,26,.14));transition:opacity .35s ease,transform .6s cubic-bezier(.32,.72,0,1)}
+.dt-btn:hover .dt-mascot{animation-play-state:paused;transform:translateY(-6px) rotate(-5deg) scale(1.05)}
+.dt-c{position:absolute;right:20px;bottom:14px;width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;box-shadow:0 14px 34px rgba(35,29,26,.28),0 0 0 1px rgba(255,255,255,.16);opacity:0;transform:rotate(-90deg) scale(.5);transition:opacity .35s ease,transform .6s cubic-bezier(.32,.72,0,1)}
+.dt-o{position:absolute;inset:0}
+.doti.open .dt-mascot{opacity:0;transform:translateY(10px) scale(.6);animation:none}
+.doti.open .dt-c{opacity:1;transform:none}
+@keyframes dtfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+
+.dt-panel{position:absolute;right:0;bottom:96px;width:400px;height:min(640px,calc(100vh - 150px));background:#fff;border-radius:26px;box-shadow:0 30px 80px rgba(35,29,26,.22),0 0 0 1px rgba(35,29,26,.06);display:flex;flex-direction:column;overflow:hidden;transform-origin:calc(100% - 46px) 100%;opacity:0;visibility:hidden;transform:translateY(20px) scale(.94);transition:opacity .32s ease,transform .6s cubic-bezier(.32,.72,0,1),visibility 0s linear .6s;will-change:transform,opacity}
+.doti.open .dt-panel{opacity:1;visibility:visible;transform:none;transition:opacity .32s ease,transform .6s cubic-bezier(.32,.72,0,1),visibility 0s}
+.dt-head>*,.dt-log,.dt-form{opacity:0;transform:translateY(10px);transition:opacity .4s ease,transform .6s cubic-bezier(.32,.72,0,1)}
+.doti.open .dt-head>*,.doti.open .dt-log,.doti.open .dt-form{opacity:1;transform:none}
+.doti.open .dt-head .dt-av{transition-delay:.08s}.doti.open .dt-name{transition-delay:.13s}.doti.open .dt-sub{transition-delay:.17s}.doti.open .dt-team{transition-delay:.21s}.doti.open .dt-log{transition-delay:.25s}.doti.open .dt-form{transition-delay:.3s}.doti.open .dt-x{transition-delay:.1s}
+
+.dt-head{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding:22px 24px 16px;background:linear-gradient(180deg,#FCEBD7 0%,#FDF5EC 55%,#fff 100%)}
+.dt-head .dt-av{display:block;width:64px;height:44px;margin-bottom:8px}
+.dt-head .dt-av img{width:64px;height:auto;filter:drop-shadow(0 10px 16px rgba(218,124,56,.25));animation:dtfloat 3.4s ease-in-out infinite}
+.dt-name{font:700 20px/1.2 var(--body);letter-spacing:-.01em}
+.dt-sub{font:400 15px/1.4 var(--body);color:var(--muted);margin-top:4px}
+.dt-team{display:block;font:400 13.5px/1.5 var(--body);color:var(--muted);margin-top:6px;max-width:34ch;text-wrap:balance}
+.dt-team i{display:inline-block;vertical-align:1px;margin-right:8px;width:8px;height:8px;border-radius:50%;background:#3DBE7A;box-shadow:0 0 0 3px rgba(61,190,122,.18)}
+.dt-x{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:50%;border:0;background:none;color:var(--ink);cursor:pointer;display:grid;place-items:center;transition:background .3s}
+.dt-x:hover{background:rgba(255,255,255,.75)}
+
+.dt-log{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:8px 18px 20px;display:flex;flex-direction:column;gap:8px}
+.dt-day{align-self:center;font:500 12.5px/1 var(--body);color:var(--muted);opacity:.8;margin:2px 0 8px}
+.dt-msg{max-width:86%;padding:12px 16px;border-radius:20px;font-size:15px;line-height:1.5;opacity:0;transform:translateY(8px);transition:opacity .5s var(--ease),transform .6s var(--ease)}
+.dt-msg.in{opacity:1;transform:none}
+.dt-msg.me{background:var(--ink);color:#fff;border-bottom-right-radius:6px;align-self:flex-end}
+.dt-msg a{color:inherit;font-weight:600;text-underline-offset:3px}
+.dt-msg b{font-weight:700}
+.dt-row{display:flex;align-items:flex-end;gap:8px;max-width:90%;opacity:0;transform:translateY(8px);transition:opacity .5s var(--ease),transform .6s var(--ease)}
+.dt-row.in{opacity:1;transform:none}
+.dt-row .dt-mini{width:32px;flex:none;display:block;margin-bottom:2px}
+.dt-row .dt-mini img{width:32px;height:auto;display:block}
+.dt-row .dt-msg{max-width:none;opacity:1;transform:none;background:#F1F2F4;border-bottom-left-radius:6px}
+.dt-meta{font:400 12px/1 var(--body);color:var(--muted);margin:2px 0 6px 40px}
+.dt-dots{display:inline-flex;gap:4px;padding:4px 0}
+.dt-dots i{width:6px;height:6px;border-radius:50%;background:var(--muted);animation:dtb 1s infinite ease-in-out}
+.dt-dots i:nth-child(2){animation-delay:.15s}.dt-dots i:nth-child(3){animation-delay:.3s}
+@keyframes dtb{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-3px)}}
+.dt-chips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 0 40px;opacity:0;transform:translateY(8px);transition:opacity .5s var(--ease),transform .6s var(--ease)}
+.dt-chips.in{opacity:1;transform:none}
+.dt-chips button{border:1px solid var(--line);background:#fff;color:var(--ink);font:500 14px/1 var(--body);padding:10px 14px;border-radius:999px;cursor:pointer;transition:border-color .3s,background .3s}
+.dt-chips button:hover{border-color:var(--ink);background:var(--bg)}
+
+.dt-form{display:flex;gap:8px;align-items:center;margin:0 14px 14px;padding:6px 6px 6px 18px;border:1px solid var(--line);border-radius:999px;box-shadow:0 8px 24px rgba(35,29,26,.08);background:#fff}
+.dt-form:focus-within{border-color:#CDD0D4;box-shadow:0 10px 28px rgba(35,29,26,.12)}
+.dt-form input{flex:1;border:0;outline:0;font:400 15px/1.4 var(--body);color:var(--ink);background:none;min-width:0}
+.dt-form button{width:42px;height:42px;border-radius:50%;border:0;background:#ECEEF0;color:var(--muted);cursor:pointer;display:grid;place-items:center;flex:none;transition:background .4s var(--ease),color .4s var(--ease)}
+.dt-form.has button{background:var(--ink);color:#fff}
+
+@media (max-width:700px){
+  .dt-btn{width:80px;height:74px}
+  .dt-mascot{width:72px}
+  .dt-panel{position:fixed;inset:0;width:auto;height:auto;border-radius:0;transform-origin:50% 100%;transform:translateY(40px);box-shadow:none}
+  .doti.open .dt-btn{opacity:0;pointer-events:none}
+  .dt-head{padding-top:max(26px,env(safe-area-inset-top))}
+  .dt-form{margin-bottom:max(14px,env(safe-area-inset-bottom))}
+  .dt-form input{font-size:16px}
+  html.dt-lock,html.dt-lock body{overflow:hidden}
+}
+@media (prefers-reduced-motion:reduce){.dt-panel,.dt-msg,.dt-row,.dt-chips,.dt-btn,.dt-head>*,.dt-log,.dt-form{transition:none}.dt-mascot,.dt-head .dt-av img,.dt-dots i{animation:none}}
+
+/* Marcas: directorio limpio */
+.chip{font:500 14px/1 var(--body);letter-spacing:0;text-transform:none;padding:11px 16px;transition:border-color .4s var(--ease),background .4s var(--ease),color .4s var(--ease)}
+.bgrid{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.bitem{position:relative;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--paper);padding:18px 18px 16px;display:flex;flex-direction:column;gap:14px;transition:background .6s var(--ease)}
+.blogo{position:relative;height:96px;display:grid;place-items:center}
+.blogo img{grid-area:1/1;object-fit:contain;transition:opacity .6s var(--ease),transform .8s cubic-bezier(.16,1,.3,1)}
+.blogo .c{opacity:0}
+.bitem:hover .blogo .k{opacity:0}
+.bitem:hover .blogo .c{opacity:1}
+.bitem:hover .blogo img{transform:scale(1.06)}
+.binfo{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.bitem .nm{font:500 15px/1.3 var(--body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bitem .fl{font:500 12.5px/1 var(--body);color:var(--muted);white-space:nowrap}
+.bitem .cat{position:absolute;top:14px;left:18px;font:500 11px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);opacity:0;transform:translateY(-4px);transition:opacity .5s var(--ease),transform .6s var(--ease)}
+.bitem .cat{display:none}
+.bgrid .empty{grid-column:1/-1;padding:40px 18px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.bmore{display:flex;justify-content:center;margin-top:28px}
+.mbtn{border:1px solid var(--ink);background:none;color:var(--ink);font:500 15px/1 var(--body);padding:15px 26px;border-radius:999px;cursor:pointer;transition:background .5s var(--ease),color .5s var(--ease)}
+.mbtn:hover{background:var(--ink);color:#fff}
+@media (max-width:1100px){.bgrid{grid-template-columns:repeat(4,1fr)}}
+@media (max-width:700px){.bgrid{grid-template-columns:repeat(2,1fr)}.blogo{height:76px}.bitem{padding:14px 14px 12px}.binfo{flex-direction:column;gap:4px;align-items:flex-start}.bitem .cat{display:none}.chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1*var(--pad));padding:0 var(--pad)}.chips::-webkit-scrollbar{display:none}.chip{flex:none}}
+@media (hover:none){.blogo .k{opacity:0}.blogo .c{opacity:1}}
+@media (max-width:700px){.news-head .ctrl{display:none}}
+
+/* Mapa interactivo (MapVX, el mismo de la web actual) */
+.imhead{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:26px}
+.imhead .d{font-size:clamp(36px,4vw,60px);margin:0}
+.imhead p{margin:0;max-width:34ch;font:300 17px/1.5 var(--body);color:var(--muted)}
+.imap{position:relative;height:clamp(520px,62vh,720px);border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#EEF0F2;margin-bottom:clamp(56px,7vw,96px)}
+.imap iframe{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;transition:opacity 1s var(--ease)}
+.imap.ld iframe{opacity:1}
+.imgo{position:absolute;inset:0;border:0;background:transparent;cursor:pointer;display:none}
+.imgo span{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#fff;font:500 14px/1 var(--body);padding:13px 20px;border-radius:999px;white-space:nowrap}
+.vgrid{grid-template-columns:1fr}
+.info{display:grid;grid-template-columns:1fr 1.3fr;grid-template-rows:auto 1fr;gap:0 clamp(28px,5vw,80px);align-items:start}.info .d{grid-column:1;grid-row:1}.info>.btn{grid-column:1;grid-row:2;justify-self:start}.info dl{grid-column:2;grid-row:1/3}
+@media (max-width:860px){.info{grid-template-columns:1fr}.info .d,.info>.btn,.info dl{grid-column:1;grid-row:auto}}
+@media (max-width:700px){.imhead{flex-direction:column;align-items:flex-start;gap:10px}.imap{height:72vh;margin-left:calc(-1*var(--pad));margin-right:calc(-1*var(--pad));border-radius:0;border-left:0;border-right:0}.imgo{display:block}.imap.on .imgo{display:none}}
+
+/* Nuestras marcas: 3 carriles */
+.mrows{display:grid;gap:clamp(6px,1vw,14px)}
+.mrows .lg{height:74px;padding:0 clamp(22px,2.4vw,38px)}
+.marquee.rv{animation-direction:reverse}
+/* Filtro por piso */
+.fchips{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.fchip{font:500 13px/1 var(--body);padding:9px 14px;border-radius:999px;border:1px solid transparent;background:none;color:var(--muted);cursor:pointer;transition:color .4s var(--ease),border-color .4s var(--ease)}
+.fchip:hover{color:var(--ink)}
+.fchip[aria-pressed="true"]{color:var(--ink);border-color:var(--ink)}
+.brands .imhead{margin-top:clamp(64px,8vw,112px)}
+.brands .imap{margin-bottom:0}
+/* Beneficios ¡appa! */
+.appa{padding:clamp(80px,9vw,140px) 0;background:var(--paper)}
+.agrid{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(32px,5vw,88px);align-items:center}
+.atx .d{font-size:clamp(40px,4.4vw,68px);margin-bottom:18px}
+.atx>p{font:300 18px/1.55 var(--body);color:var(--muted);max-width:60ch;margin:0 0 30px}
+.alist{list-style:none;margin:0 0 34px;padding:0;border-top:1px solid var(--line)}
+.alist li{display:grid;grid-template-columns:1fr 1.3fr;gap:20px;padding:18px 0;border-bottom:1px solid var(--line)}
+.alist b{font:600 16px/1.35 var(--body)}
+.alist span{font:300 15px/1.5 var(--body);color:var(--muted)}
+.abtns{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.store{font:500 14px/1 var(--body);color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:4px;transition:border-color .4s var(--ease)}
+.store:hover{border-color:var(--ink)}
+.aph{position:relative;border-radius:4px;overflow:hidden;aspect-ratio:4/5}
+.aph .zm{position:absolute;inset:0}
+.aph img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.16,1,.3,1)}
+.aph:hover img{transform:scale(1.05)}
+.abig{position:absolute;left:clamp(18px,2vw,28px);bottom:clamp(18px,2vw,28px);background:var(--cta);color:#fff;border-radius:4px;padding:20px 24px 18px;display:grid;gap:4px}
+.abig .d{font-size:clamp(56px,6vw,96px);line-height:.9}
+.abig span{font:500 14px/1.2 var(--body)}
+.sgrid{grid-template-columns:1fr}
+.news{margin-top:0}
+.aph{aspect-ratio:auto;height:clamp(420px,40vw,580px)}
+/* Newsletter */
+.nl p{margin:0 0 14px;opacity:.75;font:300 15px/1.5 var(--body)}
+.nlf{display:flex;border-bottom:1px solid rgba(255,255,255,.35);max-width:340px}
+.nlf input{flex:1;background:none;border:0;color:inherit;font:400 16px/1 var(--body);padding:12px 0;outline:none}
+.nlf input::placeholder{color:inherit;opacity:.55}
+.nlf button{background:none;border:0;color:inherit;cursor:pointer;padding:0 4px;transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.nlf button:hover{transform:translateX(4px)}
+.nlok{opacity:.85}
+.fgrid{grid-template-columns:1.2fr 1fr 1fr 1.3fr}
+@media (max-width:1100px){.fgrid{grid-template-columns:1fr 1fr}}
+@media (max-width:860px){.agrid{grid-template-columns:1fr}.aph{height:320px}.alist li{grid-template-columns:1fr;gap:4px}}
+@media (max-width:700px){.mrows .lg{height:56px;padding:0 16px}.fgrid{grid-template-columns:1fr}.fchips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-left:calc(-1*var(--pad));margin-right:calc(-1*var(--pad));padding:0 var(--pad)}.fchip{flex:none}}
+
+/* Ajustes noche */
+.mwrap{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%)}
+.circ{width:44px;height:44px}
+.circ svg{width:15px;height:15px}
+.ncard{transition:width .9s cubic-bezier(.77,0,.18,1),height .9s cubic-bezier(.77,0,.18,1)}
+.ncard>img{transition:transform .9s cubic-bezier(.77,0,.18,1),opacity .8s var(--ease)}
+.ncard.on:hover img,.ncard.hov img{transform:scale(1.06)}
+.store{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:#fff;border:0;border-radius:12px;padding:9px 16px 9px 13px;text-decoration:none;transition:transform .5s cubic-bezier(.16,1,.3,1),background .4s var(--ease)}
+.store:hover{transform:translateY(-2px);background:#000}
+.store span{display:grid;font:600 15px/1.1 var(--body);letter-spacing:-.01em}
+.store small{font:400 10px/1.2 var(--body);letter-spacing:.02em;opacity:.8}
+.abtns{gap:12px}
+.abtns .btn{margin-right:8px}
+.bbar{flex-direction:column;align-items:flex-start;gap:22px}
+.bbar .find{width:100%;flex:none}
+.bbar .chips{gap:6px}
+.bbar .fchips{margin-top:-8px}
+@media (max-width:700px){.mwrap{-webkit-mask-image:none;mask-image:none}.bbar .chips{width:auto;align-self:stretch}}
+
+/* Ondas del DOT */
+.hero,.news,footer{position:relative}
+.wv{position:absolute;left:0;right:0;height:clamp(34px,5.2vw,86px);pointer-events:none;z-index:3;line-height:0}
+.wv svg{width:100%;height:100%;display:block}
+.wv path{fill:var(--c)}
+.wv path.b{opacity:.45}
+.wv-top{top:-1px}
+/* con zoom del navegador el borde de la sección cae en medio píxel y se mezclaban el oscuro y el color de la ola: se veía una línea.
+   El fondo oscuro arranca unos píxeles adentro, debajo de la ola, y el borde queda del mismo color que la sección vecina */
+.news{background:linear-gradient(#fff 0 10px,var(--dark) 10px calc(100% - 10px),var(--bg) calc(100% - 10px))}
+footer{background:linear-gradient(var(--paper) 0 10px,var(--char) 10px)}
+.wv-bot{bottom:-1px;transform:scaleY(-1) scaleX(-1)}
+.news{padding-top:clamp(120px,12vw,190px);padding-bottom:clamp(110px,11vw,170px)}
+footer{padding-top:clamp(110px,10vw,150px)}
+.visit{border-top:0}
+/* Cinta: fade corto y a los dos lados */
+.mrows{grid-template-columns:minmax(0,1fr)}
+.mwrap{min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 4%,#000 96%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 4%,#000 96%,transparent 100%)}
+/* Novedades: agranda y hace zoom en el mismo gesto */
+.ncard{transition:width .7s cubic-bezier(.7,0,.2,1),height .7s cubic-bezier(.7,0,.2,1)}
+.ncard>img{width:var(--on,100%);max-width:none;left:50%;right:auto;margin:0;transform:translateX(-50%);transform-origin:50% 50%;transition:transform .7s cubic-bezier(.7,0,.2,1),opacity .6s var(--ease)}
+.ncard.on:hover>img,.ncard.hov>img{transform:translateX(-50%) scale(1.08)}
+/* Buscá tu marca: un solo lenguaje */
+.fchips{display:inline-flex;flex-wrap:nowrap;gap:2px;padding:4px;border:1px solid var(--line);border-radius:999px;background:var(--paper);margin-top:0}
+.fchip{border:0;border-radius:999px;padding:9px 15px;color:var(--muted);transition:background .45s var(--ease),color .45s var(--ease)}
+.fchip:hover{color:var(--ink)}
+.fchip[aria-pressed="true"]{background:var(--ink);color:#fff;border:0}
+.bbar .fchips{margin-top:-6px}
+.chip:hover{border-color:var(--ink);background:var(--paper)}
+.mbtn{display:inline-flex;align-items:center;gap:10px;border-color:var(--line);transition:border-color .45s var(--ease),background .45s var(--ease),color .45s var(--ease)}
+.mbtn:hover{background:var(--paper);color:var(--ink);border-color:var(--ink)}
+.mbtn::after{content:"";width:8px;height:8px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .5s var(--ease)}
+.mbtn.open::after{transform:translateY(2px) rotate(-135deg)}
+@media (max-width:700px){.mwrap{-webkit-mask-image:none;mask-image:none}.fchips{max-width:100%;overflow-x:auto;scrollbar-width:none}.fchip{flex:none}}
+
+/* Ronda 21:51 */
+.wv path.b{display:none}
+.hero .wv{height:clamp(22px,3vw,48px)}
+.ncard.past.prev{pointer-events:auto;cursor:pointer}
+.ncard.past.prev>*{opacity:1}
+.ncard.past.prev>img{opacity:.55}
+.ncard.past.prev>:not(img){opacity:0}
+.btn::before,.hcta::before{transition:clip-path 1.25s cubic-bezier(.65,0,.2,1)}
+.btn .ar,.hcta .ar,.btn .ar svg,.hcta .ar svg{transition:transform 1.25s cubic-bezier(.65,0,.2,1)}
+.btn,.hcta{transition:color 1s cubic-bezier(.65,0,.2,1)}
+.ask a{background:none!important;transition:color .6s var(--ease),transform .7s var(--ease)}
+.ask a:hover{background:none;color:#fff;transform:scale(1.12)}
+.ask a:hover svg{filter:drop-shadow(0 0 .4px #fff) drop-shadow(0 0 .4px #fff)}
+a.soc{display:inline-flex;align-items:center;gap:12px}
+a.soc svg{width:18px;height:18px;fill:currentColor;flex:none;opacity:.85;transition:opacity .5s var(--ease)}
+a.soc:hover svg{opacity:1}
+
+/* Cómo llegar con Google Maps */
+.vmap{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(32px,5vw,88px);align-items:stretch}
+.gmap{position:relative;border-radius:20px;overflow:hidden;min-height:clamp(380px,42vw,620px);background:#E9EBEE}
+.gmap iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:grayscale(.25) contrast(1.02)}
+.vtx{align-self:center}
+.vtx .eyb{font:500 11px/1 var(--body);letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin:0 0 18px}
+.vtx .d{font-size:clamp(44px,4.6vw,76px);margin:0 0 18px}
+.vaddr{font:300 18px/1.55 var(--body);margin:0 0 28px;max-width:34ch}
+.vtx dl{margin:0 0 30px;display:grid;gap:14px}
+.vtx dt{font:500 11px/1 var(--body);letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+.vtx dd{margin:0;font:300 16px/1.5 var(--body)}
+.vpark{border-top:1px solid var(--line);padding-top:24px;margin:0 0 32px}
+.vpark h3{font:500 20px/1.3 var(--body);margin:0 0 10px}
+.vpark p{font:300 16px/1.6 var(--body);margin:0 0 10px;max-width:46ch}
+.vpark small{font:400 13px/1.5 var(--body);color:var(--muted)}
+@media (max-width:860px){.vmap{grid-template-columns:1fr;row-gap:0}.gmap{min-height:360px;order:2;margin:0 0 32px}.vtx{display:contents}.vtx>*{order:3}.vtx>.d,.vtx>.vaddr{order:1}.vtx>.vaddr{margin-bottom:24px}.vtx .btn{justify-self:start}}
+/* newsletter: nombre + mail */
+.nlf{flex-wrap:wrap}.nlf input#nln{flex:0 0 100%;border-bottom:1px solid rgba(255,255,255,.2)}
+
+/* ¡appa! logo en el título */
+.appalogo{display:inline-block;height:.82em;width:auto;vertical-align:-.04em;margin-left:.08em}
+/* Novedades con piezas verticales */
+.ncard.pz{background:#1c1816}
+.ncard.pz::before{content:"";position:absolute;inset:-40px;background:var(--p) center/cover;filter:blur(30px) brightness(.5) saturate(1.15);transform:scale(1.15)}
+.ncard.pz::after{background:linear-gradient(180deg,rgba(20,14,12,0) 70%,rgba(20,14,12,.55) 100%)}
+.ncard.pz>img{left:0;right:0;width:100%;margin:0;object-fit:contain;transform:none;z-index:1;padding:18px 0}
+.ncard.pz.on:hover>img,.ncard.pz.hov>img{transform:scale(1.035)}
+.ncard.pz>.in{display:none}
+.ncard .nmore{position:absolute;left:18px;bottom:18px;z-index:3;font:500 13px/1 var(--body);color:#fff;padding:10px 16px;border-radius:999px;background:rgba(20,14,12,.68);border:1px solid rgba(255,255,255,.18);opacity:0;transform:translateY(6px);transition:opacity .6s var(--ease),transform .7s var(--ease);pointer-events:none}
+.ncard.on .nmore,.ncard.hov .nmore{opacity:1;transform:none}
+.ncard.on{cursor:pointer}
+.ncard.past.prev>.nmore{opacity:0}
+.ncard.past.prev::before{opacity:.5}
+/* Modal de detalle */
+.nmodal{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:24px}
+.nmodal[hidden]{display:none}
+.nm-bg{position:absolute;inset:0;background:rgba(20,14,12,.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;transition:opacity .6s var(--ease)}
+.nm-box{position:relative;width:min(1040px,100%);max-height:calc(100vh - 48px);background:var(--paper);color:var(--ink);border-radius:20px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr);overflow:hidden;opacity:0;transform:translateY(24px) scale(.98);transition:opacity .6s var(--ease),transform .8s cubic-bezier(.16,1,.3,1)}
+.nmodal.open .nm-bg{opacity:1}
+.nmodal.open .nm-box{opacity:1;transform:none}
+.nm-img{background:#ECEEF0;display:grid;place-items:center;padding:28px;max-height:calc(100vh - 48px)}
+.nm-img img{max-width:100%;max-height:calc(100vh - 104px);width:auto;height:auto;border-radius:8px;box-shadow:0 10px 30px rgba(0,0,0,.12)}
+/* desktop: a la izquierda solo la pieza, de borde a borde, sin fondo gris ni sombra */
+@media (min-width:761px){
+  .nm-box{grid-template-columns:auto minmax(0,1fr);width:min(1080px,100%)}
+  .nm-img{padding:0;background:none;display:block;max-height:none}
+  .nm-img img{display:block;height:min(calc(100vh - 48px),720px);width:auto;max-width:48vw;object-fit:cover;border-radius:0;box-shadow:none}
+}
+.nm-tx{padding:clamp(28px,4vw,56px);overflow:auto;max-height:calc(100vh - 48px)}
+.nm-tx .when{font:500 15px/1.4 var(--body);color:var(--muted);display:block;margin-bottom:12px}
+.nm-tx h3{font:400 clamp(28px,2.8vw,42px)/1.08 var(--body);letter-spacing:-.025em;margin:0 0 22px}
+.nm-body p{font:300 16px/1.6 var(--body);margin:0 0 12px}
+.nm-body h4{font:600 15px/1.3 var(--body);color:var(--ink);margin:28px 0 8px}
+.nm-body .stores{font:400 15px/1.7 var(--body)}
+.nm-x{position:absolute;top:14px;right:14px;z-index:2;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--paper);color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:background .5s var(--ease),color .5s var(--ease)}
+.nm-x:hover{background:var(--ink);color:#fff}
+@media (max-width:760px){.nmodal{padding:0;place-items:end stretch}.nm-box{grid-template-columns:1fr;border-radius:20px 20px 0 0;max-height:92vh;overflow:auto}.nm-img{max-height:none;padding:20px}.nm-img img{max-height:60vh}.nm-tx{max-height:none;overflow:visible}}
+/* Pop-up de newsletter, suave */
+.nlpop{position:fixed;left:24px;bottom:24px;z-index:150;width:min(380px,calc(100vw - 24px));background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:20px;padding:28px 26px 26px;box-shadow:0 24px 60px rgba(20,14,12,.18);opacity:0;transform:translateY(24px);transition:opacity .7s var(--ease),transform .9s cubic-bezier(.16,1,.3,1)}
+.nlpop.open{opacity:1;transform:none}
+.nlpop[hidden]{display:none}
+.nlpop .eyb{font:500 11px/1 var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}
+.nlpop h3{font:400 30px/1.05 var(--display,var(--body));margin:0 0 8px}
+.nlp-p{font:300 15px/1.5 var(--body);margin:0 0 18px;max-width:30ch}
+.nlp-f{display:grid;gap:10px}
+.nlp-f input{font:400 15px/1 var(--body);padding:14px 16px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);outline:none;transition:border-color .4s var(--ease)}
+.nlp-f input:focus{border-color:var(--ink)}
+.nlp-f .btn{justify-self:start;margin-top:6px}
+.nlp-ok{font:400 16px/1.5 var(--body);margin:0}
+.nlp-x{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;border:0;background:none;color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:background .4s var(--ease)}
+.nlp-x:hover{background:rgba(0,0,0,.06)}
+@media (max-width:700px){.nlpop{left:12px;right:12px;bottom:12px;width:auto}}
+
+/* ¡appa! vectorial: la altura de la "a" iguala la mayúscula */
+.appalogo{height:1.12em;vertical-align:-.33em;margin-left:.1em}
+/* Novedades: Ver detalle dentro del texto */
+.ncard .in .nmore{position:static;display:inline-flex;align-items:center;gap:4px;margin-top:18px;padding:0;background:none;border:0;border-bottom:1px solid rgba(255,255,255,.55);border-radius:0;backdrop-filter:none;-webkit-backdrop-filter:none;font:500 14px/1.6 var(--body);opacity:0;transform:translateY(6px)}
+.ncard.on .in .nmore,.ncard.hov .in .nmore{opacity:1;transform:none}
+/* Cómo llegar, más liviano */
+.vaddr{margin:0 0 36px;max-width:none}
+.vhours h3{font:500 11px/1 var(--body);letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin:0 0 14px}
+.vhours dl{margin:0 0 32px;display:block}
+.vhours dl>div{display:grid;grid-template-columns:130px 1fr;gap:6px 24px;padding:16px 0;border-top:1px solid var(--line)}
+.vhours dl>div:last-child{border-bottom:1px solid var(--line)}
+.vhours dt{font:500 15px/1.5 var(--body);color:var(--ink);letter-spacing:0;text-transform:none;margin:0;grid-row:span 2}
+.vhours dd{grid-column:2;margin:0;font:300 15px/1.5 var(--body);display:flex;justify-content:space-between;gap:16px}
+.vhours dd span{font-weight:500;white-space:nowrap}
+.vpark{display:flex;align-items:center;gap:14px;margin:0 0 32px;border-top:0;padding-top:0;font:300 15px/1.5 var(--body)}
+.vpark b{font-weight:600}
+.vpark .pk{flex:none;width:34px;height:34px;border-radius:9px;background:var(--ink);color:#fff;display:grid;place-items:center;font:600 17px/1 var(--body)}
+@media (max-width:560px){.vhours dl>div{grid-template-columns:1fr}.vhours dt{grid-row:auto}.vhours dd{grid-column:1}}
+/* Armá tu plan: el caminito */
+body{overflow-x:clip}
+.plan{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(40px,7vw,128px);align-items:start}
+.plan-l{position:sticky;top:clamp(90px,12vh,130px)}
+.plan-l h2{display:grid;margin:0}.plan-l h2 .d{font-size:clamp(40px,4.2vw,68px)}
+.plan-l>p{font:300 18px/1.55 var(--body);max-width:36ch;margin:18px 0 0}
+.plan-ph{position:relative;margin-top:36px;height:min(52vh,520px);border-radius:16px;overflow:hidden;background:#E9EBEE}
+.plan-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity 1.1s var(--ease),transform 1.8s cubic-bezier(.16,1,.3,1)}
+.plan-ph img.on{opacity:1;transform:none}
+/* con JS: cortina vertical (la foto nueva entra desde abajo al bajar y desde arriba al subir) */
+.plan-ph.cur img{opacity:1;transform:none;transition:none;visibility:hidden;will-change:clip-path,transform}
+.plan-ph.cur img.vis{visibility:visible}
+.tl{position:relative;list-style:none;margin:0;padding:clamp(8px,6vh,64px) 0 clamp(40px,10vh,120px) 52px}
+.tl-track,.tl-fill{position:absolute;left:7px;top:calc(clamp(8px,6vh,64px) + 10px);bottom:calc(clamp(40px,10vh,120px) + 40px);width:1px}
+.tl-track{background:var(--line)}
+.tl-fill{background:var(--ink);transform-origin:top;transform:scaleY(0)}
+.stop{position:relative;padding-bottom:clamp(90px,16vh,170px)}
+.stop:last-child{padding-bottom:0}
+.stop::before{content:"";position:absolute;left:-52px;top:3px;width:15px;height:15px;border-radius:50%;border:1px solid #C4C7CC;background:var(--bg,#F6F7F8);transition:background .6s var(--ease),border-color .6s var(--ease),transform .7s cubic-bezier(.3,1.5,.5,1)}
+.stop .t{display:block;font:500 15px/1 var(--body);color:var(--muted);margin-bottom:14px}
+.stop h3{font:400 clamp(26px,2.6vw,40px)/1.1 var(--body);letter-spacing:-.025em;margin:0 0 14px;max-width:18ch}
+.stop p{font:300 17px/1.6 var(--body);margin:0;max-width:40ch;color:#55585C}
+.stop .link{display:inline-flex;margin-top:18px}
+.stop .mph{display:none}
+.js-tl .stop>*{opacity:.28;transition:opacity .9s var(--ease)}
+.js-tl .stop.on>*{opacity:1}
+.stop.on::before{background:var(--ink);border-color:var(--ink);transform:scale(1.1)}
+@media (max-width:860px){
+  .plan{grid-template-columns:1fr;gap:28px}
+  .plan-l{position:static}
+  .plan-ph{display:none}
+  .tl{padding:8px 0 0 40px}
+  .tl-track,.tl-fill{left:7px;top:18px;bottom:40px}
+  .stop::before{left:-40px}
+  .stop{padding-bottom:64px}
+  .stop .mph{display:block;margin-top:20px;border-radius:14px;overflow:hidden;aspect-ratio:4/3}
+  .stop .mph img{width:100%;height:100%;object-fit:cover}
+}
+
+/* ¡appa! más medido */
+.appalogo{height:.8em;vertical-align:-.145em;margin-left:.08em}
+/* Horarios: tres datos grandes */
+.vnow{display:flex;align-items:center;gap:10px;margin:-14px 0 28px;font:400 15px/1.4 var(--body);color:#55585C}
+.vnow b{font-weight:600;color:var(--ink)}
+.vdot{width:8px;height:8px;border-radius:50%;background:#2f9e62;box-shadow:0 0 0 0 rgba(47,158,98,.45);animation:vpulse 2.4s ease-out infinite}
+.vnow.off .vdot{background:#B3B6BB;animation:none}
+@keyframes vpulse{70%{box-shadow:0 0 0 8px rgba(47,158,98,0)}100%{box-shadow:0 0 0 0 rgba(47,158,98,0)}}
+.vhrs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0 0 34px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.vhrs>div{padding:22px 20px 22px 0}
+.vhrs>div+div{padding-left:20px;border-left:1px solid var(--line)}
+.vhrs dt{font:500 14px/1.3 var(--body);color:var(--ink);margin:0 0 10px}
+.vhrs .hn{margin:0;font:400 clamp(40px,3.6vw,56px)/.9 var(--display);letter-spacing:.01em;color:var(--ink);white-space:nowrap}
+.vhrs .hn i{font-style:normal;color:#B3B6BB;margin:0 .06em}
+.vhrs .hn small{font:500 15px/1 var(--body);margin-left:6px;color:var(--muted)}
+.vhrs .hc{margin:10px 0 0;font:300 14px/1.45 var(--body);color:#55585C}
+@media (max-width:560px){.vhrs{grid-template-columns:1fr}.vhrs>div{padding:18px 0}.vhrs>div+div{padding-left:0;border-left:0;border-top:1px solid var(--line)}}
+/* Pop-up: foto arriba, campos livianos */
+.nlpop{padding:0;overflow:hidden;border:0;isolation:isolate;width:min(360px,calc(100vw - 24px))}
+.nlp-ph{height:140px;overflow:hidden;border-radius:20px 20px 0 0}
+.nlp-ph img{display:block}
+.nlp-ph img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 1.6s cubic-bezier(.16,1,.3,1)}
+.nlpop.open .nlp-ph img{transform:none}
+.nlp-x{top:12px;right:12px;width:34px;height:34px;background:rgba(255,255,255,.92);color:var(--ink)}
+.nlp-x:hover{background:#fff}
+.nlp-in{padding:24px 26px 22px}
+.nlpop h3{font:400 34px/1 var(--display);text-transform:uppercase;letter-spacing:.01em;margin:0 0 8px}
+.nlp-p{margin:0 0 16px;max-width:32ch}
+.nlp-f{gap:0}
+.nlp-f input{border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;padding:13px 0;font-size:15px}
+.nlp-f input:focus{border-color:var(--ink)}
+.nlp-f .btn{margin-top:20px}
+.nlp-legal{margin:14px 0 0;font:400 12px/1.4 var(--body);color:var(--muted)}
+.nlp-ok{margin:4px 0 0;display:grid;gap:4px}
+.nlp-ok b{font:400 30px/1 var(--display);text-transform:uppercase;letter-spacing:.01em}
+.nlp-ok span{font:300 15px/1.5 var(--body)}
+.vhrs dt{text-transform:none!important;letter-spacing:0!important}
+@media (max-width:560px){.vhrs>div{display:grid;grid-template-columns:1fr auto;column-gap:16px;align-items:center}.vhrs dt{grid-column:1;margin:0}.vhrs .hc{grid-column:1;margin:4px 0 0}.vhrs .hn{grid-column:2;grid-row:1/span 2;font-size:44px}}
+.nlp-ok[hidden],.nlp-f[hidden],.nlp-legal[hidden]{display:none}
+/* Mapas: no atrapan la rueda hasta que se activan */
+.mapx .imgo{display:block;z-index:2}
+.mapx.on .imgo{display:none}
+.mapx .imgo span{opacity:0;transform:translate(-50%,8px);transition:opacity .35s var(--ease),transform .35s var(--ease);font-weight:500}
+.mapx .imgo span b{font-weight:500}
+.mapx:hover .imgo span,.mapx .imgo:focus-visible span{opacity:1;transform:translate(-50%,0)}
+.m-m{display:none}
+@media (hover:none),(max-width:700px){.m-m{display:inline}.m-d{display:none}.mapx .imgo span{opacity:1;transform:translate(-50%,0)}}
+/* Botones de un solo color: naranja (o negro), flecha sin círculo que sale y vuelve a entrar */
+.btn,.hcta{padding:15px 24px 15px 26px;gap:10px;transition:background-color .5s cubic-bezier(.16,1,.3,1),color .5s}
+.btn::before,.hcta::before{display:none}
+.btn .ar,.hcta .ar{width:16px;height:16px;background:none;color:currentColor;overflow:hidden;border-radius:0;transition:none}
+.btn .ar svg,.hcta .ar svg{transition:none}
+.btn:hover .ar svg,.hcta:hover .ar svg,.btn:focus-visible .ar svg{transform:none;animation:arw .7s cubic-bezier(.65,0,.2,1)}
+@keyframes arw{0%{transform:none}45%{transform:translate(120%,-120%)}46%{transform:translate(-120%,120%)}100%{transform:none}}
+.btn:hover,.hcta:hover{background:#E07A14}
+.btn.dark{background:var(--ink);color:#fff}
+.btn.dark:hover{background:#000}
+@media (prefers-reduced-motion:reduce){.btn:hover .ar svg,.hcta:hover .ar svg{animation:none}}
+/* Novedades con las piezas horizontales: la card toma la proporción de la pieza y no lleva texto encima */
+.ncard.hz{height:calc(var(--on,660px) * .5628)}
+.ncard.hz::after{display:none}
+.ncard.hz>img{width:auto;height:100%;aspect-ratio:1672/941;left:50%;transform:translateX(-50%);object-fit:cover}
+.ncard.hz.on:hover>img,.ncard.hz.hov>img{transform:translateX(-50%) scale(1.03)}
+.ncard.hz .in{padding:16px}
+.ncard.hz .in>:not(.nmore){position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ncard.hz .in .nmore{margin:0;padding:10px 16px;border:0;border-radius:999px;background:rgba(20,14,12,.76);font:500 13px/1 var(--body);color:#fff}
+.ncard.hz:not(.on):not(.hov) .in{opacity:0}
+.ncard.hz .in{left:auto;right:0;bottom:0;top:auto}
+@media (hover:hover) and (pointer:fine){.ncard.hz .in{opacity:0;transform:translateY(6px);transition:opacity .4s var(--ease),transform .4s var(--ease)}.ncard.hz.on:hover .in{opacity:1;transform:none}}
+@media (hover:none),(max-width:700px){.ncard.hz .in{top:0;bottom:auto;padding:10px}.ncard.hz .in .nmore{padding:7px 11px;font-size:11px}}
+/* ¡appa!: los dos celulares flotando */
+.aph.aphn{overflow:visible;aspect-ratio:auto;height:auto;display:grid;place-items:center;background:none}
+.aphn img{width:min(100%,460px);height:auto;object-fit:contain;animation:afloat 6s ease-in-out infinite;transition:none}
+.aph.aphn:hover img{transform:none}
+@keyframes afloat{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -14px;rotate:-1.2deg}}
+@media (prefers-reduced-motion:reduce){.aphn img{animation:none}}
+@media (max-width:900px){.aph.aphn{height:auto}.aphn img{width:min(78vw,380px)}}
+/* Servicios: todos iguales, 5 por fila */
+.slist{grid-template-columns:repeat(5,minmax(0,1fr))}
+.slist li{grid-template-columns:1fr;row-gap:6px;padding:30px 28px 30px 0;align-content:start}
+.slist svg{grid-row:auto;margin-bottom:10px}
+@media (max-width:1024px){.slist{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.slist{grid-template-columns:1fr}.slist li{grid-template-columns:28px 1fr;column-gap:16px;padding:22px 0}.slist svg{grid-row:span 2;margin:0}}
+/* Armá tu plan: caminito en naranja (prueba) */
+.tl-fill{background:var(--cta)}
+.stop.on::before{background:var(--cta);border-color:var(--cta)}
+/* ¡appa!: flotan solos y además se mueven con el scroll y el mouse (como los objetos 3D de Alto Palermo) */
+.aphn{perspective:1200px}
+.apar{will-change:transform;transform-style:preserve-3d}
+.afl{animation:afloat 6s ease-in-out infinite}
+.aphn img{animation:none}
+@media (prefers-reduced-motion:reduce){.afl{animation:none}}
+/* ===== Pasada mobile 08/12 ===== */
+/* chips: el hover pegado del touch ya no pisa al activo */
+.chip[aria-pressed="true"],.chip[aria-pressed="true"]:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+/* flecha de los botones: diagonal que se acuesta, como antes */
+.btn:hover .ar svg,.hcta:hover .ar svg,.btn:focus-visible .ar svg{animation:none;transform:rotate(45deg)}
+.btn .ar svg,.hcta .ar svg{transition:transform .7s cubic-bezier(.16,1,.3,1)}
+/* ¡appa!: badges de tiendas más chicos que el CTA */
+.store{padding:7px 13px 7px 11px;gap:8px;border-radius:10px}
+.store svg{width:16px;height:16px}
+.store span{font-size:13px}
+.store small{font-size:9px}
+/* ¡appa! mobile: badges centrados debajo de los celulares, sin el botón largo */
+.amob{display:none}
+.fcon a{color:inherit;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .6s cubic-bezier(.16,1,.3,1)}.fcon a:hover{background-size:100% 1px}
+@media (max-width:860px){.atx .abtns{display:none}.amob{display:flex;justify-content:center;gap:12px;margin-top:22px;position:relative;z-index:1}.amob .store{padding:9px 16px 9px 13px;gap:10px;border-radius:12px}.amob .store svg{width:20px;height:20px}.amob .store span{font-size:15px}.amob .store small{font-size:10px}}
+@media (max-width:700px){
+  .dsk{display:none}
+  .atx>p{margin-bottom:22px}
+  .abtns .btn{flex:1 0 100%;justify-content:space-between;margin:0 0 4px}
+  .aph.aphn{margin-top:8px;padding-bottom:0}
+  .aphn img{width:min(64vw,300px)}
+}
+/* Lo nuevo en mobile: menos aire muerto y detalle que se lee entero */
+@media (max-width:700px){
+  .news{padding-top:96px;padding-bottom:80px}
+  .nprog{margin-top:28px}
+  .nm-box{max-height:94vh;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+  .nm-img{padding:16px 16px 0;background:var(--paper)}
+  .nm-img img{max-height:none;width:100%;border-radius:10px;box-shadow:none}
+  .nm-x{top:24px;right:24px;width:38px;height:38px;background:rgba(255,255,255,.92)}
+  .nm-tx{padding:22px 22px 36px}
+  .nm-tx h3{font-size:28px;margin-bottom:16px}
+}
+/* mapa en mobile: velo suave y aviso centrado, no tapa los botones del mapa */
+@media (hover:none),(max-width:700px){
+  .mapx .imgo{background:rgba(20,14,12,.16)}
+  .mapx .imgo span{top:50%;bottom:auto;transform:translate(-50%,-50%)!important}
+}
+/* Todo para tu visita sobre el negro del DOT (el mismo de Lo nuevo) */
+.svc{position:relative;overflow:hidden;color:#fff;padding:clamp(110px,11vw,170px) 0 clamp(100px,10vw,160px);
+  /* olas como Lo nuevo; el oscuro arranca unos px adentro para que con zoom no aparezca una línea en el borde */
+  background:linear-gradient(var(--paper) 0 10px,var(--dark) 10px calc(100% - 10px),var(--paper) calc(100% - 10px))}
+.svc .svc-head p{color:rgba(255,255,255,.72)}
+.svc .slist{border-top-color:rgba(255,255,255,.14)}
+.svc .slist li{border-bottom-color:rgba(255,255,255,.14)}
+.svc .sic,.svc .slist .sic svg{color:#fff}
+.svc .slist .pm-ico{color:rgba(255,255,255,.85)}
+.svc .spl{color:rgba(255,255,255,.85)}
+.svc .sdet span{color:rgba(255,255,255,.68)}
+.svc .sbtn:focus-visible{outline-color:#fff}
+.svc .shelp{color:rgba(255,255,255,.86)}
+.svc .shelp a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+@media (min-width:701px){.shelp{text-align:center;margin-top:48px}}
+/* ¡appa! en desktop: celulares más chicos; las tiendas debajo de "Conocé ¡appa!" (Mati, 10/12) */
+@media (min-width:861px){
+  .aphn img{width:clamp(250px,25vw,360px)}
+  .atx .abtns{display:grid;grid-template-columns:auto auto;justify-content:start;gap:12px}
+  .atx .abtns .btn{grid-column:1/-1;justify-self:start;margin:0 0 4px}
+}
+html,body{overscroll-behavior-x:none}
+/* el gris de Marcas → Armá tu plan termina con una ola suave hacia el blanco de ¡appa! */
+.chap{position:relative;padding-bottom:clamp(70px,7vw,110px)}
+.wv-soft{height:clamp(18px,2.6vw,42px)}
+/* Lo nuevo en desktop = la misma animación que Antara (medida en antara.com.mx, 09/12):
+   la activa se alinea con el título y las anteriores quedan en el margen, enteras y sin fundido;
+   ancho .5s cubic-bezier(.22,1,.36,1), carril .66s cubic-bezier(.4,0,0,1) (su scroll suave),
+   al hover la card sube 4px y la foto hace zoom 1.05 en 1.2s */
+@media (min-width:701px){
+  .ntrack{transition:transform .66s cubic-bezier(.4,0,0,1)}
+  .ncard{transition:width .5s cubic-bezier(.22,1,.36,1),height .5s cubic-bezier(.22,1,.36,1),translate .5s cubic-bezier(.22,1,.36,1)}
+  .ncard:hover{translate:0 -4px}
+  .ncard>img{transition:transform 1.2s cubic-bezier(.22,1,.36,1),opacity .5s cubic-bezier(.22,1,.36,1)}
+  .ncard.on:hover>img,.ncard.hov>img{transform:translateX(-50%) scale(1.05)}
+  .ncard.pz.on:hover>img,.ncard.pz.hov>img{transform:scale(1.05)}
+  .ncard.past,.ncard.past.prev{pointer-events:auto;cursor:pointer;background:#3a2e2a}
+  .ncard.past>*,.ncard.past::after,.ncard.past.prev>*,.ncard.past.prev>img,.ncard.past.prev>:not(img){opacity:1}
+}
+/* Cómo llegar: horarios en filas (día a la izquierda, hora a la derecha), una sola línea entre Locales y Gastronomía */
+/* el mapa de Google ocupa desde el título hasta el botón */
+@media (min-width:861px){.vmap{grid-template-columns:1fr 1fr;align-items:stretch}.gmap{min-height:360px;height:auto}}
+.vhrs2{margin:0 0 30px}
+.vhrs2 .hg{padding:0 0 22px}
+.vhrs2 .hg+.hg{padding:22px 0 0;border-top:1px solid var(--line)}
+.vhrs2 h3{font:600 16px/1.2 var(--body);color:var(--ink);margin:0 0 12px}
+.vhrs2 .hr{display:flex;justify-content:space-between;align-items:baseline;gap:20px;margin:0}
+.vhrs2 .hr+.hr{margin-top:8px}
+.vhrs2 .hr span{font:300 16px/1.4 var(--body);color:#55585C}
+.vhrs2 .hr b{font:400 16px/1.4 var(--body);color:var(--ink);white-space:nowrap}
+.vpark2{display:flex;align-items:center;gap:12px;margin:0 0 34px;padding-top:26px}
+.vpark2 .pk{flex:none;width:32px;height:32px;border-radius:8px;background:var(--ink);color:#fff;display:grid;place-items:center;font:700 16px/1 var(--body)}
+.vpark2 b{display:block;font:600 15px/1.3 var(--body);color:var(--ink)}
+.vpark2 small{display:block;font:300 14px/1.4 var(--body);color:#55585C;margin-top:2px}
+@media (max-width:860px){.gmap{min-height:340px}}
+
+/* Todo para tu visita: título centrado y la bajada debajo */
+.svc-head{flex-direction:column;align-items:center;text-align:center;gap:14px}
+.svc-head p{max-width:none}
+/* Armá tu plan: apertura tipo Melian (Mati, 10/12). Título centrado y los 5 íconos 3D como stickers alrededor:
+   borde blanco, sombra suave en capas, flotan, se mueven con el scroll, se pueden arrastrar (desktop) y llevan a su parada */
+.popen{position:relative;max-width:1440px;margin:0 auto clamp(40px,5vw,80px);height:clamp(480px,44vw,640px)}
+.popen-tx{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(620px,84%);text-align:center;z-index:1;pointer-events:none}
+.popen-tx h2{display:grid;margin:0}.popen-tx h2 .d{font-size:clamp(44px,5vw,84px)}
+.popen-tx p{font:300 18px/1.55 var(--body);margin:16px auto 0;max-width:36ch;color:#55585C}
+.pst{all:unset;box-sizing:border-box;position:absolute;z-index:2;width:var(--w);left:calc(var(--x) - var(--w)/2);top:calc(var(--y) - var(--w)/2);rotate:var(--r);cursor:grab;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
+.pst.grab{cursor:grabbing;z-index:4}
+.pst:focus-visible{outline:2px solid var(--cta);outline-offset:6px;border-radius:24px}
+.ppx{display:block}
+.pst img{display:block;width:100%;height:auto;pointer-events:none;user-select:none;
+  filter:drop-shadow(0 3px 6px rgba(35,29,26,.08)) drop-shadow(0 10px 10px rgba(35,29,26,.07)) drop-shadow(0 24px 14px rgba(35,29,26,.04));
+  animation:pfloat var(--fd,7s) ease-in-out infinite;animation-delay:var(--fdl,0s);transition:scale .5s cubic-bezier(.22,1,.36,1)}
+.pst:nth-of-type(2) img{--fd:8s;--fdl:-2s}.pst:nth-of-type(3) img{--fd:6.5s;--fdl:-4s}.pst:nth-of-type(4) img{--fd:7.5s;--fdl:-1s}.pst:nth-of-type(5) img{--fd:9s;--fdl:-3s}
+.pst:hover img{scale:1.06}
+.pst.grab img{scale:1.1}
+@keyframes pfloat{0%,100%{translate:0 0}50%{translate:0 -10px}}
+@media (prefers-reduced-motion:reduce){.pst img{animation:none}}
+@media (max-width:860px){
+  .popen{height:auto;padding:136px 0 168px;margin:-56px 0 8px}
+  .popen-tx{position:relative;left:auto;top:auto;transform:none;width:auto;margin:0 var(--pad)}
+  .popen-tx h2 .d{font-size:clamp(40px,11vw,56px)}
+  .popen-tx p{font-size:16px;margin-top:12px}
+  /* celular: dos arriba y tres abajo, en filas parejas */
+  .pst{width:96px;cursor:pointer;top:auto;bottom:auto}
+  .pst:nth-of-type(1){left:calc(24% - 48px);top:8px}
+  .pst:nth-of-type(2){left:calc(76% - 48px);top:14px}
+  .pst:nth-of-type(3){left:calc(17% - 48px);bottom:4px}
+  .pst:nth-of-type(4){left:calc(50% - 48px);bottom:-6px}
+  .pst:nth-of-type(5){left:calc(83% - 48px);bottom:6px}
+}
+/* Servicios desplegables */
+.sacc li{display:block;padding:0}
+.sbtn{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:28px 1fr 24px;align-items:center;column-gap:14px;padding:24px 20px 24px 0;cursor:pointer}
+.sbtn:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+.sbtn b{font:500 17px/1.3 var(--body);letter-spacing:-.01em}
+.sic{display:grid;color:var(--acc);transition:transform .8s cubic-bezier(.3,1.5,.5,1)}
+.sic svg{grid-row:auto;margin:0}
+.sbtn:hover .sic{transform:translateY(-3px) rotate(-8deg) scale(1.08)}
+li.open .sic{transform:scale(1.18) rotate(6deg)}
+.spl{display:grid;place-items:center;width:24px;height:24px}
+/* Ícono + / × (componente del kit), copiado del acordeón de Refit (refit.framer.website): el "+" de Phosphor (regular) a 24 px;
+   al abrir (aria-expanded="true") gira 45° y queda "×", en .6 s con la curva medida de Refit. El giro va en el path (no en la caja),
+   así al cerrar queda exactamente igual que al principio */
+.pm-ico{display:block;width:24px;height:24px;fill:currentColor}
+.pm-ico path{transform-box:view-box;transform-origin:50% 50%;transition:transform .6s cubic-bezier(.3,.5,.25,1)}
+[aria-expanded="true"] .pm-ico path{transform:rotate(45deg)}
+
+.sdet{display:grid;grid-template-rows:0fr;transition:grid-template-rows .7s cubic-bezier(.16,1,.3,1)}
+.sdet>div{overflow:hidden}
+.sdet span{display:block;padding:0 24px 22px 42px;font:400 15px/1.55 var(--body);color:var(--muted)}
+li.open .sdet{grid-template-rows:1fr}
+.slist.sacc{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px,4vw,64px);align-items:start}
+@media (max-width:700px){.slist.sacc{grid-template-columns:1fr}.sbtn{padding:20px 0}.sdet span{padding:0 0 18px 42px}}
+/* marcas: ver más / ver menos */
+.bmore{gap:10px;flex-wrap:wrap}
+.mbtn.ghost2{border-color:transparent}.mbtn.ghost2::after{transform:translateY(2px) rotate(-135deg)}
+.slist.sacc{display:block;columns:2;column-gap:clamp(24px,4vw,64px)}
+.slist.sacc li{break-inside:avoid}
+@media (max-width:700px){.slist.sacc{columns:1}}
+.nhint{display:none}
+/* Marcas en mobile: la grilla scrollea adentro, con un velo abajo que avisa que hay más */
+@media (max-width:860px){
+  .bscroll{overflow-y:auto;overscroll-behavior-y:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .bscroll::-webkit-scrollbar{display:none}
+  .bscroll::after{content:"";position:sticky;bottom:0;display:block;height:72px;margin-top:-72px;background:linear-gradient(rgba(246,247,248,0),var(--bg) 92%);pointer-events:none;transition:opacity .6s cubic-bezier(.16,1,.3,1)}
+  .bscroll.end::after{opacity:0}
+  .bmore{display:none}
+}
+/* ===== 08/12 mediodía ===== */
+.fbig{margin-top:clamp(48px,6vw,80px);line-height:0;opacity:1}
+.fbig img{width:clamp(170px,18vw,260px);height:auto;display:block}
+.fbld{position:relative;height:clamp(200px,30vw,440px);margin-top:clamp(-40px,-2vw,-10px);pointer-events:none;-webkit-mask-image:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.35) 40%,#000 100%),linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.35) 40%,#000 100%),linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent);mask-composite:intersect}
+.fbld img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 18%;opacity:.5;filter:saturate(.85)}
+@media (max-width:700px){.fbld{height:240px}.fbld img{object-position:66% 15%}}
+/* servicios con foto */
+.sph{margin:0 24px 16px 42px;border-radius:12px;overflow:hidden;aspect-ratio:16/9;background:#E9EBEE}
+.sph img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.08);transition:transform 1.4s cubic-bezier(.16,1,.3,1)}
+li.open .sph img{transform:none}
+@media (max-width:700px){.sph{margin:0 0 14px 42px}}
+/* pop-up sin foto y más compacto */
+.nlp-in{padding:26px 26px 24px}
+.nlp-mk{display:block;width:30px;height:30px;margin:0 0 14px}
+.nlp-x{background:none;top:14px;right:14px}
+.nlp-x:hover{background:rgba(0,0,0,.06)}
+@media (max-width:700px){
+  .nlpop{left:12px;right:12px;bottom:12px;width:auto;border-radius:18px}
+  .nlp-in{padding:18px 18px 16px}
+  .nlpop h3{font-size:26px;margin:0 0 4px;padding-right:36px}
+  .nlp-p{font-size:14px;margin:0 0 6px}
+  .nlp-mk{display:none}
+  .nlp-f{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:14px}
+  .nlp-f input{padding:11px 0;font-size:15px;min-width:0;width:100%;box-sizing:border-box}
+  .nlp-f .btn{grid-column:1/-1;justify-self:stretch;width:100%;box-sizing:border-box;justify-content:space-between;margin-top:14px;padding:12px 20px}
+}
+/* Pantalla de carga: solo en la primera visita de la sesión. Logo + línea que se llena con la carga real
+   (fuentes, foto y video del hero); después sube como una cortina y arranca la entrada del hero */
+.pre{position:fixed;inset:0;z-index:500;background:#1E1A18;display:grid;place-items:center;clip-path:inset(0 0 0 0);transition:clip-path 1.15s cubic-bezier(.76,0,.24,1)}
+.pre-skip .pre{display:none}
+.pre-in{display:grid;justify-items:center;gap:30px;transition:opacity .6s cubic-bezier(.65,0,.35,1),transform .9s cubic-bezier(.65,0,.35,1)}
+.pre img{width:clamp(120px,13vw,170px);height:auto;opacity:0;transform:translateY(14px);animation:ldIn .8s cubic-bezier(.16,1,.3,1) .05s forwards}
+.pre-bar{display:block;width:clamp(120px,13vw,170px);height:1px;background:rgba(255,255,255,.16);overflow:hidden}
+.pre-bar i{display:block;height:100%;background:#fff;transform:scaleX(0);transform-origin:0 50%}
+.pre-on .pre-bar i{animation:ldFill 2.4s cubic-bezier(.3,.6,.4,1) .05s forwards}
+@keyframes ldFill{from{transform:scaleX(0)}to{transform:scaleX(.85)}}
+.pre.out{clip-path:inset(0 0 100% 0)}
+.pre.out .pre-in{opacity:0;transform:translateY(-28px)}
+.pre-on,.pre-on body{overflow:hidden}
+@keyframes ldIn{to{opacity:1;transform:none}}
+/* Hero: el texto no se muestra hasta que las fuentes están listas (sin saltos) */
+.js .hero-copy{visibility:hidden}
+.js.intro .hero-copy{visibility:visible}
+/* Servicios: apertura pesada y suave, como Estilo */
+.sdet{transition:grid-template-rows .72s cubic-bezier(.65,0,.35,1)}
+.sdet span,.sph{opacity:0;transition:opacity .35s ease .2s,transform .55s cubic-bezier(.65,0,.35,1)}
+.sph{transform:scale(.97);transform-origin:50% 0}
+.sph img{transform:none;transition:none}
+li.open .sdet span,li.open .sph{opacity:1;transform:none;transition:opacity .55s ease,transform .7s cubic-bezier(.22,1,.36,1)}
+li.open .sph{transition-delay:.1s}
+li.open .sdet span{transition-delay:.18s}
+.sic{transition:transform .6s cubic-bezier(.22,1,.36,1),color .4s}
+.sbtn:hover .sic{transform:translateY(-2px)}
+li.open .sic{transform:none}
+@media (prefers-reduced-motion:reduce){.js .hero-copy{visibility:visible}}
+.mbtn[hidden]{display:none}
+
+/* ===== Propuesta Johnny ===== */
+/* Header con sombra suave, idioma solo "ES", Armá tu plan destacado */
+.top.scrolled{box-shadow:0 1px 0 var(--line),0 10px 30px rgba(35,29,26,.07)}
+.nav a.hl{font-weight:600}
+.lang-btn .lbl{font-weight:500}
+/* Botones más rectangulares */
+.btn,.hcta{border-radius:10px}
+.btn::before,.hcta::before{border-radius:10px}
+/* Hero: planificador */
+.hplan{display:flex;align-items:center;gap:6px;margin-top:28px;width:min(620px,100%);background:#fff;border-radius:14px;padding:6px 6px 6px 8px;box-shadow:0 18px 50px rgba(0,0,0,.22)}
+.hp-ic{flex:none;width:42px;height:42px;display:grid;place-items:center}
+.hp-ic img{width:38px;height:auto}
+.hplan input{flex:1;min-width:0;border:0;outline:0;background:none;font:500 16px/1.2 var(--body);color:var(--ink);padding:12px 6px}
+.hplan input::placeholder{color:#8A8C90}
+.hp-go{flex:none;display:inline-flex;align-items:center;gap:8px;border:0;cursor:pointer;background:var(--cta);color:#fff;font:600 15px/1 var(--body);padding:15px 20px;border-radius:10px;transition:background .5s cubic-bezier(.16,1,.3,1)}
+.hp-go:hover{background:var(--ink)}
+.hp-go span{transition:transform .5s cubic-bezier(.16,1,.3,1)}.hp-go:hover span{transform:rotate(45deg)}
+.hp-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.hp-chips button{border:1px solid rgba(255,255,255,.45);background:rgba(20,14,12,.25);color:#fff;font:500 14px/1 var(--body);padding:10px 14px;border-radius:999px;cursor:pointer;transition:background .5s,border-color .5s}
+.hp-chips button:hover{background:rgba(255,255,255,.18);border-color:#fff}
+@media (max-width:860px){.hplan{margin-top:20px;padding:5px}.hp-ic{display:none}.hplan input{font-size:15px;padding:12px 10px}.hp-go{padding:13px 14px;font-size:14px}.hp-chips{flex-wrap:nowrap;overflow-x:auto;margin:12px calc(var(--pad)*-1) 0;padding:0 var(--pad);scrollbar-width:none}.hp-chips::-webkit-scrollbar{display:none}.hp-chips button{flex:none}}
+/* Hoy en el DOT */
+.hoy{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 26px;padding:6px 0 clamp(40px,5vw,64px);font:500 15px/1.3 var(--body);color:var(--ink)}
+.hoy .hy-d b{font-weight:700}
+.hoy .hy-i{display:inline-flex;align-items:center;gap:8px;border:0;background:none;color:inherit;font:inherit;text-decoration:none;padding:0;cursor:pointer;position:relative}
+.hoy .hy-w{cursor:default}
+.hoy>*+*::before{content:"";position:absolute;left:-13px;top:50%;width:1px;height:16px;margin-top:-8px;background:var(--line)}
+.hoy>*{position:relative}
+.hoy button.hy-i,.hoy a.hy-i{text-decoration:underline;text-decoration-color:rgba(35,29,26,.25);text-underline-offset:4px;transition:text-decoration-color .4s}
+.hoy button.hy-i:hover,.hoy a.hy-i:hover{text-decoration-color:currentColor}
+.hy-dot{width:8px;height:8px;border-radius:50%;background:#B0B3B8}.hy-dot.on{background:#2F9E62}
+@media (max-width:860px){.hoy{width:100%;max-width:none;box-sizing:border-box;padding-left:var(--pad);padding-right:var(--pad);justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;font-size:14px;scrollbar-width:none;padding-bottom:36px}.hoy::-webkit-scrollbar{display:none}}
+/* Lo nuevo: piezas enteras */
+.ncard.hz{height:auto!important;aspect-ratio:16/9}
+.ncard.hz img{object-fit:cover;width:100%;height:100%}
+/* Promos con tu banco */
+.bank{margin-top:clamp(64px,8vw,120px)}
+.bank-h{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:28px;flex-wrap:wrap}
+.bank-h h3{font-size:clamp(40px,4.4vw,64px);margin:0}
+.bank-h p{margin:0;color:var(--muted)}
+.bkgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.bkc{cursor:pointer;outline-offset:4px;border-radius:12px}
+.bkc>img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;transition:transform 1.2s cubic-bezier(.16,1,.3,1)}
+.bkc{overflow:visible}
+.bkc .in{padding:14px 2px 0}
+.bkc .when{display:block;font:500 13px/1.3 var(--body);color:var(--muted);margin-bottom:4px}
+.bkc h3{font:600 18px/1.2 var(--body);margin:0 0 4px}
+.bkc .in p{font:400 14px/1.45 var(--body);color:var(--muted);margin:0}
+.bkc:hover>img{transform:scale(1.03)}
+@media (max-width:860px){.bkgrid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(var(--pad)*-1);padding:0 var(--pad);gap:14px;scrollbar-width:none}.bkgrid::-webkit-scrollbar{display:none}.bkc{flex:0 0 78%;scroll-snap-align:start}}
+/* Pasaporte */
+.pasa{margin-top:clamp(64px,8vw,120px);display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(32px,5vw,88px);align-items:center}
+.pasa-tx h3{font-size:clamp(44px,4.8vw,72px);margin:0 0 18px}
+.pasa-tx p{margin:0 0 14px;max-width:44ch;color:var(--muted);font-size:17px}
+.pasa-st{font-weight:600;color:var(--ink)!important;transition:color .5s}.pasa-st.ok{color:#2F9E62!important}
+.pasa-card{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:22px 22px 26px}
+.pasa-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.pasa-top img{height:30px;width:auto}
+.pasa-top span{font:400 26px/1 var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.pasa-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.sello{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;font:500 13px/1.25 var(--body);color:var(--muted)}
+.sello img{width:100%;height:auto;aspect-ratio:1;object-fit:contain;border-radius:50%;border:1.5px dashed #C9CCD1;padding:12%;box-sizing:border-box;filter:grayscale(1) opacity(.45);transform:scale(.92) rotate(0);transition:filter .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.34,1.56,.64,1),border-color .7s,background .7s}
+.sello:hover img{filter:grayscale(.4) opacity(.8)}
+.sello[aria-pressed="true"] img{filter:none;border:1.5px solid var(--cta);background:#fff;transform:scale(1) rotate(-8deg)}
+.sello[aria-pressed="true"]{color:var(--ink)}
+.sello:focus-visible img{outline:2px solid var(--cta);outline-offset:3px}
+@media (max-width:860px){.pasa{grid-template-columns:1fr}.pasa-grid{grid-template-columns:repeat(2,1fr);gap:18px 14px}.sello img{width:72%}}
+/* Detalle de novedad: botón de acción */
+.nm-cta{margin-top:22px}
+/* Modal del plan y de marca */
+.pmodal[hidden]{display:none}
+.pmodal{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:24px}
+.pm-bg{position:absolute;inset:0;background:rgba(20,14,12,.55);opacity:0;transition:opacity .6s var(--ease)}
+.pm-box{position:relative;width:min(640px,100%);max-height:calc(100vh - 48px);overflow:auto;overscroll-behavior:contain;background:var(--paper);color:var(--ink);border-radius:20px;padding:clamp(26px,3.4vw,44px);opacity:0;transform:translateY(24px) scale(.98);transition:opacity .6s var(--ease),transform .8s cubic-bezier(.16,1,.3,1)}
+.pmodal.open .pm-bg{opacity:1}.pmodal.open .pm-box{opacity:1;transform:none}
+.pm-x{position:absolute;right:16px;top:16px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);display:grid;place-items:center;cursor:pointer;z-index:2}
+.pm-brand .pm-box{width:min(720px,100%)}
+@media (max-width:760px){.pmodal{padding:0;place-items:end stretch}.pm-box{border-radius:20px 20px 0 0;max-height:92vh;padding:26px 20px 30px}}
+/* Ficha de marca */
+.bc-h{display:flex;align-items:center;gap:20px;margin-bottom:22px;padding-right:44px}
+.bc-logo{flex:none;width:96px;height:96px;border:1px solid var(--line);border-radius:14px;display:grid;place-items:center;padding:12px;background:#fff}
+.bc-logo img{max-width:100%;max-height:100%;object-fit:contain}
+.bc h3{font:600 clamp(26px,2.6vw,34px)/1.1 var(--body);letter-spacing:-.02em;margin:0 0 6px}
+.bc-meta{display:flex;gap:16px;margin:0;color:var(--muted);font-size:15px}
+.bc-map{margin:0 0 22px;background:var(--bg);border-radius:14px;padding:14px}
+.bc-map img{display:block;width:100%;height:auto;max-height:300px;object-fit:contain;mix-blend-mode:multiply}
+.bc-map figcaption{font-size:14px;color:var(--muted);margin-top:10px}
+.bc-prs h4{font:600 15px/1.3 var(--body);margin:0 0 10px}
+.bc-pr{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px;transition:border-color .4s}
+.bc-pr:hover{border-color:var(--ink)}
+.bc-pr b{display:block;font-weight:600}.bc-pr span{font-size:14px;color:var(--muted)}
+.bc-act{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+#rail .bitem{cursor:pointer}
+/* Plan */
+.pl-h{display:flex;align-items:center;gap:14px;padding-right:44px;margin-bottom:18px}
+.pl-av{width:56px;height:auto}
+.pl-h h3{font:600 26px/1.1 var(--body);margin:0 0 4px;letter-spacing:-.02em}
+.pl-q{margin:0;color:var(--muted);font-size:15px}
+.pl-think{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:15px;padding:18px 0}
+.pl-think span{width:7px;height:7px;border-radius:50%;background:var(--cta);animation:plb 1s ease-in-out infinite}
+.pl-think span:nth-child(2){animation-delay:.15s}.pl-think span:nth-child(3){animation-delay:.3s;margin-right:6px}
+@keyframes plb{0%,100%{opacity:.25;transform:none}50%{opacity:1;transform:translateY(-3px)}}
+.pl-intro{margin:0 0 16px;font-size:16px}
+.pl-list{list-style:none;margin:0;padding:0;position:relative}
+.pl-list::before{content:"";position:absolute;left:31px;top:20px;bottom:20px;width:1px;background:var(--line)}
+.pl-list li{position:relative;display:grid;grid-template-columns:64px 1fr;gap:16px;align-items:start;padding:10px 0;opacity:0;transform:translateY(14px);animation:plin .8s cubic-bezier(.16,1,.3,1) forwards;animation-delay:calc(var(--i)*.14s)}
+@keyframes plin{to{opacity:1;transform:none}}
+.pl-list img{width:64px;height:64px;object-fit:contain;background:var(--paper);position:relative}
+.pl-t{display:block;font:500 13px/1 var(--body);color:var(--muted);margin:4px 0 4px}
+.pl-list b{font-weight:600;font-size:17px}
+.pl-list p{margin:4px 0 0;font-size:15px;color:#4A4B4F;line-height:1.5}
+.pl-list p b{font-size:15px}
+.pl-list em.pp{font-style:normal;font-size:12px;font-weight:600;color:#B25E12;background:#F1F2F4;border-radius:6px;padding:2px 6px;margin-left:2px;white-space:nowrap}
+.pl-tip{margin:16px 0 0;padding:12px 14px;background:var(--bg);border-radius:12px;font-size:14px;color:var(--muted)}
+.pl-act{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:20px}
+.pl-lnk{border:0;background:none;padding:0;font:500 15px/1 var(--body);color:var(--ink);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+</style>
+</head>
+<body>
+<script>(function(){var h=document.documentElement;h.classList.add('js');var skip=matchMedia('(prefers-reduced-motion: reduce)').matches;try{skip=skip||sessionStorage.getItem('dotpre')}catch(e){}h.classList.add(skip?'pre-skip':'pre-on');if(!skip)setTimeout(function(){var l=document.getElementById('pre');if(l&&!l.classList.contains('out')){l.classList.add('out');h.classList.remove('pre-on')}},7000)})()</script>
+<div class="pre" id="pre" aria-hidden="true"><div class="pre-in"><img src="img/dot-logo-w.webp" alt="" width="345" height="151"><span class="pre-bar"><i></i></span></div></div>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="logo" href="#inicio" aria-label="DOT Baires Shopping, inicio">
+      <img class="lw" src="img/dot-logo-w.webp" alt="" width="345" height="151">
+      <img class="lc" src="img/dot-logo.webp" alt="DOT Baires Shopping" width="345" height="151">
+    </a>
+    <nav class="nav" aria-label="Principal">
+      <a class="hl" href="#vivilo" data-t="Armá tu plan">Armá tu plan</a>
+      <a href="#novedades" data-t="Novedades">Novedades</a>
+      <a href="#marcas" data-t="Marcas">Marcas</a>
+      <a href="#beneficios" data-t="Beneficios">Beneficios</a>
+      <a href="#servicios" data-t="Servicios">Servicios</a>
+    </nav>
+    <div class="lang" id="lang"><button class="lang-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Cambiar idioma"><span class="lbl" id="langLbl">ES</span><svg class="chev" width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5"/></svg></button><ul class="lang-menu" role="menu"><li><a role="menuitem" hreflang="es" href="./" aria-current="true">Español</a></li><li><a role="menuitem" hreflang="en" href="#">English</a></li><li><a role="menuitem" hreflang="pt" href="#">Português</a></li></ul></div>
+    <a class="hcta" href="#visita">Cómo llegar<span class="ar" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span></a>
+    <button class="burger" type="button" id="openMenu" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="inicio" aria-labelledby="h1">
+    <div class="wv wv-bot" aria-hidden="true" style="--c:#fff"><svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0,0H1440V30C1150,74 850,10 540,38C320,58 150,66 0,44Z"/></svg></div>
+    <picture><source media="(max-width:860px)" srcset="img/hero-poster-m.webp"><img class="poster" src="img/hero-poster.webp" alt="" aria-hidden="true"></picture>
+    <video id="heroVideo" muted loop playsinline autoplay preload="auto" aria-label="Video del shopping"></video>
+    <script>(function(){var v=document.getElementById('heroVideo');if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;var r=document.documentElement.getAttribute('data-root')||'';v.src=r+(matchMedia('(max-width: 860px)').matches?'img/hero-m.mp4':'img/hero.mp4');var p=v.play();if(p&&p.catch)p.catch(function(){});})();</script>
+    <div class="shade"></div>
+    <div class="hero-copy wrap">
+      <h1 id="h1">
+        <span class="d line"><span>Viví el shopping</span></span>
+        <span class="it line"><span>como una experiencia.</span></span>
+      </h1>
+      <p class="sub" data-h>Unas 150 marcas, terraza al aire libre, Ronda y cine. Todos los días, en Vedia 3626.</p>
+      <form class="hplan" id="hplan" data-h autocomplete="off">
+        <label class="sr" for="hpq">¿Qué tenés ganas de hacer hoy?</label>
+        <span class="hp-ic" aria-hidden="true"><img src="img/doti-128.webp" alt="" width="128" height="76"></span>
+        <input id="hpq" type="text" placeholder="¿Qué tenés ganas de hacer hoy?" maxlength="160">
+        <button class="hp-go" type="submit">Armá tu plan<span aria-hidden="true">↗</span></button>
+      </form>
+      <div class="hp-chips" data-h><button type="button" data-q="Vengo con chicos a la tarde">Vengo con chicos</button><button type="button" data-q="Salida en pareja a la noche">En pareja</button><button type="button" data-q="Con amigos, bowling y comer algo">Con amigos</button><button type="button" data-q="Compras de Navidad">Regalos de Navidad</button></div>
+    </div>
+  </section>
+
+  <section class="tape" aria-labelledby="h-tape">
+    <div class="wrap hoy" id="hoy" aria-label="Hoy en el DOT"></div>
+    <h2 class="d tape-title" id="h-tape" data-r>Nuestras marcas</h2>
+    <div class="mrows" aria-hidden="true"><div class="mwrap"><div class="marquee" data-row></div></div><div class="mwrap"><div class="marquee rv" data-row></div></div><div class="mwrap"><div class="marquee" data-row></div></div></div>
+
+  </section>
+
+  <section class="news" id="novedades" aria-labelledby="h-news">
+    <div class="wv wv-top" aria-hidden="true" style="--c:#fff"><svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0,0H1440V30C1150,74 850,10 540,38C320,58 150,66 0,44Z"/></svg></div>
+    <div class="wv wv-bot" aria-hidden="true" style="--c:var(--bg)"><svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0,0H1440V30C1150,74 850,10 540,38C320,58 150,66 0,44Z"/></svg></div>
+    <div class="wrap news-head">
+      <div>
+        <h2 id="h-news" class="d"><span class="line"><span>Lo nuevo en el DOT</span></span></h2>
+        <p data-r>Eventos y experiencias de esta temporada.</p>
+      </div>
+      <div class="ctrl" data-r>
+        <button class="circ" type="button" id="nPrev" aria-label="Novedad anterior"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+        <button class="circ" type="button" id="nNext" aria-label="Novedad siguiente"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </div>
+    </div>
+    <div class="ntrack-wrap">
+      <div class="ntrack" id="ntrack" aria-live="polite">
+        <article class="ncard on hz" data-big="img/promos/extra-magia.webp" data-cta="Cargá tu factura en ¡appa!" data-ctal="https://www.weareappa.com/"><img src="img/promos/extra-magia-h.webp" srcset="img/promos/extra-magia-h-m.webp 800w, img/promos/extra-magia-h.webp 1600w" sizes="(max-width:700px) 90vw, 50vw" alt="Pieza de la promo ¡Tus compras tienen extra magia!" draggable="false" loading="lazy" decoding="async"><div class="in"><span class="when">Del 9 al 11 de diciembre</span><h3>¡Tus compras tienen extra magia!</h3><p>Cargá en ¡appa! una factura desde $180.000 y te llevás un ¡appa! GIFT de hasta $50.000.</p><span class="nmore">Ver detalle<span aria-hidden="true"> →</span></span></div><div class="ndet" hidden><p>Cargá tu factura en ¡appa! y llevate más.</p><p>Por compras desde $180.000, te regalamos $35.000 en ¡appa! GIFT. Por compras desde $250.000, te regalamos $50.000 en ¡appa! GIFT.</p><p>Usá tus ¡appa! GIFT hasta el 18/12 y participá por $250.000 adicionales para usar el 24/12.</p></div></article>
+        <article class="ncard hz" data-big="img/promos/papa-noel.webp" data-cta="Reservá tu turno en ¡appa!" data-ctal="https://www.weareappa.com/"><img src="img/promos/papa-noel-h.webp" srcset="img/promos/papa-noel-h-m.webp 800w, img/promos/papa-noel-h.webp 1600w" sizes="(max-width:700px) 90vw, 50vw" alt="Pieza de Papá Noel en el DOT" draggable="false" loading="lazy" decoding="async"><div class="in"><span class="when">Del 8 al 23 de diciembre</span><h3>Sacate tu foto con Papá Noel</h3><p>Varios turnos por día. Ingresá escaneando con ¡appa!.</p><span class="nmore">Ver detalle<span aria-hidden="true"> →</span></span></div><div class="ndet" hidden><p>Del 8 al 22 de diciembre: de 12 a 13:30 hs, de 14:30 a 16:30 hs, de 17 a 19 hs y de 19:30 a 21 hs.</p><p>23 de diciembre: de 15 a 17 hs, de 17:30 a 19 hs, de 19:30 a 21 hs y de 22 a 00 hs.</p><p>Ingresá escaneando con ¡appa!. La fila cierra 90 minutos antes del horario de finalización.</p></div></article>
+        <article class="ncard hz" data-big="img/promos/pasito.webp" data-cta="Sumá pasos con ¡appa!" data-ctal="https://www.weareappa.com/"><img src="img/promos/pasito-h.webp" srcset="img/promos/pasito-h-m.webp 800w, img/promos/pasito-h.webp 1600w" sizes="(max-width:700px) 90vw, 50vw" alt="Pieza de Pasito: tus pasitos valen doble" draggable="false" loading="lazy" decoding="async"><div class="in"><span class="when">Del 19 de noviembre al 19 de enero</span><h3>Tus pasitos valen doble</h3><p>Caminá el DOT con Pasito en ¡appa! y tus pasos suman el doble.</p><span class="nmore">Ver detalle<span aria-hidden="true"> →</span></span></div><div class="ndet" hidden><p>Caminá el shopping y duplicá tus pasos con Pasito en ¡appa!.</p></div></article>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="nprog"><i id="nBar" style="width:14%"></i></div>
+    </div>
+  </section>
+
+  <section class="brands" id="marcas" aria-labelledby="h-marcas">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="h-marcas"><span class="d line"><span>Buscá tu marca</span></span></h2>
+        <p data-r>Escribí el nombre o filtrá por rubro y por piso. Te decimos dónde está y cómo llegar.</p>
+      </div>
+      <div class="bbar" data-r>
+        <label class="find" for="q">
+          <svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5.5" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+          <span class="sr">Buscar marca</span>
+          <input id="q" type="search" placeholder="Buscar por nombre" autocomplete="off">
+        </label>
+        <div class="chips" id="chips" role="group" aria-label="Rubros"></div>
+        <div class="fchips" id="fchips" role="group" aria-label="Pisos"></div>
+      </div>
+      <div class="bscroll" id="bscroll"><div class="bgrid" id="rail" aria-live="polite"></div></div>
+      <div class="bmore"><button class="mbtn" type="button" id="bMore" hidden></button><button class="mbtn ghost2" type="button" id="bLess" hidden>Ver menos</button></div>
+      <div class="imhead" data-r>
+        <h3 class="d" id="h-mapa">Recorré el DOT piso por piso</h3>
+        <p>Buscá un local y el mapa te arma el camino hasta la puerta.</p>
+      </div>
+      <div class="imap mapx" data-r>
+        <iframe data-src="https://dotbairesshopping.qr.mapvx.com/es/?placeid=-P-KK9s6CYbWnLOmLlF3" title="Mapa interactivo del DOT" allow="clipboard-read; clipboard-write" sandbox="allow-scripts allow-same-origin allow-forms allow-popups" loading="lazy"></iframe>
+        <button class="imgo" type="button"><span><b class="m-d">Hacé clic para usar el mapa</b><b class="m-m">Tocá para usar el mapa</b></span></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="chap" id="vivilo" aria-labelledby="h-vivilo">
+    <div class="wv wv-bot wv-soft" aria-hidden="true" style="--c:var(--paper)"><svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0,0H1440V30C1150,74 850,10 540,38C320,58 150,66 0,44Z"/></svg></div>
+    <div class="popen">
+      <button class="pst" type="button" data-go="0" aria-label="Ir a: Café con medialunas" style="--x:13%;--y:30%;--w:180px;--r:-7deg;--mx:15%;--my:14%;--mw:98px"><span class="ppx"><img src="img/plan-ic/cafe.webp" alt="" width="520" height="520" loading="lazy" draggable="false"></span></button>
+      <button class="pst" type="button" data-go="1" aria-label="Ir a: Bolsas de compras" style="--x:86%;--y:24%;--w:165px;--r:6deg;--mx:84%;--my:10%;--mw:86px"><span class="ppx"><img src="img/plan-ic/compras.webp" alt="" width="520" height="520" loading="lazy" draggable="false"></span></button>
+      <button class="pst" type="button" data-go="2" aria-label="Ir a: Mesa de la Terraza con sombrilla" style="--x:17%;--y:84%;--w:178px;--r:4deg;--mx:18%;--my:88%;--mw:104px"><span class="ppx"><img src="img/plan-ic/terraza.webp" alt="" width="520" height="520" loading="lazy" draggable="false"></span></button>
+      <button class="pst" type="button" data-go="3" aria-label="Ir a: Pochoclos, claqueta y bowling" style="--x:83%;--y:82%;--w:160px;--r:-5deg;--mx:52%;--my:95%;--mw:92px"><span class="ppx"><img src="img/plan-ic/cine.webp" alt="" width="520" height="520" loading="lazy" draggable="false"></span></button>
+      <button class="pst" type="button" data-go="4" aria-label="Ir a: Hamburguesa con papas" style="--x:58%;--y:2%;--w:168px;--r:8deg;--mx:85%;--my:86%;--mw:88px"><span class="ppx"><img src="img/plan-ic/cena.webp" alt="" width="520" height="520" loading="lazy" draggable="false"></span></button>
+      <div class="popen-tx">
+        <h2 id="h-vivilo"><span class="d line"><span>Armá tu plan en el DOT</span></span></h2>
+        <p data-r>Un día entero en el mismo lugar, de las 10 de la mañana a la medianoche.</p>
+      </div>
+    </div>
+    <div class="wrap plan">
+      <div class="plan-l">
+        <div class="plan-ph" aria-hidden="true"><img src="img/plan-cafe.webp" alt="Cafetería del DOT con barra de madera" loading="lazy" class="on"><img src="img/plan-compras.webp" alt="Gente recorriendo los pisos y locales del DOT" loading="lazy"><img src="img/plan-terraza.webp" alt="Mesas al sol en la Terraza del DOT" loading="lazy"><img src="img/plan-ronda.webp" alt="Ronda, el espacio de experiencias del DOT" loading="lazy"><img src="img/plan-cena.webp" alt="Patio de comidas del DOT" loading="lazy"></div>
+      </div>
+      <ol class="tl">
+        <span class="tl-track" aria-hidden="true"></span><span class="tl-fill" aria-hidden="true"></span>
+<li class="stop" data-i="0"><span class="t">10 hs</span><h3>Un café para arrancar</h3><p>Starbucks, Havanna y Brioche Dorée, desde que abre el DOT.</p><div class="mph"><img src="img/plan-cafe-m.webp" alt="Cafetería del DOT con barra de madera" loading="lazy"></div></li>
+<li class="stop" data-i="1"><span class="t">11 hs</span><h3>Un paseo por cuatro pisos de marcas</h3><p>Recorré sin apuro, vidriera por vidriera: moda, deporte, tecnología y hogar, 124 marcas entre planta baja y tercer piso.</p><a class="link" href="#marcas">Ver marcas <span class="arr" aria-hidden="true">→</span></a><div class="mph"><img src="img/plan-compras-m.webp" alt="Gente recorriendo los pisos y locales del DOT" loading="lazy"></div></li>
+<li class="stop" data-i="2"><span class="t">13 hs</span><h3>Almuerzo en la Terraza</h3><p>Al aire libre, con sol y sombra, barras, mesas y lugar para tu perro.</p><div class="mph"><img src="img/plan-terraza-m.webp" alt="Mesas al sol en la Terraza del DOT" loading="lazy"></div></li>
+<li class="stop" data-i="3"><span class="t">17 hs</span><h3>Ronda y cine</h3><p>11 pistas de bowling, minigolf y 10 salas de Cinemark Hoyts.</p><div class="mph"><img src="img/plan-ronda-m.webp" alt="Ronda, el espacio de experiencias del DOT" loading="lazy"></div></li>
+<li class="stop" data-i="4"><span class="t">21 hs</span><h3>Cena hasta la medianoche</h3><p>Viernes, sábados, feriados y vísperas, la gastronomía está abierta hasta las 00 hs.</p><div class="mph"><img src="img/plan-cena-m.webp" alt="Patio de comidas del DOT" loading="lazy"></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="appa" id="beneficios" aria-labelledby="h-appa">
+    <div class="wrap agrid">
+      <div class="atx">
+        <h2 class="d" id="h-appa"><span class="line"><span>Beneficios con <img class="appalogo" src="img/appa-logo.svg" alt="¡appa!" width="697" height="204"></span></span></h2>
+        <p data-r>La app de beneficios de tus shoppings.<br class="dsk"><span class="dsk">Accedé a descuentos, beneficios exclusivos y experiencias, reservá eventos y gestioná tu estacionamiento desde el celular.</span></p>
+        <ul class="alist" data-s>
+          <li><b>2 horas de parking sin cargo</b><span>Escaneá tu ticket en la app. Si superás el tiempo, abonás solo la diferencia. Válido una vez al día.</span></li>
+          <li><b>Descuentos en los locales</b><span>Promos y beneficios exclusivos en las marcas del DOT.</span></li>
+          <li><b>Eventos y experiencias</b><span>Reservá tu lugar en las actividades del shopping.</span></li>
+        </ul>
+        <div class="abtns" data-r>
+          <a class="btn dark" href="https://www.weareappa.com/" target="_blank" rel="noopener">Conocé ¡appa!<span class="ar" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span></a>
+          <a class="store" href="https://apps.apple.com/ar/app/appa/id1297337354" target="_blank" rel="noopener" aria-label="Descargá ¡appa! en App Store"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span><small>Descargala en</small>App Store</span></a>
+          <a class="store" href="https://play.google.com/store/apps/details?id=ar.com.paretopago" target="_blank" rel="noopener" aria-label="Descargá ¡appa! en Google Play"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zm12.207 10.065l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973zm0 2.067l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z"/></svg><span><small>Disponible en</small>Google Play</span></a>
+        </div>
+      </div>
+      <div class="aph aphn" data-r>
+        <div class="apar"><div class="afl"><img src="img/appa-phones.webp" srcset="img/appa-phones-m.webp 560w, img/appa-phones.webp 1100w" sizes="(max-width:700px) 70vw, 34vw" alt="La app ¡appa! en dos celulares" loading="lazy" width="1088" height="1397"></div></div>
+      </div>
+      <div class="abtns amob" data-r><a class="store" href="https://apps.apple.com/ar/app/appa/id1297337354" target="_blank" rel="noopener" aria-label="Descargá ¡appa! en App Store"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span><small>Descargala en</small>App Store</span></a><a class="store" href="https://play.google.com/store/apps/details?id=ar.com.paretopago" target="_blank" rel="noopener" aria-label="Descargá ¡appa! en Google Play"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zm12.207 10.065l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973zm0 2.067l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z"/></svg><span><small>Disponible en</small>Google Play</span></a></div>
+    </div>
+    <div class="wrap bank" id="bancos">
+      <div class="bank-h"><h3 class="d" data-r>Promos con tu banco</h3><p data-r>Tocá una para ver días, topes y locales adheridos.</p></div>
+      <div class="bkgrid" data-s>
+        <article class="bkc" tabindex="0" role="button" data-big="img/promos/bna.webp" data-cta="Ver bases y condiciones" data-ctal="https://semananacion.com.ar/"><img src="img/promos/bna-h.webp" srcset="img/promos/bna-h-m.webp 800w, img/promos/bna-h.webp 1600w" sizes="(max-width:700px) 90vw, 50vw" alt="Pieza de la promo Banco Nación" draggable="false" loading="lazy" decoding="async"><div class="in"><span class="when">Jueves hasta el 31 de diciembre</span><h3>Banco Nación</h3><p>20% de ahorro y hasta 9 cuotas sin interés pagando con BNA+.</p></div><div class="ndet" hidden><p>Jueves de Shopping: pagá desde la app BNA+ con Visa o Mastercard.</p><p>20% de ahorro con tope de $30.000 por compra, más hasta 9 cuotas sin interés.</p><p>Promoción válida del 1/10/2026 al 31/12/2026. TNA fija 0,00%. TEA fija 0,00%. CFTEA 0,00%. Más información y limitaciones en semananacion.com.ar.</p><h4>Locales adheridos</h4><p class="stores">47 Street, Bensimon, Bowen, Creciendo, Devré, Enzo, Equus, Justa Osadía, La Martina, Lázaro, Macowens, Penguin, Paula Cahen D’Anvers, Prototype, Rever Pass, Sweet, Ver, XL</p></div></article>
+        <article class="bkc" tabindex="0" role="button" data-big="img/promos/santander.webp" data-cta="Ver en Instagram" data-ctal="https://www.instagram.com/dotbaires/"><img src="img/promos/santander-h.webp" srcset="img/promos/santander-h-m.webp 800w, img/promos/santander-h.webp 1600w" sizes="(max-width:700px) 90vw, 50vw" alt="Pieza de la promo Santander" draggable="false" loading="lazy" decoding="async"><div class="in"><span class="when">Todos los miércoles</span><h3>Santander</h3><p>Hasta 25% de ahorro y hasta 6 cuotas sin interés pagando con la app Santander.</p></div><div class="ndet" hidden><p>Todos los miércoles, pagando desde la app Santander con tarjetas Visa de débito y crédito.</p><p>15% de ahorro para todos los clientes Santander y 25% exclusivo para clientes Sorpresa, sin tope de reintegro. Hasta 6 cuotas sin interés.</p><h4>Locales adheridos</h4><p class="stores">47 Street, Bensimon, Bolivia, Caseland, Devré, Equus, Grid, Home Collection, Justa Osadía, Kevingston, La Cardeuse, La Martina, Lázaro, Levi’s, Lidherma, Macowens, Mimo &amp; Co, Natura, New Era, Paula Cahen D’Anvers, Penguin, Plaza Música, Portsaid, Prototype, Rever Pass, Rochas, Samsonite, Santa Bohemia, Shibinda, Sweet, Tascani, Ver, XL</p></div></article>
+        <article class="bkc" tabindex="0" role="button" data-big="img/promos/amex.webp" data-cta="Ver en Instagram" data-ctal="https://www.instagram.com/dotbaires/"><img src="img/promos/amex-h.webp" srcset="img/promos/amex-h-m.webp 800w, img/promos/amex-h.webp 1600w" sizes="(max-width:700px) 90vw, 50vw" alt="Pieza de la promo American Express" draggable="false" loading="lazy" decoding="async"><div class="in"><span class="when">Domingos y lunes</span><h3>American Express</h3><p>20% off en el acto y 3 o 6 cuotas sin interés en locales adheridos.</p></div><div class="ndet" hidden><p>Shopping Days: domingos y lunes, con todas las tarjetas American Express.</p><p>20% off sin tope y en el acto. 3 y 6 cuotas sin interés. CFT: 0,00%.</p><p>No válido para compras realizadas a través de plataformas de pago y/o agregadores.</p><h4>Locales adheridos</h4><p class="stores">Bolivia, Bowen, Devré, Enzo, Equus, Giesso, Grimoldi, Home Collection, Justa Osadía, La Martina, Lucky Brand, Macowens, Portsaid, Prototype, Rever Pass, Rochas, Samsonite, Santa Bohemia, Top White, Vans, Wanama</p></div></article>
+        <article class="bkc" tabindex="0" role="button" data-big="img/promos/macro.webp" data-cta="Ver en Instagram" data-ctal="https://www.instagram.com/dotbaires/"><img src="img/promos/macro-h.webp" srcset="img/promos/macro-h-m.webp 800w, img/promos/macro-h.webp 1600w" sizes="(max-width:700px) 90vw, 50vw" alt="Pieza de la promo Macro" draggable="false" loading="lazy" decoding="async"><div class="in"><span class="when">Jueves hasta el 10 de diciembre</span><h3>Macro</h3><p>20% de ahorro y hasta 6 cuotas sin interés en locales adheridos.</p></div><div class="ndet" hidden><p>Todos los jueves del 19/11 al 10/12, con tarjetas de crédito Macro.</p><p>20% de ahorro, sin tope de reintegro. Hasta 6 cuotas sin interés.</p><h4>Locales adheridos</h4><p class="stores">Animal, Ben Simon, Bowen, Creciendo, Devré, El Mundo del Juguete, Key Biscayne, Lázaro, Lucky Brand, Macowens, New Balance, Portsaid, Prototype, Rochas, Santa Bohemia, Selú, Sweet, Tascani, Ver, XL</p></div></article>
+      </div>
+    </div>
+    <div class="wrap pasa" id="pasaporte">
+      <div class="pasa-tx">
+        <h3 class="d" data-r>Pasaporte DOT</h3>
+        <p data-r>Sumá sellos en cada visita: un café, la Terraza, una función o una compra con ¡appa!. Con 3 sellos te llevás un ¡appa! GIFT.</p>
+        <p class="pasa-st" id="pasaSt" aria-live="polite">Tocá los sellos para probarlo.</p>
+      </div>
+      <div class="pasa-card" data-r>
+        <div class="pasa-top"><img src="img/dot-logo.webp" alt="DOT" width="345" height="151"><span>Pasaporte</span></div>
+        <div class="pasa-grid">
+          <button type="button" class="sello" aria-pressed="false"><img src="img/plan-ic/cafe.webp" alt="" width="520" height="520" loading="lazy"><span>Café</span></button>
+          <button type="button" class="sello" aria-pressed="false"><img src="img/plan-ic/terraza.webp" alt="" width="520" height="520" loading="lazy"><span>Terraza</span></button>
+          <button type="button" class="sello" aria-pressed="false"><img src="img/plan-ic/cine.webp" alt="" width="520" height="520" loading="lazy"><span>Cine o Ronda</span></button>
+          <button type="button" class="sello" aria-pressed="false"><img src="img/plan-ic/compras.webp" alt="" width="520" height="520" loading="lazy"><span>Compra con ¡appa!</span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="svc" id="servicios" aria-labelledby="h-svc">
+    <div class="wv wv-top" aria-hidden="true" style="--c:var(--paper)"><svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0,0H1440V30C1150,74 850,10 540,38C320,58 150,66 0,44Z"/></svg></div>
+    <div class="wv wv-bot" aria-hidden="true" style="--c:var(--paper)"><svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0,0H1440V30C1150,74 850,10 540,38C320,58 150,66 0,44Z"/></svg></div>
+    <div class="wrap">
+      <div class="svc-head">
+        <h2 class="d" id="h-svc"><span class="line"><span>Todo para tu visita</span></span></h2>
+        <p data-r>Todo lo que necesitás para disfrutar tu visita, en un solo lugar.</p>
+      </div>
+      <ul class="slist sacc" data-s>
+        <li><button class="sbtn" type="button" aria-expanded="false"><span class="sic"><svg viewBox="0 0 256 256" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M212,80a28,28,0,1,0,28,28A28,28,0,0,0,212,80Zm0,40a12,12,0,1,1,12-12A12,12,0,0,1,212,120ZM72,108a28,28,0,1,0-28,28A28,28,0,0,0,72,108ZM44,120a12,12,0,1,1,12-12A12,12,0,0,1,44,120ZM92,88A28,28,0,1,0,64,60,28,28,0,0,0,92,88Zm0-40A12,12,0,1,1,80,60,12,12,0,0,1,92,48Zm72,40a28,28,0,1,0-28-28A28,28,0,0,0,164,88Zm0-40a12,12,0,1,1-12,12A12,12,0,0,1,164,48Zm23.12,100.86a35.3,35.3,0,0,1-16.87-21.14,44,44,0,0,0-84.5,0A35.25,35.25,0,0,1,69,148.82,40,40,0,0,0,88,224a39.48,39.48,0,0,0,15.52-3.13,64.09,64.09,0,0,1,48.87,0,40,40,0,0,0,34.73-72ZM168,208a24,24,0,0,1-9.45-1.93,80.14,80.14,0,0,0-61.19,0,24,24,0,0,1-20.71-43.26,51.22,51.22,0,0,0,24.46-30.67,28,28,0,0,1,53.78,0,51.27,51.27,0,0,0,24.53,30.71A24,24,0,0,1,168,208Z"/></svg></span><b>Pet friendly</b><i class="spl" aria-hidden="true"><svg class="pm-ico" viewBox="0 0 256 256" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></svg></i></button><div class="sdet"><div><span>Vení con tu mascota y recorran el DOT juntos. En la Terraza hay un circuito de agility para perros.</span></div></div></li>
+        <li><button class="sbtn" type="button" aria-expanded="false"><span class="sic"><svg viewBox="0 0 256 256" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M140,204a12,12,0,1,1-12-12A12,12,0,0,1,140,204ZM237.08,87A172,172,0,0,0,18.92,87,8,8,0,0,0,29.08,99.37a156,156,0,0,1,197.84,0A8,8,0,0,0,237.08,87ZM205,122.77a124,124,0,0,0-153.94,0A8,8,0,0,0,61,135.31a108,108,0,0,1,134.06,0,8,8,0,0,0,11.24-1.3A8,8,0,0,0,205,122.77Zm-32.26,35.76a76.05,76.05,0,0,0-89.42,0,8,8,0,0,0,9.42,12.94,60,60,0,0,1,70.58,0,8,8,0,1,0,9.42-12.94Z"/></svg></span><b>Wi-Fi gratis</b><i class="spl" aria-hidden="true"><svg class="pm-ico" viewBox="0 0 256 256" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></svg></i></button><div class="sdet"><div><span>Conectate mientras recorrés el shopping.</span></div></div></li>
+        <li><button class="sbtn" type="button" aria-expanded="false"><span class="sic"><svg viewBox="0 0 256 256" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M120,64a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h16A8,8,0,0,1,120,64Zm52.32,133.14,3.52,24.6A16,16,0,0,1,160,240H96a16,16,0,0,1-15.84-18.26l3.52-24.6A96.09,96.09,0,0,1,32,112a8,8,0,0,1,8-8H56V40A16,16,0,0,1,72,24H184a16,16,0,0,1,16,16v64h16a8,8,0,0,1,8,8A96.09,96.09,0,0,1,172.32,197.14ZM72,104H184V40H72Zm85.07,99.5a96.15,96.15,0,0,1-58.14,0L96,224h64ZM207.6,120H48.4a80,80,0,0,0,159.2,0Z"/></svg></span><b>Baños</b><i class="spl" aria-hidden="true"><svg class="pm-ico" viewBox="0 0 256 256" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></svg></i></button><div class="sdet"><div><span>Instalaciones accesibles, pensadas para todos.</span></div></div></li>
+        <li><button class="sbtn" type="button" aria-expanded="false"><span class="sic"><svg viewBox="0 0 256 256" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M157.73,113.13A8,8,0,0,1,159.82,102L227.48,55.7a8,8,0,0,1,9,13.21l-67.67,46.3a7.92,7.92,0,0,1-4.51,1.4A8,8,0,0,1,157.73,113.13Zm80.87,85.09a8,8,0,0,1-11.12,2.08L136,137.7,93.49,166.78a36,36,0,1,1-9-13.19L121.83,128,84.44,102.41a35.86,35.86,0,1,1,9-13.19l143,97.87A8,8,0,0,1,238.6,198.22ZM80,180a20,20,0,1,0-5.86,14.14A19.85,19.85,0,0,0,80,180ZM74.14,90.13a20,20,0,1,0-28.28,0A19.85,19.85,0,0,0,74.14,90.13Z"/></svg></span><b>Peluquería</b><i class="spl" aria-hidden="true"><svg class="pm-ico" viewBox="0 0 256 256" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></svg></i></button><div class="sdet"><div><span>Cuidado personal durante tu visita.</span></div></div></li>
+        <li><button class="sbtn" type="button" aria-expanded="false"><span class="sic"><svg viewBox="0 0 256 256" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M200,40a8,8,0,0,0,0,16,16,16,0,0,1,16,16v58.08A44,44,0,0,0,145.68,152H110.32A44,44,0,0,0,40,130.08V72A16,16,0,0,1,56,56a8,8,0,0,0,0-16A32,32,0,0,0,24,72v92a44,44,0,0,0,87.81,4h32.38A44,44,0,0,0,232,164V72A32,32,0,0,0,200,40ZM68,192a28,28,0,1,1,28-28A28,28,0,0,1,68,192Zm120,0a28,28,0,1,1,28-28A28,28,0,0,1,188,192Z"/></svg></span><b>Óptica</b><i class="spl" aria-hidden="true"><svg class="pm-ico" viewBox="0 0 256 256" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></svg></i></button><div class="sdet"><div><span>Atención visual especializada.</span></div></div></li>
+        <li><button class="sbtn" type="button" aria-expanded="false"><span class="sic"><svg viewBox="0 0 256 256" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M216,88H168V40a16,16,0,0,0-16-16H104A16,16,0,0,0,88,40V88H40a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16H88v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V168h48a16,16,0,0,0,16-16V104A16,16,0,0,0,216,88Zm0,64H160a8,8,0,0,0-8,8v56H104V160a8,8,0,0,0-8-8H40V104H96a8,8,0,0,0,8-8V40h48V96a8,8,0,0,0,8,8h56Z"/></svg></span><b>Centro médico</b><i class="spl" aria-hidden="true"><svg class="pm-ico" viewBox="0 0 256 256" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></svg></i></button><div class="sdet"><div><span>Swiss Medical, dentro del DOT.</span></div></div></li>
+        <li><button class="sbtn" type="button" aria-expanded="false"><span class="sic"><svg viewBox="0 0 256 256" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M237.66,66.34l-48-48a8,8,0,0,0-11.32,11.32L196.69,48,168,76.69,133.66,42.34a8,8,0,0,0-11.32,11.32L128.69,60l-84,84A15.86,15.86,0,0,0,40,155.31v49.38L18.34,226.34a8,8,0,0,0,11.32,11.32L51.31,216h49.38A15.86,15.86,0,0,0,112,211.31l84-84,6.34,6.35a8,8,0,0,0,11.32-11.32L179.31,88,208,59.31l18.34,18.35a8,8,0,0,0,11.32-11.32ZM100.69,200H56V155.31l18-18,20.34,20.35a8,8,0,0,0,11.32-11.32L85.31,126,98,113.31l20.34,20.35a8,8,0,0,0,11.32-11.32L109.31,102,140,71.31,184.69,116Z"/></svg></span><b>Vacunatorio</b><i class="spl" aria-hidden="true"><svg class="pm-ico" viewBox="0 0 256 256" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></svg></i></button><div class="sdet"><div><span>Vacunar, sin salir del shopping.</span></div></div></li>
+        <li><button class="sbtn" type="button" aria-expanded="false"><span class="sic"><svg viewBox="0 0 256 256" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M176,16H80A24,24,0,0,0,56,40V216a24,24,0,0,0,24,24h96a24,24,0,0,0,24-24V40A24,24,0,0,0,176,16ZM72,64H184V192H72Zm8-32h96a8,8,0,0,1,8,8v8H72V40A8,8,0,0,1,80,32Zm96,192H80a8,8,0,0,1-8-8v-8H184v8A8,8,0,0,1,176,224Z"/></svg></span><b>Telefonía</b><i class="spl" aria-hidden="true"><svg class="pm-ico" viewBox="0 0 256 256" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></svg></i></button><div class="sdet"><div><span>Movistar y atención para tu celular.</span></div></div></li>
+        <li><button class="sbtn" type="button" aria-expanded="false"><span class="sic"><svg viewBox="0 0 256 256" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M240,112H211.31L168,68.69A15.86,15.86,0,0,0,156.69,64H44.28A16,16,0,0,0,31,71.12L1.34,115.56A8.07,8.07,0,0,0,0,120v48a16,16,0,0,0,16,16H33a32,32,0,0,0,62,0h66a32,32,0,0,0,62,0h17a16,16,0,0,0,16-16V128A16,16,0,0,0,240,112ZM44.28,80H156.69l32,32H23ZM64,192a16,16,0,1,1,16-16A16,16,0,0,1,64,192Zm128,0a16,16,0,1,1,16-16A16,16,0,0,1,192,192Zm48-24H223a32,32,0,0,0-62,0H95a32,32,0,0,0-62,0H16V128H240Z"/></svg></span><b>Lavadero de autos</b><i class="spl" aria-hidden="true"><svg class="pm-ico" viewBox="0 0 256 256" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></svg></i></button><div class="sdet"><div><span>Exellssior Car Detailing · Nivel -1.</span></div></div></li>
+        <li><button class="sbtn" type="button" aria-expanded="false"><span class="sic"><svg viewBox="0 0 256 256" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M178,40c-20.65,0-38.73,8.88-50,23.89C116.73,48.88,98.65,40,78,40a62.07,62.07,0,0,0-62,62c0,70,103.79,126.66,108.21,129a8,8,0,0,0,7.58,0C136.21,228.66,240,172,240,102A62.07,62.07,0,0,0,178,40ZM128,214.8C109.74,204.16,32,155.69,32,102A46.06,46.06,0,0,1,78,56c19.45,0,35.78,10.36,42.6,27a8,8,0,0,0,14.8,0c6.82-16.67,23.15-27,42.6-27a46.06,46.06,0,0,1,46,46C224,155.61,146.24,204.15,128,214.8Z"/></svg></span><b>Programa TEACEPTO</b><i class="spl" aria-hidden="true"><svg class="pm-ico" viewBox="0 0 256 256" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></svg></i></button><div class="sdet"><div><span>Inclusión de personas con condición del espectro autista.</span></div></div></li>
+      </ul>
+      <p class="shelp" data-r>¿Necesitás algo durante tu visita? Escribinos por <a href="https://wa.me/5491136065221" target="_blank" rel="noopener">WhatsApp</a> o llamá al 0800-222-2299.</p>
+    </div>
+  </section>
+
+  <!-- Historia: oculta por ahora (Mati, 08/12). Para volver, sacar style="display:none". -->
+  <section class="hist" id="historia" aria-labelledby="h-hist" style="display:none">
+    <div class="wrap">
+      <div class="hhead">
+        <h2 class="d" id="h-hist"><span class="line"><span>Desde 2009</span></span><span class="line"><span>en Saavedra</span></span></h2>
+        <p data-r>Abrió el 12 de mayo de 2009 en Vedia y General Paz. Con los años sumó el food market, Ronda y oficinas, y hoy es mucho más que un lugar de compras.</p>
+      </div>
+    </div>
+    <figure class="hill">
+      <img src="img/dot-ilustracion.webp" srcset="img/dot-ilustracion-m.webp 1000w, img/dot-ilustracion.webp 2000w" sizes="100vw" alt="Ilustración del edificio del DOT con las hojas de la marca" loading="lazy" width="2000" height="667">
+    </figure>
+    <div class="wrap">
+      <dl class="hfacts" data-s>
+        <div><dt><b data-n="173000">173.000</b> m²</dt><dd>en 4 niveles y 3 subsuelos</dd></div>
+        <div><dt><b data-n="150" data-pre="~">~150</b></dt><dd>marcas y locales</dd></div>
+        <div><dt><b data-n="2200">2.200</b></dt><dd>cocheras</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="visit" id="visita" aria-labelledby="h-visita">
+    <div class="wrap vmap">
+      <div class="gmap mapx" data-r>
+        <iframe src="https://www.google.com/maps?q=DOT+Baires+Shopping,+Vedia+3626,+CABA&amp;z=16&amp;output=embed" title="Mapa de Google del DOT Baires Shopping" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        <button class="imgo" type="button"><span><b class="m-d">Hacé clic para usar el mapa</b><b class="m-m">Tocá para usar el mapa</b></span></button>
+      </div>
+      <div class="vtx" data-r>
+        <h2 class="d" id="h-visita">Cómo llegar</h2>
+        <p class="vaddr">Vedia 3626, Saavedra. Al lado de la General Paz.</p>
+        <p class="vnow" id="vnow" hidden><span class="vdot" aria-hidden="true"></span><span id="vnowT"></span></p>
+        <div class="vhrs2">
+          <div class="hg"><h3>Locales</h3><p class="hr"><span>Todos los días</span><b>10 – 22 hs</b></p></div>
+          <div class="hg"><h3>Gastronomía</h3><p class="hr"><span>Lunes a jueves</span><b>10 – 23 hs</b></p><p class="hr"><span>Viernes a domingo, feriados y vísperas</span><b>10 – 00 hs</b></p></div>
+        </div>
+        <p class="vpark2"><span class="pk" aria-hidden="true">P</span><span><b>2 horas de estacionamiento sin cargo</b><small>Con ¡appa!</small></span></p>
+        <a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=DOT+Baires+Shopping,+Vedia+3626,+CABA" target="_blank" rel="noopener">Cómo llegar<span class="ar" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span></a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div class="nmodal" id="nmodal" hidden>
+  <div class="nm-bg" data-close></div>
+  <div class="nm-box" data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="nm-t">
+    <button class="nm-x" type="button" data-close aria-label="Cerrar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="nm-img"><img alt="" id="nm-img"></div>
+    <div class="nm-tx"><span class="when" id="nm-w"></span><h3 id="nm-t"></h3><div class="nm-body" id="nm-b"></div><a class="btn nm-cta" id="nm-cta" href="#" target="_blank" rel="noopener" hidden><span class="lb"></span><span class="ar" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span></a></div>
+  </div>
+</div>
+
+<aside class="nlpop" id="nlpop" hidden aria-labelledby="nlp-t">
+  <button class="nlp-x" type="button" aria-label="Cerrar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <div class="nlp-in">
+    <img class="nlp-mk" src="/favicon.png" alt="" width="32" height="32">
+    <h3 id="nlp-t">Enterate primero</h3>
+    <p class="nlp-p">Promos, eventos y experiencias del DOT, antes que nadie.</p>
+    <form class="nlp-f" id="nlpf"><label class="sr" for="nlpn">Tu nombre</label><input id="nlpn" type="text" required placeholder="Tu nombre" autocomplete="given-name"><label class="sr" for="nlpm">Tu mail</label><input id="nlpm" type="email" required placeholder="Tu mail" autocomplete="email"><button class="btn" type="submit">Suscribirme<span class="ar" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span></button></form>
+    <p class="nlp-ok" id="nlpok" hidden><b id="nlpokT">¡Listo!</b><span>Te vamos a avisar primero.</span></p>
+  </div>
+</aside>
+
+<footer>
+  <div class="wv wv-top" aria-hidden="true" style="--c:var(--paper)"><svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0,0H1440V30C1150,74 850,10 540,38C320,58 150,66 0,44Z"/></svg></div>
+  <div class="wrap">
+    <div class="fgrid" data-s>
+      <div><h3>DOT Baires Shopping</h3><p class="fcon"><a href="https://www.google.com/maps/search/?api=1&amp;query=DOT+Baires+Shopping,+Vedia+3626,+CABA" target="_blank" rel="noopener">Vedia 3626, Saavedra, CABA</a><br><a href="https://wa.me/5491136065221" target="_blank" rel="noopener">WhatsApp 11 3606-5221</a><br><a href="tel:08002222299">0800-222-2299</a><br><a href="mailto:marketingdot@irsa.com.ar">marketingdot@irsa.com.ar</a></p></div>
+      <div><h3>Explorá</h3><ul><li><a href="#marcas">Marcas</a></li><li><a href="#vivilo">Qué hacer</a></li><li><a href="#novedades">Novedades</a></li><li><a href="#visita">Cómo llegar</a></li><li><a href="mailto:marketingdot@irsa.com.ar?subject=Comercializar%20un%20local%20en%20el%20DOT">Comercializá tu local</a></li></ul></div>
+      <div><h3>Seguinos</h3><ul><li><a href="https://www.instagram.com/dotbaires/" target="_blank" rel="noopener" class="soc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg><span>Instagram</span></a></li><li><a href="https://www.tiktok.com/@dotbairesok" target="_blank" rel="noopener" class="soc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg><span>TikTok</span></a></li><li><a href="https://www.facebook.com/DotBaires/" target="_blank" rel="noopener" class="soc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg><span>Facebook</span></a></li></ul></div>
+      <div class="nl"><h3>Recibí novedades</h3><p>Eventos, promos y experiencias del DOT en tu mail.</p><form class="nlf" id="nlf"><label class="sr" for="nln">Tu nombre</label><input id="nln" type="text" required placeholder="Tu nombre" autocomplete="given-name"><label class="sr" for="nlm">Tu mail</label><input id="nlm" type="email" required placeholder="Tu mail" autocomplete="email"><button type="submit" aria-label="Suscribirme"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form><p class="nlok" id="nlok" hidden>Listo, ya estás en la lista.</p></div>
+    </div>
+    <div class="fbig"><img src="img/dot-logo-w.webp" alt="DOT Baires Shopping" width="345" height="151" loading="lazy"></div>
+    <div class="ask"><span>Preguntale a una IA sobre el DOT</span><div class="ask-ic">
+      <a href="https://chatgpt.com/?q=Estoy%20pensando%20en%20visitar%20el%20DOT%20Baires%20Shopping%2C%20en%20Vedia%203626%2C%20Saavedra%20%28Buenos%20Aires%29.%20Contame%20qu%C3%A9%20marcas%2C%20gastronom%C3%ADa%20y%20entretenimiento%20tiene%2C%20qu%C3%A9%20servicios%20ofrece%2C%20c%C3%B3mo%20llegar%20y%20qu%C3%A9%20opinan%20quienes%20lo%20visitan." target="_blank" rel="noopener" aria-label="Preguntarle a ChatGPT" title="ChatGPT"><svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd"><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></svg></a>
+      <a href="https://www.perplexity.ai/search?q=Estoy%20pensando%20en%20visitar%20el%20DOT%20Baires%20Shopping%2C%20en%20Vedia%203626%2C%20Saavedra%20%28Buenos%20Aires%29.%20Contame%20qu%C3%A9%20marcas%2C%20gastronom%C3%ADa%20y%20entretenimiento%20tiene%2C%20qu%C3%A9%20servicios%20ofrece%2C%20c%C3%B3mo%20llegar%20y%20qu%C3%A9%20opinan%20quienes%20lo%20visitan." target="_blank" rel="noopener" aria-label="Preguntarle a Perplexity" title="Perplexity"><svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd"><path d="M22.3977 7.0896h-2.3106V.0676l-7.5094 6.3542V.1577h-1.1554v6.1966L4.4904 0v7.0896H1.6023v10.3976h2.8882V24l6.932-6.3591v6.2005h1.1554v-6.0469l6.9318 6.1807v-6.4879h2.8882V7.0896zm-3.4657-4.531v4.531h-5.355l5.355-4.531zm-13.2862.0676 4.8691 4.4634H5.6458V2.6262zM2.7576 16.332V8.245h7.8476l-6.1149 6.1147v1.9723H2.7576zm2.8882 5.0404v-3.8852h.0001v-2.6488l5.7763-5.7764v7.0111l-5.7764 5.2993zm12.7086.0248-5.7766-5.1509V9.0618l5.7766 5.7766v6.5588zm2.8882-5.0652h-1.733v-1.9723L13.3948 8.245h7.8478v8.087z"/></svg></a>
+      <a href="https://www.google.com/search?udm=50&q=Estoy%20pensando%20en%20visitar%20el%20DOT%20Baires%20Shopping%2C%20en%20Vedia%203626%2C%20Saavedra%20%28Buenos%20Aires%29.%20Contame%20qu%C3%A9%20marcas%2C%20gastronom%C3%ADa%20y%20entretenimiento%20tiene%2C%20qu%C3%A9%20servicios%20ofrece%2C%20c%C3%B3mo%20llegar%20y%20qu%C3%A9%20opinan%20quienes%20lo%20visitan." target="_blank" rel="noopener" aria-label="Preguntarle a Gemini" title="Gemini"><svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd"><path d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81"/></svg></a>
+      <a href="https://claude.ai/new?q=Estoy%20pensando%20en%20visitar%20el%20DOT%20Baires%20Shopping%2C%20en%20Vedia%203626%2C%20Saavedra%20%28Buenos%20Aires%29.%20Contame%20qu%C3%A9%20marcas%2C%20gastronom%C3%ADa%20y%20entretenimiento%20tiene%2C%20qu%C3%A9%20servicios%20ofrece%2C%20c%C3%B3mo%20llegar%20y%20qu%C3%A9%20opinan%20quienes%20lo%20visitan." target="_blank" rel="noopener" aria-label="Preguntarle a Claude" title="Claude"><svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg></a>
+      <a href="https://grok.com/?q=Estoy%20pensando%20en%20visitar%20el%20DOT%20Baires%20Shopping%2C%20en%20Vedia%203626%2C%20Saavedra%20%28Buenos%20Aires%29.%20Contame%20qu%C3%A9%20marcas%2C%20gastronom%C3%ADa%20y%20entretenimiento%20tiene%2C%20qu%C3%A9%20servicios%20ofrece%2C%20c%C3%B3mo%20llegar%20y%20qu%C3%A9%20opinan%20quienes%20lo%20visitan." target="_blank" rel="noopener" aria-label="Preguntarle a Grok" title="Grok"><svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd"><path d="M9.27 15.29l7.978-5.897c.391-.29.95-.177 1.137.272.98 2.369.542 5.215-1.41 7.169-1.951 1.954-4.667 2.382-7.149 1.406l-2.711 1.257c3.889 2.661 8.611 2.003 11.562-.953 2.341-2.344 3.066-5.539 2.388-8.42l.006.007c-.983-4.232.242-5.924 2.75-9.383.06-.082.12-.164.179-.248l-3.301 3.305v-.01L9.267 15.292M7.623 16.723c-2.792-2.67-2.31-6.801.071-9.184 1.761-1.763 4.647-2.483 7.166-1.425l2.705-1.25a7.808 7.808 0 00-1.829-1A8.975 8.975 0 005.984 5.83c-2.533 2.536-3.33 6.436-1.962 9.764 1.022 2.487-.653 4.246-2.34 6.022-.599.63-1.199 1.259-1.682 1.925l7.62-6.815"/></svg></a>
+    </div></div>
+    <div class="legal"><span>© 2026 DOT Baires Shopping · Panamerican Mall S.A.</span></div>
+  </div>
+</footer>
+
+<nav class="menu" id="menu" aria-label="Menú" aria-hidden="true">
+  <button class="close" type="button" id="closeMenu" aria-label="Cerrar menú">×</button>
+  <a href="#vivilo">Armá tu plan</a><a href="#novedades">Novedades</a><a href="#marcas">Marcas</a><a href="#beneficios">Beneficios</a><a href="#servicios">Servicios</a>
+  <div class="mlang" aria-label="Idioma"><a hreflang="es" href="./" aria-current="true">ES</a><a hreflang="en" href="#">EN</a><a hreflang="pt" href="#">PT</a></div>
+  <a class="btn" href="#visita">Cómo llegar<span class="ar" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span></a>
+</nav>
+
+<div class="pmodal" id="pmodal" hidden>
+  <div class="pm-bg" data-pclose></div>
+  <section class="pm-box" role="dialog" aria-modal="true" aria-labelledby="pm-t">
+    <button class="pm-x" type="button" data-pclose aria-label="Cerrar"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 3l10 10M13 3 3 13"/></svg></button>
+    <div class="pm-in" id="pm-in"></div>
+  </section>
+</div>
+
+<div id="doti" class="doti">
+  <section class="dt-panel" role="dialog" aria-label="DOTi, asistente del DOT" inert>
+    <header class="dt-head">
+      <span class="dt-av"><img src="img/doti-128.webp" alt="" width="128" height="76"></span>
+      <strong class="dt-name">DOTi</strong>
+      <span class="dt-sub">Responde al instante</span>
+      <span class="dt-team"><i aria-hidden="true"></i>El equipo del DOT también te atiende por WhatsApp</span>
+      <button class="dt-x" type="button" aria-label="Cerrar DOTi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </header>
+    <div class="dt-log" aria-live="polite" data-lenis-prevent><span class="dt-day">Hoy</span></div>
+    <form class="dt-form" autocomplete="off">
+      <input type="text" placeholder="Escribí una marca o una pregunta" aria-label="Escribile a DOTi">
+      <button type="submit" aria-label="Enviar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+    </form>
+  </section>
+  <button class="dt-btn" type="button" aria-expanded="false" aria-label="Abrir DOTi">
+    <span class="dt-o"><img class="dt-mascot" src="img/doti-256.webp" alt="" width="256" height="152"></span>
+    <span class="dt-c"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 6l12 12M18 6L6 18"/></svg></span>
+  </button>
+</div>
+
+<script src="js/gsap.min.js" defer></script>
+<script src="js/ScrollTrigger.min.js" defer></script>
+<script src="js/lenis.min.js" defer></script>
+<script src="js/i18n.js" defer></script>
+<script src="js/main.js" defer></script>
+<script src="js/doti.js" defer></script>
+<script src="js/propuesta.js" defer></script>
+</body>
+</html>

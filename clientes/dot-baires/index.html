@@ -924,8 +924,7 @@ html,body{overscroll-behavior-x:none}
 }
 /* Cómo llegar: horarios en filas (día a la izquierda, hora a la derecha), una sola línea entre Locales y Gastronomía */
 /* el mapa de Google ocupa desde el título hasta el botón */
-.vmap{grid-template-columns:1fr 1fr;align-items:stretch}
-.gmap{min-height:360px;height:auto}
+@media (min-width:861px){.vmap{grid-template-columns:1fr 1fr;align-items:stretch}.gmap{min-height:360px;height:auto}}
 .vhrs2{margin:0 0 30px}
 .vhrs2 .hg{padding:0 0 22px}
 .vhrs2 .hg+.hg{padding:22px 0 0;border-top:1px solid var(--line)}
@@ -962,9 +961,17 @@ html,body{overscroll-behavior-x:none}
 @keyframes pfloat{0%,100%{translate:0 0}50%{translate:0 -10px}}
 @media (prefers-reduced-motion:reduce){.pst img{animation:none}}
 @media (max-width:860px){
-  .popen{height:auto;padding:130px 0 165px;margin-bottom:24px}
+  .popen{height:auto;padding:124px 0 140px;margin:-56px 0 8px}
   .popen-tx{position:relative;left:auto;top:auto;transform:none;width:auto;margin:0 var(--pad)}
-  .pst{width:var(--mw);left:calc(var(--mx) - var(--mw)/2);top:calc(var(--my) - var(--mw)/2);cursor:pointer}
+  .popen-tx h2 .d{font-size:clamp(40px,11vw,56px)}
+  .popen-tx p{font-size:16px;margin-top:12px}
+  /* celular: dos arriba y tres abajo, en filas parejas */
+  .pst{width:96px;cursor:pointer;top:auto;bottom:auto}
+  .pst:nth-of-type(1){left:calc(24% - 48px);top:8px}
+  .pst:nth-of-type(2){left:calc(76% - 48px);top:14px}
+  .pst:nth-of-type(3){left:calc(17% - 48px);bottom:4px}
+  .pst:nth-of-type(4){left:calc(50% - 48px);bottom:-6px}
+  .pst:nth-of-type(5){left:calc(83% - 48px);bottom:6px}
 }
 /* Servicios desplegables */
 .sacc li{display:block;padding:0}
@@ -1167,11 +1174,11 @@ li.open .sic{transform:none}
   <section class="chap" id="vivilo" aria-labelledby="h-vivilo">
     <div class="wv wv-bot wv-soft" aria-hidden="true" style="--c:var(--paper)"><svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0,0H1440V30C1150,74 850,10 540,38C320,58 150,66 0,44Z"/></svg></div>
     <div class="popen">
-      <button class="pst" type="button" data-go="0" aria-label="Ir a: Café con medialunas" style="--x:13%;--y:30%;--w:200px;--r:-7deg;--mx:15%;--my:14%;--mw:98px"><span class="ppx"><img src="img/plan-ic/cafe.webp" alt="" width="520" height="520" loading="lazy" draggable="false"></span></button>
-      <button class="pst" type="button" data-go="1" aria-label="Ir a: Bolsas de compras" style="--x:86%;--y:24%;--w:170px;--r:6deg;--mx:84%;--my:10%;--mw:86px"><span class="ppx"><img src="img/plan-ic/compras.webp" alt="" width="520" height="520" loading="lazy" draggable="false"></span></button>
-      <button class="pst" type="button" data-go="2" aria-label="Ir a: Mesa de la Terraza con sombrilla" style="--x:17%;--y:84%;--w:215px;--r:4deg;--mx:18%;--my:88%;--mw:104px"><span class="ppx"><img src="img/plan-ic/terraza.webp" alt="" width="520" height="520" loading="lazy" draggable="false"></span></button>
-      <button class="pst" type="button" data-go="3" aria-label="Ir a: Pochoclos, claqueta y bowling" style="--x:83%;--y:82%;--w:190px;--r:-5deg;--mx:52%;--my:95%;--mw:92px"><span class="ppx"><img src="img/plan-ic/cine.webp" alt="" width="520" height="520" loading="lazy" draggable="false"></span></button>
-      <button class="pst" type="button" data-go="4" aria-label="Ir a: Hamburguesa con papas" style="--x:58%;--y:2%;--w:150px;--r:8deg;--mx:85%;--my:86%;--mw:88px"><span class="ppx"><img src="img/plan-ic/cena.webp" alt="" width="520" height="520" loading="lazy" draggable="false"></span></button>
+      <button class="pst" type="button" data-go="0" aria-label="Ir a: Café con medialunas" style="--x:13%;--y:30%;--w:180px;--r:-7deg;--mx:15%;--my:14%;--mw:98px"><span class="ppx"><img src="img/plan-ic/cafe.webp" alt="" width="520" height="520" loading="lazy" draggable="false"></span></button>
+      <button class="pst" type="button" data-go="1" aria-label="Ir a: Bolsas de compras" style="--x:86%;--y:24%;--w:165px;--r:6deg;--mx:84%;--my:10%;--mw:86px"><span class="ppx"><img src="img/plan-ic/compras.webp" alt="" width="520" height="520" loading="lazy" draggable="false"></span></button>
+      <button class="pst" type="button" data-go="2" aria-label="Ir a: Mesa de la Terraza con sombrilla" style="--x:17%;--y:84%;--w:178px;--r:4deg;--mx:18%;--my:88%;--mw:104px"><span class="ppx"><img src="img/plan-ic/terraza.webp" alt="" width="520" height="520" loading="lazy" draggable="false"></span></button>
+      <button class="pst" type="button" data-go="3" aria-label="Ir a: Pochoclos, claqueta y bowling" style="--x:83%;--y:82%;--w:160px;--r:-5deg;--mx:52%;--my:95%;--mw:92px"><span class="ppx"><img src="img/plan-ic/cine.webp" alt="" width="520" height="520" loading="lazy" draggable="false"></span></button>
+      <button class="pst" type="button" data-go="4" aria-label="Ir a: Hamburguesa con papas" style="--x:58%;--y:2%;--w:168px;--r:8deg;--mx:85%;--my:86%;--mw:88px"><span class="ppx"><img src="img/plan-ic/cena.webp" alt="" width="520" height="520" loading="lazy" draggable="false"></span></button>
       <div class="popen-tx">
         <h2 id="h-vivilo"><span class="d line"><span>Armá tu plan en el DOT</span></span></h2>
         <p data-r>Un día entero en el mismo lugar, de las 10 de la mañana a la medianoche.</p>

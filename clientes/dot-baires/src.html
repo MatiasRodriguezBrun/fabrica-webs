@@ -961,7 +961,7 @@ html,body{overscroll-behavior-x:none}
 @keyframes pfloat{0%,100%{translate:0 0}50%{translate:0 -10px}}
 @media (prefers-reduced-motion:reduce){.pst img{animation:none}}
 @media (max-width:860px){
-  .popen{height:auto;padding:124px 0 140px;margin:-56px 0 8px}
+  .popen{height:auto;padding:136px 0 168px;margin:-56px 0 8px}
   .popen-tx{position:relative;left:auto;top:auto;transform:none;width:auto;margin:0 var(--pad)}
   .popen-tx h2 .d{font-size:clamp(40px,11vw,56px)}
   .popen-tx p{font-size:16px;margin-top:12px}
@@ -972,6 +972,36 @@ html,body{overscroll-behavior-x:none}
   .pst:nth-of-type(3){left:calc(17% - 48px);bottom:4px}
   .pst:nth-of-type(4){left:calc(50% - 48px);bottom:-6px}
   .pst:nth-of-type(5){left:calc(83% - 48px);bottom:6px}
+}
+/* Armá tu plan en desktop: camino sinuoso del boceto de Mati (10/12). Una curva baja por el centro, cada parada tiene
+   su punto en el camino, el texto al lado del punto y la foto del otro lado; los lados se alternan */
+.tl-path{display:none}
+@media (min-width:861px){
+  .plan{display:block}
+  .plan-l{display:none}
+  .js-tl .tl{max-width:1180px;margin:0 auto;padding:20px 0 40px}
+  .js-tl .tl-track,.js-tl .tl-fill{display:none}
+  .js-tl .tl-path{display:block;position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+  .tl-path path{fill:none;stroke-width:1.5;stroke-linecap:round}
+  .tl-path .bg{stroke:#D5D8DC}
+  .tl-path .fg{stroke:var(--cta);stroke-width:2}
+  .js-tl .stop{display:grid;grid-template-columns:1fr 1fr;column-gap:300px;align-items:center;padding-bottom:clamp(70px,9vw,130px)}
+  .js-tl .stop:last-child{padding-bottom:0}
+  .js-tl .stop::before{display:none}
+  .js-tl .stop .stx{position:relative;max-width:420px}
+  .js-tl .stop .stx::before{content:"";position:absolute;top:2px;width:15px;height:15px;border-radius:50%;border:1px solid #C4C7CC;background:var(--bg,#F6F7F8);transition:background .6s var(--ease),border-color .6s var(--ease),transform .7s cubic-bezier(.3,1.4,.5,1)}
+  .js-tl .stop.on .stx::before{background:var(--cta);border-color:var(--cta);transform:scale(1.15)}
+  /* pares: texto a la derecha del camino, foto a la izquierda; impares al revés */
+  .js-tl .stop:nth-of-type(odd) .stx{grid-column:2;grid-row:1}
+  .js-tl .stop:nth-of-type(odd) .stx::before{left:-62px}
+  .js-tl .stop:nth-of-type(odd) .mph{grid-column:1;grid-row:1;justify-self:end}
+  .js-tl .stop:nth-of-type(even) .stx{grid-column:1;grid-row:1;justify-self:end}
+  .js-tl .stop:nth-of-type(even) .stx::before{right:-62px}
+  .js-tl .stop:nth-of-type(even) .mph{grid-column:2;grid-row:1;justify-self:start}
+  .js-tl .stop .mph{display:block;width:min(100%,440px);aspect-ratio:4/3;border-radius:18px;overflow:hidden;margin:0;opacity:1!important}
+  .js-tl .stop .mph img{width:100%;height:100%;object-fit:cover;display:block}
+  .js-tl .stop>.stx{opacity:.3;transition:opacity .9s var(--ease)}
+  .js-tl .stop.on>.stx{opacity:1}
 }
 /* Servicios desplegables */
 .sacc li{display:block;padding:0}
@@ -1189,12 +1219,12 @@ li.open .sic{transform:none}
         <div class="plan-ph" aria-hidden="true"><img src="img/plan-cafe.webp" alt="Cafetería del DOT con barra de madera" loading="lazy" class="on"><img src="img/plan-compras.webp" alt="Gente recorriendo los pisos y locales del DOT" loading="lazy"><img src="img/plan-terraza.webp" alt="Mesas al sol en la Terraza del DOT" loading="lazy"><img src="img/plan-ronda.webp" alt="Ronda, el espacio de experiencias del DOT" loading="lazy"><img src="img/plan-cena.webp" alt="Patio de comidas del DOT" loading="lazy"></div>
       </div>
       <ol class="tl">
-        <span class="tl-track" aria-hidden="true"></span><span class="tl-fill" aria-hidden="true"></span>
-<li class="stop" data-i="0"><span class="t">10 hs</span><h3>Un café para arrancar</h3><p>Starbucks, Havanna y Brioche Dorée, desde que abre el DOT.</p><div class="mph"><img src="img/plan-cafe-m.webp" alt="Cafetería del DOT con barra de madera" loading="lazy"></div></li>
-<li class="stop" data-i="1"><span class="t">11 hs</span><h3>Un paseo por cuatro pisos de marcas</h3><p>Recorré sin apuro, vidriera por vidriera: moda, deporte, tecnología y hogar, 124 marcas entre planta baja y tercer piso.</p><a class="link" href="#marcas">Ver marcas <span class="arr" aria-hidden="true">→</span></a><div class="mph"><img src="img/plan-compras-m.webp" alt="Gente recorriendo los pisos y locales del DOT" loading="lazy"></div></li>
-<li class="stop" data-i="2"><span class="t">13 hs</span><h3>Almuerzo en la Terraza</h3><p>Al aire libre, con sol y sombra, barras, mesas y lugar para tu perro.</p><div class="mph"><img src="img/plan-terraza-m.webp" alt="Mesas al sol en la Terraza del DOT" loading="lazy"></div></li>
-<li class="stop" data-i="3"><span class="t">17 hs</span><h3>Ronda y cine</h3><p>11 pistas de bowling, minigolf y 10 salas de Cinemark Hoyts.</p><div class="mph"><img src="img/plan-ronda-m.webp" alt="Ronda, el espacio de experiencias del DOT" loading="lazy"></div></li>
-<li class="stop" data-i="4"><span class="t">21 hs</span><h3>Cena hasta la medianoche</h3><p>Viernes, sábados, feriados y vísperas, la gastronomía está abierta hasta las 00 hs.</p><div class="mph"><img src="img/plan-cena-m.webp" alt="Patio de comidas del DOT" loading="lazy"></div></li>
+        <span class="tl-track" aria-hidden="true"></span><span class="tl-fill" aria-hidden="true"></span><svg class="tl-path" aria-hidden="true"><path class="bg"/><path class="fg"/></svg>
+<li class="stop" data-i="0"><div class="stx"><span class="t">10 hs</span><h3>Un café para arrancar</h3><p>Starbucks, Havanna y Brioche Dorée, desde que abre el DOT.</p></div><div class="mph"><img src="img/plan-cafe-m.webp" srcset="img/plan-cafe-m.webp 800w, img/plan-cafe.webp 1536w" sizes="(max-width:860px) 92vw, 40vw" alt="Cafetería del DOT con barra de madera" loading="lazy"></div></li>
+<li class="stop" data-i="1"><div class="stx"><span class="t">11 hs</span><h3>Un paseo por cuatro pisos de marcas</h3><p>Recorré sin apuro, vidriera por vidriera: moda, deporte, tecnología y hogar, 124 marcas entre planta baja y tercer piso.</p><a class="link" href="#marcas">Ver marcas <span class="arr" aria-hidden="true">→</span></a></div><div class="mph"><img src="img/plan-compras-m.webp" srcset="img/plan-compras-m.webp 800w, img/plan-compras.webp 1536w" sizes="(max-width:860px) 92vw, 40vw" alt="Gente recorriendo los pisos y locales del DOT" loading="lazy"></div></li>
+<li class="stop" data-i="2"><div class="stx"><span class="t">13 hs</span><h3>Almuerzo en la Terraza</h3><p>Al aire libre, con sol y sombra, barras, mesas y lugar para tu perro.</p></div><div class="mph"><img src="img/plan-terraza-m.webp" srcset="img/plan-terraza-m.webp 800w, img/plan-terraza.webp 1536w" sizes="(max-width:860px) 92vw, 40vw" alt="Mesas al sol en la Terraza del DOT" loading="lazy"></div></li>
+<li class="stop" data-i="3"><div class="stx"><span class="t">17 hs</span><h3>Ronda y cine</h3><p>11 pistas de bowling, minigolf y 10 salas de Cinemark Hoyts.</p></div><div class="mph"><img src="img/plan-ronda-m.webp" srcset="img/plan-ronda-m.webp 800w, img/plan-ronda.webp 1536w" sizes="(max-width:860px) 92vw, 40vw" alt="Ronda, el espacio de experiencias del DOT" loading="lazy"></div></li>
+<li class="stop" data-i="4"><div class="stx"><span class="t">21 hs</span><h3>Cena hasta la medianoche</h3><p>Viernes, sábados, feriados y vísperas, la gastronomía está abierta hasta las 00 hs.</p></div><div class="mph"><img src="img/plan-cena-m.webp" srcset="img/plan-cena-m.webp 800w, img/plan-cena.webp 1536w" sizes="(max-width:860px) 92vw, 40vw" alt="Patio de comidas del DOT" loading="lazy"></div></li>
       </ol>
     </div>
   </section>

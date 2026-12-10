@@ -334,7 +334,8 @@
       var px = $('.ppx', b), dx = 0, dy = 0, sx = 0, sy = 0, ox = 0, oy = 0, drag = false, down = false;
       if (window.gsap && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
         gsap.from(px, { opacity: 0, scale: .6, duration: 1.1, delay: .08 * n, ease: 'back.out(1.6)', scrollTrigger: { trigger: '.popen', start: 'top 95%' } });
-        gsap.fromTo(b, { y: 30 + n * 12 }, { y: -(30 + n * 12), ease: 'none', scrollTrigger: { trigger: '.popen', start: 'top bottom', end: 'bottom top', scrub: 1.4 } });
+        var amp2 = mobile.matches ? 8 + n * 3 : 30 + n * 12;
+        gsap.fromTo(b, { y: amp2 }, { y: -amp2, ease: 'none', scrollTrigger: { trigger: '.popen', start: 'top bottom', end: 'bottom top', scrub: 1.4 } });
       }
       b.addEventListener('pointerdown', function (e) { if (!pfine.matches) return; down = true; drag = false; sx = e.clientX; sy = e.clientY; ox = dx; oy = dy; b.setPointerCapture(e.pointerId); });
       b.addEventListener('pointermove', function (e) {
@@ -456,6 +457,37 @@
       }
     }
     gsap.to('.tl-fill', { scaleY: 1, ease: 'none', scrollTrigger: { trigger: tl, start: 'top 62%', end: 'bottom 62%', scrub: 1.8 } });
+    /* Desktop: camino sinuoso que pasa por el punto de cada parada (curvas en S), se dibuja en naranja con el scroll;
+       las fotos de cada parada se abren como una ventana cuando llegan */
+    var tsvg = $('.tl-path', tl);
+    if (tsvg) {
+      var pbg = $('.bg', tsvg), pfg = $('.fg', tsvg), plen = 0, prog = { v: 0 };
+      var drawPath = function () {
+        if (mobile.matches) return;
+        var tr = tl.getBoundingClientRect();
+        var pts = stops.map(function (st, i) {
+          var r = $('.stx', st).getBoundingClientRect();
+          var x = i % 2 === 0 ? r.left - 62 + 7.5 : r.right + 62 - 7.5;
+          return [x - tr.left, r.top - tr.top + 9.5];
+        });
+        var d = 'M' + pts[0][0] + ',' + (pts[0][1] - 90) + ' L' + pts[0][0] + ',' + pts[0][1];
+        for (var i = 1; i < pts.length; i++) {
+          /* los puntos de control se pasan hacia afuera: la curva hace una S amplia, como el boceto */
+          var a = pts[i - 1], b = pts[i], my = (b[1] - a[1]) * .55, ox = (b[0] - a[0]) * .55;
+          d += ' C' + (a[0] - ox) + ',' + (a[1] + my) + ' ' + (b[0] + ox) + ',' + (b[1] - my) + ' ' + b[0] + ',' + b[1];
+        }
+        pbg.setAttribute('d', d); pfg.setAttribute('d', d);
+        plen = pfg.getTotalLength(); pfg.style.strokeDasharray = plen; pfg.style.strokeDashoffset = plen * (1 - prog.v);
+      };
+      drawPath();
+      ScrollTrigger.addEventListener('refresh', drawPath);
+      gsap.to(prog, { v: 1, ease: 'none', onUpdate: function () { if (plen) pfg.style.strokeDashoffset = plen * (1 - prog.v); }, scrollTrigger: { trigger: tl, start: 'top 55%', end: 'bottom 70%', scrub: 1.8 } });
+      if (!mobile.matches) $$('.mph', tl).forEach(function (m) {
+        gsap.timeline({ scrollTrigger: { trigger: m, start: 'top 88%' } })
+          .fromTo(m, { clipPath: 'inset(14% 18% 14% 18% round 120px)' }, { clipPath: 'inset(0% 0% 0% 0% round 18px)', duration: 1.6, ease: 'expo.inOut' })
+          .from($('img', m), { scale: 1.3, duration: 2, ease: 'expo.out' }, .15);
+      });
+    }
     /* foto de la izquierda: cortina vertical en lugar del fundido. La nueva se descubre de abajo hacia arriba
        (de arriba hacia abajo al volver) y se asienta desde un zoom leve; la anterior se corre apenas, con parallax */
     var pbox = $('.plan-ph'), cur = 0, zi = 1;

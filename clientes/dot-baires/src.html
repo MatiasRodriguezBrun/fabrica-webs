@@ -56,7 +56,7 @@ p{margin:0}
 /* Header */
 .top{position:fixed;inset:0 0 auto 0;z-index:50;color:#fff;transition:background .45s var(--ease),color .45s,box-shadow .45s,transform .45s var(--ease)}
 .top .wrap{display:flex;align-items:center;gap:28px;height:84px;transition:height .45s var(--ease)}
-.top.scrolled{background:rgba(246,247,248,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:var(--ink);box-shadow:0 1px 0 var(--line)}
+.top.scrolled{background:rgba(246,247,248,.97);color:var(--ink);box-shadow:0 1px 0 var(--line)}
 .top.scrolled .wrap{height:68px}
 .top.hide{transform:translateY(-100%)}
 .logo{position:relative;width:104px;height:46px;flex:none}
@@ -651,7 +651,7 @@ a.soc:hover svg{opacity:1}
 .ncard.pz>img{left:0;right:0;width:100%;margin:0;object-fit:contain;transform:none;z-index:1;padding:18px 0}
 .ncard.pz.on:hover>img,.ncard.pz.hov>img{transform:scale(1.035)}
 .ncard.pz>.in{display:none}
-.ncard .nmore{position:absolute;left:18px;bottom:18px;z-index:3;font:500 13px/1 var(--body);color:#fff;padding:10px 16px;border-radius:999px;background:rgba(20,14,12,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.18);opacity:0;transform:translateY(6px);transition:opacity .6s var(--ease),transform .7s var(--ease);pointer-events:none}
+.ncard .nmore{position:absolute;left:18px;bottom:18px;z-index:3;font:500 13px/1 var(--body);color:#fff;padding:10px 16px;border-radius:999px;background:rgba(20,14,12,.68);border:1px solid rgba(255,255,255,.18);opacity:0;transform:translateY(6px);transition:opacity .6s var(--ease),transform .7s var(--ease);pointer-events:none}
 .ncard.on .nmore,.ncard.hov .nmore{opacity:1;transform:none}
 .ncard.on{cursor:pointer}
 .ncard.past.prev>.nmore{opacity:0}
@@ -818,7 +818,7 @@ body{overflow-x:clip}
 .ncard.hz.on:hover>img,.ncard.hz.hov>img{transform:translateX(-50%) scale(1.03)}
 .ncard.hz .in{padding:16px}
 .ncard.hz .in>:not(.nmore){position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.ncard.hz .in .nmore{margin:0;padding:10px 16px;border:0;border-radius:999px;background:rgba(20,14,12,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font:500 13px/1 var(--body);color:#fff}
+.ncard.hz .in .nmore{margin:0;padding:10px 16px;border:0;border-radius:999px;background:rgba(20,14,12,.76);font:500 13px/1 var(--body);color:#fff}
 .ncard.hz:not(.on):not(.hov) .in{opacity:0}
 .ncard.hz .in{left:auto;right:0;bottom:0;top:auto}
 @media (hover:hover) and (pointer:fine){.ncard.hz .in{opacity:0;transform:translateY(6px);transition:opacity .4s var(--ease),transform .4s var(--ease)}.ncard.hz.on:hover .in{opacity:1;transform:none}}
@@ -973,19 +973,6 @@ html,body{overscroll-behavior-x:none}
   .pst:nth-of-type(4){left:calc(50% - 48px);bottom:-6px}
   .pst:nth-of-type(5){left:calc(83% - 48px);bottom:6px}
 }
-/* Cursor del DOT */
-html.has-cur,html.has-cur *{cursor:none!important}
-html.has-cur input,html.has-cur textarea,html.has-cur select,html.has-cur iframe{cursor:auto!important}
-.cur{position:fixed;left:0;top:0;z-index:9999;pointer-events:none;width:0;height:0}
-.cur i{position:absolute;left:0;top:0;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--cc,var(--char));opacity:0;transform:scale(.4);transition:transform .55s cubic-bezier(.22,1,.36,1),opacity .4s ease,background-color .45s ease}
-.cur.on i{opacity:1;transform:scale(1)}
-.cur.c-light i{background:var(--cc,#fff)}
-.cur.c-link i{transform:scale(3.6);opacity:.16}
-.cur.c-btn i{transform:scale(.7);background:#fff}
-.cur.c-big i{transform:scale(1.8)}
-.cur.c-down i{transform:scale(.6)}
-.cur.c-link.c-down i{transform:scale(3)}
-.cur.c-off i{opacity:0;transform:scale(.2)}
 /* Servicios desplegables */
 .sacc li{display:block;padding:0}
 .sbtn{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:28px 1fr 24px;align-items:center;column-gap:14px;padding:24px 20px 24px 0;cursor:pointer}
@@ -1376,6 +1363,5 @@ li.open .sic{transform:none}
 <script src="js/i18n.js" defer></script>
 <script src="js/main.js" defer></script>
 <script src="js/doti.js" defer></script>
-<script src="js/cursor.js" defer></script>
 </body>
 </html>

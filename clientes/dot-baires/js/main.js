@@ -115,7 +115,7 @@
     var t = tiles.filter(function (_, i) { return i % 3 === k; }).join('');
     var cnt = tiles.filter(function (_, i) { return i % 3 === k; }).length;
     row.innerHTML = t + t;
-    row.style.animationDuration = Math.round(cnt * [5.6, 6.4, 6][k]) + 's';
+    row.style.animationDuration = Math.round(cnt * [5.6, 6.4, 6][k] * 1.2) + 's';
   });
 
   /* Buscador + tarjetas por marca */
@@ -219,18 +219,23 @@
     var r = track.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
     if (e.key === 'ArrowRight') go(idx + 1); if (e.key === 'ArrowLeft') go(idx - 1);
   });
-  /* Trackpad: deslizar en horizontal pasa de novedad (antes que Lenis, para que no mueva la página) */
-  var wx = 0, wlock = false, wend, wlast = 0, newsSec = $('#novedades');
+  /* Trackpad: deslizar en horizontal pasa de novedad (antes que Lenis, para que no mueva la página).
+     Solo se toma un gesto claramente horizontal: si el dedo va en diagonal o hacia abajo, la página scrollea normal.
+     Un gesto = una novedad. Se detecta un gesto nuevo aunque el anterior siga mandando inercia
+     (la inercia siempre baja; un gesto nuevo vuelve a subir), así deslizar dos veces seguidas pasa dos novedades. */
+  var wx = 0, wlock = false, wlast = 0, hzT = 0, pAx = 0, newsSec = $('#novedades');
   addEventListener('wheel', function (e) {
     if (!newsSec.contains(e.target) || e.ctrlKey) return;
-    var ax = Math.abs(e.deltaX);
-    if (ax < 2 || ax <= Math.abs(e.deltaY) * 0.8) return;
+    var ax = Math.abs(e.deltaX), ay = Math.abs(e.deltaY), now = Date.now();
+    var inHz = now - hzT < 140;
+    if (!inHz && (ax < 4 || ax < ay * 1.6)) { pAx = 0; return; }
+    if (inHz && ay > ax * 2.5 && ay > 6) { hzT = 0; pAx = 0; wlock = false; wx = 0; return; }
     e.preventDefault(); e.stopImmediatePropagation();
-    /* un gesto = una novedad: se traba hasta que el trackpad deja de mandar inercia (220 ms quieto) y nunca más de una cada 700 ms */
-    clearTimeout(wend); wend = setTimeout(function () { wlock = false; wx = 0; }, 220);
-    if (wlock || Date.now() - wlast < 700) return;
+    if (!inHz || (wlock && ax > Math.max(pAx * 1.8, 10) && now - wlast > 260)) { wlock = false; wx = 0; }
+    hzT = now; pAx = ax;
+    if (wlock) return;
     wx += e.deltaX;
-    if (Math.abs(wx) > 30) { go(idx + (wx > 0 ? 1 : -1)); wx = 0; wlock = true; wlast = Date.now(); }
+    if (Math.abs(wx) > 24) { go(idx + (wx > 0 ? 1 : -1)); wx = 0; wlock = true; wlast = now; }
   }, { passive: false, capture: true });
   addEventListener('resize', layout);
   layout();

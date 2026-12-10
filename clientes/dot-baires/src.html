@@ -14,6 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Quicksand:wght@300..700&family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="js/vendor/leaflet.css">
 <style>
 :root{
   --bg:#F6F7F8; --paper:#ffffff; --ink:#231D1A; --muted:#66686C; --line:#E3E5E8;
@@ -921,6 +922,42 @@ body{overflow-x:clip}
   .ncard.past,.ncard.past.prev{pointer-events:auto;cursor:pointer;background:#3a2e2a}
   .ncard.past>*,.ncard.past::after,.ncard.past.prev>*,.ncard.past.prev>img,.ncard.past.prev>:not(img){opacity:1}
 }
+/* Cómo llegar (Mati, 10/12): mapa propio desaturado (Leaflet + CARTO Positron, sin API key) con marcador naranja del DOT,
+   más chico; horarios en filas (día a la izquierda, hora a la derecha) con una sola línea entre Locales y Gastronomía */
+.vmap{grid-template-columns:1fr 1fr;align-items:center}
+.gmap{min-height:0;height:clamp(360px,34vw,500px);border-radius:16px;background:#EEF0F2}
+.lmap{position:absolute;inset:0;background:#EEF0F2}
+.lmap .leaflet-tile-pane{filter:saturate(.35) contrast(.98)}
+.leaflet-container{font:400 12px/1.4 var(--body)}
+.leaflet-control-attribution{background:rgba(255,255,255,.75)!important;font-size:10px!important;color:#8A8D91!important}
+.leaflet-control-attribution a{color:inherit!important}
+.leaflet-bar{border:0!important;box-shadow:0 6px 18px rgba(35,29,26,.12)!important;border-radius:12px!important;overflow:hidden}
+.leaflet-bar a{width:38px!important;height:38px!important;line-height:38px!important;color:var(--ink)!important;font:400 20px/38px var(--body)!important;border-bottom-color:var(--line)!important}
+.dpin{position:relative;width:46px;height:58px}
+.dpin{isolation:isolate}
+.dpin svg{position:absolute;z-index:0;inset:0;width:46px;height:58px;filter:drop-shadow(0 8px 14px rgba(242,140,40,.35))}
+.dpin i{position:absolute;z-index:2;left:10px;top:9px;width:26px;height:26px;border-radius:50%;background:#fff no-repeat center/18px}
+.dtag{position:absolute;left:54px;top:12px;white-space:nowrap;background:#fff;color:var(--ink);font:600 13px/1 var(--body);padding:9px 12px;border-radius:999px;box-shadow:0 6px 18px rgba(35,29,26,.12)}
+.gopen{position:absolute;left:16px;top:16px;z-index:500;display:inline-flex;gap:8px;align-items:center;background:#fff;color:var(--ink);text-decoration:none;font:500 13px/1 var(--body);padding:11px 14px;border-radius:999px;box-shadow:0 6px 18px rgba(35,29,26,.12);transition:background .5s var(--ease),color .5s var(--ease)}
+.gopen:hover{background:var(--ink);color:#fff}
+.vhrs2{margin:0 0 30px}
+.vhrs2 .hg{padding:0 0 22px}
+.vhrs2 .hg+.hg{padding:22px 0 0;border-top:1px solid var(--line)}
+.vhrs2 h3{font:600 16px/1.2 var(--body);color:var(--ink);margin:0 0 12px}
+.vhrs2 .hr{display:flex;justify-content:space-between;align-items:baseline;gap:20px;margin:0}
+.vhrs2 .hr+.hr{margin-top:8px}
+.vhrs2 .hr span{font:300 16px/1.4 var(--body);color:#55585C}
+.vhrs2 .hr b{font:700 clamp(22px,1.9vw,28px)/1.1 var(--body);color:var(--ink);white-space:nowrap;letter-spacing:-.01em}
+.vpark2{display:flex;align-items:center;gap:16px;margin:0 0 34px;padding-top:26px}
+.vpark2 .pk{flex:none;width:46px;height:46px;border-radius:11px;background:var(--ink);color:#fff;display:grid;place-items:center;font:700 22px/1 var(--body)}
+.vpark2 b{display:block;font:600 17px/1.3 var(--body);color:var(--ink)}
+.vpark2 small{display:block;font:300 15px/1.4 var(--body);color:#55585C;margin-top:3px}
+@media (max-width:860px){.gmap{height:340px}}
+@media (max-width:560px){.vhrs2 .hr span{font-size:15px}.vhrs2 .hr b{font-size:20px}.dtag{display:none}}
+
+/* Todo para tu visita: título centrado y la bajada debajo */
+.svc-head{flex-direction:column;align-items:center;text-align:center;gap:14px}
+.svc-head p{max-width:none}
 /* Servicios desplegables */
 .sacc li{display:block;padding:0}
 .sbtn{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:28px 1fr 24px;align-items:center;column-gap:14px;padding:24px 20px 24px 0;cursor:pointer}
@@ -1206,20 +1243,19 @@ li.open .sic{transform:none}
 
   <section class="visit" id="visita" aria-labelledby="h-visita">
     <div class="wrap vmap">
-      <div class="gmap mapx" data-r>
-        <iframe src="https://www.google.com/maps?q=DOT+Baires+Shopping,+Vedia+3626,+CABA&amp;z=16&amp;output=embed" title="Mapa de Google del DOT Baires Shopping" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
-        <button class="imgo" type="button"><span><b class="m-d">Hacé clic para usar el mapa</b><b class="m-m">Tocá para usar el mapa</b></span></button>
+      <div class="gmap" data-r>
+        <div class="lmap" id="dmap" role="region" aria-label="Mapa del DOT Baires Shopping, Vedia 3626, Saavedra"></div>
+        <a class="gopen" href="https://www.google.com/maps/search/?api=1&amp;query=DOT+Baires+Shopping,+Vedia+3626,+CABA" target="_blank" rel="noopener">Abrir en Google Maps<span aria-hidden="true">↗</span></a>
       </div>
       <div class="vtx" data-r>
         <h2 class="d" id="h-visita">Cómo llegar</h2>
         <p class="vaddr">Vedia 3626, Saavedra. Al lado de la General Paz.</p>
         <p class="vnow" id="vnow" hidden><span class="vdot" aria-hidden="true"></span><span id="vnowT"></span></p>
-        <dl class="vhrs">
-          <div><dt>Locales</dt><dd class="hn">10<i>–</i>22<small>hs</small></dd><dd class="hc">Todos los días</dd></div>
-          <div><dt>Gastronomía</dt><dd class="hn">10<i>–</i>23<small>hs</small></dd><dd class="hc">Lunes a jueves</dd></div>
-          <div><dt>Gastronomía</dt><dd class="hn">10<i>–</i>00<small>hs</small></dd><dd class="hc">Viernes a domingo, feriados y vísperas</dd></div>
-        </dl>
-        <p class="vpark"><span class="pk" aria-hidden="true">P</span><span>Recordá: con ¡appa! tenés <b>2 horas de parking sin cargo</b>.</span></p>
+        <div class="vhrs2">
+          <div class="hg"><h3>Locales</h3><p class="hr"><span>Todos los días</span><b>10 – 22 hs</b></p></div>
+          <div class="hg"><h3>Gastronomía</h3><p class="hr"><span>Lunes a jueves</span><b>10 – 23 hs</b></p><p class="hr"><span>Viernes a domingo, feriados y vísperas</span><b>10 – 00 hs</b></p></div>
+        </div>
+        <p class="vpark2"><span class="pk" aria-hidden="true">P</span><span><b>2 horas de estacionamiento sin cargo</b><small>Con ¡appa!</small></span></p>
         <a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=DOT+Baires+Shopping,+Vedia+3626,+CABA" target="_blank" rel="noopener">Cómo llegar<span class="ar" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span></a>
       </div>
     </div>

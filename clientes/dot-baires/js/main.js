@@ -252,6 +252,26 @@
 
   /* Newsletter (demo) */
   /* Cómo llegar: abierto o cerrado ahora (hora de Buenos Aires) */
+  /* Mapa de Cómo llegar: Leaflet + CARTO Positron (desaturado, pocos puntos de interés, sin API key) con el marcador naranja del DOT.
+     Se carga recién cuando la sección se acerca. Sin zoom con la rueda (no traba el scroll); en celular, sin arrastre con un dedo */
+  var dmap = $('#dmap');
+  if (dmap) {
+    var initMap = function () {
+      var root = document.documentElement.getAttribute('data-root') || '';
+      var sc = document.createElement('script'); sc.src = root + 'js/vendor/leaflet.js';
+      sc.onload = function () {
+        var touch = matchMedia('(hover:none)').matches, LL = [-34.54636, -58.48868];
+        var m = L.map(dmap, { center: LL, zoom: 16, scrollWheelZoom: false, dragging: !touch, tap: false, zoomControl: false, attributionControl: true });
+        L.control.zoom({ position: 'bottomright' }).addTo(m);
+        L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', { subdomains: 'abcd', maxZoom: 19,
+          attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> © <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>' }).addTo(m);
+        var pin = '<div class="dpin"><svg viewBox="0 0 46 58" aria-hidden="true"><path d="M23 0C10.3 0 0 10.1 0 22.6 0 39.5 23 58 23 58s23-18.5 23-35.4C46 10.1 35.7 0 23 0z" fill="#F28C28"/></svg><i style="background-image:url(' + root + 'favicon.png)"></i><span class="dtag">DOT Baires Shopping</span></div>';
+        L.marker(LL, { icon: L.divIcon({ html: pin, className: '', iconSize: [46, 58], iconAnchor: [23, 58] }), keyboard: false, alt: 'DOT Baires Shopping' }).addTo(m);
+      };
+      document.head.appendChild(sc);
+    };
+    if ('IntersectionObserver' in window) { var mio = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { initMap(); mio.disconnect(); } }, { rootMargin: '800px' }); mio.observe(dmap); } else initMap();
+  }
   var vnow = $('#vnow');
   if (vnow) {
     var paintNow = function () {

@@ -420,6 +420,8 @@
     if (apar && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
       var amp = mobile.matches ? 14 : 90; /* en celular casi quieto: los badges quedan pegados a los celulares */
       gsap.fromTo(apar, { y: amp, rotate: 4 }, { y: -amp, rotate: -5, ease: 'none', scrollTrigger: { trigger: '.appa', start: 'top bottom', end: 'bottom top', scrub: 1.2 } });
+      /* las tiendas acompañan a los celulares en el scroll: la distancia entre ambos no cambia y nunca se tocan */
+      gsap.fromTo('.amob', { y: amp }, { y: -amp, ease: 'none', scrollTrigger: { trigger: '.appa', start: 'top bottom', end: 'bottom top', scrub: 1.2 } });
       if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
         var rx = gsap.quickTo(apar, 'rotationX', { duration: 1.4, ease: 'power3.out' }), ry = gsap.quickTo(apar, 'rotationY', { duration: 1.4, ease: 'power3.out' }), mx = gsap.quickTo(apar, 'x', { duration: 1.6, ease: 'power3.out' });
         $('.appa').addEventListener('mousemove', function (e) { var r = apar.getBoundingClientRect(), dx = (e.clientX - (r.left + r.width / 2)) / innerWidth, dy = (e.clientY - (r.top + r.height / 2)) / innerHeight; ry(dx * 16); rx(-dy * 12); mx(dx * 24); });
@@ -430,7 +432,6 @@
     /* foto de la izquierda: cortina vertical en lugar del fundido. La nueva se descubre de abajo hacia arriba
        (de arriba hacia abajo al volver) y se asienta desde un zoom leve; la anterior se corre apenas, con parallax */
     var pbox = $('.plan-ph'), cur = 0, zi = 1;
-    if (pbox) pbox.classList.add('cur');
     /* las fotos están ocultas hasta su turno: se cargan todas cuando la sección se acerca, así la cortina nunca descubre un hueco */
     if (pbox) ScrollTrigger.create({ trigger: pbox, start: 'top 200%', once: true, onEnter: function () { pimg.forEach(function (im) { im.loading = 'eager'; }); } });
     /* Cada foto nueva se apila arriba y se descubre sobre la que ya está, así nunca queda un hueco gris aunque se
@@ -464,7 +465,8 @@
     };
     var setOn = function (k) {
       stops.forEach(function (st, i) { st.classList.toggle('on', i <= k); });
-      showPh(Math.max(0, k));
+      /* vuelve el fundido original (Mati, 09/12: la cortina se trababa al subir y bajar) */
+      pimg.forEach(function (im, i) { im.classList.toggle('on', i === Math.max(0, k)); });
     };
     stops.forEach(function (st, i) {
       ScrollTrigger.create({ trigger: st, start: 'top 62%', onEnter: function () { setOn(i); }, onLeaveBack: function () { setOn(i - 1); } });
@@ -472,7 +474,7 @@
   }
 
   /* Novedades: cada tarjeta entra de a una */
-  gsap.from('#ntrack .ncard', { x: 120, opacity: 0, duration: 1.4, ease: 'expo.out', stagger: .1, clearProps: 'transform', scrollTrigger: { trigger: '#ntrack', start: 'top 95%' } });
+  gsap.from('#ntrack .ncard', { x: 120, opacity: 0, duration: 1.4, ease: 'expo.out', stagger: .1, scrollTrigger: { trigger: '#ntrack', start: 'top 95%' } });
 
   /* Cinta de logos: aparece suave */
   /* toda la cinta entra junta apenas asoma el bloque (antes cada carril esperaba a estar bien adentro) */

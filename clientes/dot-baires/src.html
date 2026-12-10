@@ -482,7 +482,7 @@ footer{background:var(--char);color:#fff;padding:70px 0 34px}
 .bitem .nm{font:500 15px/1.3 var(--body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bitem .fl{font:500 12.5px/1 var(--body);color:var(--muted);white-space:nowrap}
 .bitem .cat{position:absolute;top:14px;left:18px;font:500 11px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);opacity:0;transform:translateY(-4px);transition:opacity .5s var(--ease),transform .6s var(--ease)}
-.bitem:hover .cat{opacity:1;transform:none}
+.bitem .cat{display:none}
 .bgrid .empty{grid-column:1/-1;padding:40px 18px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
 .bmore{display:flex;justify-content:center;margin-top:28px}
 .mbtn{border:1px solid var(--ink);background:none;color:var(--ink);font:500 15px/1 var(--body);padding:15px 26px;border-radius:999px;cursor:pointer;transition:background .5s var(--ease),color .5s var(--ease)}
@@ -859,7 +859,7 @@ body{overflow-x:clip}
 /* ¡appa! mobile: badges centrados debajo de los celulares, sin el botón largo */
 .amob{display:none}
 .fcon a{color:inherit;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .6s cubic-bezier(.16,1,.3,1)}.fcon a:hover{background-size:100% 1px}
-@media (max-width:860px){.atx .abtns{display:none}.amob{display:flex;justify-content:center;gap:12px;margin-top:-34px;position:relative;z-index:1}.amob .store{padding:9px 16px 9px 13px;gap:10px;border-radius:12px}.amob .store svg{width:20px;height:20px}.amob .store span{font-size:15px}.amob .store small{font-size:10px}}
+@media (max-width:860px){.atx .abtns{display:none}.amob{display:flex;justify-content:center;gap:12px;margin-top:22px;position:relative;z-index:1}.amob .store{padding:9px 16px 9px 13px;gap:10px;border-radius:12px}.amob .store svg{width:20px;height:20px}.amob .store span{font-size:15px}.amob .store small{font-size:10px}}
 @media (max-width:700px){
   .dsk{display:none}
   .atx>p{margin-bottom:22px}
@@ -884,16 +884,19 @@ body{overflow-x:clip}
   .mapx .imgo span{top:50%;bottom:auto;transform:translate(-50%,-50%)!important}
 }
 /* Todo para tu visita sobre el negro del DOT (el mismo de Lo nuevo) */
-.svc{background:var(--dark);color:#fff}
+.svc{position:relative;overflow:hidden;color:#fff;padding:clamp(110px,11vw,170px) 0 clamp(100px,10vw,160px);
+  /* olas como Lo nuevo; el oscuro arranca unos px adentro para que con zoom no aparezca una línea en el borde */
+  background:linear-gradient(var(--paper) 0 10px,var(--dark) 10px calc(100% - 10px),var(--paper) calc(100% - 10px))}
 .svc .svc-head p{color:rgba(255,255,255,.72)}
 .svc .slist{border-top-color:rgba(255,255,255,.14)}
 .svc .slist li{border-bottom-color:rgba(255,255,255,.14)}
-.svc .sic{color:var(--l2)}
+.svc .sic,.svc .slist .sic svg{color:#fff}
+.svc .slist .pm-ico{color:rgba(255,255,255,.85)}
 .svc .spl{color:rgba(255,255,255,.85)}
 .svc .sdet span{color:rgba(255,255,255,.68)}
 .svc .sbtn:focus-visible{outline-color:#fff}
 .svc .shelp{color:rgba(255,255,255,.86)}
-.svc .shelp a{color:var(--l2)}
+.svc .shelp a{color:#fff;text-decoration:underline;text-underline-offset:3px}
 @media (min-width:701px){.shelp{text-align:center;margin-top:48px}}
 /* ¡appa! en desktop: celulares más chicos y las tiendas justo debajo (Mati, 09/12) */
 @media (min-width:861px){
@@ -901,7 +904,7 @@ body{overflow-x:clip}
   .appa .atx{grid-column:1;grid-row:1 / 3}
   .aph.aphn{grid-column:2;grid-row:1;align-self:end}
   .aphn img{width:clamp(250px,25vw,360px)}
-  .amob{display:flex;grid-column:2;grid-row:2;align-self:start;justify-content:center;gap:12px;margin-top:-18px;position:relative;z-index:1}
+  .amob{display:flex;grid-column:2;grid-row:2;align-self:start;justify-content:center;gap:12px;margin-top:28px;position:relative;z-index:1}
   .atx .abtns .store{display:none}
 }
 /* Lo nuevo en desktop = la misma animación que Antara (medida en antara.com.mx, 09/12):
@@ -910,8 +913,8 @@ body{overflow-x:clip}
    al hover la card sube 4px y la foto hace zoom 1.05 en 1.2s */
 @media (min-width:701px){
   .ntrack{transition:transform .66s cubic-bezier(.4,0,0,1)}
-  .ncard{transition:width .5s cubic-bezier(.22,1,.36,1),height .5s cubic-bezier(.22,1,.36,1),transform .5s cubic-bezier(.22,1,.36,1)}
-  .ncard:hover{transform:translateY(-4px)}
+  .ncard{transition:width .5s cubic-bezier(.22,1,.36,1),height .5s cubic-bezier(.22,1,.36,1),translate .5s cubic-bezier(.22,1,.36,1)}
+  .ncard:hover{translate:0 -4px}
   .ncard>img{transition:transform 1.2s cubic-bezier(.22,1,.36,1),opacity .5s cubic-bezier(.22,1,.36,1)}
   .ncard.on:hover>img,.ncard.hov>img{transform:translateX(-50%) scale(1.05)}
   .ncard.pz.on:hover>img,.ncard.pz.hov>img{transform:scale(1.05)}
@@ -1158,6 +1161,8 @@ li.open .sic{transform:none}
   </section>
 
   <section class="svc" id="servicios" aria-labelledby="h-svc">
+    <div class="wv wv-top" aria-hidden="true" style="--c:var(--paper)"><svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0,0H1440V30C1150,74 850,10 540,38C320,58 150,66 0,44Z"/></svg></div>
+    <div class="wv wv-bot" aria-hidden="true" style="--c:var(--paper)"><svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0,0H1440V30C1150,74 850,10 540,38C320,58 150,66 0,44Z"/></svg></div>
     <div class="wrap">
       <div class="svc-head">
         <h2 class="d" id="h-svc"><span class="line"><span>Todo para tu visita</span></span></h2>

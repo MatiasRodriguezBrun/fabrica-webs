@@ -281,7 +281,11 @@ AIQ = {
 }
 import urllib.parse
 LANGS = {'es': ('es-AR', '', None), 'en': ('en', '../', 0), 'pt': ('pt-BR', '../', 1)}
-LINKS = {'es': {'es': './', 'en': 'en/', 'pt': 'pt/'}, 'en': {'es': '../', 'en': './', 'pt': '../pt/'}, 'pt': {'es': '../', 'en': '../en/', 'pt': './'}}
+# Por ahora solo español (Mati, 10/12): EN y PT quedan como demo en el selector, sin páginas.
+# Para volver a generarlas: SOLO_ES=0 python3 build_i18n.py
+SOLO_ES = os.environ.get('SOLO_ES', '1') == '1'
+if SOLO_ES: LANGS = {'es': LANGS['es']}
+LINKS = {'es': {'es': './', 'en': '#', 'pt': '#'} if SOLO_ES else {'es': './', 'en': 'en/', 'pt': 'pt/'}, 'en': {'es': '../', 'en': './', 'pt': '../pt/'}, 'pt': {'es': '../', 'en': '../en/', 'pt': './'}}
 CODE = {'es': 'ES', 'en': 'EN', 'pt': 'PT'}
 
 def tr(text, i):
@@ -311,7 +315,7 @@ for lg, (code, root, i) in LANGS.items():
     for l in ('es', 'en', 'pt'):
         s = s.replace('{L_%s}' % l.upper(), LINKS[lg][l]).replace('{C_%s}' % l.upper(), ' aria-current="true"' if l == lg else '')
     s = s.replace('<span class="lbl" id="langLbl">ES</span>', '<span class="lbl" id="langLbl">%s</span>' % CODE[lg], 1)
-    alt = '<link rel="alternate" hreflang="es" href="/">\n<link rel="alternate" hreflang="en" href="/en/">\n<link rel="alternate" hreflang="pt" href="/pt/">\n'
+    alt = '' if SOLO_ES else '<link rel="alternate" hreflang="es" href="/">\n<link rel="alternate" hreflang="en" href="/en/">\n<link rel="alternate" hreflang="pt" href="/pt/">\n'
     s = s.replace('</head>', alt + '</head>', 1)
     s = s.replace('{AIQ}', urllib.parse.quote(AIQ[lg], safe=''))
     out = 'index.html' if lg == 'es' else lg + '/index.html'

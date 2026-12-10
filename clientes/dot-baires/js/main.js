@@ -45,6 +45,8 @@
   function setLang(o) { lang.classList.toggle('open', o); lbtn.setAttribute('aria-expanded', o); }
   lbtn.onclick = function (e) { e.stopPropagation(); setLang(!lang.classList.contains('open')); };
   document.addEventListener('click', function (e) { if (!lang.contains(e.target)) setLang(false); });
+  /* idiomas en modo demo: EN y PT todavía no tienen página, el selector solo se cierra */
+  $$('a[hreflang][href="#"]').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); setLang(false); }); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setLang(false); });
 
   /* Menú celular */

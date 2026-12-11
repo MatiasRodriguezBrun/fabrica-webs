@@ -115,8 +115,13 @@
     var t = tiles.filter(function (_, i) { return i % 3 === k; }).join('');
     var cnt = tiles.filter(function (_, i) { return i % 3 === k; }).length;
     row.innerHTML = t + t;
-    row.style.animationDuration = Math.round(cnt * [5.6, 6.4, 6][k] * 1.2) + 's';
   });
+  /* Los 3 carriles a la misma velocidad real (px por segundo), aunque tengan distinto largo */
+  (function () {
+    var rows = $$('[data-row]'), hw = rows.map(function (r) { return r.scrollWidth / 2; });
+    var avg = hw.reduce(function (a, b) { return a + b; }, 0) / (hw.length || 1), v = avg / 300;
+    rows.forEach(function (r, k) { r.style.animationDuration = Math.round(hw[k] / v) + 's'; });
+  })();
 
   /* Buscador + tarjetas por marca */
   var cats = ['Todas', 'Mujer', 'Hombre', 'Unisex', 'Niños', 'Calzado', 'Deporte', 'Tecnología', 'Belleza', 'Accesorios', 'Hogar y Deco', 'Gastronomía', 'Entretenimiento', 'Salud', 'Servicios'];

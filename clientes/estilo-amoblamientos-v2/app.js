@@ -45,6 +45,20 @@
   const dev=document.querySelector('.dev');let devOff=false;try{devOff=sessionStorage.getItem('devOff')==='1'}catch(e){}
   if(!devOff)setTimeout(()=>dev.classList.add('show'),2500);
   dev.querySelector('button').addEventListener('click',()=>{dev.classList.remove('show');try{sessionStorage.setItem('devOff','1')}catch(e){}});
+  document.querySelectorAll('.ba').forEach(ba=>{
+    const r=ba.querySelector('input');
+    const set=()=>ba.style.setProperty('--x',r.value+'%');
+    r.addEventListener('input',set);
+    r.addEventListener('pointerdown',()=>ba.classList.add('drag'));
+    addEventListener('pointerup',()=>ba.classList.remove('drag'));
+    set();
+  });
+  const vio=new IntersectionObserver(es=>es.forEach(e=>{
+    const v=e.target.querySelector('video');
+    if(e.isIntersecting){if(!v.src&&v.dataset.src)v.src=v.dataset.src;if(v.src)v.play().then(()=>e.target.classList.add('on')).catch(()=>{})}
+    else if(v.src){v.pause();e.target.classList.remove('on')}
+  }),{threshold:.6});
+  if(!reduce)document.querySelectorAll('.reel').forEach(el=>vio.observe(el));
   const cards=[...document.querySelectorAll('.card')];
   const fab=document.querySelector('.fab');
   let tick=false;

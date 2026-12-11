@@ -134,7 +134,7 @@ section{padding:clamp(88px,11vw,150px) 0}
 .ticker-track{display:flex;gap:30px;width:max-content;animation:tick 110s linear infinite}
 .ticker:hover .ticker-track{animation-play-state:paused}
 .ticker .dup{display:contents}
-.ticker img{height:clamp(320px,38vw,560px);width:auto;aspect-ratio:4/5;object-fit:cover;border-radius:0}
+.ticker img{height:clamp(260px,28vw,420px);width:auto;aspect-ratio:4/5;object-fit:cover;border-radius:0}
 @keyframes tick{to{transform:translateX(calc(-50% - 15px))}}
 .facts{font-weight:500;font-size:clamp(24px,2.4vw,34px);line-height:1.3;letter-spacing:-0.025em;max-width:860px;margin:0 auto;text-align:center}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,3vw,48px);max-width:1000px;margin:0 auto;text-align:center}
@@ -169,6 +169,32 @@ section{padding:clamp(88px,11vw,150px) 0}
 .acc-item.open .acc-body p{opacity:1;transform:none;transition-delay:.12s}
 .acc-body img{display:none}
 
+.ba-wrap{margin:clamp(64px,8vw,110px) 0 0}
+.ba{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;user-select:none;touch-action:pan-y;--x:50%}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.ba .before{clip-path:inset(0 calc(100% - var(--x)) 0 0);filter:grayscale(1) contrast(.9) brightness(.92)}
+.ba .tag{position:absolute;top:18px;font:500 13px/1 var(--font);padding:9px 14px;border-radius:99px;background:rgba(20,20,22,.55);color:#fff;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);pointer-events:none}
+.ba .tag.l{left:18px}.ba .tag.r{right:18px}
+.ba .bar{position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:#fff;pointer-events:none}
+.ba .knob{position:absolute;top:50%;left:var(--x);width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;box-shadow:0 6px 24px rgba(0,0,0,.18);pointer-events:none;transition:transform .35s var(--out)}
+.ba .knob svg{width:22px;height:22px}
+.ba:hover .knob,.ba.drag .knob{transform:scale(1.08)}
+.ba input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+.ba input:focus-visible~.knob{outline:2px solid #fff;outline-offset:4px}
+.ba-cap{display:flex;justify-content:space-between;gap:24px;margin-top:20px;color:var(--ink-2);font-size:15px}
+.ba-cap strong{color:var(--ink);font-weight:500}
+.reels{background:#fff}
+.reel-row{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.reel{position:relative;display:block;aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:#E9EAEC;color:#fff;isolation:isolate}
+.reel video,.reel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--out-long)}
+.reel::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(0,0,0,.55));z-index:1}
+.reel .play{position:absolute;top:50%;left:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:rgba(255,255,255,.22);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);display:grid;place-items:center;z-index:2;transition:opacity .4s var(--out),transform .5s var(--out)}
+.reel .play svg{width:20px;height:20px;margin-left:3px}
+.reel.on .play{opacity:0;transform:scale(.8)}
+.reel .cap{position:absolute;left:18px;right:18px;bottom:18px;z-index:2;font-weight:500;font-size:16px;line-height:1.3;letter-spacing:-0.01em}
+@media (hover:hover){.reel:hover video,.reel:hover img{transform:scale(1.05)}}
+.reels-more{display:flex;justify-content:center;margin-top:clamp(40px,5vw,56px)}
+@media (max-width:1000px){.reel-row{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:62%;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(var(--gut)*-1);padding:0 var(--gut);scrollbar-width:none}.reel-row::-webkit-scrollbar{display:none}.reel{scroll-snap-align:center}.ba{aspect-ratio:4/5}.ba-cap{flex-direction:column;gap:6px}}
 .stack{display:grid;gap:32px}
 .card{position:sticky;top:calc(56px + var(--i) * 22px);display:grid;grid-template-columns:400px 1fr;gap:clamp(28px,4vw,64px);padding:28px;border-radius:14px;background:var(--card);color:var(--ink);transform-origin:50% 0;align-items:center}
 .card.dark{background:var(--dark);color:#fff}
@@ -480,6 +506,33 @@ blockquote::before{content:"\201C";position:absolute;left:0;top:-6px;font-size:4
         </div>
       </article>
     </div>
+    <figure class="ba-wrap rv">
+      <div class="ba">
+        <img src="img/cocina-lineal.webp" srcset="img/cocina-lineal-m.webp 480w, img/cocina-lineal.webp 730w" sizes="(max-width:1000px) 100vw, 1200px" alt="La cocina terminada, con muebles a medida en gris y madera" loading="lazy">
+        <img class="before" src="img/cocina-lineal.webp" srcset="img/cocina-lineal-m.webp 480w, img/cocina-lineal.webp 730w" sizes="(max-width:1000px) 100vw, 1200px" alt="La misma cocina antes de la obra" loading="lazy">
+        <span class="tag l">Antes</span><span class="tag r">Después</span>
+        <input type="range" min="0" max="100" value="50" aria-label="Comparar antes y después">
+        <span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6 3 12l6 6M15 6l6 6-6 6"/></svg></span>
+      </div>
+      <figcaption class="ba-cap"><strong>Cocina en City Bell</strong><span>De una cocina de los 90 a muebles a medida en gris y madera, en 35 días.</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="reels" id="videos">
+  <div class="wrap">
+    <div class="head">
+      <span class="pill on-light rv">Videos</span>
+      <h2 class="split" data-split>Mirá cómo quedan en persona</h2>
+      <p class="rv">Recorridos por proyectos terminados.</p>
+    </div>
+    <div class="reel-row">
+      <a class="reel rv" style="--d:0" href="https://www.instagram.com/estiloamoblamientos/reels/" target="_blank" rel="noopener"><video muted loop playsinline preload="none" poster="img/vestidor-vitrinas-m.webp" aria-label="Vestidor con vitrinas iluminadas"></video><span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5Z"/></svg></span><span class="cap">Vestidor con vitrinas iluminadas</span></a>
+      <a class="reel rv" style="--d:90" href="https://www.instagram.com/estiloamoblamientos/reels/" target="_blank" rel="noopener"><video muted loop playsinline preload="none" poster="img/cocina-isla-m.webp" aria-label="Cocina con isla de listones"></video><span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5Z"/></svg></span><span class="cap">Cocina con isla de listones</span></a>
+      <a class="reel rv" style="--d:180" href="https://www.instagram.com/estiloamoblamientos/reels/" target="_blank" rel="noopener"><video muted loop playsinline preload="none" poster="img/bar-vitrina-m.webp" aria-label="Bar con vitrina y luz interior"></video><span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5Z"/></svg></span><span class="cap">Bar con vitrina y luz interior</span></a>
+      <a class="reel rv" style="--d:270" href="https://www.instagram.com/estiloamoblamientos/reels/" target="_blank" rel="noopener"><video muted loop playsinline preload="none" poster="img/bano-lateral-m.webp" aria-label="Vanitory a medida"></video><span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5Z"/></svg></span><span class="cap">Vanitory a medida</span></a>
+    </div>
+    <div class="reels-more rv"><a class="btn" href="https://www.instagram.com/estiloamoblamientos/reels/" target="_blank" rel="noopener"><span class="lbl">Ver más en Instagram</span><span class="arw"><svg><use href="#arrow"/></svg><svg><use href="#arrow"/></svg></span></a></div>
   </div>
 </section>
 

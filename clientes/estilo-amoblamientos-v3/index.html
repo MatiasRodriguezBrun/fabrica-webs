@@ -134,7 +134,7 @@ section{padding:clamp(88px,11vw,150px) 0}
 .ticker-track{display:flex;gap:30px;width:max-content;animation:tick 110s linear infinite}
 .ticker:hover .ticker-track{animation-play-state:paused}
 .ticker .dup{display:contents}
-.ticker img{height:clamp(260px,28vw,420px);width:auto;aspect-ratio:4/5;object-fit:cover;border-radius:0}
+.ticker img{height:clamp(340px,40vw,500px);width:auto;aspect-ratio:4/5;object-fit:cover;border-radius:0}
 @keyframes tick{to{transform:translateX(calc(-50% - 15px))}}
 .facts{font-weight:500;font-size:clamp(24px,2.4vw,34px);line-height:1.3;letter-spacing:-0.025em;max-width:860px;margin:0 auto;text-align:center}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,3vw,48px);max-width:1000px;margin:0 auto;text-align:center}
@@ -159,11 +159,10 @@ section{padding:clamp(88px,11vw,150px) 0}
 .pm-ico{display:block;width:24px;height:24px;fill:currentColor}
 .pm-ico path{transform-box:view-box;transform-origin:50% 50%;transition:transform .6s cubic-bezier(.3,.5,.25,1)}
 [aria-expanded="true"] .pm-ico path{transform:rotate(45deg)}
-.acc-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s var(--panel)}
+.acc-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .8s var(--panel);transition:grid-template-rows .8s linear(0,0.0575,0.1803,0.3207,0.4551,0.5729,0.671,0.7501,0.8122,0.8601,0.8966,0.924,0.9445,0.9596,0.9707,0.9789,0.9848,0.9891,0.9922,0.9944,0.996,0.9972,0.998,0.9986,1)}
 .acc-item.open .acc-body{grid-template-rows:1fr}
 .acc-body>div{overflow:hidden}
-.acc-body p{margin:0;padding:0 4px 28px 64px;color:var(--ink-2);opacity:0;transform:translateY(-8px);transition:opacity .5s var(--out),transform .5s var(--out)}
-.acc-item.open .acc-body p{opacity:1;transform:none;transition-delay:.12s}
+.acc-body p{margin:0;padding:0 4px 28px 64px;color:var(--ink-2)}
 .acc-body img{display:none}
 
 .arq{background:var(--dark);color:#fff;border-radius:14px;margin:0 20px;padding:clamp(72px,8vw,112px) 0}
@@ -317,13 +316,6 @@ blockquote::before{content:"\201C";position:absolute;left:0;top:-6px;font-size:4
   .svc-media{display:none}
   .acc-body img{display:block;width:calc(100% - 8px);aspect-ratio:4/3;object-fit:cover;border-radius:10px;margin:0 4px 26px}
   .acc-body p{padding-left:4px}
-  .acc-body{transition:grid-template-rows .95s cubic-bezier(0.65,0,0.35,1)}
-  .acc-body p,.acc-body img{transition:opacity .45s ease .3s,transform .7s cubic-bezier(0.65,0,0.35,1)}
-  .acc-body img{opacity:0;transform:scale(.97);transform-origin:50% 0}
-  .acc-body p{transform:none}
-  .acc-item.open .acc-body img,.acc-item.open .acc-body p{transition:opacity .7s ease,transform .9s cubic-bezier(0.22,1,0.36,1)}
-  .acc-item.open .acc-body img{opacity:1;transform:none;transition-delay:.15s}
-  .acc-item.open .acc-body p{transition-delay:.25s}
   .card{grid-template-columns:1fr;padding:16px;min-height:0;top:calc(20px + var(--i) * 14px)}
   .card{top:calc(70px + var(--i) * 12px);gap:18px}
   .card .pic{aspect-ratio:auto;align-self:start;height:auto}
@@ -408,8 +400,8 @@ blockquote::before{content:"\201C";position:absolute;left:0;top:-6px;font-size:4
   </div>
   <div class="ticker rv">
     <div class="ticker-track">
-      <img src="img/vestidor-pasillo-m.webp" alt="Pasillo vestidor con vitrinas de vidrio iluminadas" loading="lazy"><img src="img/cocina-lineal-m.webp" alt="Cocina lineal a medida en gris y madera" loading="lazy"><img src="img/living-tv-m.webp" alt="Mueble de TV a medida con panel de listones" loading="lazy"><img src="img/bano-lateral-m.webp" alt="Vanitory a medida en un baño" loading="lazy"><img src="img/vestidor-vitrinas-m.webp" alt="Vestidor con vitrinas de perfil negro y luz cálida" loading="lazy"><img src="img/bar-vitrina-m.webp" alt="Bar con vitrina de vidrio e iluminación interior" loading="lazy"><img src="img/cocina-isla-m.webp" alt="Isla de cocina con listones verticales de madera" loading="lazy"><img src="img/vestidor-ventana-m.webp" alt="Placar de piso a techo junto a una ventana" loading="lazy">
-      <span class="dup" aria-hidden="true"><img src="img/vestidor-pasillo-m.webp" alt="" loading="lazy"><img src="img/cocina-lineal-m.webp" alt="" loading="lazy"><img src="img/living-tv-m.webp" alt="" loading="lazy"><img src="img/bano-lateral-m.webp" alt="" loading="lazy"><img src="img/vestidor-vitrinas-m.webp" alt="" loading="lazy"><img src="img/bar-vitrina-m.webp" alt="" loading="lazy"><img src="img/cocina-isla-m.webp" alt="" loading="lazy"><img src="img/vestidor-ventana-m.webp" alt="" loading="lazy"></span>
+      <img src="img/casa-patio-m.webp" alt="Patio de una casa blanca con ventanales de perfil negro" loading="lazy"><img src="img/vestidor-pasillo-m.webp" alt="Pasillo vestidor con vitrinas de vidrio iluminadas" loading="lazy"><img src="img/cocina-lineal-m.webp" alt="Cocina lineal a medida en gris y madera" loading="lazy"><img src="img/living-tv-m.webp" alt="Mueble de TV a medida con panel de listones" loading="lazy"><img src="img/bano-lateral-m.webp" alt="Vanitory a medida en un baño" loading="lazy"><img src="img/vestidor-vitrinas-m.webp" alt="Vestidor con vitrinas de perfil negro y luz cálida" loading="lazy"><img src="img/bar-vitrina-m.webp" alt="Bar con vitrina de vidrio e iluminación interior" loading="lazy"><img src="img/cocina-isla-m.webp" alt="Isla de cocina con listones verticales de madera" loading="lazy"><img src="img/vestidor-ventana-m.webp" alt="Placar de piso a techo junto a una ventana" loading="lazy">
+      <span class="dup" aria-hidden="true"><img src="img/casa-patio-m.webp" alt="" loading="lazy"><img src="img/vestidor-pasillo-m.webp" alt="" loading="lazy"><img src="img/cocina-lineal-m.webp" alt="" loading="lazy"><img src="img/living-tv-m.webp" alt="" loading="lazy"><img src="img/bano-lateral-m.webp" alt="" loading="lazy"><img src="img/vestidor-vitrinas-m.webp" alt="" loading="lazy"><img src="img/bar-vitrina-m.webp" alt="" loading="lazy"><img src="img/cocina-isla-m.webp" alt="" loading="lazy"><img src="img/vestidor-ventana-m.webp" alt="" loading="lazy"></span>
     </div>
   </div>
   <div class="wrap">

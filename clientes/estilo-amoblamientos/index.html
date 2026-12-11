@@ -27,8 +27,6 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap">
 <link rel="preload" as="image" href="img/hero-cocina.webp" imagesrcset="img/hero-cocina-m.webp 700w, img/hero-cocina.webp 1200w" imagesizes="(max-width:900px) 100vw, 50vw">
 <style>
-/* v2. Estructura y ritmo del template Refit: hero partido oscuro, about + tira + métricas, servicios con imagen que cambia,
-   proyectos en cards apiladas, opiniones de Google, FAQ y cierre a WhatsApp. Grises fríos para cortar secciones, madera solo como detalle. */
 :root{
   color-scheme: light;
   --bg:#FFFFFF;
@@ -60,7 +58,6 @@ h1,h2,h3{font-weight:500;letter-spacing:-0.035em;line-height:1.06;margin:0}
 .pill.live::before{background:#4ADE80;opacity:1;animation:blink 1.8s ease-in-out infinite}
 @keyframes blink{0%{box-shadow:0 0 0 0 rgba(74,222,128,.55);opacity:1}50%{opacity:.35}70%{box-shadow:0 0 0 7px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0);opacity:1}}
 
-/* Botón con flecha que rota y se reemplaza */
 .btn{--b-bg:#2A2A2E;--b-fg:#fff;--b-fill:#fff;--b-arrow:var(--ink);--b-fg-h:var(--ink);position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;gap:18px;font:500 16px/1 var(--font);padding:8px 8px 8px 26px;border-radius:99px;background:var(--b-bg);color:var(--b-fg);transition:color .35s var(--out) .05s}
 .btn::before{content:"";position:absolute;z-index:-1;top:8px;right:8px;width:44px;height:44px;border-radius:99px;background:var(--b-fill);transition:width .65s cubic-bezier(0.65,0,0.35,1),height .65s cubic-bezier(0.65,0,0.35,1),top .65s cubic-bezier(0.65,0,0.35,1),right .65s cubic-bezier(0.65,0,0.35,1)}
 .btn .lbl{position:relative}
@@ -76,7 +73,6 @@ h1,h2,h3{font-weight:500;letter-spacing:-0.035em;line-height:1.06;margin:0}
 .btn.light{--b-bg:#fff;--b-fg:var(--ink);--b-fill:#34353A;--b-arrow:#fff;--b-fg-h:#fff}
 .on-white .btn{--b-bg:#ECEDEF;--b-fg:var(--ink);--b-fill:var(--ink);--b-arrow:#fff;--b-fg-h:#fff}
 
-/* ---------- HERO ---------- */
 .hero{background:var(--dark);color:#fff;padding:20px}
 .hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;min-height:min(100svh - 40px,940px)}
 .hero-left{display:flex;flex-direction:column;padding:28px 40px 40px 56px}
@@ -115,7 +111,6 @@ h1,h2,h3{font-weight:500;letter-spacing:-0.035em;line-height:1.06;margin:0}
 .mbar{display:none}
 .menu{display:none}
 
-/* Entrada al cargar */
 .ld{opacity:0;transform:translateY(18px);filter:blur(6px);transition:opacity .9s var(--out),transform .9s var(--out),filter .9s var(--out);transition-delay:calc(var(--d,0) * 1ms)}
 .loaded .ld{opacity:1;transform:none;filter:none}
 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
@@ -126,17 +121,14 @@ h1,h2,h3{font-weight:500;letter-spacing:-0.035em;line-height:1.06;margin:0}
 .loaded .hero-media{clip-path:inset(0 0 0 0 round 18px)}
 .loaded .hero-media>img{transform:scale(1)}
 
-/* Aparición al bajar */
 .rv{opacity:0;transform:translateY(32px);filter:blur(4px);transition:opacity 1s var(--out),transform 1s var(--out),filter 1s var(--out);transition-delay:calc(var(--d,0) * 1ms)}
 .rv.in{opacity:1;transform:none;filter:none}
 
-/* ---------- SECCIONES ---------- */
 section{padding:clamp(88px,11vw,150px) 0}
 .head{text-align:center;max-width:720px;margin:0 auto clamp(48px,6vw,72px)}
 .head h2{font-size:clamp(30px,3.4vw,46px);margin:16px 0 14px}
 .head p{color:var(--ink-2);margin:0;font-size:17px}
 
-/* About */
 .about .lead{font-size:clamp(20px,2vw,27px);line-height:1.4;letter-spacing:-0.02em;color:var(--ink);max-width:1000px;margin:0 auto;text-align:center}
 .about .lead em{font-style:normal;color:var(--ink-2)}
 .ticker{overflow:hidden;margin:clamp(56px,7vw,88px) 0}
@@ -151,7 +143,6 @@ section{padding:clamp(88px,11vw,150px) 0}
 .stat h3{font-size:18px;font-weight:600;letter-spacing:-0.01em;margin-bottom:8px}
 .stat p{margin:0;color:var(--ink-2);font-size:15px}
 
-/* Servicios */
 .services{background:var(--gray)}
 .svc{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,80px);align-items:center}
 [data-acc="svc"] .acc-item:first-child{border-top:0}
@@ -178,7 +169,6 @@ section{padding:clamp(88px,11vw,150px) 0}
 .acc-item.open .acc-body p{opacity:1;transform:none;transition-delay:.12s}
 .acc-body img{display:none}
 
-/* Proyectos: cards apiladas */
 .stack{display:grid;gap:32px}
 .card{position:sticky;top:calc(56px + var(--i) * 22px);display:grid;grid-template-columns:400px 1fr;gap:clamp(28px,4vw,64px);padding:28px;border-radius:18px;background:var(--card);color:var(--ink);transform-origin:50% 0;align-items:center}
 .card.dark{background:var(--dark);color:#fff}
@@ -199,7 +189,6 @@ blockquote::before{content:"\201C";position:absolute;left:0;top:-6px;font-size:4
 .who small{display:block;color:var(--ink-2);font-size:12.5px}
 .card.dark .who small{color:rgba(255,255,255,.55)}
 
-/* Opiniones */
 .reviews{background:var(--gray)}
 .g-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 10px;text-align:center;margin:-28px auto 40px;width:max-content;max-width:100%;font-size:14px;color:var(--ink-2)}
 .g-head svg{width:22px;height:22px}
@@ -229,7 +218,6 @@ blockquote::before{content:"\201C";position:absolute;left:0;top:-6px;font-size:4
 .prog{display:none}
 @media (max-width:640px){.slide{flex-basis:calc(100% - 36px);height:auto;min-height:250px;scroll-snap-align:start}.dots{display:none}.prog{display:block;width:120px;height:2px;margin:26px auto 0;border-radius:2px;background:#D9DCE1;overflow:hidden}.prog i{display:block;height:100%;width:100%;background:var(--ink);transform-origin:0 50%;transform:scaleX(var(--p,0));transition:transform .7s cubic-bezier(0.65,0,0.35,1)}}
 
-/* FAQ */
 .faq-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:clamp(40px,7vw,110px);align-items:start}
 .faq-grid .head{text-align:left;margin:0;position:sticky;top:60px}
 .faq-grid .head .btn{margin-top:32px}
@@ -238,7 +226,6 @@ blockquote::before{content:"\201C";position:absolute;left:0;top:-6px;font-size:4
 .faq .acc-item:first-child{border-top:1px solid var(--line)}
 .faq .acc-item{border-color:var(--line)}
 
-/* Cierre WhatsApp */
 .cta{background:var(--dark);color:#fff;border-radius:24px;margin:0 20px 20px;padding:clamp(72px,9vw,120px) 0 40px;overflow:hidden}
 .cta-top{display:grid;grid-template-columns:1.3fr 1fr;gap:48px;align-items:end;padding-bottom:clamp(56px,7vw,96px);border-bottom:1px solid rgba(255,255,255,.12)}
 .cta h2{font-size:clamp(38px,4.6vw,68px);letter-spacing:-0.04em}
@@ -259,10 +246,8 @@ blockquote::before{content:"\201C";position:absolute;left:0;top:-6px;font-size:4
 .ask svg{width:18px;height:18px}
 .copy{font-size:13px}
 
-/* WhatsApp flotante */
 .fab{position:fixed;right:20px;bottom:20px;z-index:50;width:58px;height:58px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.18);transform:translateY(120px) scale(.8);opacity:0;transition:transform .6s cubic-bezier(0.3,1.45,0.55,1),opacity .4s var(--out)}
 .fab.show{transform:none;opacity:1}
-/* Aviso de web en desarrollo (sacar al entregar) */
 .dev{position:fixed;left:20px;bottom:20px;z-index:49;display:flex;align-items:center;gap:12px;max-width:calc(100% - 120px);padding:10px 10px 10px 16px;border-radius:14px;background:rgba(18,18,20,.86);color:#fff;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 10px 30px rgba(0,0,0,.18);font-size:13px;line-height:1.35;opacity:0;transform:translateY(16px);transition:opacity .6s var(--out),transform .7s var(--out);pointer-events:none}
 .dev.show{opacity:1;transform:none;pointer-events:auto}
 .dev i{flex:none;width:7px;height:7px;border-radius:50%;background:#F5B544;animation:blink 1.8s ease-in-out infinite}
@@ -360,7 +345,6 @@ blockquote::before{content:"\201C";position:absolute;left:0;top:-6px;font-size:4
 </svg>
 
 <main>
-<!-- HERO -->
 <section class="hero" style="padding-top:20px;padding-bottom:20px">
   <div class="mbar ld" style="--d:200">
     <a class="logo" href="#" aria-label="Estilo Amoblamientos"><img src="img/logo.webp" alt="Estilo Amoblamientos" width="379" height="143"><span>AMOBLAMIENTOS</span></a>
@@ -406,7 +390,6 @@ blockquote::before{content:"\201C";position:absolute;left:0;top:-6px;font-size:4
   </div>
 </section>
 
-<!-- NOSOTROS -->
 <section class="about" id="nosotros">
   <div class="wrap">
     <div class="head" style="margin-bottom:36px">
@@ -430,7 +413,6 @@ blockquote::before{content:"\201C";position:absolute;left:0;top:-6px;font-size:4
   </div>
 </section>
 
-<!-- SERVICIOS -->
 <section class="services" id="servicios">
   <div class="wrap">
     <div class="head">
@@ -459,7 +441,6 @@ blockquote::before{content:"\201C";position:absolute;left:0;top:-6px;font-size:4
   </div>
 </section>
 
-<!-- PROYECTOS -->
 <section class="work" id="proyectos">
   <div class="wrap">
     <div class="head">
@@ -512,7 +493,6 @@ blockquote::before{content:"\201C";position:absolute;left:0;top:-6px;font-size:4
   </div>
 </section>
 
-<!-- OPINIONES -->
 <section class="reviews" id="testimonios">
   <div class="wrap">
     <div class="head">
@@ -554,7 +534,6 @@ blockquote::before{content:"\201C";position:absolute;left:0;top:-6px;font-size:4
   </div>
 </section>
 
-<!-- FAQ -->
 <section id="preguntas">
   <div class="wrap faq-grid on-white">
     <div class="head">
@@ -575,7 +554,6 @@ blockquote::before{content:"\201C";position:absolute;left:0;top:-6px;font-size:4
 </section>
 </main>
 
-<!-- CIERRE -->
 <footer class="cta" id="contacto">
   <div class="wrap">
     <div class="cta-top">

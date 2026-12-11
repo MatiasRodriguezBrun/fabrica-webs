@@ -1,0 +1,21 @@
+# Estilo Amoblamientos
+
+> Estudio de diseño y fabricación de amoblamientos a medida con base en La Plata (Provincia de Buenos Aires, Argentina). Hacen obras integrales para proyectos residenciales y comerciales: cocinas, placares, vestidores, living y baños. Diseño e ingeniería, fábrica propia, instalación y garantía escrita. 17 años de experiencia.
+
+- Servicios: cocinas, placares, vestidores, living y muebles de TV, baños, comercios. Obras integrales, no muebles aislados.
+- Clientes: particulares, arquitectos, diseñadores de interiores y comercios.
+- Arquitectos y diseñadores: leen e interpretan planos, proponen soluciones de fabricación, coordinan con los tiempos de obra y dan garantía escrita.
+- Zona: La Plata, toda la provincia de Buenos Aires y CABA. Proyectos recientes en Palermo, Recoleta, Núñez, Belgrano, Puerto Madero, Canning y Verónica, entre otras zonas.
+- Materiales: melaminas, enchapados, laqueados, perfiles de aluminio con vidrio, herrajes Häfele, Blum, Grupo Euro y Eurohard, iluminación LED, mesadas de Corian.
+- Horario: lunes a viernes, de 9 a 18 hs.
+- Contacto: WhatsApp +54 9 221 576-5169 · Instagram @estiloamoblamientos
+- Reseñas: 5,0 de 5 en Google (40 reseñas). Los clientes destacan la prolijidad, el cumplimiento de los plazos, el asesoramiento en el diseño y la calidad de las terminaciones.
+
+## Preguntas frecuentes
+- ¿Qué incluye el servicio? Relevamiento, diseño, fabricación e instalación, con garantía escrita.
+- ¿En qué zonas trabajan? La Plata, provincia de Buenos Aires y CABA.
+- ¿Cuánto demora un proyecto? En tiempos normales, 30 a 45 días desde que se aprueba el diseño; puede llevar más según tamaño, materiales y época del año.
+- ¿Cómo presupuestan? Analizan cada proyecto y orientan sobre diseño, materiales y desarrollo.
+- ¿Trabajan con arquitectos y diseñadores? Sí, es una parte central de su trabajo.
+
+Web: https://estilo-amoblamientos-v3.vercel.app/

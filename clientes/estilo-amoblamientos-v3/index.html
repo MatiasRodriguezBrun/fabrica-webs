@@ -261,7 +261,7 @@ blockquote::before{content:"\201C";position:absolute;left:0;top:-6px;font-size:4
 
 .fab{position:fixed;right:20px;bottom:20px;z-index:50;width:58px;height:58px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.18);transform:translateY(120px) scale(.8);opacity:0;transition:transform .6s cubic-bezier(0.3,1.45,0.55,1),opacity .4s var(--out)}
 .fab.show{transform:none;opacity:1}
-@media (max-width:640px){.menu-open .fab:hover{transform:scale(1.06)}
+.fab:hover{transform:scale(1.06)}
 .fab svg{width:28px;height:28px}
 
 @media (max-width:1000px){

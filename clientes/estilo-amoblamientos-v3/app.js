@@ -42,9 +42,6 @@
   track.addEventListener('scroll',()=>requestAnimationFrame(mark),{passive:true});
   track.addEventListener('pointerenter',()=>clearInterval(timer));track.addEventListener('pointerleave',restart);
   let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(build,200)});build();
-  const dev=document.querySelector('.dev');let devOff=false;try{devOff=sessionStorage.getItem('devOff')==='1'}catch(e){}
-  if(!devOff)setTimeout(()=>dev.classList.add('show'),2500);
-  dev.querySelector('button').addEventListener('click',()=>{dev.classList.remove('show');try{sessionStorage.setItem('devOff','1')}catch(e){}});
   document.querySelectorAll('.ba').forEach(ba=>{
     const r=ba.querySelector('input');
     const set=()=>ba.style.setProperty('--x',r.value+'%');

@@ -261,17 +261,7 @@ blockquote::before{content:"\201C";position:absolute;left:0;top:-6px;font-size:4
 
 .fab{position:fixed;right:20px;bottom:20px;z-index:50;width:58px;height:58px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.18);transform:translateY(120px) scale(.8);opacity:0;transition:transform .6s cubic-bezier(0.3,1.45,0.55,1),opacity .4s var(--out)}
 .fab.show{transform:none;opacity:1}
-.dev{position:fixed;left:20px;bottom:20px;z-index:49;display:flex;align-items:center;gap:12px;max-width:calc(100% - 120px);padding:10px 10px 10px 16px;border-radius:10px;background:rgba(18,18,20,.86);color:#fff;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 10px 30px rgba(0,0,0,.18);font-size:13px;line-height:1.35;opacity:0;transform:translateY(16px);transition:opacity .6s var(--out),transform .7s var(--out);pointer-events:none}
-.dev.show{opacity:1;transform:none;pointer-events:auto}
-.dev i{flex:none;width:7px;height:7px;border-radius:50%;background:#F5B544;animation:blink 1.8s ease-in-out infinite}
-.dev b{display:block;font-weight:600}
-.dev small{display:block;color:rgba(255,255,255,.68);font-size:12px;white-space:nowrap}
-.dev{border:1px solid rgba(255,255,255,.1)}
-@media (max-width:640px){.dev{left:12px;bottom:24px;max-width:calc(100% - 96px);padding-left:14px;gap:10px}.dev small{font-size:11.5px}}
-.dev button{all:unset;cursor:pointer;flex:none;width:28px;height:28px;display:grid;place-items:center;border-radius:99px;color:rgba(255,255,255,.7);font-size:18px;line-height:1}
-.dev button:hover{background:rgba(255,255,255,.1);color:#fff}
-.menu-open .dev{opacity:0;pointer-events:none}
-.fab:hover{transform:scale(1.06)}
+@media (max-width:640px){.menu-open .fab:hover{transform:scale(1.06)}
 .fab svg{width:28px;height:28px}
 
 @media (max-width:1000px){
@@ -306,8 +296,8 @@ blockquote::before{content:"\201C";position:absolute;left:0;top:-6px;font-size:4
   .menu-open .burger i:nth-child(1){transform:translateY(7px) rotate(45deg)}
   .menu-open .burger i:nth-child(2){opacity:0}
   .menu-open .burger i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
-  .menu-open .mbar{top:10px;left:10px;right:10px;background:var(--dark);backdrop-filter:none;-webkit-backdrop-filter:none;border-radius:14px 14px 0 0}
-  .menu{display:flex;flex-direction:column;justify-content:center;gap:10px;position:fixed;inset:10px;z-index:15;border-radius:14px;background:var(--dark);padding:90px 28px 40px;clip-path:inset(0 0 100% 0 round 14px);transition:clip-path .7s var(--panel);pointer-events:none}
+  .menu-open .mbar{top:10px;left:10px;right:10px;background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;border-radius:14px 14px 0 0}
+  .menu{display:flex;flex-direction:column;justify-content:center;gap:10px;position:fixed;inset:10px;z-index:15;border-radius:14px;background:rgba(12,12,14,.62);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:90px 28px 40px;clip-path:inset(0 0 100% 0 round 14px);transition:clip-path .7s var(--panel);pointer-events:none}
   .menu a:not(.btn){color:#fff;font-size:26px;font-weight:500;letter-spacing:-0.02em;line-height:1.35;opacity:0;transform:translateY(20px);transition:opacity .5s var(--out),transform .6s var(--out)}
   .menu .btn{margin-top:28px;align-self:flex-start;opacity:0;transition:opacity .5s var(--out) .45s}
   .menu-open .menu{clip-path:inset(0 0 0 0 round 14px);pointer-events:auto}
@@ -376,7 +366,7 @@ blockquote::before{content:"\201C";position:absolute;left:0;top:-6px;font-size:4
           <a class="btn" href="https://wa.me/5492215765169?text=Hola%2C%20%C2%BFc%C3%B3mo%20est%C3%A1n%3F%0AVi%20sus%20trabajos%20en%20la%20web%20y%20me%20gustar%C3%ADa%20consultar%20por%20amoblamientos%20a%20medida.%0AGracias%21" target="_blank" rel="noopener"><span class="lbl">Hablemos de tu proyecto</span><span class="arw"><svg><use href="#arrow"/></svg><svg><use href="#arrow"/></svg></span></a>
           <a class="g-badge" href="https://www.google.com/maps/search/?api=1&query=Estilo+Amoblamientos+La+Plata" target="_blank" rel="noopener">
             <span class="g"><svg><use href="#google"/></svg></span>
-            <span><b>4,9</b><span class="stars">★★★★★</span><small>Reseñas en Google</small></span>
+            <span><b>5,0</b><span class="stars">★★★★★</span><small>Reseñas en Google</small></span>
           </a>
         </div>
       </div>
@@ -457,7 +447,7 @@ blockquote::before{content:"\201C";position:absolute;left:0;top:-6px;font-size:4
         <h2 class="split" data-split>Tu socio en cada obra</h2>
         <p class="rv">Trabajamos junto a estudios de arquitectura y diseñadores de interiores en obras residenciales y comerciales. Llevamos cada proyecto a la realidad con el mismo nivel de detalle con el que fue pensado.</p>
         <ul class="arq-list">
-          <li class="rv" style="--d:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.5" r="1.6"/><path d="M11.2 6 6 20.5M12.8 6 18 20.5"/><path d="M7.4 16.2a12 12 0 0 0 9.2 0"/></svg><strong>Interpretamos planos</strong><span>Partimos del proyecto y respetamos cada decisión de diseño.</span></li>
+          <li class="rv" style="--d:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="1"/><path d="M3.5 12h6M13 3.5V9M13 13v7.5M20.5 12H13"/><path d="M9.5 12a3.5 3.5 0 0 1 3.5-3.5"/></svg><strong>Interpretamos planos</strong><span>Partimos del proyecto y respetamos cada decisión de diseño.</span></li>
           <li class="rv" style="--d:80"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.4 1 1.1 1 1.9V16h5v-.2c0-.8.4-1.5 1-1.9A6 6 0 0 0 12 3Z"/></svg><strong>Proponemos soluciones</strong><span>Sistema constructivo, herrajes y materiales para que el diseño funcione en obra.</span></li>
           <li class="rv" style="--d:160"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="1.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/><path d="M7.5 13.5h.01M12 13.5h.01M16.5 13.5h.01M7.5 17h.01M12 17h.01"/></svg><strong>Coordinación de obra</strong><span>Medición, fabricación propia e instalación, alineadas con los tiempos de la obra.</span></li>
           <li class="rv" style="--d:240"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.4 3 8.3 7 9.5 4-1.2 7-5.1 7-9.5V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg><strong>Garantía escrita</strong><span>Un respaldo formal para el estudio y para su cliente.</span></li>
@@ -527,7 +517,7 @@ blockquote::before{content:"\201C";position:absolute;left:0;top:-6px;font-size:4
       <span class="pill on-light rv">Testimonios</span>
       <h2 class="split" data-split>Lo que dicen nuestros clientes</h2>
     </div>
-    <div class="g-head rv"><svg><use href="#google"/></svg><b>4,9</b><span class="stars">★★★★★</span><span>37 reseñas en Google</span></div>
+    <div class="g-head rv"><svg><use href="#google"/></svg><b>5,0</b><span class="stars">★★★★★</span><span>40 reseñas en Google</span></div>
     <div class="carousel rv">
       <div class="track" tabindex="0" aria-label="Testimonios">
         <figure class="slide"><span class="stars">★★★★★</span><blockquote>Los chicos son muy prolijos, detallistas y nos acompañaron en todo momento desde que los contactamos hasta que finalizaron con la obra. Nos mandaron mil videos, audios con explicación de nuestras dudas, siempre con buena predisposición y compromiso. Los tiempos fueron menores a lo acordado. Muy pero muy recomendables. Buen equilibrio entre costo, calidad y diseño. Un 10.</blockquote><figcaption><span class="av">DV</span><span>Damián Vilches<small><svg><use href="#google"/></svg>Hace 4 meses</small></span></figcaption></figure>
@@ -617,7 +607,6 @@ blockquote::before{content:"\201C";position:absolute;left:0;top:-6px;font-size:4
   <a class="btn" href="https://wa.me/5492215765169?text=Hola%2C%20%C2%BFc%C3%B3mo%20est%C3%A1n%3F%0AVi%20sus%20trabajos%20en%20la%20web%20y%20me%20gustar%C3%ADa%20consultar%20por%20amoblamientos%20a%20medida.%0AGracias%21" target="_blank" rel="noopener"><span class="lbl">Escribinos</span><span class="arw"><svg><use href="#arrow"/></svg></span></a>
 </div>
 
-<div class="dev" role="status"><i></i><span><b>Web en desarrollo</b><small>Diseñada por Matías Rodríguez Brun</small></span><button aria-label="Cerrar aviso">×</button></div>
 <a class="fab" href="https://wa.me/5492215765169?text=Hola%2C%20%C2%BFc%C3%B3mo%20est%C3%A1n%3F%0AVi%20sus%20trabajos%20en%20la%20web%20y%20me%20gustar%C3%ADa%20consultar%20por%20amoblamientos%20a%20medida.%0AGracias%21" target="_blank" rel="noopener" aria-label="Escribinos"><svg><use href="#wa"/></svg></a>
 
 <script src="app.js" defer></script>

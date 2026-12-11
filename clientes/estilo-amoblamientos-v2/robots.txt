@@ -3,4 +3,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://estilo-antislop.vercel.app/sitemap.xml
+Sitemap: https://estilo-amoblamientos-v2.vercel.app/sitemap.xml

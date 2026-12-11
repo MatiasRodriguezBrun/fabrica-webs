@@ -18,4 +18,4 @@
 - ¿Trabajan con arquitectos? Sí, con particulares y estudios de arquitectura, en obras residenciales y comerciales.
 - ¿Qué materiales usan? Melaminas, laqueados, vidrio con perfil de aluminio, herrajes de cierre suave e iluminación LED.
 
-Web: https://estilo-antislop.vercel.app/
+Web: https://estilo-amoblamientos-v2.vercel.app/

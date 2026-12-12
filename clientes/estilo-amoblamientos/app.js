@@ -9,6 +9,13 @@
   if(hero.complete) go(); else {hero.addEventListener('load',go); setTimeout(go,1200);}
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15,rootMargin:'0px 0px -6% 0px'});
   document.querySelectorAll('.rv,.split').forEach(el=>io.observe(el));
+  const tk=document.querySelector('.ticker');
+  if(tk){
+    const timgs=[...tk.querySelectorAll('img')];
+    timgs.forEach(i=>{if(!i.complete){i.classList.add('wait');i.addEventListener('load',()=>i.classList.remove('wait'),{once:true});i.addEventListener('error',()=>i.classList.remove('wait'),{once:true})}});
+    const tio=new IntersectionObserver(es=>{if(es[0].isIntersecting){timgs.forEach(i=>i.loading='eager');tio.disconnect()}},{rootMargin:'900px 0px'});
+    tio.observe(tk);
+  }
   const cio=new IntersectionObserver(es=>es.forEach(e=>{
     if(!e.isIntersecting) return; cio.unobserve(e.target);
     const el=e.target,to=parseFloat(el.dataset.count),dec=+el.dataset.dec||0,pre=el.dataset.prefix||'',suf=el.dataset.suffix||'';

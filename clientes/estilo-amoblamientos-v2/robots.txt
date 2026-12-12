@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://estilo-amoblamientos-v2.vercel.app/sitemap.xml

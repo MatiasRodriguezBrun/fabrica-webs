@@ -22,6 +22,4 @@ Paso a paso detallado, kit de componentes y checklists: `plantillas/README.md`. 
 | Carpeta | Cliente | Estado |
 | --- | --- | --- |
 | `dot-baires` | DOT Baires Shopping (vía FeedGuru) | Prototipo v2 de la home. La web final va en Framer. |
-| `estilo-amoblamientos` | Estilo Amoblamientos (La Plata, muebles a medida) | Muestra para cerrar la venta, estructura del template Refit de Framer. |
-| `estilo-amoblamientos-v2` | Estilo Amoblamientos, versión interna | Original + radios más chicos, frase de 17 años, cinta 4:5, videos y antes/después de muestra. No es para el cliente. |
-| `estilo-amoblamientos-v3` | Estilo Amoblamientos, versión con el feedback de Juan | v2 sin videos ni antes/después + textos de la reunión, sección para arquitectos, proyectos como historias. |
+| `estilo-amoblamientos` | Estilo Amoblamientos (La Plata, muebles a medida) | Web del cliente (ex v3): estructura Refit, feedback de Juan, fotos reales, sección arquitectos. Las versiones v2 y v3 quedan en el historial de git. |

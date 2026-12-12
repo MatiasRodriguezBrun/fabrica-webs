@@ -20,10 +20,10 @@ a{color:inherit;text-decoration:none}
 .logo{display:flex;flex-direction:column;align-items:flex-start;gap:7px;width:max-content}
 .logo img{display:block;height:38px;width:auto}
 .logo span{font:600 8.5px/1 var(--font);letter-spacing:.42em;color:var(--wood);padding-left:2px}
-main{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;max-width:560px;padding:64px 0}
-.code{font:500 13px/1 var(--font);padding:9px 16px;border-radius:99px;background:#2A2A2E;margin-bottom:28px}
-h1{font-size:clamp(36px,3.4vw,50px);font-weight:500;letter-spacing:-0.035em;line-height:1.06;margin:0 0 20px}
-p{margin:0 0 36px;color:rgba(255,255,255,.68);font-size:17px}
+main{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;max-width:720px;margin:0 auto;padding:64px 0}
+.code{font:500 13px/1 var(--font);padding:9px 16px;border-radius:99px;background:#2A2A2E;margin-bottom:24px}
+h1{font-size:clamp(40px,5vw,72px);font-weight:500;letter-spacing:-0.035em;line-height:1.06;margin:0 0 20px}
+p{max-width:640px;margin:0 0 40px;color:rgba(255,255,255,.68);font-size:18px}
 .btn{--b-bg:#2A2A2E;--b-fg:#fff;--b-fill:#fff;--b-arrow:var(--ink);--b-fg-h:var(--ink);position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;gap:18px;font:500 16px/1 var(--font);padding:8px 8px 8px 26px;border-radius:99px;background:var(--b-bg);color:var(--b-fg);transition:color .35s var(--out) .05s}
 .btn::before{content:"";position:absolute;z-index:-1;top:8px;right:8px;width:44px;height:44px;border-radius:99px;background:var(--b-fill);transition:width .65s cubic-bezier(0.65,0,0.35,1),height .65s cubic-bezier(0.65,0,0.35,1),top .65s cubic-bezier(0.65,0,0.35,1),right .65s cubic-bezier(0.65,0,0.35,1)}
 .btn .lbl{position:relative}
@@ -50,7 +50,7 @@ p{font-size:16px}
 <div class="box">
   <a class="logo" href="/" aria-label="Estilo Amoblamientos"><img src="/img/logo.webp" alt="Estilo Amoblamientos" width="379" height="143"><span>AMOBLAMIENTOS</span></a>
   <main>
-    <span class="code">Error 404</span>
+    <span class="code">404 · Página no encontrada</span>
     <h1>Esta página no existe</h1>
     <p>Puede que el enlace haya cambiado o que la dirección tenga un error. Desde el inicio vas a encontrar nuestros proyectos y servicios.</p>
     <a class="btn" href="/"><span class="lbl">Volver al inicio</span><span class="arw"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>

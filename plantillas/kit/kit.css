@@ -30,7 +30,7 @@
 
 /* ---------- Base ---------- */
 *{box-sizing:border-box}
-html{overflow-x:clip;-webkit-text-size-adjust:100%;background:var(--k-dark)} /* sin blanco al final en mobile */
+html{overflow-x:hidden;overflow-x:clip;-webkit-text-size-adjust:100%;background:var(--k-dark)} /* sin blanco al final en mobile */
 body{margin:0;background:var(--k-bg);color:var(--k-ink);font:400 17px/1.6 var(--k-body);overflow-x:clip} /* clip, no hidden: hidden rompe sticky */
 img,video{display:block;max-width:100%}
 a{color:inherit}
@@ -84,6 +84,17 @@ p{margin:0}
 /* ---------- Aparecer al scrollear: lo que vive junto aparece junto ---------- */
 .js [data-k]{opacity:0;transform:translateY(28px);transition:opacity .9s var(--k-out),transform 1s var(--k-out);transition-delay:calc(var(--i,0)*80ms)}
 .js [data-k].is-in{opacity:1;transform:none}
+img.k-wait{opacity:0}
+img.k-lo{animation:k-imgin .8s var(--k-out)}
+@keyframes k-imgin{from{opacity:0}}
+.k-cinta{overflow:hidden;touch-action:pan-y}
+.k-cinta-track{display:flex;gap:var(--k-cinta-gap,30px);width:max-content;animation:k-cinta var(--k-cinta-s,150s) linear infinite}
+.k-cinta-track>*{flex:none}
+.k-cinta .k-dup{display:contents}
+.k-cinta img{height:clamp(340px,40vw,500px);width:auto;aspect-ratio:4/5;object-fit:cover;background:var(--k-line)}
+@media (hover:hover){.k-cinta:hover .k-cinta-track{animation-play-state:paused}}
+@media (max-width:760px){.k-cinta-track{animation-duration:var(--k-cinta-sm,66s)}}
+@keyframes k-cinta{to{transform:translateX(calc(-50% - var(--k-cinta-gap,30px) / 2))}}
 
 /* ---------- Botón: un solo color, flecha diagonal que se acuesta ---------- */
 .k-btn{display:inline-flex;align-items:center;gap:12px;background:var(--k-accent);color:var(--k-accent-ink);text-decoration:none;font:600 15px/1 var(--k-body);padding:16px 24px;border-radius:999px;border:0;cursor:pointer;transition:background var(--k-fast)}

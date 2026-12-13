@@ -70,6 +70,43 @@
   }
   $$('.k-line').forEach(function (l) { $$('span', l).forEach(function (s, i) { if (!s.style.getPropertyValue('--i')) s.style.setProperty('--i', i); }); });
 
+  /* Fotos: nunca aparecen de golpe. Se precargan 1500 px antes y cada una entra con fundido
+     recién cuando está cargada, decodificada y en pantalla (Safari decodifica tarde y salta). */
+  var ready = function (i) {
+    var p = i.complete && i.naturalWidth ? Promise.resolve() : new Promise(function (r) { i.addEventListener('load', r, { once: true }); i.addEventListener('error', r, { once: true }); });
+    return p.then(function () { return i.decode ? i.decode().catch(function () {}) : 0; });
+  };
+  var show = function (i) { i.classList.remove('k-wait'); i.classList.add('k-lo'); };
+  var pics = $$('img[loading="lazy"]');
+  if ('IntersectionObserver' in window) {
+    var pio = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.loading = 'eager'; pio.unobserve(e.target); } }); }, { rootMargin: '1500px 0px' });
+    var fio = new IntersectionObserver(function (es) { es.forEach(function (e) { if (!e.isIntersecting) return; fio.unobserve(e.target); ready(e.target).then(function () { requestAnimationFrame(function () { show(e.target); }); }); }); }, { rootMargin: '0px 0px -4% 0px' });
+    pics.forEach(function (i) {
+      if (i.closest('.k-cinta')) { if (!i.complete) { i.classList.add('k-wait'); ready(i).then(function () { show(i); }); } return; }
+      pio.observe(i);
+      if (!reduce && i.getBoundingClientRect().top > innerHeight) { i.classList.add('k-wait'); fio.observe(i); }
+    });
+  }
+
+  /* Cinta de fotos: se precarga entera al acercarse; en celular va más rápido (--k-cinta-sm)
+     y se puede arrastrar con el dedo (frena, la movés, al soltar sigue). */
+  $$('.k-cinta').forEach(function (tk) {
+    var tt = $('.k-cinta-track', tk), sx = null, st = 0;
+    if ('IntersectionObserver' in window) {
+      var tio = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { $$('img', tk).forEach(function (i) { i.loading = 'eager'; }); tio.disconnect(); } }, { rootMargin: '1500px 0px' });
+      tio.observe(tk);
+    }
+    var an = function () { return tt.getAnimations ? tt.getAnimations()[0] : null; };
+    tk.addEventListener('touchstart', function (e) { var a = an(); if (!a) return; sx = e.touches[0].clientX; st = a.currentTime; a.pause(); }, { passive: true });
+    tk.addEventListener('touchmove', function (e) {
+      var a = an(); if (sx === null || !a) return;
+      var d = a.effect.getTiming().duration, l = tt.scrollWidth / 2 + parseFloat(getComputedStyle(tt).columnGap || 0) / 2;
+      a.currentTime = ((st - (e.touches[0].clientX - sx) * d / l) % d + d) % d;
+    }, { passive: true });
+    var end = function () { var a = an(); if (sx === null || !a) return; sx = null; a.play(); };
+    tk.addEventListener('touchend', end); tk.addEventListener('touchcancel', end);
+  });
+
   /* Acordeón: uno abierto a la vez */
   $$('.k-acc').forEach(function (acc) {
     $$('.k-acc-item > button', acc).forEach(function (btn) {

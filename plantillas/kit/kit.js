@@ -24,14 +24,13 @@
     Promise.race([fonts, new Promise(function (r) { setTimeout(r, 1200); })]).then(function () { requestAnimationFrame(go); });
   }
 
-  /* Header: toma color al pasar el hero y se esconde al bajar rápido */
+  /* Header: toma color al pasar el hero. Nunca se esconde, ni en desktop ni en mobile (Mati, 09/12) */
   var top = $('.k-top');
   if (top) {
     var lastY = 0;
     var onScroll = function () {
       var y = scrollY;
       top.classList.toggle('is-scrolled', y > 40);
-      top.classList.toggle('is-hidden', y > lastY && y > innerHeight * 1.2 && !document.body.classList.contains('k-menu-open'));
       lastY = y;
     };
     addEventListener('scroll', onScroll, { passive: true }); onScroll();
@@ -121,12 +120,18 @@
   /* Mapa: se usa directo, sin capa de "tocá para usar" (Mati, 09/12) */
 
   /* Estado "Abierto ahora / Cerrado" en la hora del negocio.
-     <span class="k-now" data-tz="America/Argentina/Buenos_Aires" data-open="10" data-close="22"></span> */
+     <span class="k-now" data-tz="America/Argentina/Buenos_Aires" data-open="10" data-close="22"></span>
+     Opcionales: data-corte="12.5-13.5" (corte al mediodía) y data-dias="1-5" (0 = domingo). */
   $$('.k-now').forEach(function (el) {
     var tz = el.dataset.tz || 'America/Argentina/Buenos_Aires';
-    var h = Number(new Intl.DateTimeFormat('es-AR', { hour: 'numeric', hour12: false, timeZone: tz }).format(new Date()));
+    var parts = new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: 'numeric', weekday: 'short', hour12: false, timeZone: tz }).formatToParts(new Date());
+    var get = function (t) { var x = parts.filter(function (p) { return p.type === t; })[0]; return x ? x.value : ''; };
+    var h = (Number(get('hour')) % 24) + Number(get('minute')) / 60;
+    var dia = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(get('weekday'));
     var o = Number(el.dataset.open), c = Number(el.dataset.close || 24);
     var isOpen = c > o ? h >= o && h < c : h >= o || h < c;
+    if (el.dataset.corte) { var cc = el.dataset.corte.split('-').map(Number); if (h >= cc[0] && h < cc[1]) isOpen = false; }   /* corte al mediodía */
+    if (el.dataset.dias) { var dd = el.dataset.dias.split('-').map(Number); if (dia < dd[0] || dia > dd[1]) isOpen = false; } /* 1-5 = lunes a viernes */
     el.classList.toggle('is-closed', !isOpen);
     el.textContent = isOpen ? (el.dataset.openText || 'Abierto ahora') : (el.dataset.closedText || 'Cerrado ahora');
   });

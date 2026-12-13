@@ -1,4 +1,4 @@
-// Poliformas: intro, scroll suave y el recorrido del bidón 3D.
+// Poliformas: intro, hero con la planta, scroll suave y el recorrido corto del bidón 3D.
 const $ = (s, c = document) => c.querySelector(s);
 const $$ = (s, c = document) => [...c.querySelectorAll(s)];
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -15,7 +15,9 @@ const tonos = $$('.tonos li', giro);
 const intro = $('.intro');
 // Mismo color que .giro[data-paso] en poli.css: el agua cambia de tono con cada paso.
 const OSCURO = document.documentElement.classList.contains('oscuro');
-const FONDOS = OSCURO ? ['#0C1033', '#0E1640', '#0F1B4B', '#0D1440'] : ['#F1F5F9', '#EAF3FB', '#E3EEF8', '#EDF3F9'];
+const FONDOS = OSCURO ? ['#0C1033', '#0E1640', '#0F1B4B'] : ['#E2ECF7', '#DCE8F6', '#D5E4F4'];
+const hero = $('.empresa');
+const PASOS = 3;
 
 // ---------- Scroll suave (Lenis), solo con puntero fino ----------
 let lenis = null;
@@ -48,6 +50,7 @@ $$('[data-escribe]').forEach(el => {
   };
   envolver(el);
   const escribir = () => partes.forEach((w, i) => setTimeout(() => w.classList.add('on'), reduce ? 0 : 120 + i * 55));
+  if ('escribeYa' in el.dataset) { el.escribir = escribir; return; }   // el del hero arranca al terminar la carga
   new IntersectionObserver(([e], o) => { if (e.isIntersecting) { escribir(); o.disconnect(); } }, { rootMargin: '0px 0px -12% 0px' }).observe(el);
 });
 
@@ -63,21 +66,23 @@ try {
 // Dónde va el bidón en cada momento del recorrido (desktop / mobile).
 function pose(p) {
   const m = mobile.matches;
-  // p: 0..1 a lo largo de la sección. 4 pasos de un cuarto cada uno.
-  const paso = Math.min(3, Math.floor(p * 4));
-  const sub = clamp(p * 4 - paso);
+  // p: 0..1 a lo largo de la sección, en 3 pasos.
+  const paso = Math.min(PASOS - 1, Math.floor(p * PASOS));
+  const sub = clamp(p * PASOS - paso);
   const base = m
     ? { x: 0, y: -15, escala: 0.6, dist: 150 }
     : { x: 25, y: 0, escala: 1, dist: 150 };
-  const g = -0.5 + p * Math.PI * 2 * 1.35;            // una vuelta y un tercio en todo el recorrido
+  const g = -0.5 + p * Math.PI * 2 * 1.1;             // poco más de una vuelta en todo el recorrido
   const o = { giro: g, inclina: 0, ...base };
-  if (paso === 1) { o.escala = base.escala * 1.08; o.inclina = (m ? 0 : -0.06) * Math.sin(sub * Math.PI); }
-  if (paso === 2) {                                    // 20 → 12 → 10 litros
+  if (paso === 1) {                                    // 20 → 12 → 10 litros
     const k = sub < 0.34 ? 1 : sub < 0.67 ? 0.84 : 0.76;
-    o.escala = base.escala * k; o.y = base.y - (1 - k) * 22 * base.escala;
+    o.escala = base.escala * k;
+    // desktop: apoyado en el piso; mobile: queda pegado al texto (Mati, 09/12)
+    o.y = base.y + (m ? 1 : -1) * (1 - k) * 22 * base.escala;
   }
   // Al terminar, el bidón baja y se va: la animación se corta y sigue la web.
-  const salida = ease(clamp((p - 0.93) / 0.07));
+  // En mobile no baja: se va con el scroll, así no queda un hueco bajo el texto.
+  const salida = m ? 0 : ease(clamp((p - 0.93) / 0.07));
   o.y -= salida * 26;
   return { o, paso, sub };
 }
@@ -92,6 +97,11 @@ function alScrollear() {
   const p = clamp(-r.top / largo);
   const { o, paso, sub } = pose(p);
   if (bidon) bidon.set(o);
+  giro.classList.toggle('sigue', p < 0.8 && r.top < innerHeight * 0.3);
+  document.body.classList.toggle('en-giro', r.bottom > 90);
+  document.body.classList.toggle('en-hero', hero.getBoundingClientRect().bottom > 45);
+  // El agua se llena cuando el recorrido entra en pantalla
+  if (bidon && !alScrollear.lleno && r.top < innerHeight * 0.6) { alScrollear.lleno = true; bidon.set({ agua: 0.92 }); }
 
   if (paso !== pasoActual) {
     pasos[pasoActual].classList.remove('is-on');
@@ -100,12 +110,12 @@ function alScrollear() {
     if (bidon) bidon.fondo(FONDOS[paso]);
   }
   const li = sub < 0.34 ? 0 : sub < 0.67 ? 1 : 2;
-  if (paso === 2 && li !== litroActual) {
+  if (paso === 1 && li !== litroActual) {
     litros[litroActual].classList.remove('is-on'); litros[li].classList.add('is-on'); litroActual = li;
   }
-  // Colores: en el paso 4 el bidón pasa por los cuatro; antes y después vuelve a celeste.
+  // Colores: en el último paso el bidón pasa por los cuatro; antes vuelve a celeste.
   let t = -1;
-  if (paso === 3) t = Math.min(3, Math.floor(sub * 4));
+  if (paso === 2) t = Math.min(3, Math.floor(sub * 4));
   if (t !== tonoActual) {
     tonos.forEach((el, i) => el.classList.toggle('is-on', i === t));
     if (bidon) bidon.color(t < 0 ? 'celeste' : ORDEN[t]);
@@ -127,12 +137,13 @@ if (bidon && !reduce && matchMedia('(pointer: fine)').matches) {
 // ---------- Arranque: fuentes + primer cuadro, la pantalla se llena de agua y aparece todo ----------
 const fuentes = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
 if (bidon) { const { o } = pose(0); bidon.ya({ ...o, y: o.y - 8, agua: 0 }); }
-await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(() => { intro && intro.classList.add('is-llena'); r(); })));
-const tope = new Promise(r => setTimeout(r, reduce ? 0 : 1700));
-await Promise.race([Promise.all([fuentes, new Promise(r => setTimeout(r, reduce ? 0 : 1200))]), tope]);
+const tope = new Promise(r => setTimeout(r, 1300));
+intro && requestAnimationFrame(() => intro.classList.add('is-llena'));
+await Promise.race([Promise.all([fuentes, new Promise(r => setTimeout(r, reduce ? 0 : 850))]), tope]);
 intro && intro.classList.add('is-fuera');
 canvas.classList.add('is-on');
 stage.classList.add('is-in');
+hero.classList.add('is-in');
+const esc = $('[data-escribe-ya]'); if (esc && esc.escribir) setTimeout(esc.escribir, reduce ? 0 : 500);
 document.body.classList.add('is-listo');
 alScrollear();
-if (bidon) setTimeout(() => bidon.set({ agua: 0.92 }), reduce ? 0 : 350);

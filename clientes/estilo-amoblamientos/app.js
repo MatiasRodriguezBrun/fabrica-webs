@@ -7,14 +7,14 @@
   const go=()=>requestAnimationFrame(()=>document.body.classList.add('loaded'));
   const hero=document.querySelector('.hero-media img');
   if(hero.complete) go(); else {hero.addEventListener('load',go); setTimeout(go,1200);}
-  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15,rootMargin:'0px 0px -6% 0px'});
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:0,rootMargin:'0px 0px -10% 0px'});
   document.querySelectorAll('.rv,.split').forEach(el=>io.observe(el));
+  const lazy=[...document.querySelectorAll('img[loading="lazy"]')];
+  lazy.forEach(i=>{if(!i.complete){i.classList.add('wait');const done=()=>{i.classList.remove('wait');i.classList.add('lo')};i.addEventListener('load',done,{once:true});i.addEventListener('error',done,{once:true})}});
+  const lio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.loading='eager';lio.unobserve(e.target)}}),{rootMargin:'1200px 0px'});
+  lazy.forEach(i=>lio.observe(i));
   const tk=document.querySelector('.ticker');
   if(tk){
-    const timgs=[...tk.querySelectorAll('img')];
-    timgs.forEach(i=>{if(!i.complete){i.classList.add('wait');i.addEventListener('load',()=>i.classList.remove('wait'),{once:true});i.addEventListener('error',()=>i.classList.remove('wait'),{once:true})}});
-    const tio=new IntersectionObserver(es=>{if(es[0].isIntersecting){timgs.forEach(i=>i.loading='eager');tio.disconnect()}},{rootMargin:'900px 0px'});
-    tio.observe(tk);
     const tt=tk.querySelector('.ticker-track');
     let sx=null,st=0;
     tk.addEventListener('touchstart',e=>{const an=tt.getAnimations()[0];if(!an)return;sx=e.touches[0].clientX;st=an.currentTime;an.pause()},{passive:true});

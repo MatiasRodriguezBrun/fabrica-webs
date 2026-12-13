@@ -82,9 +82,10 @@
     document.body.classList.toggle('scrolled',scrollY>40);
     if(reduce) return;
     const big=innerWidth>=1024;
-    cards.forEach((c,i)=>{const n=slots[i+1]; if(!n) return;
-      const p=big?Math.min(1,Math.max(0,1-n.getBoundingClientRect().top/innerHeight)):0;
-      c.style.transform=p>.001?`scale(${1-p*0.1})`:'';});
+    cards.forEach((c,i)=>{const n=big?slots[i+1]:cards[i+1]; if(!n) return;
+      if(big){const p=Math.min(1,Math.max(0,1-n.getBoundingClientRect().top/innerHeight));c.style.transform=p>.001?`scale(${1-p*0.1})`:'';c.style.filter='';return}
+      const p=Math.min(1,Math.max(0,1-(n.getBoundingClientRect().top-parseFloat(getComputedStyle(c).top))/innerHeight));
+      c.style.transform=`scale(${1-p*0.05})`;c.style.filter=`brightness(${1-p*0.12})`;});
   };
   addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});
   addEventListener('resize',onScroll);

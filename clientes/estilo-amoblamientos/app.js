@@ -15,6 +15,12 @@
     timgs.forEach(i=>{if(!i.complete){i.classList.add('wait');i.addEventListener('load',()=>i.classList.remove('wait'),{once:true});i.addEventListener('error',()=>i.classList.remove('wait'),{once:true})}});
     const tio=new IntersectionObserver(es=>{if(es[0].isIntersecting){timgs.forEach(i=>i.loading='eager');tio.disconnect()}},{rootMargin:'900px 0px'});
     tio.observe(tk);
+    const tt=tk.querySelector('.ticker-track');
+    let sx=null,st=0;
+    tk.addEventListener('touchstart',e=>{const an=tt.getAnimations()[0];if(!an)return;sx=e.touches[0].clientX;st=an.currentTime;an.pause()},{passive:true});
+    tk.addEventListener('touchmove',e=>{const an=tt.getAnimations()[0];if(sx===null||!an)return;const d=an.effect.getTiming().duration,l=tt.scrollWidth/2+15;an.currentTime=((st-(e.touches[0].clientX-sx)*d/l)%d+d)%d},{passive:true});
+    const end=()=>{const an=tt.getAnimations()[0];if(sx===null||!an)return;sx=null;an.play()};
+    tk.addEventListener('touchend',end);tk.addEventListener('touchcancel',end);
   }
   const cio=new IntersectionObserver(es=>es.forEach(e=>{
     if(!e.isIntersecting) return; cio.unobserve(e.target);

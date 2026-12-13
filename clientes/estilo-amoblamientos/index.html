@@ -131,6 +131,7 @@ section{padding:clamp(88px,11vw,150px) 0}
 .ticker.rv{filter:none;transform:translateY(24px);transition:opacity 1.2s var(--out),transform 1.2s var(--out)}
 .ticker.rv.in{transform:none}
 .ticker .dup{display:contents}
+@media (max-width:760px){.ticker-track{animation-duration:66s}.ticker{touch-action:pan-y}}
 .ticker img{height:clamp(340px,40vw,500px);width:auto;aspect-ratio:4/5;object-fit:cover;border-radius:0;background:var(--card);transition:opacity .9s var(--out)}
 .ticker img.wait{opacity:0}
 @keyframes tick{to{transform:translateX(calc(-50% - 15px))}}

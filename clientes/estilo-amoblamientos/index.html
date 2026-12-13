@@ -180,8 +180,9 @@ section{padding:clamp(88px,11vw,150px) 0}
 .arq-list strong{font-weight:500;font-size:17px;line-height:1.3;padding-top:3px}
 .arq-list span{color:rgba(255,255,255,.62);font-size:15px;line-height:1.5;transition:color .4s var(--out)}
 @media (hover:hover){.arq-list li:hover svg{color:#fff;transform:translateY(-3px)}.arq-list li:hover span{color:rgba(255,255,255,.85)}}
-.stack{display:grid;gap:32px}
-.card{position:sticky;top:calc(56px + var(--i) * 22px);display:grid;grid-template-columns:400px 1fr;gap:clamp(28px,4vw,64px);padding:28px;border-radius:14px;background:var(--card);color:var(--ink);transform-origin:50% 0;align-items:center}
+.stack{display:flex;flex-direction:column;gap:32px}
+@media (min-width:1024px){.stack{gap:0}.slot{position:sticky;top:0;height:100vh;display:flex;align-items:center}.slot .card{width:100%}}
+.card{display:grid;grid-template-columns:400px 1fr;gap:clamp(28px,4vw,64px);padding:28px;border-radius:14px;background:var(--card);color:var(--ink);align-items:center}
 .card.dark{background:var(--dark);color:#fff}
 .card .pic{border-radius:10px;overflow:hidden;aspect-ratio:4/5;align-self:stretch}
 .card .pic img{width:100%;height:100%;object-fit:cover}
@@ -308,8 +309,8 @@ blockquote::before{content:"\201C";position:absolute;left:0;top:-6px;font-size:4
   .svc-media{display:none}
   .acc-body img{display:block;width:calc(100% - 8px);aspect-ratio:4/3;object-fit:cover;border-radius:10px;margin:0 4px 26px}
   .acc-body p{padding-left:4px}
-  .card{grid-template-columns:1fr;padding:16px;min-height:0;top:calc(20px + var(--i) * 14px)}
-  .card{top:calc(70px + var(--i) * 12px);gap:18px}
+  .card{grid-template-columns:1fr;padding:16px;min-height:0}
+  .card{gap:18px}
   .card .pic{aspect-ratio:auto;align-self:start;height:auto}
   .card .pic img{display:block;width:100%;height:auto;aspect-ratio:16/11;object-fit:cover}
   .card .txt{padding:0 6px 8px}
@@ -459,7 +460,7 @@ blockquote::before{content:"\201C";position:absolute;left:0;top:-6px;font-size:4
       <p class="rv">Algunos de los espacios que diseñamos, fabricamos e instalamos.</p>
     </div>
     <div class="stack">
-      <article class="card" style="--i:0">
+      <div class="slot"><article class="card">
         <div class="pic"><img src="img/proj-cocina.webp" srcset="img/proj-cocina-m.webp 800w, img/proj-cocina.webp 1200w" sizes="(max-width:1000px) 100vw, 400px" alt="Isla de cocina con listones verticales de madera" loading="lazy"></div>
         <div class="txt">
           <h3>Una cocina pensada para vivirla</h3>
@@ -468,8 +469,8 @@ blockquote::before{content:"\201C";position:absolute;left:0;top:-6px;font-size:4
           <blockquote>Cumplieron en los plazos de entrega de los muebles, algo muy importante. El trabajo terminado quedó muy bien. Recomendable.</blockquote>
           <div class="who"><span class="av">LB</span><span>Lautaro Buchicardi Paz</span></div>
         </div>
-      </article>
-      <article class="card dark" style="--i:1">
+      </article></div>
+      <div class="slot"><article class="card dark">
         <div class="pic"><img src="img/proj-vestidor.webp" srcset="img/proj-vestidor-m.webp 800w, img/proj-vestidor.webp 1200w" sizes="(max-width:1000px) 100vw, 400px" alt="Pasillo vestidor con vitrinas iluminadas" loading="lazy"></div>
         <div class="txt">
           <h3>Vestidor con vitrinas iluminadas</h3>
@@ -478,8 +479,8 @@ blockquote::before{content:"\201C";position:absolute;left:0;top:-6px;font-size:4
           <blockquote>Excelente asesoramiento y diseño, muy buen trabajo. El resultado final precioso. El personal muy cuidadoso y amable. Lo recomiendo.</blockquote>
           <div class="who"><span class="av">AB</span><span>Ana Elena Bidegorry</span></div>
         </div>
-      </article>
-      <article class="card" style="--i:2">
+      </article></div>
+      <div class="slot"><article class="card">
         <div class="pic"><img src="img/proj-living.webp" srcset="img/proj-living-m.webp 800w, img/proj-living.webp 1200w" sizes="(max-width:1000px) 100vw, 400px" alt="Living con mueble de TV de listones y bar con vitrina" loading="lazy"></div>
         <div class="txt">
           <h3>Living con mueble de TV y bar</h3>
@@ -488,17 +489,7 @@ blockquote::before{content:"\201C";position:absolute;left:0;top:-6px;font-size:4
           <blockquote>Excelente trabajo, muy profesionales y siempre dispuestos a recibir los comentarios del diseño. Hicimos unos muebles a medida, quedamos muy conformes.</blockquote>
           <div class="who"><span class="av">FM</span><span>Fernando Meroni</span></div>
         </div>
-      </article>
-      <article class="card dark" style="--i:3">
-        <div class="pic"><img src="img/proj-bano.webp" srcset="img/proj-bano-m.webp 800w, img/proj-bano.webp 1200w" sizes="(max-width:1000px) 100vw, 400px" alt="Vanitory blanco con mesada negra y bacha de apoyo" loading="lazy"></div>
-        <div class="txt">
-          <h3>Baño con vanitory a medida</h3>
-          <p>Vanitory de frentes blancos sin tiradores, mesada negra y bacha de apoyo, con luz indirecta sobre el porcelanato símil mármol. Simple, cálido y fácil de mantener.</p>
-          <div class="tags"><span>Baño</span><span>Vanitory</span></div>
-          <blockquote>Nos mandaron mil videos y audios con explicación de nuestras dudas, siempre con buena predisposición y compromiso. Los tiempos fueron menores a lo acordado.</blockquote>
-          <div class="who"><span class="av">DV</span><span>Damián Vilches</span></div>
-        </div>
-      </article>
+      </article></div>
     </div>
   </div>
 </section>

@@ -73,7 +73,7 @@
     else if(v.src){v.pause();e.target.classList.remove('on')}
   }),{threshold:.6});
   if(!reduce)document.querySelectorAll('.reel').forEach(el=>vio.observe(el));
-  const cards=[...document.querySelectorAll('.card')];
+  const cards=[...document.querySelectorAll('.card')],slots=cards.map(c=>c.parentElement);
   const fab=document.querySelector('.fab');
   let tick=false;
   const onScroll=()=>{
@@ -81,11 +81,12 @@
     fab.classList.toggle('show',scrollY>innerHeight*.8);
     document.body.classList.toggle('scrolled',scrollY>40);
     if(reduce) return;
-    cards.forEach((c,i)=>{const n=cards[i+1]; if(!n) return;
-      const r=n.getBoundingClientRect(),top=parseFloat(getComputedStyle(c).top);
-      const p=Math.min(1,Math.max(0,1-(r.top-top)/innerHeight));
-      c.style.transform=`scale(${1-p*0.05})`; c.style.filter=`brightness(${1-p*0.12})`;});
+    const big=innerWidth>=1024;
+    cards.forEach((c,i)=>{const n=slots[i+1]; if(!n) return;
+      const p=big?Math.min(1,Math.max(0,1-n.getBoundingClientRect().top/innerHeight)):0;
+      c.style.transform=p>.001?`scale(${1-p*0.1})`:'';});
   };
   addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});
+  addEventListener('resize',onScroll);
   onScroll();
 })();

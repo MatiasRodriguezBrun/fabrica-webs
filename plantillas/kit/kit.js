@@ -85,19 +85,23 @@
     var pio = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.loading = 'eager'; pio.unobserve(e.target); } }); }, { rootMargin: '1500px 0px' });
     var fio = new IntersectionObserver(function (es) { es.forEach(function (e) { if (!e.isIntersecting) return; fio.unobserve(e.target); ready(e.target).then(function () { requestAnimationFrame(function () { show(e.target); }); }); }); }, { rootMargin: '0px 0px -4% 0px' });
     pics.forEach(function (i) {
-      if (i.closest('.k-cinta')) { if (!i.complete) { i.classList.add('k-wait'); ready(i).then(function () { show(i); }); } return; }
+      if (i.closest('.k-cinta')) return;
       pio.observe(i);
       if (!reduce && i.getBoundingClientRect().top > innerHeight) { i.classList.add('k-wait'); fio.observe(i); }
     });
   }
 
-  /* Cinta de fotos: se precarga entera al acercarse; en celular va más rápido (--k-cinta-sm)
+  /* Cinta de fotos: se precarga entera al acercarse y entra completa con un fundido de 1,6 s
+     recién cuando todas sus fotos están decodificadas (si no, en celular entra trabada); en celular va más rápido (--k-cinta-sm)
      y se puede arrastrar con el dedo (frena, la movés, al soltar sigue). */
   $$('.k-cinta').forEach(function (tk) {
     var tt = $('.k-cinta-track', tk), sx = null, st = 0;
     if ('IntersectionObserver' in window) {
       var tio = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { $$('img', tk).forEach(function (i) { i.loading = 'eager'; }); tio.disconnect(); } }, { rootMargin: '1500px 0px' });
       tio.observe(tk);
+      var all = Promise.race([Promise.all($$('img', tk).map(ready)), new Promise(function (r) { setTimeout(r, 3000); })]);
+      var sio = new IntersectionObserver(function (es) { if (!es[0].isIntersecting) return; sio.disconnect(); all.then(function () { requestAnimationFrame(function () { tk.classList.add('is-in'); }); }); }, { rootMargin: '0px 0px -10% 0px' });
+      sio.observe(tk);
     }
     var an = function () { return tt.getAnimations ? tt.getAnimations()[0] : null; };
     tk.addEventListener('touchstart', function (e) { var a = an(); if (!a) return; sx = e.touches[0].clientX; st = a.currentTime; a.pause(); }, { passive: true });

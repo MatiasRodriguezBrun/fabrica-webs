@@ -91,7 +91,9 @@ img.k-wait{opacity:0}
 img.k-lo{animation:k-imgin .8s var(--k-out)}
 @keyframes k-imgin{from{opacity:0}}
 .k-cinta{overflow:hidden;touch-action:pan-y}
-.k-cinta-track{display:flex;gap:var(--k-cinta-gap,30px);width:max-content;animation:k-cinta var(--k-cinta-s,150s) linear infinite}
+.js .k-cinta{opacity:0;transition:opacity 1.6s cubic-bezier(.25,.1,.25,1)}
+.js .k-cinta.is-in{opacity:1}
+.k-cinta-track{will-change:transform;display:flex;gap:var(--k-cinta-gap,30px);width:max-content;animation:k-cinta var(--k-cinta-s,150s) linear infinite}
 .k-cinta-track>*{flex:none}
 .k-cinta .k-dup{display:contents}
 .k-cinta img{height:clamp(340px,40vw,500px);width:auto;aspect-ratio:4/5;object-fit:cover;background:var(--k-line)}
@@ -196,6 +198,6 @@ img.k-lo{animation:k-imgin .8s var(--k-out)}
 /* ---------- Movimiento reducido: todo quieto y visible ---------- */
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important}
-  .js [data-k],.js .k-line>span{opacity:1;transform:none}
+  .js [data-k],.js .k-line>span,.js .k-cinta{opacity:1;transform:none}
   .k-hero img,.k-hero video{transform:none}
 }

@@ -137,8 +137,8 @@ section{padding:clamp(88px,11vw,150px) 0}
 .ticker{overflow:hidden;margin:clamp(56px,7vw,88px) 0}
 .ticker-track{display:flex;gap:30px;width:max-content;animation:tick 110s linear infinite}
 @media (hover:hover){.ticker:hover .ticker-track{animation-play-state:paused}}
-.ticker.rv{filter:none;transform:translateY(24px);transition:opacity 1.2s var(--out),transform 1.2s var(--out)}
-.ticker.rv.in{transform:none}
+.ticker.rv{filter:none;transform:none;transition:opacity 1.6s cubic-bezier(.25,.1,.25,1)}
+.ticker-track{will-change:transform}
 .ticker .dup{display:contents}
 @media (max-width:760px){.ticker-track{animation-duration:66s}.ticker{touch-action:pan-y}}
 .ticker img{height:clamp(340px,40vw,500px);width:auto;aspect-ratio:4/5;object-fit:cover;border-radius:0;background:var(--card)}

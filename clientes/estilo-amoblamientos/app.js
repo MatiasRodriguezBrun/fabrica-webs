@@ -9,17 +9,20 @@
   const hero=document.querySelector('.hero-media img');
   if(hero.complete) go(); else {hero.addEventListener('load',go); setTimeout(go,1200);}
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:0,rootMargin:'0px 0px -10% 0px'});
-  document.querySelectorAll('.rv,.split').forEach(el=>io.observe(el));
+  document.querySelectorAll('.rv:not(.ticker),.split').forEach(el=>io.observe(el));
   const ready=i=>(i.complete&&i.naturalWidth?Promise.resolve():new Promise(r=>{i.addEventListener('load',r,{once:true});i.addEventListener('error',r,{once:true})})).then(()=>i.decode?i.decode().catch(()=>{}):0);
   const pics=[...document.querySelectorAll('img[loading="lazy"]')];
   const pio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.loading='eager';pio.unobserve(e.target)}}),{rootMargin:'1500px 0px'});
   pics.forEach(i=>{if(!i.closest('.ticker'))pio.observe(i)});
   const fio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const i=e.target;fio.unobserve(i);ready(i).then(()=>requestAnimationFrame(()=>{i.classList.remove('wait');i.classList.add('lo')}))}),{rootMargin:'0px 0px -4% 0px'});
-  pics.forEach(i=>{if(i.closest('.ticker')){if(!i.complete){i.classList.add('wait');ready(i).then(()=>{i.classList.remove('wait');i.classList.add('lo')})}return}if(i.getBoundingClientRect().top>innerHeight){i.classList.add('wait');fio.observe(i)}});
+  pics.forEach(i=>{if(i.closest('.ticker'))return;if(i.getBoundingClientRect().top>innerHeight){i.classList.add('wait');fio.observe(i)}});
   const tk=document.querySelector('.ticker');
   if(tk){
     const tio=new IntersectionObserver(es=>{if(es[0].isIntersecting){tk.querySelectorAll('img').forEach(i=>i.loading='eager');tio.disconnect()}},{rootMargin:'1500px 0px'});
     tio.observe(tk);
+    const tall=Promise.race([Promise.all([...tk.querySelectorAll('img')].map(ready)),new Promise(r=>setTimeout(r,3000))]);
+    const sio=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;sio.disconnect();tall.then(()=>requestAnimationFrame(()=>tk.classList.add('in')))},{rootMargin:'0px 0px -10% 0px'});
+    sio.observe(tk);
     const tt=tk.querySelector('.ticker-track');
     let sx=null,st=0;
     tk.addEventListener('touchstart',e=>{const an=tt.getAnimations()[0];if(!an)return;sx=e.touches[0].clientX;st=an.currentTime;an.pause()},{passive:true});

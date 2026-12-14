@@ -31,6 +31,10 @@
 /* ---------- Base ---------- */
 *{box-sizing:border-box}
 html{overflow-x:hidden;overflow-x:clip;-webkit-text-size-adjust:100%;background:var(--k-dark)} /* sin blanco al final en mobile */
+html.lenis,html.lenis body{height:auto}
+html.lenis{scroll-behavior:auto}
+.lenis.lenis-stopped{overflow:clip}
+.lenis.lenis-smooth iframe{pointer-events:none}
 body{margin:0;background:var(--k-bg);color:var(--k-ink);font:400 17px/1.6 var(--k-body);overflow-x:clip} /* clip, no hidden: hidden rompe sticky */
 img,video{display:block;max-width:100%}
 a{color:inherit}

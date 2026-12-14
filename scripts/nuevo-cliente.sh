@@ -13,7 +13,7 @@ src="$root/clientes/$base"; dst="$root/clientes/$cliente"
 [ -e "$dst" ] && { echo "Ya existe $dst"; exit 1; }
 cp -R "$src" "$dst"
 rm -rf "$dst/.vercel"
-cp "$root/plantillas/kit/kit.css" "$root/plantillas/kit/kit.js" "$dst/"
+cp "$root/plantillas/kit/kit.css" "$root/plantillas/kit/kit.js" "$root/plantillas/kit/lenis.min.js" "$dst/"
 cp "$root/plantillas/ficha.ejemplo.json" "$dst/ficha.json"
 cp "$root/plantillas/seo/llms.txt" "$root/plantillas/seo/robots.txt" "$root/plantillas/seo/sitemap.xml" "$dst/"
 echo "Listo: $dst"

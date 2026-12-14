@@ -1,5 +1,5 @@
 /* Kit de la fábrica — comportamiento de los componentes de kit.css
-   Sin librerías. Cargar con <script src="kit.js" defer></script> (CSP script-src 'self').
+   Única librería: lenis.min.js (scroll suave). Cargar <script src="lenis.min.js" defer></script> y después <script src="kit.js" defer></script> (CSP script-src 'self').
    En <head>, antes del CSS: <script>document.documentElement.classList.add('js')</script>
    (o, con CSP estricta, ponerlo como primera línea de un kit-head.js sin defer). */
 (function () {
@@ -7,6 +7,10 @@
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var mobile = matchMedia('(max-width: 860px)');
+
+  /* Scroll suave y pesado como Refit (Lenis de Framer, intensidad 8 = duration .8).
+     Solo con mouse o trackpad: en celular el scroll queda nativo. Necesita lenis.min.js antes de kit.js. */
+  if (!reduce && window.Lenis && matchMedia('(pointer:fine)').matches) new Lenis({ duration: .8, anchors: true, autoRaf: true });
 
   /* Hero: el video arranca apenas puede y aparece recién con el primer cuadro pintado.
      El texto espera a las fuentes (máximo 1,2 s) para no saltar. */

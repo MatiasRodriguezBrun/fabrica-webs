@@ -131,7 +131,7 @@ section{padding:clamp(88px,11vw,150px) 0}
 .about .lead{font-size:clamp(20px,2vw,27px);line-height:1.4;letter-spacing:-0.02em;color:var(--ink);max-width:1000px;margin:0 auto;text-align:center}
 .about .lead em{font-style:normal;color:var(--ink-2)}
 .ticker{overflow:hidden;margin:clamp(56px,7vw,88px) 0}
-.ticker-track{display:flex;gap:30px;width:max-content;animation:tick 150s linear infinite}
+.ticker-track{display:flex;gap:30px;width:max-content;animation:tick 110s linear infinite}
 @media (hover:hover){.ticker:hover .ticker-track{animation-play-state:paused}}
 .ticker.rv{filter:none;transform:translateY(24px);transition:opacity 1.2s var(--out),transform 1.2s var(--out)}
 .ticker.rv.in{transform:none}
@@ -182,7 +182,7 @@ section{padding:clamp(88px,11vw,150px) 0}
 @media (hover:hover){.arq-list li:hover svg{color:#fff;transform:translateY(-3px)}.arq-list li:hover span{color:rgba(255,255,255,.85)}}
 .stack{display:flex;flex-direction:column;gap:32px}
 @media (max-width:1023px){.slot{display:contents}.card{position:sticky;top:calc(70px + var(--i) * 12px);transform-origin:50% 0}}
-@media (min-width:1024px){.stack{gap:0}.slot{position:sticky;top:0;height:100vh;display:flex;align-items:center}.slot .card{width:100%}}
+@media (min-width:1024px){.stack{gap:0;margin-top:min(0px,calc(300px - 50vh))}.slot{position:sticky;top:0;height:100vh;display:flex;align-items:center}.slot .card{width:100%}}
 .card{display:grid;grid-template-columns:400px 1fr;gap:clamp(28px,4vw,64px);padding:28px;border-radius:14px;background:var(--card);color:var(--ink);align-items:center}
 .card.dark{background:var(--dark);color:#fff}
 .card .pic{border-radius:10px;overflow:hidden;aspect-ratio:4/5;align-self:stretch}

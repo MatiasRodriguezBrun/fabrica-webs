@@ -30,14 +30,6 @@
     const end=()=>{const an=tt.getAnimations()[0];if(sx===null||!an)return;sx=null;an.play()};
     tk.addEventListener('touchend',end);tk.addEventListener('touchcancel',end);
   }
-  const cio=new IntersectionObserver(es=>es.forEach(e=>{
-    if(!e.isIntersecting) return; cio.unobserve(e.target);
-    const el=e.target,to=parseFloat(el.dataset.count),dec=+el.dataset.dec||0,pre=el.dataset.prefix||'',suf=el.dataset.suffix||'';
-    if(reduce) return; const t0=performance.now(),dur=1600;
-    const f=t=>{const p=Math.min(1,(t-t0)/dur),v=to*(1-Math.pow(1-p,4));el.textContent=pre+v.toFixed(dec).replace('.',',')+suf;if(p<1)requestAnimationFrame(f)};
-    requestAnimationFrame(f);
-  }),{threshold:.6});
-  document.querySelectorAll('[data-count]').forEach(el=>cio.observe(el));
   document.querySelectorAll('[data-acc]').forEach(acc=>{
     const items=[...acc.querySelectorAll('.acc-item')];
     const imgs=acc.dataset.acc==='svc'?[...document.querySelectorAll('.svc-media img')]:[];
@@ -63,20 +55,6 @@
   track.addEventListener('scroll',()=>requestAnimationFrame(mark),{passive:true});
   track.addEventListener('pointerenter',()=>clearInterval(timer));track.addEventListener('pointerleave',restart);
   let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(build,200)});build();
-  document.querySelectorAll('.ba').forEach(ba=>{
-    const r=ba.querySelector('input');
-    const set=()=>ba.style.setProperty('--x',r.value+'%');
-    r.addEventListener('input',set);
-    r.addEventListener('pointerdown',()=>ba.classList.add('drag'));
-    addEventListener('pointerup',()=>ba.classList.remove('drag'));
-    set();
-  });
-  const vio=new IntersectionObserver(es=>es.forEach(e=>{
-    const v=e.target.querySelector('video');
-    if(e.isIntersecting){if(!v.src&&v.dataset.src)v.src=v.dataset.src;if(v.src)v.play().then(()=>e.target.classList.add('on')).catch(()=>{})}
-    else if(v.src){v.pause();e.target.classList.remove('on')}
-  }),{threshold:.6});
-  if(!reduce)document.querySelectorAll('.reel').forEach(el=>vio.observe(el));
   const cards=[...document.querySelectorAll('.card')],slots=cards.map(c=>c.parentElement);
   const fab=document.querySelector('.fab');
   let tick=false;

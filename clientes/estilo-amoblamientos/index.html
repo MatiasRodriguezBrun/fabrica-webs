@@ -47,6 +47,10 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 html,body{overflow-x:hidden;overflow-x:clip}
+html.lenis,html.lenis body{height:auto}
+html.lenis{scroll-behavior:auto}
+.lenis.lenis-stopped{overflow:clip}
+.lenis.lenis-smooth iframe{pointer-events:none}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--font);-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
@@ -593,6 +597,7 @@ blockquote::before{content:"\201C";position:absolute;left:0;top:-6px;font-size:4
 
 <a class="fab" href="https://wa.me/5492215765169?text=Hola%2C%20%C2%BFc%C3%B3mo%20est%C3%A1n%3F%0AVi%20sus%20trabajos%20en%20la%20web%20y%20me%20gustar%C3%ADa%20consultar%20por%20amoblamientos%20a%20medida.%0AGracias%21" target="_blank" rel="noopener" aria-label="Escribinos"><svg><use href="#wa"/></svg></a>
 
+<script src="lenis.min.js" defer></script>
 <script src="app.js" defer></script>
 </body>
 </html>

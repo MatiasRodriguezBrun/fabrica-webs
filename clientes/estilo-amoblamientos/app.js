@@ -1,5 +1,6 @@
 (()=>{
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!reduce&&window.Lenis&&matchMedia('(pointer:fine)').matches) new Lenis({duration:.8,anchors:true,autoRaf:true});
   document.querySelectorAll('[data-split]').forEach(el=>{
     const base=el.closest('.hero')?300:0;
     el.innerHTML=el.textContent.trim().split(/\s+/).map((w,i)=>`<span class="w"><i style="--d:${base+i*70}">${w}</i></span>`).join(' ');

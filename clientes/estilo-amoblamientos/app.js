@@ -34,7 +34,8 @@
   const lt=lb.querySelector('.lb-track'),ln=lb.querySelector('.lb-n'),ld=lb.querySelector('.gal-dots');
   let lbs=null;
   const close=()=>{lb.close()};
-  lb.addEventListener('close',()=>{document.documentElement.style.overflow='';lenis&&lenis.start()});
+  const hold=on=>{if(!on&&document.querySelector('dialog[open]'))return;document.documentElement.style.overflow=on?'hidden':'';lenis&&(on?lenis.stop():lenis.start())};
+  lb.addEventListener('close',()=>hold(false));
   lb.querySelector('.lb-x').addEventListener('click',close);
   lb.addEventListener('click',e=>{if(e.target.tagName==='FIGURE')close()});
   addEventListener('keydown',e=>{if(!lb.open||!lbs)return;if(e.key==='ArrowRight')lbs.to(lbs.at()+1);if(e.key==='ArrowLeft')lbs.to(lbs.at()-1)});
@@ -43,7 +44,7 @@
     ld.innerHTML='<i></i>'.repeat(imgs.length);
     const pv=lb.querySelector('.prev').cloneNode(true),nx=lb.querySelector('.next').cloneNode(true);
     lb.querySelector('.prev').replaceWith(pv);lb.querySelector('.next').replaceWith(nx);
-    lenis&&lenis.stop();document.documentElement.style.overflow='hidden';
+    hold(true);
     lb.showModal();
     lbs=slider(lt,[...ld.children],pv,nx,j=>ln.textContent=(j+1)+' / '+imgs.length);
     lbs.to(k,true);
@@ -55,6 +56,32 @@
     slider(t,[...g.querySelectorAll('.gal-dots i')],g.querySelector('.prev'),g.querySelector('.next'));
     imgs.forEach((i,k)=>i.addEventListener('click',()=>openLb(imgs,k)));
   });
+  const tl=document.querySelector('.tiles');
+  if(tl){
+    const cardsP=[...document.querySelectorAll('#proyectos .card')];
+    const pf=document.createElement('dialog');pf.className='pf';pf.setAttribute('data-lenis-prevent','');
+    pf.innerHTML='<button class="pf-x" aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="pf-in"><div class="pic gal"><div class="gal-track"></div>'+arrows+'<div class="gal-dots" aria-hidden="true"></div></div><div class="pf-txt"></div></div>';
+    document.body.appendChild(pf);
+    const wa=document.querySelector('.btn[href*="wa.me"]').getAttribute('href');
+    pf.querySelector('.pf-x').addEventListener('click',()=>pf.close());
+    pf.addEventListener('click',e=>{if(e.target===pf)pf.close()});
+    pf.addEventListener('close',()=>hold(false));
+    tl.querySelectorAll('.tile').forEach(b=>b.addEventListener('click',()=>{
+      const c=cardsP[+b.dataset.p],g=pf.querySelector('.gal');
+      const imgs=[...c.querySelectorAll('.gal-track img')];
+      const t=g.querySelector('.gal-track');
+      t.innerHTML=imgs.map(i=>`<img src="${i.getAttribute('src')}" srcset="${i.getAttribute('srcset')}" sizes="(max-width:1000px) 100vw, 620px" alt="${i.alt}">`).join('');
+      g.querySelector('.gal-dots').innerHTML='<i></i>'.repeat(imgs.length);
+      ['prev','next'].forEach(k=>{const o=g.querySelector('.'+k);o.replaceWith(o.cloneNode(true))});
+      pf.querySelector('.pf-txt').innerHTML=`<h3>${c.querySelector('h3').textContent}</h3><p class="sub">${c.querySelector('.txt>p').textContent}</p>${c.querySelector('.tags').outerHTML}${c.querySelector('.case').outerHTML}<a class="btn" href="${wa}" target="_blank" rel="noopener"><span class="lbl">Consultar por un proyecto así</span><span class="arw"><svg><use href="#arrow"/></svg><svg><use href="#arrow"/></svg></span></a>`;
+      hold(true);pf.showModal();pf.scrollTop=0;
+      const sl=slider(t,[...g.querySelectorAll('.gal-dots i')],g.querySelector('.prev'),g.querySelector('.next'));sl.to(0,true);
+      imgs.forEach((_,k)=>t.children[k].addEventListener('click',()=>openLb([...t.children],k)));
+    }));
+    const td=[...document.querySelectorAll('.tiles-dots i')];
+    const tm=()=>{const w=tl.children[0].getBoundingClientRect().width+14;const k=tl.scrollLeft+tl.clientWidth>=tl.scrollWidth-4?td.length-1:Math.round(tl.scrollLeft/w);td.forEach((d,j)=>d.classList.toggle('on',j===k))};
+    tl.addEventListener('scroll',()=>requestAnimationFrame(tm),{passive:true});tm();
+  }
   const tk=document.querySelector('.ticker');
   if(tk){
     const tio=new IntersectionObserver(es=>{if(es[0].isIntersecting){tk.querySelectorAll('img').forEach(i=>i.loading='eager');tio.disconnect()}},{rootMargin:'1500px 0px'});

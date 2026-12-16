@@ -60,7 +60,7 @@
   if(tl){
     const cardsP=[...document.querySelectorAll('#proyectos .card')];
     const pf=document.createElement('dialog');pf.className='pf';pf.setAttribute('data-lenis-prevent','');
-    pf.innerHTML='<button class="pf-x" aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="pf-in"><div class="pic gal"><div class="gal-track"></div>'+arrows+'<div class="gal-dots" aria-hidden="true"></div></div><div class="pf-txt"></div></div>';
+    pf.classList.add('on-white');pf.innerHTML='<button class="pf-x" aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="pf-in"><div class="pic gal"><div class="gal-track"></div>'+arrows+'<div class="gal-dots" aria-hidden="true"></div></div><div class="pf-txt"></div></div>';
     document.body.appendChild(pf);
     const wa=document.querySelector('.btn[href*="wa.me"]').getAttribute('href');
     pf.querySelector('.pf-x').addEventListener('click',()=>pf.close());

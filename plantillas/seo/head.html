@@ -1,0 +1,17 @@
+<!-- Pegar en <head>. Reemplazar todo lo que está entre {{ }}.
+     Mientras sea muestra: dejar robots noindex (y el header de vercel.json). Al publicar: sacar ambos. -->
+<meta name="robots" content="noindex, nofollow">
+<title>{{Marca}} · {{Rubro}} en {{Ciudad}}</title>
+<meta name="description" content="{{Qué hacen}} en {{Ciudad}}. {{Diferencial}}. {{Nota}} en Google.">
+<link rel="canonical" href="https://{{dominio}}/">
+<link rel="icon" href="img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="img/favicon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_AR">
+<meta property="og:site_name" content="{{Marca}}">
+<meta property="og:title" content="{{Marca}} · {{Rubro}} en {{Ciudad}}">
+<meta property="og:description" content="{{misma description}}">
+<meta property="og:image" content="https://{{dominio}}/img/og.jpg"><!-- 1200x630, JPG -->
+<meta property="og:url" content="https://{{dominio}}/">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{{contenido de schema.json, en una línea}}</script>

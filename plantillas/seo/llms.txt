@@ -1,0 +1,13 @@
+# {{Marca}}
+
+> {{Qué hacen, para quién y dónde, en una frase.}}
+
+- Servicios: {{lista corta}}
+- Zona: {{ciudad y alrededores}}
+- Dirección: {{dirección}}
+- Horarios: {{horarios}}
+- Contacto: WhatsApp {{teléfono}} · Instagram @{{usuario}}
+- Reseñas: {{nota}} en Google ({{cantidad}} reseñas)
+
+## Preguntas frecuentes
+- {{pregunta}}: {{respuesta}}

@@ -1,6 +1,7 @@
 (()=>{
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(!reduce&&window.Lenis&&matchMedia('(pointer:fine)').matches) new Lenis({duration:.8,anchors:true,autoRaf:true});
+  let lenis=null;
+  if(!reduce&&window.Lenis&&matchMedia('(pointer:fine)').matches) lenis=new Lenis({duration:.8,anchors:true,autoRaf:true});
   document.querySelectorAll('[data-split]').forEach(el=>{
     const base=el.closest('.hero')?300:0;
     el.innerHTML=el.textContent.trim().split(/\s+/).map((w,i)=>`<span class="w"><i style="--d:${base+i*70}">${w}</i></span>`).join(' ');
@@ -16,16 +17,43 @@
   pics.forEach(i=>{if(!i.closest('.ticker')&&!i.classList.contains('gx'))pio.observe(i)});
   const fio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const i=e.target;fio.unobserve(i);ready(i).then(()=>requestAnimationFrame(()=>{i.classList.remove('wait');i.classList.add('lo')}))}),{rootMargin:'0px 0px -4% 0px'});
   pics.forEach(i=>{if(i.closest('.ticker')||i.classList.contains('gx'))return;if(i.getBoundingClientRect().top>innerHeight){i.classList.add('wait');fio.observe(i)}});
-  document.querySelectorAll('.gal').forEach(g=>{
-    const t=g.querySelector('.gal-track'),n=t.children.length,ds=[...g.querySelectorAll('.gal-dots i')],pv=g.querySelector('.prev'),nx=g.querySelector('.next');
-    const gio=new IntersectionObserver(es=>{if(es[0].isIntersecting){t.querySelectorAll('img').forEach(i=>i.loading='eager');gio.disconnect()}},{rootMargin:'1500px 0px'});
-    gio.observe(g);
+  const arrows='<button class="gal-btn prev" aria-label="Foto anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="gal-btn next" aria-label="Foto siguiente"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>';
+  const slider=(t,ds,pv,nx,cb)=>{
+    const n=t.children.length;let lock=null,lt;
     const at=()=>Math.round(t.scrollLeft/t.clientWidth);
-    const mark=()=>{const k=at();ds.forEach((d,j)=>d.classList.toggle('on',j===k));pv.disabled=k===0;nx.disabled=k===n-1};
-    const to=k=>t.scrollTo({left:Math.max(0,Math.min(n-1,k))*t.clientWidth,behavior:reduce?'auto':'smooth'});
-    pv.addEventListener('click',()=>to(at()-1));nx.addEventListener('click',()=>to(at()+1));
-    t.addEventListener('scroll',()=>requestAnimationFrame(mark),{passive:true});
-    mark();
+    const mark=k=>{ds.forEach((d,j)=>d.classList.toggle('on',j===k));pv.disabled=k===0;nx.disabled=k===n-1;cb&&cb(k)};
+    const to=(k,inst)=>{k=Math.max(0,Math.min(n-1,k));lock=k;mark(k);clearTimeout(lt);lt=setTimeout(()=>lock=null,900);t.scrollTo({left:k*t.clientWidth,behavior:inst||reduce?'auto':'smooth'})};
+    pv.addEventListener('click',e=>{e.stopPropagation();to((lock??at())-1)});nx.addEventListener('click',e=>{e.stopPropagation();to((lock??at())+1)});
+    t.addEventListener('scroll',()=>{if(lock===null)requestAnimationFrame(()=>mark(at()))},{passive:true});
+    t.addEventListener('scrollend',()=>{lock=null;mark(at())});
+    mark(0);return {to,at};
+  };
+  const lb=document.createElement('dialog');lb.className='lb';lb.setAttribute('data-lenis-prevent','');
+  lb.innerHTML='<div class="lb-track"></div><span class="lb-n"></span><button class="lb-x" aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>'+arrows+'<div class="gal-dots" aria-hidden="true"></div>';
+  document.body.appendChild(lb);
+  const lt=lb.querySelector('.lb-track'),ln=lb.querySelector('.lb-n'),ld=lb.querySelector('.gal-dots');
+  let lbs=null;
+  const close=()=>{lb.close()};
+  lb.addEventListener('close',()=>{document.documentElement.style.overflow='';lenis&&lenis.start()});
+  lb.querySelector('.lb-x').addEventListener('click',close);
+  lb.addEventListener('click',e=>{if(e.target.tagName==='FIGURE')close()});
+  addEventListener('keydown',e=>{if(!lb.open||!lbs)return;if(e.key==='ArrowRight')lbs.to(lbs.at()+1);if(e.key==='ArrowLeft')lbs.to(lbs.at()-1)});
+  const openLb=(imgs,k)=>{
+    lt.innerHTML=imgs.map(i=>`<figure><img src="${i.getAttribute('src')}" alt="${i.alt}"></figure>`).join('');
+    ld.innerHTML='<i></i>'.repeat(imgs.length);
+    const pv=lb.querySelector('.prev').cloneNode(true),nx=lb.querySelector('.next').cloneNode(true);
+    lb.querySelector('.prev').replaceWith(pv);lb.querySelector('.next').replaceWith(nx);
+    lenis&&lenis.stop();document.documentElement.style.overflow='hidden';
+    lb.showModal();
+    lbs=slider(lt,[...ld.children],pv,nx,j=>ln.textContent=(j+1)+' / '+imgs.length);
+    lbs.to(k,true);
+  };
+  document.querySelectorAll('.gal').forEach(g=>{
+    const t=g.querySelector('.gal-track'),imgs=[...t.children];
+    const gio=new IntersectionObserver(es=>{if(es[0].isIntersecting){imgs.forEach(i=>i.loading='eager');gio.disconnect()}},{rootMargin:'1500px 0px'});
+    gio.observe(g);
+    slider(t,[...g.querySelectorAll('.gal-dots i')],g.querySelector('.prev'),g.querySelector('.next'));
+    imgs.forEach((i,k)=>i.addEventListener('click',()=>openLb(imgs,k)));
   });
   const tk=document.querySelector('.ticker');
   if(tk){

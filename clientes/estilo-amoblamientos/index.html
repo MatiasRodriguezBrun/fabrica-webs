@@ -204,15 +204,32 @@ section{padding:clamp(88px,11vw,150px) 0}
 .gal{position:relative}
 .gal-track{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
 .gal-track::-webkit-scrollbar{display:none}
-.gal-track img{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always}
+.gal-track img{cursor:zoom-in;flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always}
 .gal-btn{position:absolute;top:50%;width:40px;height:40px;margin-top:-20px;border:0;border-radius:50%;background:rgba(255,255,255,.92);color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:opacity .25s,transform .25s}
 .gal-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .gal-btn.prev{left:12px}.gal-btn.next{right:12px}
 .gal-btn:hover{transform:scale(1.06)}
 .gal-btn[disabled]{opacity:0;pointer-events:none}
-.gal-dots{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);display:flex;gap:6px;padding:6px 8px;border-radius:99px;background:rgba(16,16,20,.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.gal-dots{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);display:flex;gap:6px;padding:6px 8px;border-radius:99px;background:rgba(16,16,20,.45);pointer-events:none}
 .gal-dots i{width:6px;height:6px;border-radius:99px;background:rgba(255,255,255,.55);transition:width .35s var(--out),background .35s}
 .gal-dots i.on{width:18px;background:#fff}
+.lb{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:rgba(10,10,12,.97);color:#fff;opacity:0;transition:opacity .35s var(--out),display .35s allow-discrete,overlay .35s allow-discrete}
+.lb[open]{opacity:1}
+@starting-style{.lb[open]{opacity:0}}
+.lb::backdrop{background:transparent}
+.lb-track{display:flex;width:100%;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain}
+.lb-track::-webkit-scrollbar{display:none}
+.lb-track figure{flex:0 0 100%;height:100%;margin:0;display:grid;place-items:center;padding:64px 72px;scroll-snap-align:start;scroll-snap-stop:always}
+.lb .lb-track img{width:auto;height:auto;max-width:100%;max-height:calc(100dvh - 128px);aspect-ratio:auto;object-fit:contain;border-radius:6px}
+.lb-x{position:absolute;top:16px;right:16px;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;display:grid;place-items:center;cursor:pointer}
+.lb-x svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.lb .gal-btn{background:rgba(255,255,255,.14);color:#fff}
+.lb .gal-btn.prev{left:20px}.lb .gal-btn.next{right:20px}
+.lb-n{position:absolute;top:28px;left:50%;transform:translateX(-50%);font-size:14px;letter-spacing:.02em;color:rgba(255,255,255,.75)}
+.lb .gal-dots{bottom:24px}
+@media (max-width:760px){.lb-track figure{padding:72px 0}.lb .lb-track img{border-radius:0;max-height:calc(100dvh - 144px)}.lb .gal-btn{display:none}}
+@media (min-width:1024px){.slot+.slot{margin-top:55vh}}
+@media (max-width:1023px){.slot+.slot .card{margin-top:30vh}}
 .tags{display:flex;gap:8px;margin-bottom:32px;flex-wrap:wrap}
 .tags span{font-size:13px;padding:6px 12px;border-radius:99px;background:var(--ink);color:#fff}
 .card.dark .tags span{background:#2A2A2E}
@@ -488,7 +505,7 @@ blockquote::before{content:"\201C";position:absolute;left:0;top:-6px;font-size:4
           <h3>Cocina integrada con isla</h3>
           <p>Un espacio integrado, funcional y atemporal. La combinación de gris y madera, la isla con listones verticales y la iluminación cálida generan un ambiente donde cada detalle tiene un propósito.</p>
           <div class="tags"><span>Cocina</span><span>Isla a medida</span></div>
-          <div class="case"><p><b>El pedido.</b> El cliente necesitaba una cocina abierta al living, con lugar para desayunar y mucho guardado, sin perder amplitud.</p><p><b>Lo que hicimos.</b> Diseñamos una isla revestida en listones de madera con barra para banquetas, alacenas hasta el techo en gris mate y columna de hornos empotrados, con iluminación LED bajo la isla y en los estantes.</p></div>
+          <div class="case"><p><b>La necesidad.</b> El cliente necesitaba una cocina abierta al living, con lugar para desayunar y mucho guardado, sin perder amplitud.</p><p><b>Lo que hicimos.</b> Diseñamos una isla revestida en listones de madera con barra para banquetas, alacenas hasta el techo en gris mate y columna de hornos empotrados, con iluminación LED bajo la isla y en los estantes.</p></div>
         </div>
       </article></div>
       <div class="slot"><article class="card dark" style="--i:1">
@@ -497,7 +514,7 @@ blockquote::before{content:"\201C";position:absolute;left:0;top:-6px;font-size:4
           <h3>Vestidor con vitrinas iluminadas</h3>
           <p>Un pasillo de vitrinas de vidrio con perfil negro y luz LED cálida en cada módulo, junto a placares de frentes lisos hasta el techo. La ropa y el calzado quedan a la vista y en orden.</p>
           <div class="tags"><span>Vestidor</span><span>Placares</span></div>
-          <div class="case"><p><b>El pedido.</b> El cliente necesitaba ordenar la ropa y el calzado de toda la familia en un pasillo angosto, con todo a la vista.</p><p><b>Lo que hicimos.</b> Hicimos vitrinas de vidrio con perfil negro e iluminación LED en cada módulo, enfrentadas a placares de frentes lisos hasta el techo con tiradores integrados.</p></div>
+          <div class="case"><p><b>La necesidad.</b> El cliente necesitaba ordenar la ropa y el calzado de toda la familia en un pasillo angosto, con todo a la vista.</p><p><b>Lo que hicimos.</b> Hicimos vitrinas de vidrio con perfil negro e iluminación LED en cada módulo, enfrentadas a placares de frentes lisos hasta el techo con tiradores integrados.</p></div>
         </div>
       </article></div>
       <div class="slot"><article class="card" style="--i:2">
@@ -506,7 +523,7 @@ blockquote::before{content:"\201C";position:absolute;left:0;top:-6px;font-size:4
           <h3>Living con mueble de TV y bar</h3>
           <p>Panel de listones para la TV, cajonera baja, biblioteca en madera y un bar con puertas de vidrio y luz interior. Todo resuelto en una misma línea de materiales.</p>
           <div class="tags"><span>Living</span><span>Bar con vitrina</span></div>
-          <div class="case"><p><b>El pedido.</b> El cliente buscaba un living que integrara la TV, la biblioteca y un bar, sin que el espacio se viera recargado.</p><p><b>Lo que hicimos.</b> Resolvimos un panel de listones para la TV con cajonera flotante, una biblioteca en madera y un bar con vitrina de vidrio, luz interior y vinoteca, todo en la misma línea de materiales.</p></div>
+          <div class="case"><p><b>La necesidad.</b> El cliente buscaba un living que integrara la TV, la biblioteca y un bar, sin que el espacio se viera recargado.</p><p><b>Lo que hicimos.</b> Resolvimos un panel de listones para la TV con cajonera flotante, una biblioteca en madera y un bar con vitrina de vidrio, luz interior y vinoteca, todo en la misma línea de materiales.</p></div>
         </div>
       </article></div>
     </div>

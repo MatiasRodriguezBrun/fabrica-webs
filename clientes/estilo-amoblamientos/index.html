@@ -191,21 +191,34 @@ section{padding:clamp(88px,11vw,150px) 0}
 .card{display:grid;grid-template-columns:400px 1fr;gap:clamp(28px,4vw,64px);padding:28px;border-radius:14px;background:var(--card);color:var(--ink);align-items:center}
 .card.dark{background:var(--dark);color:#fff}
 .card .pic{border-radius:10px;overflow:hidden;aspect-ratio:4/5;align-self:stretch}
-.card .pic img{width:100%;height:100%;object-fit:cover}
+.card .pic img{width:100%;height:100%;object-fit:cover;display:block}
 .card .txt{padding:20px 20px 20px 0;display:flex;flex-direction:column;justify-content:center}
 .card h3{font-size:clamp(26px,2.4vw,34px);margin-bottom:16px}
 .card .txt>p{margin:0 0 22px;color:var(--ink-2);font-size:17px;max-width:600px}
 .card.dark .txt>p{color:rgba(255,255,255,.72)}
+.case{display:grid;gap:12px;max-width:600px;font-size:16px;line-height:1.55;color:var(--ink-2)}
+.case p{margin:0}
+.case b{color:var(--ink);font-weight:600}
+.card.dark .case{color:rgba(255,255,255,.72)}
+.card.dark .case b{color:#fff}
+.gal{position:relative}
+.gal-track{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.gal-track::-webkit-scrollbar{display:none}
+.gal-track img{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always}
+.gal-btn{position:absolute;top:50%;width:40px;height:40px;margin-top:-20px;border:0;border-radius:50%;background:rgba(255,255,255,.92);color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:opacity .25s,transform .25s}
+.gal-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.gal-btn.prev{left:12px}.gal-btn.next{right:12px}
+.gal-btn:hover{transform:scale(1.06)}
+.gal-btn[disabled]{opacity:0;pointer-events:none}
+.gal-dots{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);display:flex;gap:6px;padding:6px 8px;border-radius:99px;background:rgba(16,16,20,.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.gal-dots i{width:6px;height:6px;border-radius:99px;background:rgba(255,255,255,.55);transition:width .35s var(--out),background .35s}
+.gal-dots i.on{width:18px;background:#fff}
 .tags{display:flex;gap:8px;margin-bottom:32px;flex-wrap:wrap}
 .tags span{font-size:13px;padding:6px 12px;border-radius:99px;background:var(--ink);color:#fff}
 .card.dark .tags span{background:#2A2A2E}
 blockquote{margin:12px 0 0;position:relative;padding-left:30px;font-size:clamp(17px,1.5vw,21px);line-height:1.45;letter-spacing:-0.01em}
 blockquote::before{content:"\201C";position:absolute;left:0;top:-6px;font-size:42px;line-height:1;font-weight:700}
-.who{display:flex;align-items:center;gap:12px;margin-top:22px;font-size:15px}
 .av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:600;font-size:15px;background:#fff;color:var(--ink);flex:none}
-.card.dark .av{background:#2A2A2E;color:#fff}
-.who small{display:block;color:var(--ink-2);font-size:12.5px}
-.card.dark .who small{color:rgba(255,255,255,.55)}
 
 .reviews{background:var(--gray)}
 .g-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 10px;text-align:center;margin:-28px auto 40px;width:max-content;max-width:100%;font-size:14px;color:var(--ink-2)}
@@ -323,7 +336,9 @@ blockquote::before{content:"\201C";position:absolute;left:0;top:-6px;font-size:4
   .card .txt{padding:0 6px 8px}
   .card h3{font-size:24px;margin-bottom:12px}
   .card .txt>p{display:none}
-  .card .tags{margin-bottom:20px}
+  .card .tags{margin-bottom:18px}
+  .case{font-size:15px;gap:10px}
+  .gal-btn{width:34px;height:34px;margin-top:-17px}.gal-btn.prev{left:8px}.gal-btn.next{right:8px}
   .faq-grid{grid-template-columns:1fr}
   .faq-grid .head{position:static}
   .cta{margin:0 10px 10px;border-radius:14px}
@@ -463,38 +478,35 @@ blockquote::before{content:"\201C";position:absolute;left:0;top:-6px;font-size:4
   <div class="wrap">
     <div class="head">
       <span class="pill on-light rv">Proyectos</span>
-      <h2 class="split" data-split>Cada proyecto tiene una historia</h2>
+      <h2 class="split" data-split>Trabajos realizados</h2>
       <p class="rv">Algunos de los espacios que diseñamos, fabricamos e instalamos.</p>
     </div>
     <div class="stack">
       <div class="slot"><article class="card" style="--i:0">
-        <div class="pic"><img src="img/proj-cocina.webp" srcset="img/proj-cocina-m.webp 800w, img/proj-cocina.webp 1200w" sizes="(max-width:1000px) 100vw, 400px" alt="Isla de cocina con listones verticales de madera" loading="lazy"></div>
+        <div class="pic gal"><div class="gal-track"><img src="img/proj-cocina.webp" srcset="img/proj-cocina-m.webp 800w, img/proj-cocina.webp 1200w" sizes="(max-width:1000px) 100vw, 400px" alt="Isla de cocina con listones verticales de madera" loading="lazy"><img class="gx" src="img/proj-cocina-2.webp" srcset="img/proj-cocina-2-m.webp 800w, img/proj-cocina-2.webp 1200w" sizes="(max-width:1000px) 100vw, 400px" alt="Cocina integrada al living con isla y alacenas grises" loading="lazy"><img class="gx" src="img/proj-cocina-3.webp" srcset="img/proj-cocina-3-m.webp 800w, img/proj-cocina-3.webp 1200w" sizes="(max-width:1000px) 100vw, 400px" alt="Anafe y campana sobre mesada de la cocina" loading="lazy"><img class="gx" src="img/proj-cocina-4.webp" srcset="img/proj-cocina-4-m.webp 800w, img/proj-cocina-4.webp 1200w" sizes="(max-width:1000px) 100vw, 400px" alt="Cajones de la isla de cocina" loading="lazy"><img class="gx" src="img/proj-cocina-5.webp" srcset="img/proj-cocina-5-m.webp 800w, img/proj-cocina-5.webp 1200w" sizes="(max-width:1000px) 100vw, 400px" alt="Columna de hornos empotrados" loading="lazy"></div><button class="gal-btn prev" aria-label="Foto anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="gal-btn next" aria-label="Foto siguiente"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><div class="gal-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div>
         <div class="txt">
-          <h3>Una cocina pensada para vivirla</h3>
+          <h3>Cocina integrada con isla</h3>
           <p>Un espacio integrado, funcional y atemporal. La combinación de gris y madera, la isla con listones verticales y la iluminación cálida generan un ambiente donde cada detalle tiene un propósito.</p>
           <div class="tags"><span>Cocina</span><span>Isla a medida</span></div>
-          <blockquote>Cumplieron en los plazos de entrega de los muebles, algo muy importante. El trabajo terminado quedó muy bien. Recomendable.</blockquote>
-          <div class="who"><span class="av">LB</span><span>Lautaro Buchicardi Paz</span></div>
+          <div class="case"><p><b>El pedido.</b> El cliente necesitaba una cocina abierta al living, con lugar para desayunar y mucho guardado, sin perder amplitud.</p><p><b>Lo que hicimos.</b> Diseñamos una isla revestida en listones de madera con barra para banquetas, alacenas hasta el techo en gris mate y columna de hornos empotrados, con iluminación LED bajo la isla y en los estantes.</p></div>
         </div>
       </article></div>
       <div class="slot"><article class="card dark" style="--i:1">
-        <div class="pic"><img src="img/proj-vestidor.webp" srcset="img/proj-vestidor-m.webp 800w, img/proj-vestidor.webp 1200w" sizes="(max-width:1000px) 100vw, 400px" alt="Pasillo vestidor con vitrinas iluminadas" loading="lazy"></div>
+        <div class="pic gal"><div class="gal-track"><img src="img/proj-vestidor.webp" srcset="img/proj-vestidor-m.webp 800w, img/proj-vestidor.webp 1200w" sizes="(max-width:1000px) 100vw, 400px" alt="Pasillo vestidor con vitrinas iluminadas" loading="lazy"><img class="gx" src="img/proj-vestidor-2.webp" srcset="img/proj-vestidor-2-m.webp 800w, img/proj-vestidor-2.webp 1200w" sizes="(max-width:1000px) 100vw, 400px" alt="Vitrinas del vestidor con iluminación LED" loading="lazy"><img class="gx" src="img/proj-vestidor-3.webp" srcset="img/proj-vestidor-3-m.webp 800w, img/proj-vestidor-3.webp 1200w" sizes="(max-width:1000px) 100vw, 400px" alt="Detalle de los módulos del vestidor" loading="lazy"><img class="gx" src="img/proj-vestidor-4.webp" srcset="img/proj-vestidor-4-m.webp 800w, img/proj-vestidor-4.webp 1200w" sizes="(max-width:1000px) 100vw, 400px" alt="Placares de frentes lisos hasta el techo" loading="lazy"></div><button class="gal-btn prev" aria-label="Foto anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="gal-btn next" aria-label="Foto siguiente"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><div class="gal-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div>
         <div class="txt">
           <h3>Vestidor con vitrinas iluminadas</h3>
           <p>Un pasillo de vitrinas de vidrio con perfil negro y luz LED cálida en cada módulo, junto a placares de frentes lisos hasta el techo. La ropa y el calzado quedan a la vista y en orden.</p>
           <div class="tags"><span>Vestidor</span><span>Placares</span></div>
-          <blockquote>Excelente asesoramiento y diseño, muy buen trabajo. El resultado final precioso. El personal muy cuidadoso y amable. Lo recomiendo.</blockquote>
-          <div class="who"><span class="av">AB</span><span>Ana Elena Bidegorry</span></div>
+          <div class="case"><p><b>El pedido.</b> El cliente necesitaba ordenar la ropa y el calzado de toda la familia en un pasillo angosto, con todo a la vista.</p><p><b>Lo que hicimos.</b> Hicimos vitrinas de vidrio con perfil negro e iluminación LED en cada módulo, enfrentadas a placares de frentes lisos hasta el techo con tiradores integrados.</p></div>
         </div>
       </article></div>
       <div class="slot"><article class="card" style="--i:2">
-        <div class="pic"><img src="img/proj-living.webp" srcset="img/proj-living-m.webp 800w, img/proj-living.webp 1200w" sizes="(max-width:1000px) 100vw, 400px" alt="Living con mueble de TV de listones y bar con vitrina" loading="lazy"></div>
+        <div class="pic gal"><div class="gal-track"><img src="img/proj-living.webp" srcset="img/proj-living-m.webp 800w, img/proj-living.webp 1200w" sizes="(max-width:1000px) 100vw, 400px" alt="Living con mueble de TV de listones y bar con vitrina" loading="lazy"><img class="gx" src="img/proj-living-2.webp" srcset="img/proj-living-2-m.webp 800w, img/proj-living-2.webp 1200w" sizes="(max-width:1000px) 100vw, 400px" alt="Mueble de TV con panel de listones y cajonera" loading="lazy"><img class="gx" src="img/proj-living-3.webp" srcset="img/proj-living-3-m.webp 800w, img/proj-living-3.webp 1200w" sizes="(max-width:1000px) 100vw, 400px" alt="Bar con puertas de vidrio y luz interior" loading="lazy"><img class="gx" src="img/proj-living-4.webp" srcset="img/proj-living-4-m.webp 800w, img/proj-living-4.webp 1200w" sizes="(max-width:1000px) 100vw, 400px" alt="Vinoteca integrada al bar" loading="lazy"></div><button class="gal-btn prev" aria-label="Foto anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="gal-btn next" aria-label="Foto siguiente"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><div class="gal-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div>
         <div class="txt">
           <h3>Living con mueble de TV y bar</h3>
           <p>Panel de listones para la TV, cajonera baja, biblioteca en madera y un bar con puertas de vidrio y luz interior. Todo resuelto en una misma línea de materiales.</p>
           <div class="tags"><span>Living</span><span>Bar con vitrina</span></div>
-          <blockquote>Excelente trabajo, muy profesionales y siempre dispuestos a recibir los comentarios del diseño. Hicimos unos muebles a medida, quedamos muy conformes.</blockquote>
-          <div class="who"><span class="av">FM</span><span>Fernando Meroni</span></div>
+          <div class="case"><p><b>El pedido.</b> El cliente buscaba un living que integrara la TV, la biblioteca y un bar, sin que el espacio se viera recargado.</p><p><b>Lo que hicimos.</b> Resolvimos un panel de listones para la TV con cajonera flotante, una biblioteca en madera y un bar con vitrina de vidrio, luz interior y vinoteca, todo en la misma línea de materiales.</p></div>
         </div>
       </article></div>
     </div>

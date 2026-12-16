@@ -13,9 +13,20 @@
   const ready=i=>(i.complete&&i.naturalWidth?Promise.resolve():new Promise(r=>{i.addEventListener('load',r,{once:true});i.addEventListener('error',r,{once:true})})).then(()=>i.decode?i.decode().catch(()=>{}):0);
   const pics=[...document.querySelectorAll('img[loading="lazy"]')];
   const pio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.loading='eager';pio.unobserve(e.target)}}),{rootMargin:'1500px 0px'});
-  pics.forEach(i=>{if(!i.closest('.ticker'))pio.observe(i)});
+  pics.forEach(i=>{if(!i.closest('.ticker')&&!i.classList.contains('gx'))pio.observe(i)});
   const fio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const i=e.target;fio.unobserve(i);ready(i).then(()=>requestAnimationFrame(()=>{i.classList.remove('wait');i.classList.add('lo')}))}),{rootMargin:'0px 0px -4% 0px'});
-  pics.forEach(i=>{if(i.closest('.ticker'))return;if(i.getBoundingClientRect().top>innerHeight){i.classList.add('wait');fio.observe(i)}});
+  pics.forEach(i=>{if(i.closest('.ticker')||i.classList.contains('gx'))return;if(i.getBoundingClientRect().top>innerHeight){i.classList.add('wait');fio.observe(i)}});
+  document.querySelectorAll('.gal').forEach(g=>{
+    const t=g.querySelector('.gal-track'),n=t.children.length,ds=[...g.querySelectorAll('.gal-dots i')],pv=g.querySelector('.prev'),nx=g.querySelector('.next');
+    const gio=new IntersectionObserver(es=>{if(es[0].isIntersecting){t.querySelectorAll('img').forEach(i=>i.loading='eager');gio.disconnect()}},{rootMargin:'1500px 0px'});
+    gio.observe(g);
+    const at=()=>Math.round(t.scrollLeft/t.clientWidth);
+    const mark=()=>{const k=at();ds.forEach((d,j)=>d.classList.toggle('on',j===k));pv.disabled=k===0;nx.disabled=k===n-1};
+    const to=k=>t.scrollTo({left:Math.max(0,Math.min(n-1,k))*t.clientWidth,behavior:reduce?'auto':'smooth'});
+    pv.addEventListener('click',()=>to(at()-1));nx.addEventListener('click',()=>to(at()+1));
+    t.addEventListener('scroll',()=>requestAnimationFrame(mark),{passive:true});
+    mark();
+  });
   const tk=document.querySelector('.ticker');
   if(tk){
     const tio=new IntersectionObserver(es=>{if(es[0].isIntersecting){tk.querySelectorAll('img').forEach(i=>i.loading='eager');tio.disconnect()}},{rootMargin:'1500px 0px'});

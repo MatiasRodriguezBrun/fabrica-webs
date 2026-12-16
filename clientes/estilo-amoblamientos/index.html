@@ -261,12 +261,17 @@ section{padding:clamp(88px,11vw,150px) 0}
 .pf-txt .btn{align-self:flex-start}
 .pf-x{position:absolute;top:16px;right:16px;z-index:2;width:44px;height:44px;border:0;border-radius:50%;background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer}
 .pf-x svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.pf.dark{background:var(--dark);color:#fff}
+.pf.dark .pf-txt .sub,.pf.dark .case{color:rgba(255,255,255,.72)}
+.pf.dark .case b{color:#fff}
+.pf.dark .tags span{background:#2A2A2E}
+.pf.dark .pf-x{background:#2A2A2E;color:#fff}
 @media (max-width:1000px){
   .pf{width:100%;height:100%;border-radius:0;overflow-y:auto}
   .pf-in{display:block;height:auto}
   .pf .gal{height:auto;aspect-ratio:4/5}
   .pf-txt{overflow:visible;padding:28px 22px 40px}
-  .pf-x{position:fixed;background:rgba(255,255,255,.92)}
+  .pf-x{position:fixed;background:rgba(255,255,255,.92);color:var(--ink)}
 }
 @media (max-width:760px){
   .tiles{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 calc(var(--gut) * -1);padding:0 var(--gut);scroll-padding:0 var(--gut);overscroll-behavior-x:contain}

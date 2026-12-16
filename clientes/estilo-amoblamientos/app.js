@@ -60,14 +60,15 @@
   if(tl){
     const cardsP=[...document.querySelectorAll('#proyectos .card')];
     const pf=document.createElement('dialog');pf.className='pf';pf.setAttribute('data-lenis-prevent','');
-    pf.classList.add('on-white');pf.innerHTML='<button class="pf-x" aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="pf-in"><div class="pic gal"><div class="gal-track"></div>'+arrows+'<div class="gal-dots" aria-hidden="true"></div></div><div class="pf-txt"></div></div>';
+    pf.innerHTML='<button class="pf-x" aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="pf-in"><div class="pic gal"><div class="gal-track"></div>'+arrows+'<div class="gal-dots" aria-hidden="true"></div></div><div class="pf-txt"></div></div>';
     document.body.appendChild(pf);
     const wa=document.querySelector('.btn[href*="wa.me"]').getAttribute('href');
     pf.querySelector('.pf-x').addEventListener('click',()=>pf.close());
     pf.addEventListener('click',e=>{if(e.target===pf)pf.close()});
     pf.addEventListener('close',()=>hold(false));
     tl.querySelectorAll('.tile').forEach(b=>b.addEventListener('click',()=>{
-      const c=cardsP[+b.dataset.p],g=pf.querySelector('.gal');
+      const c=cardsP[+b.dataset.p],g=pf.querySelector('.gal'),dk=b.dataset.p==='1';
+      pf.classList.toggle('dark',dk);pf.classList.toggle('on-white',!dk);
       const imgs=[...c.querySelectorAll('.gal-track img')];
       const t=g.querySelector('.gal-track');
       t.innerHTML=imgs.map(i=>`<img src="${i.getAttribute('src')}" srcset="${i.getAttribute('srcset')}" sizes="(max-width:1000px) 100vw, 620px" alt="${i.alt}">`).join('');

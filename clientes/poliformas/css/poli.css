@@ -354,3 +354,7 @@ body.k-menu-open .wa-flota{opacity:0;pointer-events:none}
 /* 17/12 17:55: el color entra de a poco, igual en SP y en los logos de marcas */
 .marcas-fila img,.hermana .sp-inline img{transition:opacity 1s cubic-bezier(.45,0,.25,1)}
 .hermana .sp-inline{transform:translateY(-.18em)}
+/* footer: menos aire arriba y horarios en un renglón */
+.k-foot{padding-top:clamp(56px,5.5vw,84px)}
+@media (min-width:1000px){.k-foot-grid{grid-template-columns:.8fr 1.2fr 1.6fr .8fr;gap:48px}}
+.k-foot-logo{margin-top:clamp(40px,4.5vw,64px)}

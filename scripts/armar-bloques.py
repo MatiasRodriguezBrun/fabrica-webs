@@ -148,12 +148,19 @@ def schema(f):
          "description": f.get("descripcion_corta") or f.get("propuesta_valor")}
     if f.get("url"): s["url"] = f["url"]
     if d.get("calle"):
-        s["address"] = {"@type": "PostalAddress", "streetAddress": d["calle"], "addressLocality": d.get("ciudad", ""), "addressRegion": f.get("ciudad", ""), "postalCode": d.get("cp", ""), "addressCountry": "AR"}
+        s["address"] = {"@type": "PostalAddress", "streetAddress": d["calle"], "addressLocality": d.get("barrio") or d.get("ciudad", ""), "addressRegion": d.get("ciudad", "") if d.get("barrio") else f.get("ciudad", ""), "postalCode": d.get("cp", ""), "addressCountry": "AR"}
         s["hasMap"] = maps_link(f)
     else:
         s["areaServed"] = f.get("ciudad")
     if c.get("telefono"): s["telephone"] = c["telefono"]
     if c.get("email"): s["email"] = c["email"]
+    if f.get("razon_social"): s["legalName"] = f["razon_social"]
+    if f.get("fundacion"): s["foundingDate"] = str(f["fundacion"])
+    if f.get("logo_claro") and f.get("url_demo"): s["logo"] = f["url_demo"].rstrip("/") + "/" + f["logo_claro"]
+    if f.get("url_demo"): s["image"] = f["url_demo"].rstrip("/") + "/img/og.jpg"
+    if f.get("geo"): s["geo"] = {"@type": "GeoCoordinates", "latitude": f["geo"][0], "longitude": f["geo"][1]}
+    if f.get("area_servida"): s["areaServed"] = f["area_servida"]
+    if f.get("conoce"): s["knowsAbout"] = f["conoce"]
     if f.get("redes"): s["sameAs"] = [u for u in f["redes"].values() if u]
     hs = [h for h in f.get("horarios") or [] if h["dias"] in DAYS]
     if hs:
@@ -171,6 +178,10 @@ def llms(f):
     if c.get("email"): out.append(f"- Mail: {c['email']}")
     if f.get("servicios"):
         out += ["", "## Servicios"] + [f"- {s['nombre']}: {s.get('descripcion', '')}" for s in f["servicios"]]
+    if f.get("faq"):
+        out += ["", "## Preguntas frecuentes"] + [f"- {q['p']} {q['r']}" for q in f["faq"]]
+    if f.get("links_extra"):
+        out += ["", "## Links"] + [f"- {l['label']}: {l['href']}" for l in f["links_extra"]]
     return "\n".join(out) + "\n"
 
 def demo_host(f, cliente):

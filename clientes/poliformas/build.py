@@ -6,5 +6,7 @@ s = (d / 'src.html').read_text()
 s = re.sub(r'<!--BLOQUE:(\w+)-->', lambda m: (d / 'bloques' / f'{m.group(1)}.html').read_text().strip(), s)
 # Horario en texto simple ("de 9 a 18 hs"), sin números gigantes (Mati, 09/12).
 s = re.sub(r'<dd class="k-hn">0?(\d+)–0?(\d+)<small>hs</small></dd>', r'<dd class="k-hn">de \1 a \2 hs</dd>', s)
+# Sin "Abierto ahora": con los horarios alcanza (cliente, 17/12).
+s = re.sub(r'<p><span class="k-now"[^>]*></span></p>', '', s)
 (d / 'index.html').write_text(s)
 print('index.html listo')

@@ -1,13 +1,28 @@
-# {{Marca}}
+# Poliformas Sudamericanas
 
-> {{Qué hacen, para quién y dónde, en una frase.}}
+> Desde el año 2000 nos especializamos en la fabricación de botellones de policarbonato para empresas de agua envasada de todo el país: 20, 12 y 10 litros, con o sin manija, en una gran variedad de colores y con el logo del cliente.
 
-- Servicios: {{lista corta}}
-- Zona: {{ciudad y alrededores}}
-- Dirección: {{dirección}}
-- Horarios: {{horarios}}
-- Contacto: WhatsApp {{teléfono}} · Instagram @{{usuario}}
-- Reseñas: {{nota}} en Google ({{cantidad}} reseñas)
+- Rubro: Fábrica de botellones de policarbonato para agua envasada
+- Ciudad: Burzaco, Provincia de Buenos Aires
+- Dirección: José Melián 3352, Burzaco, Buenos Aires
+- Horario Atención: Lunes a viernes, de 9 a 12.30 hs y de 13.30 a 18 hs
+- WhatsApp: https://wa.me/5491167917271
+- Teléfono: 011 4238-4887
+- Mail: ventas@poliformassud.com.ar
+
+## Servicios
+- Botellón de PC inyectosoplado HQ 20 L: Una sola pieza, sin costura en la base: más resistencia y vida útil. Con manija.
+- Botellón tradicional 20 L / 12 L con manija ergonómica: Extrusión-soplado, manija ERGO.
+- Botellón tradicional 20 L / 12 L con manija recta: Extrusión-soplado, manija recta.
+- Botellón tradicional 20 L / 10 L sin manija: Extrusión-soplado, sin manija.
 
 ## Preguntas frecuentes
-- {{pregunta}}: {{respuesta}}
+- ¿En qué se diferencian los modelos? El HQ de 20 litros se fabrica por inyecto-soplado, en una sola pieza y sin costura en la base. Los tradicionales se fabrican por extrusión-soplado: con manija ergonómica (20 y 12 L), con manija recta (20 y 12 L) y sin manija (20 y 10 L).
+- ¿Son aptos para uso alimentario? Sí. La planta está habilitada para fabricar envases en contacto con alimentos.
+- ¿Hacen envíos? Sí, con transporte propio o por el transporte que indique el cliente, a todo el país. También se puede retirar en la planta de Burzaco.
+- ¿Hacen botellones con logo o colores especiales? Sí. El logo se aplica con grabado láser o en relieve (chapa en el molde). Los colores especiales tienen una cantidad mínima de pedido.
+- ¿Tienen garantía? Sí, 6 meses en todos los botellones.
+- ¿Qué relación tienen con SP Plásticos? Son empresas complementarias del Parque Industrial de Burzaco: Poliformas fabrica botellones y SP Plásticos dispensers, tapas y accesorios.
+
+## Links
+- SP Plásticos: https://www.spplasticos.com

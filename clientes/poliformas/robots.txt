@@ -1,4 +1,4 @@
 # Mientras sea muestra, el noindex del <head> y de vercel.json manda.
 User-agent: *
 Allow: /
-Sitemap: https://{{dominio}}/sitemap.xml
+Sitemap: https://poliformas-demo-web.vercel.app/sitemap.xml

@@ -5,11 +5,11 @@
   "alias": "poliformas-demo-web",
   "titulo_seo": "Botellones de policarbonato para agua en Burzaco",
   "rubro": "Fábrica de botellones de policarbonato para agua envasada",
-  "schema_tipo": "Organization",
+  "schema_tipo": "LocalBusiness",
   "ciudad": "Burzaco, Provincia de Buenos Aires",
   "url": "https://www.poliformassud.com.ar",
-  "propuesta_valor": "Desde el año 2000 fabricamos solo botellones de policarbonato para empresas de agua envasada: 20, 12 y 10 litros, con o sin manija, en 8 colores.",
-  "descripcion_corta": "Fábrica de botellones de policarbonato de 20, 12 y 10 litros para empresas de agua envasada, desde el año 2000 en Burzaco.",
+  "propuesta_valor": "Desde el año 2000 nos especializamos en la fabricación de botellones de policarbonato para empresas de agua envasada de todo el país: 20, 12 y 10 litros, con o sin manija, en una gran variedad de colores y con el logo del cliente.",
+  "descripcion_corta": "Fábrica de botellones de policarbonato de 20, 12 y 10 litros para empresas de agua envasada de todo el país. Desde el año 2000 en el Parque Industrial de Burzaco.",
   "publico": "Empresas embotelladoras y distribuidoras de agua (sodas, aguas de bidón) de Argentina y la región.",
   "servicios": [
     {
@@ -33,7 +33,7 @@
   "direccion": {
     "calle": "José Melián 3352",
     "barrio": "Burzaco",
-    "ciudad": "Provincia de Buenos Aires",
+    "ciudad": "Buenos Aires",
     "cp": "B1852",
     "referencia": "Parque Industrial de Burzaco.",
     "maps_query": "Poliformas Sudamericanas SRL, José Melián 3352, Burzaco"
@@ -129,8 +129,43 @@
     "logo": "Mati"
   },
   "inventado": [
-    "Razón social: SRL en empresa.htm y S.A. en contacto.htm",
-    "Colores: el catálogo muestra 4 (naranja, azul, celeste, verde); SP Plásticos vende 8"
+    "Razón social: SRL en empresa.htm y S.A. en contacto.htm"
   ],
-  "titulo_visita": "Dónde estamos"
+  "titulo_visita": "Dónde estamos",
+  "fundacion": 2000,
+  "url_demo": "https://poliformas-demo-web.vercel.app/",
+  "area_servida": "Argentina",
+  "conoce": [
+    "botellones de policarbonato",
+    "bidones de agua de 20 litros",
+    "inyecto-soplado",
+    "extrusión-soplado",
+    "envases para agua envasada"
+  ],
+  "faq": [
+    {
+      "p": "¿En qué se diferencian los modelos?",
+      "r": "El HQ de 20 litros se fabrica por inyecto-soplado, en una sola pieza y sin costura en la base. Los tradicionales se fabrican por extrusión-soplado: con manija ergonómica (20 y 12 L), con manija recta (20 y 12 L) y sin manija (20 y 10 L)."
+    },
+    {
+      "p": "¿Son aptos para uso alimentario?",
+      "r": "Sí. La planta está habilitada para fabricar envases en contacto con alimentos."
+    },
+    {
+      "p": "¿Hacen envíos?",
+      "r": "Sí, con transporte propio o por el transporte que indique el cliente, a todo el país. También se puede retirar en la planta de Burzaco."
+    },
+    {
+      "p": "¿Hacen botellones con logo o colores especiales?",
+      "r": "Sí. El logo se aplica con grabado láser o en relieve (chapa en el molde). Los colores especiales tienen una cantidad mínima de pedido."
+    },
+    {
+      "p": "¿Tienen garantía?",
+      "r": "Sí, 6 meses en todos los botellones."
+    },
+    {
+      "p": "¿Qué relación tienen con SP Plásticos?",
+      "r": "Son empresas complementarias del Parque Industrial de Burzaco: Poliformas fabrica botellones y SP Plásticos dispensers, tapas y accesorios."
+    }
+  ]
 }

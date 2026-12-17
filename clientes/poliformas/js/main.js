@@ -62,7 +62,8 @@ $$('.modelo').forEach(mod => {
 // Header: transparente sobre el hero, barra flotante después.
 function alScrollear() {
   const abajo = hero.getBoundingClientRect().bottom;
-  document.body.classList.toggle('en-giro', abajo > 90);
+  // Transparente solo arriba de todo (sobre el cielo); al bajar, la barra flotante con fondo.
+  document.body.classList.toggle('en-giro', scrollY < 60);
   document.body.classList.toggle('en-hero', abajo > 45);
 }
 addEventListener('scroll', alScrollear, { passive: true });

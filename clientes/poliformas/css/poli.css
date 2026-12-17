@@ -152,7 +152,7 @@ body.en-giro .k-top.is-scrolled{background:transparent;backdrop-filter:none;-web
 /* Hero (Mati, 09/12 tarde): texto chico y abajo a la izquierda, para que se vea el cartel de Poliformas en la planta */
 .empresa{align-items:flex-end;padding:0 0 clamp(40px,5vw,72px)}
 .empresa-fondo img{object-position:50% 40%}
-.empresa-fondo::after{background:linear-gradient(0deg,rgba(12,16,51,.92) 0%,rgba(12,16,51,.72) 22%,rgba(12,16,51,.22) 42%,rgba(12,16,51,0) 58%),linear-gradient(90deg,rgba(12,16,51,.35) 0%,rgba(12,16,51,0) 45%)}
+.empresa-fondo::after{background:linear-gradient(0deg,rgba(12,16,51,.96) 0%,rgba(12,16,51,.84) 24%,rgba(12,16,51,.4) 46%,rgba(12,16,51,0) 64%),linear-gradient(90deg,rgba(12,16,51,.55) 0%,rgba(12,16,51,.2) 38%,rgba(12,16,51,0) 58%)}
 .empresa h1{font-size:clamp(30px,2.7vw,46px);line-height:1.02;max-width:none;margin-bottom:14px}
 .empresa .escribe p{font-size:clamp(15px,1.1vw,17px)!important;max-width:52ch;margin:0 0 4px}
 .empresa .hermana{margin-top:22px}
@@ -239,3 +239,29 @@ body.k-menu-open .wa-flota{opacity:0;pointer-events:none}
 /* SP Plásticos subrayado, para que se entienda que lleva a su web */
 .hermana .sp-link{color:#fff;font-weight:600;background:none;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 .hermana .sp-link:hover{text-decoration-thickness:2px}
+
+/* Botones un poco menos redondeados (Mati, 17/12) */
+.k-btn{border-radius:12px}
+/* SP Plásticos dentro de la frase: logo blanco, rojo al pasar el mouse */
+.hermana .sp-inline{position:relative;display:inline-block;vertical-align:middle;height:1.9em;margin:-.3em .15em 0;background:none}
+.hermana .sp-inline img{display:block;height:100%;width:auto;transition:opacity .5s var(--k-soft)}
+.hermana .sp-inline .rojo{position:absolute;inset:0;opacity:0}
+.hermana .sp-inline:hover img:first-child{opacity:0}
+.hermana .sp-inline:hover .rojo{opacity:1}
+.empresa .hermana{max-width:46ch}
+/* Marcas con las que trabajan: logos en gris, a color al pasar el mouse */
+.marcas{background:#fff;padding:clamp(44px,5vw,72px) 0 clamp(40px,4.5vw,64px)}
+@media (max-width:860px){.marcas h2{font-size:16px;max-width:24ch;margin-inline:auto}}
+.marcas h2{text-align:center;font-size:clamp(17px,1.4vw,20px);font-weight:500;letter-spacing:-.01em;color:var(--k-muted);margin:0 0 clamp(24px,3vw,40px)}
+.marcas-fila{list-style:none;margin:0;padding:0;display:flex;justify-content:center;align-items:center;gap:clamp(36px,7vw,110px)}
+.marcas-fila img{display:block;height:clamp(44px,4.6vw,64px);width:auto;mix-blend-mode:multiply;filter:grayscale(1) contrast(1.15);opacity:.55;transition:filter .6s var(--k-soft),opacity .6s var(--k-soft)}
+.marcas-fila li:nth-child(2) img{height:clamp(56px,5.8vw,82px)}
+.marcas-fila img:hover{filter:none;opacity:1}
+@media (max-width:520px){.marcas-fila{gap:28px}.marcas-fila img{height:36px}.marcas-fila li:nth-child(2) img{height:50px}}
+/* Colores en una sola línea y flechas mínimas */
+.colores{gap:2px}
+.colores ul{flex-wrap:nowrap;gap:0 10px}
+.colores li{white-space:nowrap;font-size:13px;gap:5px}
+.colores li::before{width:9px;height:9px}
+.col-flecha{width:26px;height:26px;border:0;background:none;color:var(--k-muted)}
+.col-flecha:hover{color:var(--k-ink)}

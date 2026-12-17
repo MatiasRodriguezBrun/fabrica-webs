@@ -358,3 +358,6 @@ body.k-menu-open .wa-flota{opacity:0;pointer-events:none}
 .k-foot{padding-top:clamp(56px,5.5vw,84px)}
 @media (min-width:1000px){.k-foot-grid{grid-template-columns:.8fr 1.2fr 1.6fr .8fr;gap:48px}}
 .k-foot-logo{margin-top:clamp(40px,4.5vw,64px)}
+/* marcas: el color (PNG transparente, misma silueta) aparece encima del gris; el gris no se apaga, así no hay parpadeo */
+.marcas-fila img.color{mix-blend-mode:normal;transition:opacity .7s cubic-bezier(.22,.61,.36,1)}
+.marcas-fila li:hover img:first-child{opacity:1}

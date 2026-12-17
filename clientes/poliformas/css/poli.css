@@ -350,3 +350,7 @@ body.k-menu-open .wa-flota{opacity:0;pointer-events:none}
   .empresa-fondo{overflow:hidden}
   .empresa-fondo img{height:calc(100% + 16svh);margin-top:-16svh}
 }
+
+/* 17/12 17:55: el color entra de a poco, igual en SP y en los logos de marcas */
+.marcas-fila img,.hermana .sp-inline img{transition:opacity 1s cubic-bezier(.45,0,.25,1)}
+.hermana .sp-inline{transform:translateY(-.18em)}

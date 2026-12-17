@@ -59,6 +59,12 @@ $$('.modelo').forEach(mod => {
   items.forEach((li, k) => li.addEventListener('click', () => ir(k)));
 });
 
+// Mapa: no se traga la rueda mientras bajás. Un clic lo activa; al salir con el mouse vuelve a quedar quieto.
+$$('.k-map').forEach(m => {
+  m.addEventListener('click', () => m.classList.add('activo'));
+  m.addEventListener('mouseleave', () => m.classList.remove('activo'));
+});
+
 // Header: transparente sobre el hero, barra flotante después.
 function alScrollear() {
   const abajo = hero.getBoundingClientRect().bottom;

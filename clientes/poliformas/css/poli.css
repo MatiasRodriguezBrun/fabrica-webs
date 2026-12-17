@@ -265,3 +265,37 @@ body.k-menu-open .wa-flota{opacity:0;pointer-events:none}
 .colores li::before{width:9px;height:9px}
 .col-flecha{width:26px;height:26px;border:0;background:none;color:var(--k-muted)}
 .col-flecha:hover{color:var(--k-ink)}
+
+/* ---------- Ritmo: el mismo espacio entre todas las secciones (Mati, 17/12) ---------- */
+:root{--sec:clamp(80px,8.5vw,128px)}
+.linea,.cotiza,.k-visit,.faq{padding:var(--sec) 0}
+.marcas{padding:var(--sec) 0 0}
+.marcas h2{margin-bottom:clamp(22px,2.6vw,34px)}
+.marcas-fila img{height:clamp(34px,3.4vw,46px);filter:grayscale(1) brightness(.55) contrast(1.25);opacity:.85}
+.marcas-fila li:nth-child(2) img{height:clamp(44px,4.4vw,60px)}
+@media (max-width:520px){.marcas-fila img{height:28px}.marcas-fila li:nth-child(2) img{height:40px}}
+/* SP dentro de la frase, del tamaño del texto */
+.hermana .sp-inline{height:1.4em;margin:-.2em .1em 0}
+/* ---------- Cards de modelos: en columna, con aire ---------- */
+.modelo{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:clamp(28px,2.8vw,44px)}
+.modelo-head h3{margin:0}
+.modelo-head .cap{margin:6px 0 0}
+.modelo-vis{margin:clamp(24px,2.6vw,36px) 0 0}
+.modelo-foto{height:clamp(260px,24vw,340px);justify-content:center}
+.colores{margin:22px 0 0}
+.modelo-tx{margin-top:clamp(22px,2.4vw,30px);padding-top:clamp(20px,2.2vw,26px);border-top:1px solid rgba(20,22,58,.1);display:flex;flex-direction:column;flex:1}
+.modelo-tx p{margin:0}
+.modelo-acc{margin-top:auto;padding-top:22px;justify-content:space-between}
+@media (max-width:1280px){.modelo{display:flex}}
+@media (max-width:860px){.modelo{display:flex}.modelo-foto{height:240px}}
+/* Mapa: no atrapa la rueda al bajar; se activa con un clic (sin cartel) */
+.k-map iframe{pointer-events:none}
+.k-map.activo iframe{pointer-events:auto}
+.k-map{cursor:pointer;contain:paint}
+
+/* Logos: versión gris (transparente) y a color al pasar el mouse */
+.marcas-fila li{position:relative}
+.marcas-fila img{filter:none;opacity:1;mix-blend-mode:normal;transition:opacity .6s var(--k-soft)}
+.marcas-fila img.color{position:absolute;inset:0;margin:auto;mix-blend-mode:multiply;opacity:0}
+.marcas-fila li:hover img:first-child{opacity:0}
+.marcas-fila li:hover img.color{opacity:1}

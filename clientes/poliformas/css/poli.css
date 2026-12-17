@@ -331,3 +331,22 @@ body.k-menu-open .wa-flota{opacity:0;pointer-events:none}
   .empresa-grid{margin-top:0}
   .empresa .escribe p{font-size:15px!important}
 }
+
+/* ---------- Ajustes 17/12 17:50 ---------- */
+/* SP: al hover el logo original, sin placa */
+.hermana .sp-hover{inset:0;background:none;border-radius:0}
+.hermana .sp-hover img{height:100%;opacity:1!important}
+.hermana .sp-inline:hover>img{opacity:0}
+.hermana .sp-inline{height:1.2em;margin:-.15em .1em 0}
+/* Carga: se llena con el azul oscuro de la web */
+.intro-agua{background:#0C1033}
+/* Textos: versión corta en mobile */
+.solo-m{display:none}
+@media (max-width:860px){
+  .solo-d{display:none}
+  .solo-m{display:block}
+  span.solo-m{display:inline}
+  /* Foto más arriba: menos cielo */
+  .empresa-fondo{overflow:hidden}
+  .empresa-fondo img{height:calc(100% + 16svh);margin-top:-16svh}
+}

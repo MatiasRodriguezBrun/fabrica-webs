@@ -299,3 +299,35 @@ body.k-menu-open .wa-flota{opacity:0;pointer-events:none}
 .marcas-fila img.color{position:absolute;inset:0;margin:auto;mix-blend-mode:multiply;opacity:0}
 .marcas-fila li:hover img:first-child{opacity:0}
 .marcas-fila li:hover img.color{opacity:1}
+
+/* ---------- Ajustes 17/12 tarde ---------- */
+/* SP: blanco; al pasar el mouse, el logo original en una placa blanca */
+.hermana .sp-inline{border-radius:6px}
+.hermana .sp-hover{position:absolute;inset:-.22em -.4em;display:flex;align-items:center;justify-content:center;background:#fff;border-radius:6px;opacity:0;transition:opacity .5s var(--k-soft)}
+.hermana .sp-hover img{height:1.4em;width:auto}
+.hermana .sp-inline:hover .sp-hover{opacity:1}
+.hermana .sp-inline:hover img:first-child{opacity:1}
+/* Marcas más cerca del hero y de "Cuatro modelos" */
+.marcas{padding:clamp(48px,5vw,72px) 0 0}
+.marcas + .linea{padding-top:clamp(56px,6vw,88px)}
+.marcas h2{margin-left:auto;margin-right:auto}
+@media (max-width:860px){.marcas h2{max-width:22ch;text-align:center}.marcas-fila{gap:24px}}
+/* Colores: más aire y flechas apenas más grandes */
+.colores{gap:10px}
+.colores ul{gap:0 22px}
+.colores li{font-size:14px;gap:7px}
+.colores li::before{width:10px;height:10px}
+.col-flecha{width:32px;height:32px}
+.col-flecha svg{width:18px;height:18px}
+@media (max-width:520px){.colores ul{gap:0 13px}.colores li{font-size:13px}.colores{gap:2px}}
+/* Footer: logo más chico */
+.k-foot-logo img{width:clamp(130px,11vw,170px)}
+/* Hero en mobile: foto a pantalla completa con el texto encima, como en desktop */
+@media (max-width:860px){
+  .empresa{display:flex;align-items:flex-end;min-height:100svh;padding:0 0 40px}
+  .empresa-fondo{position:absolute;inset:0;height:auto;min-height:0}
+  .empresa-fondo img{object-position:14% 50%}
+  .empresa-fondo::after{background:linear-gradient(0deg,rgba(12,16,51,.97) 0%,rgba(12,16,51,.9) 38%,rgba(12,16,51,.45) 56%,rgba(12,16,51,0) 72%)}
+  .empresa-grid{margin-top:0}
+  .empresa .escribe p{font-size:15px!important}
+}

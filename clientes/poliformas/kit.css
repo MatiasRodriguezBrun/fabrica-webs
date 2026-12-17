@@ -102,7 +102,9 @@ p{margin:0}
 .k-acc-det{display:grid;grid-template-rows:0fr;transition:grid-template-rows var(--k-panel) var(--k-heavy)}
 .k-acc-item.is-open .k-acc-det{grid-template-rows:1fr}
 .k-acc-det>div{overflow:hidden}
-.k-acc-det>div>*{opacity:0;transform:translateY(10px);transition:opacity .5s ease,transform .7s var(--k-soft)}
+.k-acc-det>div>*{opacity:0;transform:translateY(10px);transition:opacity .3s ease var(--k-panel),transform .3s ease var(--k-panel)}
+/* Al cerrar, el texto se va con el panel (se pliega), no con un fundido */
+.k-acc-item.is-open .k-acc-det>div>*{transition:opacity .5s ease,transform .7s var(--k-soft)}
 .k-acc-item.is-open .k-acc-det>div>*{opacity:1;transform:none;transition-delay:.1s}
 .k-acc-item.is-open .k-acc-det>div>*+*{transition-delay:.18s}
 .k-acc-det p{padding:0 0 24px;color:var(--k-muted);max-width:60ch}

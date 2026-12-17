@@ -8,5 +8,7 @@ s = re.sub(r'<!--BLOQUE:(\w+)-->', lambda m: (d / 'bloques' / f'{m.group(1)}.htm
 s = re.sub(r'<dd class="k-hn">0?(\d+)–0?(\d+)<small>hs</small></dd>', r'<dd class="k-hn">de \1 a \2 hs</dd>', s)
 # Sin "Abierto ahora": con los horarios alcanza (cliente, 17/12).
 s = re.sub(r'<p><span class="k-now"[^>]*></span></p>', '', s)
+# Favicon nuevo: que el navegador no muestre el viejo guardado
+s = re.sub(r'(href="/(?:favicon[^"]*|apple-touch-icon\.png))"', r'\1?v=3"', s)
 (d / 'index.html').write_text(s)
 print('index.html listo')

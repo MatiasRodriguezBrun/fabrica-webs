@@ -232,57 +232,6 @@ section{padding:clamp(88px,11vw,150px) 0}
 @media (max-width:760px){.lb-track figure{padding:72px 0}.lb .lb-track img{border-radius:0;max-height:calc(100dvh - 144px)}.lb .gal-btn{display:none}}
 @media (min-width:1024px){.slot+.slot{margin-top:55vh}}
 @media (max-width:1023px){.slot+.slot .card{margin-top:30vh}}
-.trabajos{padding-top:0}
-.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-.tile{all:unset;box-sizing:border-box;display:flex;flex-direction:column;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.tile:focus-visible{outline:2px solid var(--ink);outline-offset:6px;border-radius:14px}
-.tile-pic{position:relative;display:block;border-radius:14px;overflow:hidden;aspect-ratio:4/5;background:var(--card)}
-.tile-pic img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--out)}
-.tile:hover .tile-pic img{transform:scale(1.04)}
-.tile-n{position:absolute;top:14px;left:14px;font-size:13px;padding:7px 12px;border-radius:99px;background:rgba(255,255,255,.92);color:var(--ink)}
-.tile-plus{position:absolute;right:14px;bottom:14px;width:44px;height:44px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center}
-.tile-plus svg{width:20px;height:20px;fill:currentColor;transition:transform .6s cubic-bezier(.3,.5,.25,1)}
-.tile:hover .tile-plus svg{transform:rotate(90deg)}
-.tile-t{margin-top:18px;font-size:clamp(20px,1.7vw,24px);font-weight:600;letter-spacing:-0.02em;line-height:1.2}
-.tile-k{margin-top:6px;font-size:15px;color:var(--ink-2)}
-.tiles-dots{display:none}
-.pf{position:fixed;inset:0;margin:auto;width:min(1180px,92vw);height:min(760px,88vh);max-width:none;max-height:none;padding:0;border:0;border-radius:14px;background:#fff;color:var(--ink);overflow:hidden;opacity:0;transform:translateY(24px);transition:opacity .45s var(--out),transform .6s var(--out),display .6s allow-discrete,overlay .6s allow-discrete}
-.pf[open]{opacity:1;transform:none}
-@starting-style{.pf[open]{opacity:0;transform:translateY(24px)}}
-.pf::backdrop{background:rgba(10,10,12,0);transition:background .45s,display .45s allow-discrete,overlay .45s allow-discrete}
-.pf[open]::backdrop{background:rgba(10,10,12,.72)}
-@starting-style{.pf[open]::backdrop{background:rgba(10,10,12,0)}}
-.pf-in{display:grid;grid-template-columns:1.05fr 1fr;height:100%}
-.pf .gal{height:100%;border-radius:0}
-.pf .gal-track img{cursor:default;object-fit:cover;width:100%;height:100%}
-.pf-txt{overflow-y:auto;padding:clamp(40px,4.5vw,64px);display:flex;flex-direction:column;justify-content:center}
-.pf-txt h3{font-size:clamp(28px,2.6vw,38px);margin-bottom:16px}
-.pf-txt .sub{margin:0 0 22px;color:var(--ink-2);font-size:17px}
-.pf-txt .tags{margin-bottom:28px}
-.pf-txt .case{margin-bottom:32px}
-.pf-txt .btn{align-self:flex-start}
-.pf-x{position:absolute;top:16px;right:16px;z-index:2;width:44px;height:44px;border:0;border-radius:50%;background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer}
-.pf-x svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
-.pf.dark{background:var(--dark);color:#fff}
-.pf.dark .pf-txt .sub,.pf.dark .case{color:rgba(255,255,255,.72)}
-.pf.dark .case b{color:#fff}
-.pf.dark .tags span{background:#2A2A2E}
-.pf.dark .pf-x{background:#2A2A2E;color:#fff}
-@media (max-width:1000px){
-  .pf{width:100%;height:100%;border-radius:0;overflow-y:auto}
-  .pf-in{display:block;height:auto}
-  .pf .gal{height:auto;aspect-ratio:4/5}
-  .pf-txt{overflow:visible;padding:28px 22px 40px}
-  .pf-x{position:fixed;background:rgba(255,255,255,.92);color:var(--ink)}
-}
-@media (max-width:760px){
-  .tiles{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 calc(var(--gut) * -1);padding:0 var(--gut);scroll-padding:0 var(--gut);overscroll-behavior-x:contain}
-  .tiles::-webkit-scrollbar{display:none}
-  .tile{flex:0 0 84%;scroll-snap-align:start}
-  .tiles-dots{display:flex;justify-content:center;gap:6px;margin-top:24px}
-  .tiles-dots i{width:6px;height:6px;border-radius:99px;background:var(--line);transition:width .35s var(--out),background .35s}
-  .tiles-dots i.on{width:18px;background:var(--ink)}
-}
 .tags{display:flex;gap:8px;margin-bottom:32px;flex-wrap:wrap}
 .tags span{font-size:13px;padding:6px 12px;border-radius:99px;background:var(--ink);color:#fff}
 .card.dark .tags span{background:#2A2A2E}
@@ -300,7 +249,6 @@ blockquote::before{content:"\201C";position:absolute;left:0;top:-6px;font-size:4
 .carousel{max-width:var(--wrap);margin:0 auto}
 .track{display:flex;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;gap:16px;outline:none;padding:8px 2px 36px;margin-bottom:-28px}
 .track::-webkit-scrollbar{display:none}
-.track.drag{cursor:grabbing;scroll-snap-type:none}
 .slide{flex:0 0 calc((100% - 32px)/3);height:268px;scroll-snap-align:start;margin:0;background:#fff;border:1px solid var(--line);border-radius:10px;padding:24px;display:flex;flex-direction:column;gap:14px;user-select:none;transition:transform .4s var(--out),box-shadow .4s var(--out)}
 .slide:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(0,0,0,.05)}
 .slide .stars{font-size:13px;letter-spacing:2px}
@@ -600,34 +548,6 @@ blockquote::before{content:"\201C";position:absolute;left:0;top:-6px;font-size:4
         </div>
       </article></div>
     </div>
-  </div>
-</section>
-
-<section class="trabajos" id="trabajos" hidden>
-  <div class="wrap">
-    <div class="head">
-      <span class="pill on-light rv">Proyectos</span>
-      <h2 class="split" data-split>Trabajos realizados</h2>
-      <p class="rv">Algunos de los espacios que diseñamos, fabricamos e instalamos.</p>
-    </div>
-    <div class="tiles rv">
-        <button class="tile" data-p="0" aria-haspopup="dialog">
-          <span class="tile-pic"><img src="img/proj-cocina.webp" srcset="img/proj-cocina-m.webp 800w, img/proj-cocina.webp 1200w" sizes="(max-width:760px) 84vw, 33vw" alt="Isla de cocina con listones verticales de madera" loading="lazy"><span class="tile-n">5 fotos</span><span class="tile-plus"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></svg></span></span>
-          <span class="tile-t">Cocina integrada con isla</span>
-          <span class="tile-k">Cocina · Isla a medida</span>
-        </button>
-        <button class="tile" data-p="1" aria-haspopup="dialog">
-          <span class="tile-pic"><img src="img/proj-vestidor.webp" srcset="img/proj-vestidor-m.webp 800w, img/proj-vestidor.webp 1200w" sizes="(max-width:760px) 84vw, 33vw" alt="Pasillo vestidor con vitrinas iluminadas" loading="lazy"><span class="tile-n">4 fotos</span><span class="tile-plus"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></svg></span></span>
-          <span class="tile-t">Vestidor con vitrinas iluminadas</span>
-          <span class="tile-k">Vestidor · Placares</span>
-        </button>
-        <button class="tile" data-p="2" aria-haspopup="dialog">
-          <span class="tile-pic"><img src="img/proj-living.webp" srcset="img/proj-living-m.webp 800w, img/proj-living.webp 1200w" sizes="(max-width:760px) 84vw, 33vw" alt="Living con mueble de TV de listones y bar con vitrina" loading="lazy"><span class="tile-n">4 fotos</span><span class="tile-plus"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></svg></span></span>
-          <span class="tile-t">Living con mueble de TV y bar</span>
-          <span class="tile-k">Living · Bar con vitrina</span>
-        </button>
-    </div>
-    <div class="tiles-dots" aria-hidden="true"><i></i><i></i><i></i></div>
   </div>
 </section>
 

@@ -23,7 +23,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["LocalBusiness","HomeAndConstructionBusiness"],"@id":"https://estilo-amoblamientos.vercel.app/#negocio","name":"Estilo Amoblamientos","description":"Estudio de diseño y fabricación de amoblamientos a medida para obras residenciales y comerciales: cocinas, placares, vestidores, living y baños. Diseño e ingeniería, fábrica propia, instalación y garantía escrita. Trabaja con particulares, arquitectos, diseñadores y comercios. 17 años de experiencia.","url":"https://estilo-amoblamientos.vercel.app/","image":"https://estilo-amoblamientos.vercel.app/img/og-cocina-verde4.jpg","logo":"https://estilo-amoblamientos.vercel.app/img/favicon.png","telephone":"+54 221 576-5169","address":{"@type":"PostalAddress","addressLocality":"La Plata","addressRegion":"Provincia de Buenos Aires","addressCountry":"AR"},"areaServed":[{"@type":"City","name":"La Plata"},{"@type":"State","name":"Provincia de Buenos Aires"},{"@type":"City","name":"Ciudad Autónoma de Buenos Aires"},{"@type":"Place","name":"Palermo"},{"@type":"Place","name":"Recoleta"},{"@type":"Place","name":"Núñez"},{"@type":"Place","name":"Belgrano"},{"@type":"Place","name":"Puerto Madero"},{"@type":"Place","name":"Canning"}],"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"09:00","closes":"18:00"}],"knowsAbout":["Muebles a medida","Cocinas a medida","Placares a medida","Vestidores","Muebles de TV","Vanitorys","Amoblamientos para comercios"],"makesOffer":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Cocinas a medida"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Placares a medida"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Vestidores a medida"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Living y muebles de TV"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Baños y vanitorys"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Muebles para comercios"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Fabricación para arquitectos y diseñadores"}}],"hasMap":"https://maps.google.com/?cid=2583357227651644784","sameAs":["https://www.instagram.com/estiloamoblamientos/","https://maps.google.com/?cid=2583357227651644784"]},{"@type":"WebSite","@id":"https://estilo-amoblamientos.vercel.app/#web","url":"https://estilo-amoblamientos.vercel.app/","name":"Estilo Amoblamientos","inLanguage":"es-AR","publisher":{"@id":"https://estilo-amoblamientos.vercel.app/#negocio"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Qué incluye el servicio?","acceptedAnswer":{"@type":"Answer","text":"Todo el proceso: relevamos el espacio, diseñamos la propuesta, fabricamos en nuestra fábrica e instalamos. Cada trabajo tiene garantía escrita. Un único equipo de principio a fin."}},{"@type":"Question","name":"¿En qué zonas trabajan?","acceptedAnswer":{"@type":"Answer","text":"Trabajamos en La Plata, en toda la provincia de Buenos Aires y en CABA. En el último tiempo hemos realizado proyectos en Palermo, Recoleta, Núñez, Belgrano, Puerto Madero, Canning y Verónica, entre otras zonas."}},{"@type":"Question","name":"¿Cuánto demora un proyecto?","acceptedAnswer":{"@type":"Answer","text":"En tiempos normales, entre 30 y 45 días desde que se aprueba el diseño. Puede llevar más según el tamaño del proyecto, los materiales (un laqueado, por ejemplo, tarda más) y la época del año. El plazo exacto se confirma antes de comenzar."}},{"@type":"Question","name":"¿Cómo presupuestamos?","acceptedAnswer":{"@type":"Answer","text":"Contanos sobre tu proyecto. Nuestro equipo analiza tus necesidades y te orienta sobre las posibilidades de diseño, materiales y desarrollo."}},{"@type":"Question","name":"¿Trabajan con arquitectos y diseñadores?","acceptedAnswer":{"@type":"Answer","text":"Sí, es una parte central de nuestro trabajo. Trabajamos con estudios de arquitectura y diseñadores de interiores en obras residenciales y comerciales: leemos e interpretamos planos, proponemos soluciones de fabricación y cumplimos con los tiempos de obra. Nos sumamos como un socio más del proyecto."}},{"@type":"Question","name":"¿Qué materiales usan?","acceptedAnswer":{"@type":"Answer","text":"Melaminas, enchapados, laqueados y perfiles de aluminio con vidrio. Herrajes de primera línea como Häfele, Blum, Grupo Euro y Eurohard, iluminación LED y mesadas de Corian. Presentamos muestras para elegir colores y terminaciones."}}]}]}</script>
 <link rel="preload" href="fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="img/hero-cocina-verde4.webp" imagesrcset="img/hero-cocina-verde4-m.webp 800w, img/hero-cocina-verde4.webp 1122w" imagesizes="(max-width:900px) 100vw, 50vw">
+<link rel="preload" as="image" href="img/hero-cocina-verde4-h.webp" media="(min-width:1001px)">
+<link rel="preload" as="image" imagesrcset="img/hero-cocina-verde4-m.webp 800w, img/hero-cocina-verde4.webp 1122w" imagesizes="100vw" media="(max-width:1000px)">
 <style>
 @font-face{font-family:"Manrope";font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/manrope-latin.woff2) format("woff2")}
 :root{
@@ -92,7 +93,8 @@ h1,h2,h3{font-weight:500;letter-spacing:-0.035em;line-height:1.06;margin:0}
 .stars{color:#FBBC04;letter-spacing:1.5px;font-size:14px}
 
 .hero-media{position:relative;border-radius:14px;overflow:hidden;min-height:560px}
-.hero-media>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.hero-media picture{display:contents}
+.hero-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
 .hero-media::before{content:"";position:absolute;left:0;right:0;top:0;height:128px;background:linear-gradient(180deg,#101014,rgba(16,16,20,0));opacity:.8;z-index:1;pointer-events:none}
 .hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 62%,rgba(0,0,0,.55));pointer-events:none}
 .nav{position:absolute;z-index:3;top:26px;left:30px;right:30px;display:flex;gap:4px;flex-wrap:nowrap}
@@ -116,9 +118,9 @@ h1,h2,h3{font-weight:500;letter-spacing:-0.035em;line-height:1.06;margin:0}
 .w>i{display:inline-block;font-style:normal;transform:translateY(105%);transition:transform 1s var(--out-long);transition-delay:calc(var(--d,0) * 1ms)}
 .loaded .hero h1 .w>i,.split.in .w>i{transform:none}
 .hero-media{clip-path:inset(0 0 100% 0 round 14px);transition:clip-path 1.4s var(--panel) .15s}
-.hero-media>img{transform:scale(1.15);transition:transform 2s var(--out-long) .15s}
+.hero-media img{transform:scale(1.15);transition:transform 2s var(--out-long) .15s}
 .loaded .hero-media{clip-path:inset(0 0 0 0 round 14px)}
-.loaded .hero-media>img{transform:scale(1)}
+.loaded .hero-media img{transform:scale(1)}
 
 .rv{opacity:0;transform:translateY(32px);filter:blur(4px);transition:opacity 1s var(--out),transform 1s var(--out),filter 1s var(--out);transition-delay:calc(var(--d,0) * 1ms)}
 .rv.in{opacity:1;transform:none;filter:none}
@@ -420,7 +422,7 @@ blockquote::before{content:"\201C";position:absolute;left:0;top:-6px;font-size:4
   .ld,.rv{opacity:1;transform:none;filter:none}
   .w>i{transform:none}
   .hero-media{clip-path:none}
-  .hero-media>img{transform:none}
+  .hero-media img{transform:none}
   html{scroll-behavior:auto}
 }
 </style>
@@ -455,7 +457,7 @@ blockquote::before{content:"\201C";position:absolute;left:0;top:-6px;font-size:4
       </div>
     </div>
     <div class="hero-media">
-      <img src="img/hero-cocina-verde4.webp" srcset="img/hero-cocina-verde4-m.webp 800w, img/hero-cocina-verde4.webp 1122w" sizes="(max-width:1000px) 100vw, 50vw" alt="Cocina a medida en verde mate y roble, con isla de piedra en cascada" fetchpriority="high">
+      <picture><source media="(min-width:1001px)" srcset="img/hero-cocina-verde4-h.webp"><img src="img/hero-cocina-verde4.webp" srcset="img/hero-cocina-verde4-m.webp 800w, img/hero-cocina-verde4.webp 1122w" sizes="100vw" alt="Cocina a medida en verde mate y roble, con isla de piedra en cascada" fetchpriority="high"></picture>
       <nav class="nav ld" style="--d:600" aria-label="Secciones">
         <a href="#nosotros"><span data-t="Nosotros">Nosotros</span><span aria-hidden="true">Nosotros</span></a>
         <a href="#servicios"><span data-t="Servicios">Servicios</span><span aria-hidden="true">Servicios</span></a>

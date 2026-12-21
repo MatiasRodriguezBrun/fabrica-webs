@@ -360,10 +360,12 @@ blockquote::before{content:"\201C";position:absolute;left:0;top:-6px;font-size:4
   .arq-list{grid-template-columns:1fr;gap:28px}
   .arq-grid{display:flex;flex-direction:column;align-items:stretch;gap:0}
   .arq-txt{display:contents}
-  .arq .pill{order:1;align-self:flex-start}
-  .arq h2{order:2}
+  .arq .pill{order:1;align-self:center}
+  .arq h2{order:2;text-align:center}
   .arq-media{order:3;margin:6px 0 30px}
   .arq-txt>p,.arq-list,.arq-txt>.rv:last-child{order:4}
+  .arq-txt>p{text-align:center;margin-left:auto;margin-right:auto}
+  .arq-txt>.rv:last-child{text-align:center}
 
   .hero{padding:10px!important}
   .hero-grid{display:block;position:relative;min-height:calc(100svh - 20px);border-radius:14px;overflow:hidden}

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#fafaf8">
+<title>ClearSale Antifraude</title>
+<style>
+  :root { --papel: #fafaf8; --naranja: #f65528; --linea: #deddd8; --tinta: #171717; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { height: 100%; overflow: hidden; background: var(--papel); overscroll-behavior: none; }
+  .deck { position: fixed; inset: 0; overflow: hidden; touch-action: pan-y pinch-zoom; }
+  .pista { display: flex; height: 100%; transition: transform .75s cubic-bezier(.32,.72,0,1); will-change: transform; }
+  .pista.sin-animacion { transition: none; }
+  .slide { flex: 0 0 100%; height: 100%; display: grid; place-items: center; position: relative; background: var(--papel); }
+  .naranja { background: var(--naranja); }
+  .partida { background: linear-gradient(90deg, var(--naranja) 37.5%, var(--papel) 37.5%); }
+  .lamina { position: relative; width: min(100vw, 177.78vh); width: min(100vw, 177.78dvh); aspect-ratio: 16/9; }
+  .lamina img { display: block; width: 100%; height: 100%; user-select: none; -webkit-user-drag: none; }
+  .lamina a { position: absolute; border-radius: 4px; }
+  /* La línea de tiempo sigue de la 4 a la 5, también si la pantalla es más ancha que 16:9 */
+  .linea-der .lamina::after, .linea-izq .lamina::after { content: ""; position: absolute; top: 48.58%; height: .247%; width: calc((100vw - 100%) / 2); background: var(--linea); }
+  .linea-der .lamina::after { left: 100%; }
+  .linea-izq .lamina::after { right: 100%; }
+
+  .control { position: fixed; left: 50%; bottom: max(12px, env(safe-area-inset-bottom)); transform: translateX(-50%); display: flex; align-items: center; padding: 2px; border-radius: 10px; background: #fff; color: var(--tinta); border: 1px solid var(--linea); font: 500 13px/1 system-ui, sans-serif; font-variant-numeric: tabular-nums; transition: opacity .25s; }
+  .control.oculto:not(:focus-within) { opacity: 0; pointer-events: none; }
+  .control button { width: 40px; height: 36px; display: grid; place-items: center; border: 0; border-radius: 8px; background: none; color: inherit; cursor: pointer; transition: background .15s; }
+  .control button:hover { background: #f1f0ec; }
+  .control button:disabled { opacity: .3; cursor: default; background: none; }
+  .control svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+  .control output { min-width: 52px; text-align: center; }
+  :focus-visible { outline: 2px solid var(--naranja); outline-offset: 2px; }
+  @media (pointer: coarse) { .control button { width: 48px; height: 44px; } }
+  @media (prefers-reduced-motion: reduce) { .pista { transition: none; } }
+  @media print {
+    @page { size: 1440px 810px; margin: 0; }
+    html, body { height: auto; overflow: visible; }
+    .deck { position: static; overflow: visible; }
+    .pista { display: block; transform: none !important; }
+    .slide { height: 810px; break-after: page; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    .lamina { width: 1440px; }
+    .control { display: none; }
+  }
+</style>
+</head>
+<body>
+  <main class="deck" id="deck">
+    <div class="pista" id="pista">
+    <section class="slide" aria-label="Diapositiva 1 de 14">
+      <div class="lamina">
+        <img src="img/01.webp" srcset="img/01-m.webp 1440w, img/01.webp 2880w" sizes="min(100vw, 177.78vh)" width="1440" height="810" draggable="false" alt="Más ventas, menos fraude en su eCommerce. Un antifraude que complementa a su medio de pago: menos fraude, garantía ante contracargos y más ventas aprobadas.">
+      </div>
+    </section>
+    <section class="slide" aria-label="Diapositiva 2 de 14">
+      <div class="lamina">
+        <img src="img/02.webp" srcset="img/02-m.webp 1440w, img/02.webp 2880w" sizes="min(100vw, 177.78vh)" width="1440" height="810" draggable="false" alt="Agenda 1 Introducción Quiénes somos 2 Solución Cómo funciona 3 Precio El modelo y de qué depende 4 Siguientes pasos Cómo seguimos">
+      </div>
+    </section>
+    <section class="slide" aria-label="Diapositiva 3 de 14">
+      <div class="lamina">
+        <img src="img/03.webp" srcset="img/03-m.webp 1440w, img/03.webp 2880w" sizes="min(100vw, 177.78vh)" width="1440" height="810" draggable="false" alt="+25 años en el mercado +1.500 analistas de fraude +7.000 clientes en el mundo">
+      </div>
+    </section>
+    <section class="slide linea-der" aria-label="Diapositiva 4 de 14">
+      <div class="lamina">
+        <img src="img/04.webp" srcset="img/04-m.webp 1440w, img/04.webp 2880w" sizes="min(100vw, 177.78vh)" width="1440" height="810" draggable="false" alt="Al empezar a vender online, se aprueba todo hasta que llegan los contracargos. Se empieza a vender Crecen las ventas Llegan las pérdidas Cada venta parece legítima: se sigue el proceso y se despacha el pedido. Empiezan a aparecer desconocimientos de compra y contracargos. Cada contracargo se lleva el dinero de la venta y el producto enviado.">
+      </div>
+    </section>
+    <section class="slide linea-izq" aria-label="Diapositiva 5 de 14">
+      <div class="lamina">
+        <img src="img/05.webp" srcset="img/05-m.webp 1440w, img/05.webp 2880w" sizes="min(100vw, 177.78vh)" width="1440" height="810" draggable="false" alt="Para frenarlo, se revisa cada orden y ante la duda se rechaza. Se revisa cada orden Se rechaza lo dudoso Bajan las ventas Validaciones extra y contacto con el comprador antes de despachar. Se frenan ventas dudosas, aunque muchas sean de clientes reales. El fraude baja, pero se pierden compras buenas y clientes que se cansan.">
+      </div>
+    </section>
+    <section class="slide" aria-label="Diapositiva 6 de 14">
+      <div class="lamina">
+        <img src="img/06.webp" srcset="img/06-m.webp 1440w, img/06.webp 2880w" sizes="min(100vw, 177.78vh)" width="1440" height="810" draggable="false" alt="Sin antifraude hay que elegir entre vender más o tener menos fraude. Contracargos Más permisivo: más ventas, pero también más contracargos. Más restrictivo: pocos contracargos, pero también menos ventas. Ventas aprobadas">
+      </div>
+    </section>
+    <section class="slide" aria-label="Diapositiva 7 de 14">
+      <div class="lamina">
+        <img src="img/07.webp" srcset="img/07-m.webp 1440w, img/07.webp 2880w" sizes="min(100vw, 177.78vh)" width="1440" height="810" draggable="false" alt="Con ClearSale, más ventas aprobadas sin que suban los contracargos. Contracargos Más ventas aprobadas y garantía ante contracargos. Ventas aprobadas">
+      </div>
+    </section>
+    <section class="slide naranja" aria-label="Diapositiva 8 de 14">
+      <div class="lamina">
+        <img src="img/08.webp" srcset="img/08-m.webp 1440w, img/08.webp 2880w" sizes="min(100vw, 177.78vh)" width="1440" height="810" draggable="false" alt="Si una venta que aprobamos termina en contracargo, nosotros lo cubrimos. La garantía cubre todas las órdenes que ClearSale analiza y aprueba. El riesgo lo absorbemos nosotros.">
+      </div>
+    </section>
+    <section class="slide" aria-label="Diapositiva 9 de 14">
+      <div class="lamina">
+        <img src="img/09.webp" srcset="img/09-m.webp 1440w, img/09.webp 2880w" sizes="min(100vw, 177.78vh)" width="1440" height="810" draggable="false" alt="Cómo funciona nuestro antifraude ≈80% Se aprueba o se rechaza automáticamente. Su checkout recibe una venta Análisis automático ClearSale la analiza antes del despacho. Tecnología y una base de datos propia de compras. ≈20% Las órdenes dudosas las revisa un analista de fraude, que las aprueba o las rechaza. SLA de hasta 24 horas. En la práctica, las órdenes en revisión se resuelven en 2 a 3 horas.">
+      </div>
+    </section>
+    <section class="slide partida" aria-label="Diapositiva 10 de 14">
+      <div class="lamina">
+        <img src="img/10.webp" srcset="img/10-m.webp 1440w, img/10.webp 2880w" sizes="min(100vw, 177.78vh)" width="1440" height="810" draggable="false" alt="Resolvemos la tarea Menos carga operativa: su equipo deja de revisar órdenes a mano. Propuesta de valor Maximizamos aprobaciones Más ventas y menos falsos positivos. Garantía ante contracargos El riesgo lo absorbemos nosotros. Eliminamos fricciones Sus clientes compran sin validaciones adicionales, tienen una mejor experiencia de compra y no abandonan el carrito.">
+      </div>
+    </section>
+    <section class="slide" aria-label="Diapositiva 11 de 14">
+      <div class="lamina">
+        <img src="img/11.webp" srcset="img/11-m.webp 1440w, img/11.webp 2880w" sizes="min(100vw, 177.78vh)" width="1440" height="810" draggable="false" alt="Cómo funciona nuestro pricing Analizamos todas las órdenes, pero cobramos solo un porcentaje sobre las que aprobamos. No hay costos de integración ni de configuración. Mínimo mensual de USD 100. Ejemplo: cada mes se abona el mayor de los dos montos. Si el porcentaje de lo aprobado da USD 340 se abonan USD 340 Si da USD 60 se abonan USD 100, el mínimo">
+      </div>
+    </section>
+    <section class="slide" aria-label="Diapositiva 12 de 14">
+      <div class="lamina">
+        <img src="img/12.webp" srcset="img/12-m.webp 1440w, img/12.webp 2880w" sizes="min(100vw, 177.78vh)" width="1440" height="810" draggable="false" alt="¿De qué depende el pricing? Rubro. Cada industria tiene un nivel de riesgo de fraude distinto. Integración. Plugin de su plataforma, procesador de pago o API. Ticket promedio. Con este dato podemos definir el porcentaje para su negocio.">
+      </div>
+    </section>
+    <section class="slide" aria-label="Diapositiva 13 de 14">
+      <div class="lamina">
+        <img src="img/13.webp" srcset="img/13-m.webp 1440w, img/13.webp 2880w" sizes="min(100vw, 177.78vh)" width="1440" height="810" draggable="false" alt="Próximos pasos 1 2 3 4 5 Propuesta Contrato Integración Onboarding Producción Le enviamos por mail el resumen de la reunión y un posible pricing para su eCommerce. Se envía y se firma de forma digital por PandaDoc. Conectamos ClearSale con su plataforma o su medio de pago. Una reunión conmigo donde le explico todo el funcionamiento. Sus ventas pasan por ClearSale, con garantía ante contracargos.">
+      </div>
+    </section>
+    <section class="slide" aria-label="Diapositiva 14 de 14">
+      <div class="lamina">
+        <img src="img/14.webp" srcset="img/14-m.webp 1440w, img/14.webp 2880w" sizes="min(100vw, 177.78vh)" width="1440" height="810" draggable="false" alt="Matias Brun Account Executive, ClearSale matias.lbrun@experian.com +54 11 6591-9139 Agende una reunión conmigo">
+        <a href="mailto:matias.lbrun@experian.com" aria-label="Mandar un mail a Matias" style="left:10.000%;top:68.056%;width:20.938%;height:3.796%"></a>
+        <a href="https://wa.me/5491165919139" target=_blank rel=noopener aria-label="Escribir por WhatsApp a Matias" style="left:10.000%;top:74.722%;width:12.969%;height:3.796%"></a>
+        <a href="https://meetings.hubspot.com/matias-rodriguez-brun" target=_blank rel=noopener aria-label="Agendar una reunión" style="left:10.000%;top:81.296%;width:22.135%;height:3.796%"></a>
+      </div>
+    </section>
+    </div>
+  </main>
+  <nav class="control" id="control" aria-label="Navegación de diapositivas">
+    <button id="ant" aria-label="Anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <output id="num" aria-live="polite">1 / 14</output>
+    <button id="sig" aria-label="Siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    <button id="full" aria-label="Pantalla completa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  </nav>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const deck = $('deck'), pista = $('pista'), control = $('control');
+  const slides = [...pista.children], total = slides.length;
+  const desdeHash = () => Math.min(total, Math.max(1, parseInt(location.hash.slice(1), 10) || 1)) - 1;
+  let actual = 0, reloj;
+
+  function ir(n, animar = true) {
+    actual = Math.min(total - 1, Math.max(0, n));
+    pista.classList.toggle('sin-animacion', !animar);
+    pista.style.transform = `translate3d(${-100 * actual}%,0,0)`;
+    slides.forEach((s, i) => { s.inert = i !== actual; });
+    $('num').textContent = `${actual + 1} / ${total}`;
+    $('ant').disabled = actual === 0;
+    $('sig').disabled = actual === total - 1;
+    history.replaceState(null, '', `#${actual + 1}`);
+  }
+
+  // Los controles se esconden solos mientras presentás
+  function mostrar() {
+    control.classList.remove('oculto');
+    clearTimeout(reloj);
+    reloj = setTimeout(() => control.classList.add('oculto'), 2500);
+  }
+
+  $('ant').onclick = () => ir(actual - 1);
+  $('sig').onclick = () => ir(actual + 1);
+  const pantalla = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+  if (document.fullscreenEnabled) $('full').onclick = pantalla; else $('full').hidden = true, $('full').style.display = 'none';
+
+  addEventListener('keydown', e => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    const enBoton = e.target.closest('button, a');
+    if (enBoton && (e.key === ' ' || e.key === 'Enter')) return;
+    const a = { ArrowRight: actual + 1, ArrowDown: actual + 1, PageDown: actual + 1, ' ': actual + (e.shiftKey ? -1 : 1), Enter: actual + 1,
+                ArrowLeft: actual - 1, ArrowUp: actual - 1, PageUp: actual - 1, Backspace: actual - 1, Home: 0, End: total - 1 }[e.key];
+    if (a !== undefined) { e.preventDefault(); ir(a); }
+    else if (e.key.toLowerCase() === 'f' && document.fullscreenEnabled) pantalla();
+  });
+
+  // Rueda o trackpad: un gesto, una diapositiva
+  let ultimaRueda = 0, bloqueo = 0;
+  deck.addEventListener('wheel', e => {
+    if (e.ctrlKey) return;
+    e.preventDefault();
+    const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY, t = e.timeStamp;
+    const nuevo = t - ultimaRueda > 160;
+    ultimaRueda = t;
+    if (!nuevo || t < bloqueo || !d) return;
+    bloqueo = t + 500;
+    ir(actual + Math.sign(d));
+  }, { passive: false });
+
+  // Dedo: la diapositiva acompaña el gesto
+  let x0 = null, y0, dx = 0;
+  deck.addEventListener('touchstart', e => {
+    mostrar();
+    x0 = e.touches.length === 1 && (!window.visualViewport || visualViewport.scale < 1.05) ? e.touches[0].clientX : null;
+    y0 = e.touches[0].clientY; dx = 0;
+  }, { passive: true });
+  deck.addEventListener('touchmove', e => {
+    if (x0 === null) return;
+    if (e.touches.length > 1) { x0 = null; ir(actual); return; }
+    dx = e.touches[0].clientX - x0;
+    if (Math.abs(dx) < Math.abs(e.touches[0].clientY - y0)) dx = 0;
+    const borde = (actual === 0 && dx > 0) || (actual === total - 1 && dx < 0);
+    pista.classList.add('sin-animacion');
+    pista.style.transform = `translate3d(calc(${-100 * actual}% + ${borde ? dx / 4 : dx}px),0,0)`;
+  }, { passive: true });
+  const soltar = () => {
+    if (x0 === null) return;
+    x0 = null;
+    ir(actual + (Math.abs(dx) > Math.min(80, innerWidth * .15) ? -Math.sign(dx) : 0));
+  };
+  deck.addEventListener('touchend', soltar);
+  deck.addEventListener('touchcancel', () => { dx = 0; soltar(); });
+
+  // Clic: el tercio izquierdo vuelve, el resto avanza (solo mouse)
+  deck.addEventListener('click', e => {
+    if (e.pointerType !== 'mouse' || e.target.closest('a')) return;
+    ir(actual + (e.clientX < innerWidth / 3 ? -1 : 1));
+  });
+
+  addEventListener('mousemove', mostrar);
+  addEventListener('hashchange', () => ir(desdeHash()));
+  ir(desdeHash(), false);
+  mostrar();
+})();
+</script>
+</body>
+</html>

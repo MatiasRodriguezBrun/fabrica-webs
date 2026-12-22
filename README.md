@@ -19,4 +19,4 @@ Una carpeta por cliente en `clientes/`. Cada carpeta es un proyecto de Vercel co
 | Carpeta | Cliente | Estado |
 | --- | --- | --- |
 | `dot-baires` | DOT Baires Shopping (vía FeedGuru) | Prototipo v2 de la home. La web final va en Framer. |
-| `clearsale-deck` | Deck comercial de ClearSale (Mati) | 14 diapositivas en web, desde el PDF. Falta el OK para publicarlo con `--prod`. |
+| `clearsale-deck` | Deck comercial de ClearSale (Mati) | 14 diapositivas en web, desde el PDF. Publicado: https://clearsale-deck.vercel.app (noindex). |
